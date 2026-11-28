@@ -28,6 +28,7 @@ with sync_playwright() as p:
   const blob=await new Promise(r=>c.toBlob(r,'image/png'));
   const added=await CV.assets.addBlob(new File([blob],'user-keep.png',{type:'image/png'}));
   window.__p257UserAssetId=added&&added.id||CV.assets.list().find(a=>a.name==='user-keep.png')?.id;
+  localStorage.setItem('p257-test-user-id',window.__p257UserAssetId||'');
  }""")
  page.locator('#cv257-refresh').click()
  page.wait_for_function("document.querySelector('#cv257-catalog')?.textContent.includes('HR Starter SVG')",timeout=15000)
@@ -55,12 +56,30 @@ with sync_playwright() as p:
   return r.width<=window.innerWidth+1&&p.scrollWidth<=r.width+1;
  }""")
  page.set_viewport_size({'width':1280,'height':900})
+ pack_request_count=sum('/packs/' in u for u in requests)
+ page.reload(wait_until='commit',timeout=60000)
+ page.wait_for_function("!!window.CVPackManagerP257&&window.CVPackManagerP257.installed().some(x=>x.id==='canvio-hr-starter'&&x.version==='1.0.0'&&x.count===5)",timeout=45000,polling=250)
+ page.evaluate("CV.go('assets')");page.wait_for_timeout(500)
+ checks['installed pack survives app reload']=page.evaluate("CVPackManagerP257.installed().some(x=>x.id==='canvio-hr-starter'&&x.version==='1.0.0'&&x.count===5)")
+ checks['page reload does not auto-fetch packs']=sum('/packs/' in u for u in requests)==pack_request_count
+ ctx.set_offline(True)
+ checks['installed SVG files remain readable with network disabled']=page.evaluate("""()=>{
+  const m=JSON.parse(localStorage.getItem('canvio145:meta')||'{}'),all=CV.assets.list();
+  const pack=all.filter(a=>m[a.id]?.packId==='canvio-hr-starter'&&m[a.id]?.packVersion==='1.0.0');
+  return navigator.onLine===false&&pack.length===5&&pack.every(a=>typeof a.data==='string'&&a.data.indexOf('data:image/svg+xml')===0);
+ }""")
  page.locator('#cv257-installed button').first.click()
  page.wait_for_function("window.CVPackManagerP257.installed().every(x=>x.id!=='canvio-hr-starter')",timeout=20000,polling=250)
- checks['uninstall removes only this pack and keeps user asset']=page.evaluate("""()=>{
-  const all=CV.assets.list();
-  return !!window.__p257UserAssetId&&all.some(a=>a.id===window.__p257UserAssetId)&&!all.some(a=>a.name&&a.name.startsWith('canvio-hr-starter-'));
+ checks['offline uninstall removes only pack and preserves user asset']=page.evaluate("""()=>{
+  const all=CV.assets.list(),meta=JSON.parse(localStorage.getItem('canvio145:meta')||'{}');
+  const userId=localStorage.getItem('p257-test-user-id');
+  return navigator.onLine===false&&!!userId&&all.some(a=>a.id===userId)&&!all.some(a=>meta[a.id]?.packId==='canvio-hr-starter');
  }""")
+ checks['offline uninstall clears pack license metadata']=page.evaluate("""()=>{
+  const m=JSON.parse(localStorage.getItem('canvio145:meta')||'{}');
+  return !Object.values(m).some(x=>x&&x.packId==='canvio-hr-starter');
+ }""")
+ ctx.set_offline(False)
  checks['uninstall clears pack license metadata']=page.evaluate("""()=>{
   const m=JSON.parse(localStorage.getItem('canvio145:meta')||'{}');
   return !Object.values(m).some(x=>x&&x.packId==='canvio-hr-starter');
