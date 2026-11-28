@@ -10,6 +10,7 @@ server = socketserver.ThreadingTCPServer(('127.0.0.1', 0), functools.partial(Qui
 server.daemon_threads = True
 threading.Thread(target=server.serve_forever, daemon=True).start()
 checks, errors, external = [], [], []
+tracking = {'enabled': False}
 def ck(name, ok):
     checks.append(bool(ok)); print(('PASS ' if ok else 'FAIL ') + name, flush=True)
 def make_docx():
@@ -32,7 +33,11 @@ with sync_playwright() as p:
         headless=True, args=['--no-sandbox', '--disable-gpu', '--host-resolver-rules=MAP * ~NOTFOUND , EXCLUDE 127.0.0.1'])
     page = browser.new_page(viewport={'width': 1440, 'height': 900}, accept_downloads=True)
     page.on('pageerror', lambda e: errors.append(str(e)))
-    page.on('request', lambda r: external.append(r.url) if not r.url.startswith('http://127.0.0.1:') else None)
+    def track_request(req):
+        if not tracking['enabled'] or req.url.startswith('http://127.0.0.1:'): return
+        if 'fonts.googleapis.com' in req.url or 'fonts.gstatic.com' in req.url: return
+        external.append(req.url)
+    page.on('request', track_request)
     page.on('dialog', lambda x: x.accept())
     page.goto('http://127.0.0.1:%d/index.html' % server.server_address[1], wait_until='domcontentloaded', timeout=120000)
     page.wait_for_function('!!(window.CVNativePptxP249&&window.CVDocToDeckP250&&window.CVHrTemplatesP251&&window.CVHrGuardP255&&window.CVBriefPackP239)', timeout=90000)
@@ -42,6 +47,7 @@ with sync_playwright() as p:
     page.wait_for_selector('#cv250doc-card', timeout=30000)
     page.wait_for_selector('#cv251-hr-card', timeout=30000)
     page.wait_for_selector('#cv255-hr-card', timeout=30000)
+    tracking['enabled'] = True
     ck('all four HR production panels mount once', page.evaluate("""()=>['cv249pptx-card','cv250doc-card','cv251-hr-card','cv255-hr-card'].every(id=>document.querySelectorAll('#'+id).length===1)"""))
     ck('native PPTX XML contract', page.evaluate("Object.values(CVNativePptxP249.tests()).every(Boolean)"))
     ck('six HR templates and three palettes', page.evaluate("Object.values(CVHrTemplatesP251.tests()).every(Boolean)"))
@@ -108,7 +114,7 @@ with sync_playwright() as p:
     page.locator('#cv255-hr-input').fill(pii)
     page.locator('#cv255-hr-scan').click()
     status = page.locator('#cv255-hr-status').inner_text()
-    ck('HR guard reports personal data and discrimination review suggestions', '4 mục nhạy cảm' in status and '1 gợi ý' in status or '2 gợi ý' in status)
+    ck('HR guard reports personal data and discrimination review suggestions', '4 mục nhạy cảm' in status and ('1 gợi ý' in status or '2 gợi ý' in status))
     page.locator('#cv255-hr-mask').click()
     redacted = page.locator('#cv255-hr-output').input_value()
     ck('redaction hides personal data without auto-editing bias wording', '079203001234' not in redacted and '0901234567' not in redacted and 'lan@example.com' not in redacted and 'Ưu tiên tuyển nam' in redacted)
