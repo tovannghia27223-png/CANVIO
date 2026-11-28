@@ -13,6 +13,7 @@ on:
       - work/p125-4-rebased-20261121
       - work/p145-asset-library-rebased-20261121
       - work/p132-apng
+      - feat/hr-content-pack-p249-p255
       - main
   pull_request:
     branches:
@@ -928,6 +929,10 @@ jobs:
             ['canvio-p238-assistant.js','canvio-lot238',/CVAssistantP238\s*=/],
             ['canvio-p249-poster-art.js','canvio-lot249',/CVPosterArtP249\s*=/],
             ['canvio-p250-studio-complete.js','canvio-lot250',/CVStudioCompleteP250\s*=/]
+            ['canvio-p249-native-pptx.js','canvio-lot249pptx',/CVNativePptxP249\s*=/],
+            ['canvio-p250-doc-to-deck.js','canvio-lot250doc',/CVDocToDeckP250\s*=/],
+            ['canvio-p251-hr-templates.js','canvio-lot251hr',/CVHrTemplatesP251\s*=/],
+            ['canvio-p255-hr-guard.js','canvio-lot255hr',/CVHrGuardP255\s*=/]
           ];
           for(const [path,id,contract] of modules){
             const source=fs.readFileSync(path,'utf8').trim();
@@ -939,7 +944,7 @@ jobs:
             if((html.match(new RegExp('id="'+id+'"','g'))||[]).length!==1)throw new Error(id+' embedded lot duplicate/missing');
           }
           fs.writeFileSync(file,html,'utf8');
-          console.log('P238, P249 and P250 embedded in canonical index.html');
+          console.log('P238, P249, P250 and HR Content Pack lots embedded in canonical index.html');
           NODE
 
       - name: Extract and syntax-check integrated modules and workers
@@ -948,7 +953,8 @@ jobs:
           node scripts/extract-integrated-modules.mjs
           node tests/p146/run-p146-tests.cjs
           node tests/p239/run-p239-248-tests.cjs
-          for file in canvio-p74-p81-three-viewer.js canvio-p85-studio.js canvio-p102-background-removal.js canvio-p105-p107-depth-parallax.js canvio-p68-p70.js canvio-p72-glb-viewer.js canvio-p73-offline-site.js canvio-p82-p84-vector-pdf.js canvio-p87-cv-docx.js canvio-p90-p96.js canvio-p97-p101.js canvio-p104.js canvio-p127-duck.js canvio-p145-shader.js canvio-p119-video.js canvio-p119-website.js canvio-p153-board.js canvio-p155-scene-pack.js canvio-p159-integration.js canvio-p160-collections.js canvio-p161-spatial-workspace.js canvio-p162-reference-canvas.js canvio-p163-character-continuity.js canvio-p164-shotlist.js canvio-p165-ai-workflow.js canvio-p166-landing-studio.js canvio-p159u-dock.js canvio-p167-blocking.js canvio-p168-motion.js canvio-p169-character-studio.js canvio-p170-storage-hub.js canvio-p171-nav-drawer.js canvio-p231-editor-shell.js canvio-p232-poster-shell.js canvio-p233-video-shell.js canvio-p234-native-studio-shell.js canvio-p235-editor-inputs.js canvio-p236-editor-experience.js canvio-p239-brief-pack.js canvio-p240-magic-resize.js canvio-p241-csv-bulk.js canvio-p242-project-bundle.js canvio-p243-website-publish.js canvio-p244-caption-voice.js canvio-p245-beat-editor.js canvio-p246-collab-lite.js canvio-p247-performance-pwa.js canvio-p248-local-models.js canvio-p239-p248-ui.js assets/canvio-rmbg-worker.js assets/canvio-depth-worker.js assets/canvio-whisper-worker.js canvio-p132-pdf-import.js; do node --check "$file"; done
+          node tests/hr-content/run-hr-content-tests.cjs
+          for file in canvio-p74-p81-three-viewer.js canvio-p85-studio.js canvio-p102-background-removal.js canvio-p105-p107-depth-parallax.js canvio-p68-p70.js canvio-p72-glb-viewer.js canvio-p73-offline-site.js canvio-p82-p84-vector-pdf.js canvio-p87-cv-docx.js canvio-p90-p96.js canvio-p97-p101.js canvio-p104.js canvio-p127-duck.js canvio-p145-shader.js canvio-p119-video.js canvio-p119-website.js canvio-p153-board.js canvio-p155-scene-pack.js canvio-p159-integration.js canvio-p160-collections.js canvio-p161-spatial-workspace.js canvio-p162-reference-canvas.js canvio-p163-character-continuity.js canvio-p164-shotlist.js canvio-p165-ai-workflow.js canvio-p166-landing-studio.js canvio-p159u-dock.js canvio-p167-blocking.js canvio-p168-motion.js canvio-p169-character-studio.js canvio-p170-storage-hub.js canvio-p171-nav-drawer.js canvio-p231-editor-shell.js canvio-p232-poster-shell.js canvio-p233-video-shell.js canvio-p234-native-studio-shell.js canvio-p235-editor-inputs.js canvio-p236-editor-experience.js canvio-p239-brief-pack.js canvio-p240-magic-resize.js canvio-p241-csv-bulk.js canvio-p242-project-bundle.js canvio-p243-website-publish.js canvio-p244-caption-voice.js canvio-p245-beat-editor.js canvio-p246-collab-lite.js canvio-p247-performance-pwa.js canvio-p248-local-models.js canvio-p239-p248-ui.js assets/canvio-rmbg-worker.js assets/canvio-depth-worker.js assets/canvio-whisper-worker.js canvio-p132-pdf-import.js canvio-p249-native-pptx.js canvio-p250-doc-to-deck.js canvio-p251-hr-templates.js canvio-p255-hr-guard.js; do node --check "$file"; done
 
       - name: P143 standalone source and canonical lot parity audit
         shell: bash
@@ -1194,6 +1200,7 @@ jobs:
           /tmp/canvio-playwright/bin/python tests/p238/run-p238-browser.py
           /tmp/canvio-playwright/bin/python tests/p249/run-p249-browser.py
           /tmp/canvio-playwright/bin/python tests/p250/run-p250-browser.py
+          /tmp/canvio-playwright/bin/python tests/hr-content/run-hr-content-browser.py
           /tmp/canvio-playwright/bin/python tests/p160/run-p160-166-browser.py
           /tmp/canvio-playwright/bin/python tests/p145/run-p114n-browser.py
           /tmp/canvio-playwright/bin/python tests/p145/run-p150-browser.py

@@ -580,3 +580,12 @@ Nối tiếp P231–P236 (editor vừa khít màn hình). Người dùng muốn 
 ## P242 run #996 repair
 - Studio Pro UI mount is now confirmed: P240–P248 cards present, unique IDs; P239 five-doc creation, P240 six formats and P241 CSV parse passed.
 - P242 actual ZIP roundtrip failed at the canonical reader size check (25 MiB max per entry) after an export body was larger than that. Keep export project JSON at <=20 MiB, raw assets <=6 MiB/50 items and complete ZIP <=64 MiB. Browser test directly inspects ZIP STORE method, zero flags, exact manifest byte count and SHA-256 before reader roundtrip.
+
+
+## Next handoff — HR Content Pack and Asset Library (2026-11-29)
+- Branch: feat/hr-content-pack-p249-p255. The mainline already has P249 poster art and P250 Studio Pro completion; do not reuse their IDs. New HR code is named P249.HR1/P250.HR1/P251.HR1/P255.HR1 with unique lots.
+- Review exact-head workflow on this branch. Required stages: source syntax, Node HR suite, P143 parity (79 pairs), full HTML/boot audit, existing P47–P70/P239–P250 regressions, hosted Chromium HR flow, docs/manifest refresh. Fix failures without weakening assertions.
+- Manually open the exported PPTX in PowerPoint and LibreOffice and edit text in Vietnamese. The automated OOXML check is not an Office compatibility certificate.
+- Next HR work in order: P252 (do not fake SpeechSynthesis audio capture; use a real recordable audio path or mark unsupported), P253 editable topic→script→shotlist→user-selected assets→Video Engine timeline, P254 CSV personalized batch (50-row tested, max 500 with per-row errors), then full P256 cross-feature measurement.
+- Then implement Asset Library P257–P283 in dependency order: P257 pack integrity/manager; P268/268.1 user folder/index and optional encryption; P258/259/260/261 packs; P264 unified insertion; P262/263/269/270/271; P272/273; P274–P279; P280–P283 photo import/search/effects/open-source attribution. Do not bundle fonts/images/models unless the exact license, source, attribution and SHA manifest are checked.
+- Keep heavy local assets outside git; no paid API, background requests, fake cloud sync, stock scraping or auto-posting. P70 remains fail-closed with fourteen real-world gates.

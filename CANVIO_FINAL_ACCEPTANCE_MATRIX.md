@@ -61,3 +61,11 @@
 | P124.4 selected component layouts | Node/Chromium selected Grid/Stack/Row/Split, responsive CSS, whitelisted variants, existing CSS Manager/save path, P143 parity | No structural tree conversion, nested variants, drag/resize, complex user-project or assistive-technology certification. |
 
 | P135.2 editable Pixel adjustment stack | Node PNG metadata/CRC/32-layer round-trip; hosted Chromium snapshot → reload → native restore and unchanged raster check; P143 standalone/embedded parity | Independent two-device/cloud sync, third-party PNG re-encoding, masks/local corrections, smart objects, clone/patch and liquify remain unverified/out of scope. |
+
+
+| P249.HR1 native PPTX | Node VM + hosted same-origin Chromium; parse all XML/rels, verify editable text boxes, DrawingML table, embedded PNG and per-slide speaker notes | Real PowerPoint/LibreOffice open/edit/render and Vietnamese font layout remain manual; no native charts/transitions or embedded-font licence validation |
+| P250.HR1 document → deck | Node parser/rules fixtures + Chromium compressed DOCX extraction, outline review and explicit approval into P239 Brief Pack | PDF real-world corpus, password/image-only PDFs, complex DOCX layout and AI opt-in path remain open |
+| P251.HR1 HR templates | Six template families × six slides, three palette contract checks, placeholders and Brand Kit hook | Visual review for all layouts/palettes; bulk CSV export is not yet integrated |
+| P255.HR1 HR privacy guard | Local synthetic fixtures for ID/phone/email/salary redaction and non-auto-edit bias suggestions | False-positive/false-negative review on real HR documents; legal compliance is not certified |
+| P256 HR acceptance | Candidate browser path: document → approved outline → HR template → PPTX → guard | PARTIAL only: no narrated audio (P252), topic video (P253), personalized batch video/deck (P254), hardware timing/RAM acceptance or PowerPoint/LibreOffice review |
+| P257–P283 Asset Library | Not included in this branch | OPEN; do not infer from P145.6–P145.10 starter assets that the full Asset Library exists |

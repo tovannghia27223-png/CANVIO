@@ -859,3 +859,11 @@ Chạy CI thật trên GitHub cho PR #107; thử trên Chrome thật, bàn phím
 ## P250 — Kết quả kiểm thử (2026-11-28, máy cloud, Chrome headless)
 - `tests/p250/run-p250-browser.py`: 29/29 PASS (dữ liệu giả lập: WAV tổng hợp, Supabase giả).
 - Toàn bộ suite và GitHub CI: xem PR.
+
+
+## HR Content Pack candidate — 2026-11-29 (hosted run pending)
+- Added tests/hr-content/run-hr-content-tests.cjs: Node VM tests for native PPTX package parts, document parsing/rules, six HR template families/palettes and local HR redaction rules.
+- Added tests/hr-content/run-hr-content-browser.py: same-origin Chromium workflow covering panel mounting, local DOCX read, user approval into Brief Pack, six-slide HR starter, PPTX ZIP/XML/relationship checks, native notes/table/image parts, personal-data redaction and 390 px layout.
+- Workflow now embeds four suffix-named lots, adds them to P143 parity and runs the Node/Chromium suites. This entry records test intent only. Results remain PENDING until the exact branch's hosted workflow completes; no local/hosted PASS is inferred here.
+- Manual acceptance remains open: open PPTX in PowerPoint and LibreOffice and edit Vietnamese text; test customer DOCX/PDFs; validate PDF.js text extraction on real PDFs; test all six templates and three palettes; review redaction false positives/negatives and HR legal wording.
+- P252/P253/P254 and P257–P283 are not covered by these suites. P70 remains independently blocked with fourteen real-world acceptance gates.
