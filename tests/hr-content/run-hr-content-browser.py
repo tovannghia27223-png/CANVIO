@@ -115,7 +115,9 @@ with sync_playwright() as p:
     page.locator('#cv255-hr-input').fill(pii)
     page.locator('#cv255-hr-scan').click()
     status = page.locator('#cv255-hr-status').inner_text()
-    ck('HR guard reports personal data and discrimination review suggestions', '4 mục nhạy cảm' in status and ('1 gợi ý' in status or '2 gợi ý' in status))
+    guard_report = page.evaluate('text => CVHrGuardP255.collect(text)', pii)
+    status_count_matches = (str(len(guard_report['suggestions'])) + ' gợi ý') in status
+    ck('HR guard reports all sensitive fields and review suggestions', len(guard_report['findings']) == 4 and len(guard_report['suggestions']) >= 2 and '4 mục nhạy cảm' in status and status_count_matches)
     page.locator('#cv255-hr-mask').click()
     redacted = page.locator('#cv255-hr-output').input_value()
     ck('redaction hides personal data without auto-editing bias wording', '079203001234' not in redacted and '0901234567' not in redacted and 'lan@example.com' not in redacted and 'Ưu tiên tuyển nam' in redacted)
