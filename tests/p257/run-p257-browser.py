@@ -48,7 +48,7 @@ with sync_playwright() as p:
  checks['asset pack install stores names and MIME']=page.evaluate("""()=>{
   const all=CV.assets.list(),meta=JSON.parse(localStorage.getItem('canvio145:meta')||'{}');
   const pack=all.filter(a=>meta[a.id]?.packId==='canvio-hr-starter');
-  return pack.length===5&&pack.every(a=>a.type==='image/svg+xml'||a.mime==='image/svg+xml'||/\.svg$/.test(a.name));
+  return pack.length===5&&pack.every(a=>a.type==='image/svg+xml'||a.mime==='image/svg+xml'||/[.]svg$/.test(a.name));
  }""")
  checks['all package requests stay same-origin']=all(u.startswith(origin+'/') for u in requests if '/packs/' in u)
  checks['exactly one catalog, one manifest and five file requests']=sum(u.endswith('/packs/catalog.json') for u in requests)==1 and sum(u.endswith('/packs/canvio-hr-starter/manifest.json') for u in requests)==1 and sum('/packs/canvio-hr-starter/icons/' in u for u in requests)==5
