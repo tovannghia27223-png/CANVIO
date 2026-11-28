@@ -227,7 +227,7 @@ function apiStatus(){
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function mount(){
  var page=w.document&&w.document.querySelector('#page-assets');if(!page||page.querySelector('#cv257-card'))return false;
- var card=w.document.createElement('section');card.id='cv257-card';card.className='card';card.style.cssText='margin-top:12px;padding:16px;min-width:0;';
+ var card=w.document.createElement('section');card.id='cv257-card';card.className='card';card.removeAttribute('data-tilt');card.classList.remove('hot');card.style.cssText='margin-top:12px;padding:16px;min-width:0;transform:none!important;will-change:auto!important;position:relative;z-index:1;isolation:isolate;';
  card.innerHTML='<div class="cardTop"><h3>Asset Pack Manager · P257</h3><span class="sub">Cài gói offline · cùng origin · kiểm SHA-256</span></div>'+
  '<p class="tiny">Gói được cài theo thao tác của bạn. Dữ liệu đi vào Thư viện hiện có <b>CV.assets</b>; giấy phép/nguồn dùng metadata P145.1. Không có request nền hay kho dữ liệu thứ hai.</p>'+
  '<div class="row" style="gap:8px;flex-wrap:wrap"><button type="button" class="btn btn-primary sm" id="cv257-refresh">Kiểm tra gói</button><button type="button" class="btn btn-soft sm" id="cv257-rescan">Làm mới thư viện</button></div>'+
