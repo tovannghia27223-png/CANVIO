@@ -861,16 +861,30 @@ Chạy CI thật trên GitHub cho PR #107; thử trên Chrome thật, bàn phím
 - Toàn bộ suite và GitHub CI: xem PR.
 
 
-## HR Content Pack candidate — 2026-11-29 (hosted run pending)
+## HR Content Pack candidate — 2026-11-29 (hosted run #1023; merged)
 - Added tests/hr-content/run-hr-content-tests.cjs: Node VM tests for native PPTX package parts, document parsing/rules, six HR template families/palettes and local HR redaction rules.
 - Added tests/hr-content/run-hr-content-browser.py: same-origin Chromium workflow covering panel mounting, local DOCX read, user approval into Brief Pack, six-slide HR starter, PPTX ZIP/XML/relationship checks, native notes/table/image parts, personal-data redaction and 390 px layout.
-- Workflow now embeds four suffix-named lots, adds them to P143 parity and runs the Node/Chromium suites. This entry records test intent only. Results remain PENDING until the exact branch's hosted workflow completes; no local/hosted PASS is inferred here.
+- Workflow now embeds four suffix-named lots, adds them to P143 parity and runs the Node/Chromium suites. This entry records test intent only. Initial pending note superseded by the final hosted evidence recorded in the `Mainline acceptance — PR #113` section below.
 - Manual acceptance remains open: open PPTX in PowerPoint and LibreOffice and edit Vietnamese text; test customer DOCX/PDFs; validate PDF.js text extraction on real PDFs; test all six templates and three palettes; review redaction false positives/negatives and HR legal wording.
 - P252/P253/P254 and P257–P283 are not covered by these suites. P70 remains independently blocked with fourteen real-world acceptance gates.
 
 
-## P253/P254 hosted candidate tests — 2026-11-29 (pending rerun)
+## P253/P254 hosted candidate tests — 2026-11-29 (hosted run #1023; merged)
 - P253 adds source contract checks and a browser test verifying five user-approved scenes persist in the existing Video Studio Storyboard with voice/caption metadata. It explicitly checks that no TTS audio/render is claimed.
 - P254 adds Node contract checks for aliases, hard 500-row cap, archive generation and per-row errors; Chromium generates a 50-person ZIP containing 50 independently editable PPTX files and opens the first nested package to verify Vietnamese names/department data.
 - P119V's existing browser harness now opens the exact details ancestor containing its select and dispatches the Motion preset change, instead of clicking the first unrelated disclosure element. The prior exact-head failure was a Playwright visibility/detachment issue in that harness; no application page errors were reported before it.
-- Results are PENDING until the new exact-head hosted workflow finishes. P252 and the actual MP4/WebM video in P254 remain OPEN.
+- Hosted browser results are recorded in the `Mainline acceptance — PR #113` section below. P252 and the actual MP4/WebM video in P254 remain OPEN.
+
+
+## Mainline acceptance — PR #113 — 2026-11-29
+
+- PR [#113](https://github.com/tovannghia27223-png/CANVIO/pull/113) was merged into `main` at merge commit `3058cfdf11f38896aa928896b737d72d25827100`. The tested candidate head was `a3cb5a80d55defd26b988ac8881e2c51824d1be4`; hosted workflow run [#1023](https://github.com/tovannghia27223-png/CANVIO/actions/runs/46179218843) completed successfully across all 69 job steps.
+- Hosted acceptance includes the generated canonical `index.html` candidate, extraction/syntax checks, the expanded P143 inventory (81 source/canonical pairs), existing regression suites, Node HR contracts and same-origin Chromium. Workflow step 53 (hosted GLB/P85/ONNX/worker browser acceptance) and step 64 (commit generated canonical candidate to the PR branch) both completed successfully.
+- HR Chromium suite: **22/22 PASS**. It verified local DOCX to editable outline and explicit approval into Brief Pack, the six-slide template/PPTX package path (including XML/relationships/notes/table/image checks), HR privacy guard/redaction, 390 px layout, no external runtime requests and no uncaught page errors.
+- P255 regression: the scanner reports sensitive fields and review suggestions; the test now compares the visible suggestion count against the structured scanner result instead of assuming a fixed maximum. The sensitive-data and review-suggestion assertion passed.
+- P253: **5 editable scenes** and voiceover/caption metadata were saved to the existing Video Studio Storyboard. The browser check explicitly confirms that no audio or video render is claimed.
+- P254: the browser run previewed **50 Vietnamese personnel rows**, generated **50 independent PPTX decks in one ZIP**, and verified Vietnamese name/department data in the first nested deck. This is a PPTX batch, not the requested 15-second MP4/WebM per employee.
+- P249/P250/P251/P255 and the P253/P254 partial functions are therefore merged and covered by the hosted acceptance described above. This does **not** certify PowerPoint/LibreOffice compatibility: manual opening/editing with both Office applications, customer DOCX/PDF samples, and HR false-positive/legal-language review remain manual acceptance.
+- P252 remains OPEN for durable captured speech audio and canonical Video Engine timeline integration. P253 remains PARTIAL (no real media acquisition, durable TTS audio, canonical timeline insertion or rendered video). P254 remains PARTIAL (individual PPTX only; no personalized video). P256 remains PARTIAL because the complete voiced-video workflow and physical-device time/RAM measurement were not completed.
+- P257–P283 Asset Library work remains OPEN. P70 remains fail-closed: 14/14 real-world acceptance gates are still pending. This report does not declare CANVIO 1.0 Stable or production-certified.
+- A bot-triggered follow-up run #1025 on the generated candidate head returned `action_required` without starting a job. It is not counted as a test pass or test failure; the completed evidence in this section comes from successful run #1023 that generated and committed that exact candidate after its acceptance steps.
