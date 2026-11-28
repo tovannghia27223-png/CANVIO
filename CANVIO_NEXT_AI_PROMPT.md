@@ -589,3 +589,10 @@ Nối tiếp P231–P236 (editor vừa khít màn hình). Người dùng muốn 
 - Next HR work in order: P252 (do not fake SpeechSynthesis audio capture; use a real recordable audio path or mark unsupported), P253 editable topic→script→shotlist→user-selected assets→Video Engine timeline, P254 CSV personalized batch (50-row tested, max 500 with per-row errors), then full P256 cross-feature measurement.
 - Then implement Asset Library P257–P283 in dependency order: P257 pack integrity/manager; P268/268.1 user folder/index and optional encryption; P258/259/260/261 packs; P264 unified insertion; P262/263/269/270/271; P272/273; P274–P279; P280–P283 photo import/search/effects/open-source attribution. Do not bundle fonts/images/models unless the exact license, source, attribution and SHA manifest are checked.
 - Keep heavy local assets outside git; no paid API, background requests, fake cloud sync, stock scraping or auto-posting. P70 remains fail-closed with fourteen real-world gates.
+
+
+## HR P253/P254 continuation (2026-11-29)
+- P253.HR1 planner and P254.HR1 PPTX welcome batch are added in feat/hr-content-pack-p249-p255. P253 saves storyboard metadata only; P254 makes personalized slide decks only. No TTS audio capture or 15-second video file is delivered.
+- The P119V browser harness now targets the actual containing details node before changing the Motion easing selector; verify the follow-up hosted run before accepting the fix.
+- Continue with P252 real local audio capture, P254 real MP4/WebM batch rendering and P256 full acceptance only after a real browser/media path exists.
+- Asset Library P257–P283 remains OPEN. Next build Asset Pack Manager only after manifest/SPDX/SHA, same-origin install, quota warning and rollback tests are designed. Then P268 local folder references with user reauthorization; no cloud sync.

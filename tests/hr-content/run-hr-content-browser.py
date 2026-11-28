@@ -47,8 +47,9 @@ with sync_playwright() as p:
     page.wait_for_selector('#cv250doc-card', timeout=30000)
     page.wait_for_selector('#cv251-hr-card', timeout=30000)
     page.wait_for_selector('#cv255-hr-card', timeout=30000)
+    page.wait_for_selector('#cv254-hr-card', timeout=30000)
     tracking['enabled'] = True
-    ck('all four HR production panels mount once', page.evaluate("""()=>['cv249pptx-card','cv250doc-card','cv251-hr-card','cv255-hr-card'].every(id=>document.querySelectorAll('#'+id).length===1)"""))
+    ck('all four HR production panels mount once', page.evaluate("""()=>['cv249pptx-card','cv250doc-card','cv251-hr-card','cv254-hr-card','cv255-hr-card'].every(id=>document.querySelectorAll('#'+id).length===1)"""))
     ck('native PPTX XML contract', page.evaluate("Object.values(CVNativePptxP249.tests()).every(Boolean)"))
     ck('six HR templates and three palettes', page.evaluate("Object.values(CVHrTemplatesP251.tests()).every(Boolean)"))
     ck('HR privacy rules pass synthetic fixture', page.evaluate("Object.values(CVHrGuardP255.tests()).every(Boolean)"))
@@ -118,9 +119,43 @@ with sync_playwright() as p:
     page.locator('#cv255-hr-mask').click()
     redacted = page.locator('#cv255-hr-output').input_value()
     ck('redaction hides personal data without auto-editing bias wording', '079203001234' not in redacted and '0901234567' not in redacted and 'lan@example.com' not in redacted and 'Ưu tiên tuyển nam' in redacted)
+    # P254 batch: 50 personnel rows become 50 individualized editable PPTX decks.
+    csv = 'name,department,start_date,company\n' + '\n'.join('Nhân viên %02d,Nhân sự,01/12/2026,CANVIO' % i for i in range(1,51))
+    page.locator('#cv254-hr-csv').fill(csv)
+    page.locator('#cv254-hr-preview').click()
+    page.wait_for_function("document.querySelector('#cv254-hr-status').textContent.includes('50 dòng')")
+    ck('P254 preview handles 50 Vietnamese personnel rows', '50 dòng hợp lệ' in page.locator('#cv254-hr-status').inner_text())
+    with page.expect_download(timeout=120000) as batch_dl:
+        page.locator('#cv254-hr-run').click()
+    batch_bytes = open(batch_dl.value.path(), 'rb').read()
+    count = 0
+    first_name_ok = False
+    try:
+        with zipfile.ZipFile(io.BytesIO(batch_bytes)) as outer:
+            decks = [n for n in outer.namelist() if n.endswith('.pptx')]
+            count = len(decks)
+            with zipfile.ZipFile(io.BytesIO(outer.read(decks[0]))) as one:
+                sl = ET.fromstring(one.read('ppt/slides/slide1.xml'))
+                tx = ''.join((n.text or '') for n in sl.findall('.//{http://schemas.openxmlformats.org/drawingml/2006/main}t'))
+                first_name_ok = 'Nhân viên 01' in tx and 'Nhân sự' in tx
+    except Exception as e:
+        print('P254 batch ZIP validation error:', repr(e), flush=True)
+    ck('P254 returns 50 independent PPTX files in one ZIP', count == 50)
+    ck('P254 personalizes Vietnamese name and department in first deck', first_name_ok)
+    # P253 rules-first scenes persist into the existing Video Studio storyboard only.
+    page.evaluate("CV.go('videoStudio')")
+    page.wait_for_selector('#cv253-topic-card', timeout=30000)
+    page.locator('#cv253-topic').fill('3 điều cần biết trong ngày đầu đi làm')
+    page.locator('#cv253-generate').click()
+    page.wait_for_function("JSON.parse(document.querySelector('#cv253-script').value).scenes.length===5")
+    page.locator('#cv253-apply').click()
+    page.wait_for_function("document.querySelector('#cv253-status').textContent.includes('Đã thêm 5/5 cảnh')", timeout=30000)
+    storyboard = page.evaluate("""()=>{const p=JSON.parse(localStorage.getItem('canvio5:media_video_project_v1')||'{}');return p.shots||[]}""")
+    ck('P253 stores five editable HR scenes and narration metadata in Storyboard', len(storyboard) >= 5 and all(x.get('hrScript',{}).get('voiceover') for x in storyboard[-5:]))
+    ck('P253 discloses it has no rendered audio or video', 'chưa tạo voice/audio/video' in page.locator('#cv253-status').inner_text())
     page.set_viewport_size({'width':390,'height':844})
     page.wait_for_timeout(700)
-    ck('PPTX and HR guard panels fit a phone viewport', page.evaluate("""()=>['cv249pptx-card','cv250doc-card','cv251-hr-card','cv255-hr-card'].every(id=>{const r=document.getElementById(id).getBoundingClientRect();return r.left>=-1&&r.right<=innerWidth+2})"""))
+    ck('PPTX and HR guard panels fit a phone viewport', page.evaluate("""()=>['cv249pptx-card','cv250doc-card','cv251-hr-card','cv254-hr-card','cv255-hr-card'].every(id=>{const r=document.getElementById(id).getBoundingClientRect();return r.left>=-1&&r.right<=innerWidth+2})"""))
     ck('no external runtime requests or uncaught page errors', not external and not errors)
     if external: print('external requests:', external[:10], flush=True)
     if errors: print('page errors:', errors, flush=True)

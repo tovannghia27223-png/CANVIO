@@ -69,3 +69,8 @@
 | P255.HR1 HR privacy guard | Local synthetic fixtures for ID/phone/email/salary redaction and non-auto-edit bias suggestions | False-positive/false-negative review on real HR documents; legal compliance is not certified |
 | P256 HR acceptance | Candidate browser path: document → approved outline → HR template → PPTX → guard | PARTIAL only: no narrated audio (P252), topic video (P253), personalized batch video/deck (P254), hardware timing/RAM acceptance or PowerPoint/LibreOffice review |
 | P257–P283 Asset Library | Not included in this branch | OPEN; do not infer from P145.6–P145.10 starter assets that the full Asset Library exists |
+
+
+| P253.HR1 topic-to-storyboard | Node rules fixture and hosted Chromium: five scenes, hook/three points/CTA, saved HR voice/caption metadata in P155 storyboard | Partial: no captured speech audio, no canonical Video Engine clip insert, no automatic user-asset selection workflow and no rendered short video |
+| P254.HR1 batch welcome | Node max-500/aliases and archive contracts; browser 50-row preview and nested PPTX round-trip | Partial: generates one editable PPTX per employee; no personalized 15-second MP4/WebM, TTS capture or hardware-duration measurement |
+| P252 narrated lesson | No new audio claim; P244 browser SpeechSynthesis playback remains present | OPEN until speech is captured as a durable local audio file/track with cancel/retry and export acceptance |

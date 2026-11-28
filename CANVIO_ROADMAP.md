@@ -1748,3 +1748,9 @@ Module `canvio-p250-studio-complete.js` (`CVStudioCompleteP250`, lot `canvio-lot
 - **P255.HR1:** local privacy scan and explicit redaction for identity/phone/email/salary; discrimination-related language is surfaced as a suggestion only and never auto-rewritten.
 - P256 is PARTIAL: automated flow covers document→deck approval, HR starter template, native PPTX package and guard. It does not create actual narration audio or a short-form video.
 - **Open beyond this tranche:** P252/P253/P254 and the entire Asset Library work P257–P283. Keep P70 fail-closed; do not claim all roadmap items or production acceptance.
+
+
+### HR video and personalized welcome extension — 2026-11-29 (candidate)
+- P253 partial: a local rules-first five-scene planner creates hook/three points/CTA, captions, shot IDs, narration text and transfers user-approved scenes into existing P155 Video Studio Storyboard with saved HR metadata. No TTS audio file, no automatic media acquisition, no canonical Video Engine timeline insertion and no video render are claimed.
+- P254 partial: uses existing P241 CSV parser and P251 Onboarding template to batch-create individual editable PPTX welcome decks. Limits are 500 data rows, first 50 preview rows, 5 MiB CSV and 120 MiB nested deck data; required name/department/start_date are validated per row and failures exported. The 15-second personalized video is still OPEN.
+- P252 remains OPEN beyond existing P244 SpeechSynthesis preview: no durable captured speech audio inserted into Video Engine. P256 remains PARTIAL and is not a release gate pass.

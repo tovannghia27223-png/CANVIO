@@ -41,6 +41,23 @@ function passed(name,checks){const vals=Object.entries(checks);const failures=va
  passed('P251 HR template catalogue',hr.tests());
  const w4=load('canvio-p255-hr-guard.js'),guard=w4.CVHrGuardP255;
  passed('P255 HR privacy guard',guard.tests());
+ const rows=[{name:'Nhân viên 1',department:'HR',start_date:'01/12/2026',company:'CANVIO'},{name:'Nhân viên 2',department:'HR',start_date:'01/12/2026',company:'CANVIO'}];
+ const w5=load('canvio-p254-hr-welcome-batch.js',{
+  setTimeout:fn=>{fn();return 0;},
+  CVBulkP241:{parseCSV:()=>({headers:['name','department','start_date','company'],rows:rows,errors:[]})},
+  CVHrTemplatesP251:{buildTemplate:()=>({brand:{primary:'#3867C8',secondary:'#17233D',fontFamily:'Arial'},slides:[{title:'Chào mừng {{name}}',body:'{{company}}',notes:''},{title:'Phòng ban',body:'{{department}}',notes:''}]}),merge:(slides,row)=>slides.map(s=>({title:s.title.replace('{{name}}',row.name).replace('{{department}}',row.department),body:s.body.replace('{{company}}',row.company),notes:s.notes}))},
+  CVNativePptxP249:{buildParts:slides=>[{name:'ppt/slides/slide1.xml',data:slides[0].title}]},
+  CVZip:{build:async files=>new Blob([JSON.stringify(files.map(x=>x.name))],{type:'application/zip'})}
+ });
+ const batch=w5.CVHrWelcomeBatchP254;
+ passed('P254 batch welcome limits and aliases',batch.tests());
+ let tooManyRejected=false;
+ try{batch.plan('name,department,start_date\n'+Array.from({length:501},(_,i)=>'NV '+i+',HR,01/12/2026').join('\n'));}catch(e){tooManyRejected=/500/.test(e.message);}
+ passed('P254 strictly rejects more than 500 CSV rows',{rejects501Rows:tooManyRejected});
+ const out=await batch.buildBatch('fixture',{company:'CANVIO',palette:'blue'});
+ passed('P254 creates one editable-deck archive per CSV row',{twoDecks:out.count===2,zip:out.blob.type==='application/zip',filename:out.name.endsWith('.zip'),local:batch.limits.rows===500&&batch.limits.preview===50});
+ const w6=load('canvio-p253-topic-video.js',{CVScenePackP155:{SHOTS:[{id:'establishing'},{id:'close-follow'},{id:'over-shoulder'},{id:'top-down'},{id:'dolly-in'}]}});
+ passed('P253 HR topic-to-storyboard planning (partial)',w6.CVTopicVideoP253.tests());
  const report={suite:'CANVIO P249/P250/P251/P255 HR Content Pack',status:'PASS',features:['editable Open XML PPTX package','local TXT/DOCX/PDF extraction contracts and rules outline','six HR slide templates x three palettes','local HR sensitive-data scanning and redaction'],networkRequests:0,aiRequests:0};
  console.log(JSON.stringify(report,null,2));
 })().catch(e=>{console.error(e.stack||e);process.exit(1);});
