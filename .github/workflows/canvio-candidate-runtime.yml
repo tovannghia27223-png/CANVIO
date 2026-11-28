@@ -928,7 +928,7 @@ jobs:
           const modules=[
             ['canvio-p238-assistant.js','canvio-lot238',/CVAssistantP238\s*=/],
             ['canvio-p249-poster-art.js','canvio-lot249',/CVPosterArtP249\s*=/],
-            ['canvio-p250-studio-complete.js','canvio-lot250',/CVStudioCompleteP250\s*=/]
+            ['canvio-p250-studio-complete.js','canvio-lot250',/CVStudioCompleteP250\s*=/],
             ['canvio-p249-native-pptx.js','canvio-lot249pptx',/CVNativePptxP249\s*=/],
             ['canvio-p250-doc-to-deck.js','canvio-lot250doc',/CVDocToDeckP250\s*=/],
             ['canvio-p251-hr-templates.js','canvio-lot251hr',/CVHrTemplatesP251\s*=/],
