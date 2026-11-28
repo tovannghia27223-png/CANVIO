@@ -71,7 +71,7 @@ function validateManifest(m){
 function safeSvg(svg){
  var s=String(svg||'');
  if(s.length<20||s.length>MAX_FILE_BYTES||!/<svg\b/i.test(s)||!/<\/svg\s*>\s*$/i.test(s))return false;
- if(/<!DOCTYPE|<!ENTITY|<\s*(script|foreignObject|iframe|object|embed|animate|animateTransform|set|audio|video)\b|\bon[a-z]+\s*=|(?:href|xlink:href)\s*=\s*["'](?!#)|url\s*\(\s*["']?(?:https?:|\/\/|data:)|@import/i.test(s))return false;
+ if(/<!DOCTYPE|<!ENTITY|<\s*(script|style|foreignObject|iframe|object|embed|animate|animateTransform|set|audio|video)\b|\bon[a-z]+\s*=|\bsrc\s*=|(?:href|xlink:href)\s*=\s*["'](?!#)|url\s*\(|@import/i.test(s))return false;
  return true;
 }
 function hex(buf){return Array.prototype.map.call(new Uint8Array(buf),function(x){return('0'+x.toString(16)).slice(-2);}).join('');}
@@ -290,6 +290,7 @@ function tests(){
   rejectsBadHash:!validateManifest(badHash).ok,
   enforcesPerFileLimit:!validateManifest(Object.assign({},good,{files:[Object.assign({},good.files[0],{bytes:MAX_FILE_BYTES+1})]})).ok,
   rejectsUnsafeSvg:!safeSvg('<svg xmlns="http://www.w3.org/2000/svg"><script>alert(1)</scr'+'ipt></svg>'),
+  rejectsCssOrImageSource:!safeSvg('<svg xmlns="http://www.w3.org/2000/svg"><style>path{fill:url(javascript:alert(1))}</style><path d="M0 0h2"/></svg>'),
   acceptsSimpleSvg:safeSvg('<svg xmlns="http://www.w3.org/2000/svg"><path d="M0 0h4"/></svg>'),
   sameOriginOnly:!!sameOriginUrl('packs/catalog.json',appBase())&&!sameOriginUrl('https://evil.example/packs.json',appBase()),
   boundedVersions:compareVersion('1.2.0','1.1.9')>0&&compareVersion('1.0.0','1.0.0')===0
