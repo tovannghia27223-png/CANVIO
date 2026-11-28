@@ -289,7 +289,7 @@ function tests(){
   rejectsUnreviewedLicense:!validateManifest(badLicense).ok,
   rejectsBadHash:!validateManifest(badHash).ok,
   enforcesPerFileLimit:!validateManifest(Object.assign({},good,{files:[Object.assign({},good.files[0],{bytes:MAX_FILE_BYTES+1})]})).ok,
-  rejectsUnsafeSvg:!safeSvg('<svg xmlns="http://www.w3.org/2000/svg"><script>alert(1)</script></svg>'),
+  rejectsUnsafeSvg:!safeSvg('<svg xmlns="http://www.w3.org/2000/svg"><script>alert(1)</scr'+'ipt></svg>'),
   acceptsSimpleSvg:safeSvg('<svg xmlns="http://www.w3.org/2000/svg"><path d="M0 0h4"/></svg>'),
   sameOriginOnly:!!sameOriginUrl('packs/catalog.json',appBase())&&!sameOriginUrl('https://evil.example/packs.json',appBase()),
   boundedVersions:compareVersion('1.2.0','1.1.9')>0&&compareVersion('1.0.0','1.0.0')===0
