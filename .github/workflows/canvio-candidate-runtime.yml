@@ -201,7 +201,7 @@ jobs:
             {name:'P145.7 system typography presets',file:'canvio-p145-typography.js',id:'canvio-lot1457',contract:'window.CVTypographyPresetsP1457'},
             {name:'P145.8 original SVG illustrations',file:'canvio-p145-visual-assets.js',id:'canvio-lot1458',contract:'window.CVOriginalVectorAssetsP1458'},
             {name:'P145.9/10 Asset Search and Quality Gate',file:'canvio-p145-search-gate.js',id:'canvio-lot145910',contract:'window.CVAssetSearchGateP145910'},
-            {name:'P257 Asset Pack Manager',file:'canvio-p257-pack-manager.js',id:'canvio-lot257pack',contract:'window.CVPackManagerP257'}
+            {name:'P257 Asset Pack Manager',file:'canvio-p257-pack-manager.js',id:'canvio-lot257pack',contract:'CVPackManagerP257='}
           ];
           const file='index.html';let html=fs.readFileSync(file,'utf8');
           for(const spec of specs){
