@@ -1,10 +1,10 @@
 {
   "format": "CANVIO_P143_STYLE_TEMPLATE_LOADER_INVENTORY",
   "version": 1,
-  "generatedAt": "2026-11-28T15:07:47.340Z",
+  "generatedAt": "2026-11-28T19:05:31.604Z",
   "source": "restored canonical index.html after all workflow-managed module integration steps",
   "purpose": "Inventory inline styles, template elements, dynamic resource-loader call sites and lexical global-reference ordering candidates. Global references are not a human-reviewed semantic boot-order or runtime data-flow graph.",
-  "htmlBytes": 6528558,
+  "htmlBytes": 6616473,
   "styles": {
     "blockCount": 125,
     "inlineStyleAttributeCount": 1734,
@@ -14730,14 +14730,14 @@
     "blocks": []
   },
   "dynamicLoaders": {
-    "count": 90,
+    "count": 91,
     "countsByKind": {
       "dynamic-script-element": 4,
       "dedicated-worker": 5,
       "dynamic-fetch": 62,
       "document-write": 3,
       "script-src-assignment": 4,
-      "dynamic-import": 12
+      "dynamic-import": 13
     },
     "sites": [
       {
@@ -15369,6 +15369,13 @@
         "scriptId": "canvio-lot250",
         "offset": 26113,
         "excerpt": "omfy){try{var base=CVComfyP120P126.normalizeBase(comfy),j=await(await fetch(base+'/system_stats')).json(),dev=j.devices&&j.devices[0];if(dev&&dev.vram_total){out.vramGB=+(dev.vram_total/1073741824).toFixed(1);o"
+      },
+      {
+        "kind": "dynamic-import",
+        "scriptOrder": 210,
+        "scriptId": "canvio-lot250doc",
+        "offset": 4414,
+        "excerpt": "ận dạng được PDF.'); var base=d.baseURI||w.location.href,pdfjs=await import(new URL('./assets/vendor/pdfjs/pdf.mjs',base).href); if(!pdfjs||typeof pdfjs.getDocument!=='function')throw new Error('PDF.js local"
       }
     ]
   },

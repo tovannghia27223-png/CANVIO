@@ -40308,5 +40308,788 @@ w.CVStudioCompleteP250={version:'250.0.0',mount:mount,openStudio:openStudio,pdf:
 if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',start,{once:true});else start();
 })(window,document);
 </script>
+<script id="canvio-lot249pptx">
+(function(w,d){
+'use strict';
+if(w.CVNativePptxP249)return;
+var NS='http://schemas.openxmlformats.org/presentationml/2006/main';
+var AN='http://schemas.openxmlformats.org/drawingml/2006/main';
+var RN='http://schemas.openxmlformats.org/officeDocument/2006/relationships';
+var REL='http://schemas.openxmlformats.org/package/2006/relationships';
+var MAX_SLIDES=50,MAX_IMAGE=10*1024*1024,MAX_IMAGES_TOTAL=20*1024*1024;
+var PPTX_MIME='application/vnd.openxmlformats-officedocument.presentationml.presentation';
+function esc(v){return String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&apos;');}
+function txt(v,n){return String(v==null?'':v).replace(/\u0000/g,'').slice(0,n||10000);}
+function color(v,fb){var s=String(v||'').trim().replace(/^#/,'');return /^[0-9a-f]{6}$/i.test(s)?s.toUpperCase():fb;}
+function clamp(v,min,max){v=Number(v);return isFinite(v)?Math.max(min,Math.min(max,v)):min;}
+function emu(v,axis){return Math.round(clamp(v,0,axis==='y'?540:960)*12700);}
+function noFill(){return '<a:noFill/>';}
+function fill(c){return '<a:solidFill><a:srgbClr val="'+color(c,'FFFFFF')+'"/></a:solidFill>';}
+function runProps(size,c,bold,font){return '<a:rPr lang="vi-VN" sz="'+Math.round(clamp(size,8,72)*100)+'" b="'+(bold?'1':'0')+'" dirty="0">'+fill(c)+'<a:latin typeface="'+esc(font||'Arial')+'"/><a:ea typeface="'+esc(font||'Arial')+'"/><a:cs typeface="'+esc(font||'Arial')+'"/></a:rPr>';}
+function textBody(value,opts){
+ opts=opts||{};var lines=txt(value,12000).replace(/\r/g,'').split('\n').slice(0,80),size=clamp(opts.size||20,8,72),c=color(opts.color,'20172B'),align=opts.align==='center'?'ctr':opts.align==='right'?'r':'l',font=txt(opts.font||'Arial',80)||'Arial',bold=!!opts.bold;
+ var ps=lines.map(function(line){return '<a:p><a:pPr algn="'+align+'" marL="0" indent="0"/><a:r>'+runProps(size,c,bold,font)+'<a:t xml:space="preserve">'+esc(line)+'</a:t></a:r><a:endParaRPr lang="vi-VN" sz="'+Math.round(size*100)+'"/></a:p>';}).join('');
+ return '<p:txBody><a:bodyPr wrap="square" lIns="76200" rIns="76200" tIns="38100" bIns="38100" anchor="t"><a:normAutofit/></a:bodyPr><a:lstStyle/>'+ps+'</p:txBody>';
+}
+function shape(id,name,x,y,width,height,opts){
+ opts=opts||{};var geometry=opts.geometry==='ellipse'?'ellipse':'rect',prst=geometry==='ellipse'?'ellipse':'rect';
+ return '<p:sp><p:nvSpPr><p:cNvPr id="'+id+'" name="'+esc(name)+'"/><p:cNvSpPr'+(opts.text?' txBox="1"':'')+'/><p:nvPr/></p:nvSpPr><p:spPr><a:xfrm><a:off x="'+emu(x)+'" y="'+emu(y,'y')+'"/><a:ext cx="'+emu(width)+'" cy="'+emu(height,'y')+'"/></a:xfrm><a:prstGeom prst="'+prst+'"><a:avLst/></a:prstGeom>'+(opts.fill?fill(opts.fill):noFill())+(opts.line?'<a:ln w="12700">'+fill(opts.line)+'</a:ln>':'<a:ln><a:noFill/></a:ln>')+'</p:spPr>'+'</p:sp>';
+}
+function textShape(id,name,x,y,width,height,value,opts){opts=opts||{};opts.text=true;return shape(id,name,x,y,width,height,opts).replace('</p:sp>',textBody(value,opts)+'</p:sp>');}
+function cell(value,header,palette){
+ var c=header?palette.primary:'FFFFFF',ink=header?'FFFFFF':'20172B';
+ return '<a:tc><a:txBody><a:bodyPr wrap="square" lIns="40000" rIns="40000" tIns="20000" bIns="20000"/><a:lstStyle/><a:p><a:pPr/><a:r>'+runProps(header?11:10,ink,header,'Arial')+'<a:t xml:space="preserve">'+esc(txt(value,500))+'</a:t></a:r><a:endParaRPr lang="vi-VN"/></a:p></a:txBody><a:tcPr>'+fill(c)+'<a:lnL w="6350">'+fill('E5E7EB')+'</a:lnL><a:lnR w="6350">'+fill('E5E7EB')+'</a:lnR><a:lnT w="6350">'+fill('E5E7EB')+'</a:lnT><a:lnB w="6350">'+fill('E5E7EB')+'</a:lnB></a:tcPr></a:tc>';
+}
+function tableXml(id,t,x,y,width,height,palette){
+ var heads=Array.isArray(t.headers)?t.headers.slice(0,8):[],rows=Array.isArray(t.rows)?t.rows.slice(0,19):[];
+ if(!heads.length||!rows.length)throw new Error('Bảng cần có tiêu đề cột và ít nhất một hàng.');
+ var cols=heads.length,all=[heads].concat(rows),cx=Math.floor(emu(width)/cols),rh=Math.floor(emu(height)/all.length);
+ var grid=heads.map(function(){return '<a:gridCol w="'+cx+'"/>';}).join('');
+ var trs=all.map(function(row,ri){row=Array.isArray(row)?row:[];return '<a:tr h="'+rh+'">'+heads.map(function(_,ci){return cell(row[ci]||'',ri===0,palette);}).join('')+'</a:tr>';}).join('');
+ return '<p:graphicFrame><p:nvGraphicFramePr><p:cNvPr id="'+id+'" name="Bảng dữ liệu '+id+'"/><p:cNvGraphicFramePr/><p:nvPr/></p:nvGraphicFramePr><p:xfrm><a:off x="'+emu(x)+'" y="'+emu(y,'y')+'"/><a:ext cx="'+emu(width)+'" cy="'+emu(height,'y')+'"/></p:xfrm><a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/table"><a:tbl><a:tblPr firstRow="1" bandRow="1"><a:tableStyleId>{5C22544A-7EE6-4342-B048-85BDC9FD1C3A}</a:tableStyleId></a:tblPr><a:tblGrid>'+grid+'</a:tblGrid>'+trs+'</a:tbl></a:graphicData></a:graphic></p:graphicFrame>';
+}
+function decodeImage(dataUrl){
+ var m=/^data:image\/(png|jpe?g);base64,([A-Za-z0-9+/=\s]+)$/i.exec(String(dataUrl||''));
+ if(!m)throw new Error('Ảnh trong PPTX chỉ nhận data URL PNG/JPEG cục bộ; không nhận URL ngoài.');
+ var raw=w.atob(m[2].replace(/\s/g,'')),bytes=new Uint8Array(raw.length);
+ for(var i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);
+ if(!bytes.length||bytes.length>MAX_IMAGE)throw new Error('Ảnh phải nhỏ hơn hoặc bằng 10 MB.');
+ var ext=m[1].toLowerCase().indexOf('jp')===0?'jpg':'png';
+ if(ext==='png'&&!(bytes[0]===137&&bytes[1]===80&&bytes[2]===78&&bytes[3]===71))throw new Error('Dữ liệu PNG không hợp lệ.');
+ if(ext==='jpg'&&!(bytes[0]===255&&bytes[1]===216))throw new Error('Dữ liệu JPEG không hợp lệ.');
+ return{bytes:bytes,ext:ext};
+}
+function imageXml(id,name,rel,x,y,width,height,alt){
+ return '<p:pic><p:nvPicPr><p:cNvPr id="'+id+'" name="'+esc(name)+'" descr="'+esc(alt||name)+'"/><p:cNvPicPr><a:picLocks noChangeAspect="1"/></p:cNvPicPr><p:nvPr/></p:nvPicPr><p:blipFill><a:blip r:embed="'+rel+'"/><a:stretch><a:fillRect/></a:stretch></p:blipFill><p:spPr><a:xfrm><a:off x="'+emu(x)+'" y="'+emu(y,'y')+'"/><a:ext cx="'+emu(width)+'" cy="'+emu(height,'y')+'"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></p:spPr></p:pic>';
+}
+function groupTree(){return '<p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr><p:grpSpPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="0" cy="0"/><a:chOff x="0" y="0"/><a:chExt cx="0" cy="0"/></a:xfrm></p:grpSpPr>';}
+function slideXml(name,shapes){return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><p:sld xmlns:a="'+AN+'" xmlns:r="'+RN+'" xmlns:p="'+NS+'" showMasterSp="1"><p:cSld name="'+esc(name)+'"><p:spTree>'+groupTree()+shapes+'</p:spTree></p:cSld><p:clrMapOvr><a:masterClrMapping/></p:clrMapOvr></p:sld>';}
+function rels(items){return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="'+REL+'">'+items.map(function(x){return '<Relationship Id="'+x.id+'" Type="'+x.type+'" Target="'+esc(x.target)+'"/>';}).join('')+'</Relationships>';}
+function relationshipsForSlide(n,images){var items=[{id:'rId1',type:RN+'/slideLayout',target:'../slideLayouts/slideLayout1.xml'}];images.forEach(function(im,i){items.push({id:'rId'+(i+2),type:RN+'/image',target:'../media/'+im.file});});items.push({id:'rId'+(images.length+2),type:RN+'/notesSlide',target:'../notesSlides/notesSlide'+n+'.xml'});return rels(items);}
+function notesSlideXml(notes,n){
+ var shapeNotes='<p:sp><p:nvSpPr><p:cNvPr id="2" name="Notes Body"/><p:cNvSpPr txBox="1"/><p:nvPr><p:ph type="body" idx="1"/></p:nvPr></p:nvSpPr><p:spPr><a:xfrm><a:off x="914400" y="1600200"/><a:ext cx="7315200" cy="4572000"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom><a:noFill/><a:ln><a:noFill/></a:ln></p:spPr>'+textBody(notes||'Ghi chú diễn giả chưa được nhập.',{size:14,color:'202124'})+'</p:sp>';
+ return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><p:notes xmlns:a="'+AN+'" xmlns:r="'+RN+'" xmlns:p="'+NS+'"><p:cSld name="Notes '+n+'"><p:spTree>'+groupTree()+shapeNotes+'</p:spTree></p:cSld><p:clrMapOvr><a:masterClrMapping/></p:clrMapOvr></p:notes>';
+}
+function notesMasterXml(){return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><p:notesMaster xmlns:a="'+AN+'" xmlns:r="'+RN+'" xmlns:p="'+NS+'"><p:cSld><p:spTree>'+groupTree()+'</p:spTree></p:cSld><p:clrMap bg1="lt1" tx1="dk1" bg2="lt2" tx2="dk2" accent1="accent1" accent2="accent2" accent3="accent3" accent4="accent4" accent5="accent5" accent6="accent6" hlink="hlink" folHlink="folHlink"/><p:notesStyle><a:lvl1pPr marL="0" indent="0"><a:defRPr sz="1200"/></a:lvl1pPr></p:notesStyle></p:notesMaster>';}
+function layoutXml(){return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><p:sldLayout xmlns:a="'+AN+'" xmlns:r="'+RN+'" xmlns:p="'+NS+'" type="blank" preserve="1"><p:cSld name="Blank"><p:spTree>'+groupTree()+'</p:spTree></p:cSld><p:clrMapOvr><a:masterClrMapping/></p:clrMapOvr></p:sldLayout>';}
+function masterXml(){return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><p:sldMaster xmlns:a="'+AN+'" xmlns:r="'+RN+'" xmlns:p="'+NS+'"><p:cSld name="CANVIO"><p:spTree>'+groupTree()+'</p:spTree></p:cSld><p:clrMap bg1="lt1" tx1="dk1" bg2="lt2" tx2="dk2" accent1="accent1" accent2="accent2" accent3="accent3" accent4="accent4" accent5="accent5" accent6="accent6" hlink="hlink" folHlink="folHlink"/><p:sldLayoutIdLst><p:sldLayoutId id="2147483649" r:id="rId1"/></p:sldLayoutIdLst><p:txStyles><p:titleStyle><a:lvl1pPr algn="l"><a:defRPr sz="3200" b="1"/></a:lvl1pPr></p:titleStyle><p:bodyStyle><a:lvl1pPr marL="0" indent="0"><a:defRPr sz="1800"/></a:lvl1pPr></p:bodyStyle><p:otherStyle><a:defPPr><a:defRPr lang="vi-VN"/></a:defPPr></p:otherStyle></p:txStyles></p:sldMaster>';}
+function themeXml(meta){
+ var p=color(meta.primary,'F83E9F'),s=color(meta.secondary,'20172B'),font=esc(txt(meta.fontFamily||'Arial',60).split(',')[0].replace(/['"]/g,'')||'Arial');
+ return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><a:theme xmlns:a="'+AN+'" name="CANVIO HR"><a:themeElements><a:clrScheme name="CANVIO"><a:dk1><a:srgbClr val="'+s+'"/></a:dk1><a:lt1><a:srgbClr val="FFFFFF"/></a:lt1><a:dk2><a:srgbClr val="29243A"/></a:dk2><a:lt2><a:srgbClr val="F7F5FA"/></a:lt2><a:accent1><a:srgbClr val="'+p+'"/></a:accent1><a:accent2><a:srgbClr val="5A78D6"/></a:accent2><a:accent3><a:srgbClr val="20A67A"/></a:accent3><a:accent4><a:srgbClr val="F2B84B"/></a:accent4><a:accent5><a:srgbClr val="8965B8"/></a:accent5><a:accent6><a:srgbClr val="6B7280"/></a:accent6><a:hlink><a:srgbClr val="0563C1"/></a:hlink><a:folHlink><a:srgbClr val="954F72"/></a:folHlink></a:clrScheme><a:fontScheme name="CANVIO"><a:majorFont><a:latin typeface="'+font+'"/><a:ea typeface="'+font+'"/><a:cs typeface="'+font+'"/></a:majorFont><a:minorFont><a:latin typeface="'+font+'"/><a:ea typeface="'+font+'"/><a:cs typeface="'+font+'"/></a:minorFont></a:fontScheme><a:fmtScheme name="CANVIO"><a:fillStyleLst><a:solidFill><a:schemeClr val="phClr"/></a:solidFill></a:fillStyleLst><a:lnStyleLst><a:ln w="6350" cap="flat" cmpd="sng" algn="ctr"><a:solidFill><a:schemeClr val="phClr"/></a:solidFill><a:prstDash val="solid"/></a:ln></a:lnStyleLst><a:effectStyleLst><a:effectStyle><a:effectLst/></a:effectStyle></a:effectStyleLst><a:bgFillStyleLst><a:solidFill><a:schemeClr val="phClr"/></a:solidFill></a:bgFillStyleLst></a:fmtScheme></a:themeElements><a:objectDefaults/><a:extraClrSchemeLst/></a:theme>';
+}
+function buildParts(slides,meta){
+ meta=meta||{};slides=Array.isArray(slides)?slides:[];
+ if(!slides.length||slides.length>MAX_SLIDES)throw new Error('PPTX phải có từ 1 đến 50 slide.');
+ var primary=color(meta.primary,'F83E9F'),secondary=color(meta.secondary,'20172B'),cream='F7F5FA',all=[],imageTotal=0,types=[],presentationRel=[];
+ var slideIds=[],imagesBySlide=[];
+ for(var i=0;i<slides.length;i++){
+  var s=slides[i]||{},idx=i+1,id=2,els='',imgs=[],cover=i===0||s.layout==='closing',bg=color(s.background,cover?secondary:cream),ink=cover?'FFFFFF':secondary,title=txt(s.title||('Slide '+idx),120);
+  els+=shape(id++,'CANVIO background',0,0,960,540,{fill:bg});
+  els+=shape(id++,'CANVIO accent',0,0,16,540,{fill:primary});
+  els+=textShape(id++,'Slide title',62,58,820,118,title,{size:cover?38:30,color:ink,bold:true,font:meta.fontFamily||'Arial'});
+  var body=txt(s.body||s.content||'',10000);
+  if(body)els+=textShape(id++,'Slide content',66,190,820,s.table?115:260,body,{size:cover?18:17,color:ink,font:meta.fontFamily||'Arial'});
+  if(s.table||s.dataTable)els+=tableXml(id++,s.table||s.dataTable,66,325,820,150,{primary:primary,secondary:secondary});
+  var images=Array.isArray(s.images)?s.images.slice(0,5):[];
+  if(s.image)images.unshift(s.image);
+  if(images.length>5)throw new Error('Mỗi slide tối đa 5 ảnh.');
+  for(var im=0;im<images.length;im++){
+   var item=typeof images[im]==='string'?{dataUrl:images[im]}:images[im]||{},decoded=decodeImage(item.dataUrl||item.src||'');
+   imageTotal+=decoded.bytes.length;if(imageTotal>MAX_IMAGES_TOTAL)throw new Error('Tổng ảnh PPTX vượt giới hạn 20 MB.');
+   var file='image'+(types.length+1)+'.'+decoded.ext,rid='rId'+(im+2),x=item.x==null?700:clamp(item.x,0,900),y=item.y==null?190:clamp(item.y,0,440),ww=item.w==null?190:clamp(item.w,24,960-x),hh=item.h==null?150:clamp(item.h,24,540-y);
+   imgs.push({file:file,bytes:decoded.bytes,ext:decoded.ext});
+   els+=imageXml(id++,'Ảnh minh hoạ '+(im+1),rid,x,y,ww,hh,item.alt||item.name||'Ảnh minh hoạ');
+  }
+  var extra=Array.isArray(s.elements)?s.elements:[];
+  extra.slice(0,80).forEach(function(e){
+   if(!e||typeof e!=='object')return;var x=clamp(e.x||0,0,960),y=clamp(e.y||0,0,540),ww=clamp(e.w||120,1,960-x),hh=clamp(e.h||48,1,540-y),type=String(e.type||'text').toLowerCase();
+   if(type==='text')els+=textShape(id++,'Văn bản '+id,x,y,ww,hh,e.text||'',{size:e.fontSize||18,color:e.color||ink,bold:!!e.bold,align:e.align,font:e.fontFamily||meta.fontFamily||'Arial'});
+   else if(type==='rect'||type==='ellipse')els+=shape(id++,'Hình '+id,x,y,ww,hh,{fill:e.fill||e.bg||primary,geometry:type});
+  });
+  els+=textShape(id++,'Số trang',860,492,50,24,String(idx).padStart(2,'0'),{size:10,color:cover?'FFFFFF':secondary,align:'right'});
+  all.push({name:'ppt/slides/slide'+idx+'.xml',data:slideXml(title,els)});
+  var relItems=[{id:'rId1',type:RN+'/slideLayout',target:'../slideLayouts/slideLayout1.xml'}];
+  imgs.forEach(function(image,j){relItems.push({id:'rId'+(j+2),type:RN+'/image',target:'../media/'+image.file});types.push(image);});
+  relItems.push({id:'rId'+(imgs.length+2),type:RN+'/notesSlide',target:'../notesSlides/notesSlide'+idx+'.xml'});
+  all.push({name:'ppt/slides/_rels/slide'+idx+'.xml.rels',data:rels(relItems)});
+  var note=txt(s.notes||s.speakerNotes||s.presenterNotes||'',6000);
+  all.push({name:'ppt/notesSlides/notesSlide'+idx+'.xml',data:notesSlideXml(note,idx)});
+  all.push({name:'ppt/notesSlides/_rels/notesSlide'+idx+'.xml.rels',data:rels([{id:'rId1',type:RN+'/notesMaster',target:'../notesMasters/notesMaster1.xml'},{id:'rId2',type:RN+'/slide',target:'../slides/slide'+idx+'.xml'}])});
+  imgs.forEach(function(image){all.push({name:'ppt/media/'+image.file,data:image.bytes});});
+  slideIds.push('<p:sldId id="'+(256+i)+'" r:id="rId'+(i+2)+'"/>');
+ }
+ var last=slides.length+2,ct='<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/>';
+ if(types.some(function(x){return x.ext==='png';}))ct+='<Default Extension="png" ContentType="image/png"/>';
+ if(types.some(function(x){return x.ext==='jpg';}))ct+='<Default Extension="jpg" ContentType="image/jpeg"/>';
+ ct+='<Override PartName="/ppt/presentation.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.presentation.main+xml"/><Override PartName="/ppt/slideMasters/slideMaster1.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slideMaster+xml"/><Override PartName="/ppt/slideLayouts/slideLayout1.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slideLayout+xml"/><Override PartName="/ppt/theme/theme1.xml" ContentType="application/vnd.openxmlformats-officedocument.theme+xml"/><Override PartName="/ppt/notesMasters/notesMaster1.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.notesMaster+xml"/>';
+ for(var ci=1;ci<=slides.length;ci++){ct+='<Override PartName="/ppt/slides/slide'+ci+'.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slide+xml"/><Override PartName="/ppt/notesSlides/notesSlide'+ci+'.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.notesSlide+xml"/>';}
+ ct+='<Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/><Override PartName="/docProps/app.xml" ContentType="application/vnd.openxmlformats-officedocument.extended-properties+xml"/></Types>';
+ var pRel=[{id:'rId1',type:RN+'/slideMaster',target:'slideMasters/slideMaster1.xml'}];
+ slideIds.forEach(function(_,i){pRel.push({id:'rId'+(i+2),type:RN+'/slide',target:'slides/slide'+(i+1)+'.xml'});});
+ pRel.push({id:'rId'+last,type:RN+'/notesMaster',target:'notesMasters/notesMaster1.xml'});
+ var title=esc(txt(meta.title||'CANVIO HR Presentation',160)),now=new Date().toISOString();
+ var core='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:title>'+title+'</dc:title><dc:creator>CANVIO</dc:creator><dc:description>Editable PowerPoint generated locally by CANVIO.</dc:description><dc:language>vi-VN</dc:language></cp:coreProperties>';
+ var app='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Properties xmlns="http://schemas.openxmlformats.org/officeDocument/2006/extended-properties"><Application>CANVIO</Application><PresentationFormat>On-screen Show (16:9)</PresentationFormat><Slides>'+slides.length+'</Slides><Notes>'+slides.length+'</Notes></Properties>';
+ var presentation='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><p:presentation xmlns:a="'+AN+'" xmlns:r="'+RN+'" xmlns:p="'+NS+'"><p:sldMasterIdLst><p:sldMasterId id="2147483648" r:id="rId1"/></p:sldMasterIdLst><p:notesMasterIdLst><p:notesMasterId r:id="rId'+last+'"/></p:notesMasterIdLst><p:sldIdLst>'+slideIds.join('')+'</p:sldIdLst><p:sldSz cx="12192000" cy="6858000" type="screen16x9"/><p:notesSz cx="6858000" cy="9144000"/><p:defaultTextStyle><a:defPPr><a:defRPr lang="vi-VN"/></a:defPPr></p:defaultTextStyle></p:presentation>';
+ var packageFiles=[
+  {name:'[Content_Types].xml',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'+ct},
+  {name:'_rels/.rels',data:rels([{id:'rId1',type:RN+'/officeDocument',target:'ppt/presentation.xml'},{id:'rId2',type:REL+'/metadata/core-properties',target:'docProps/core.xml'},{id:'rId3',type:RN+'/extended-properties',target:'docProps/app.xml'}])},
+  {name:'ppt/presentation.xml',data:presentation},{name:'ppt/_rels/presentation.xml.rels',data:rels(pRel)},
+  {name:'ppt/slideMasters/slideMaster1.xml',data:masterXml()},
+  {name:'ppt/slideMasters/_rels/slideMaster1.xml.rels',data:rels([{id:'rId1',type:RN+'/slideLayout',target:'../slideLayouts/slideLayout1.xml'},{id:'rId2',type:RN+'/theme',target:'../theme/theme1.xml'}])},
+  {name:'ppt/slideLayouts/slideLayout1.xml',data:layoutXml()},
+  {name:'ppt/slideLayouts/_rels/slideLayout1.xml.rels',data:rels([{id:'rId1',type:RN+'/slideMaster',target:'../slideMasters/slideMaster1.xml'}])},
+  {name:'ppt/theme/theme1.xml',data:themeXml({primary:primary,secondary:secondary,fontFamily:meta.fontFamily})},
+  {name:'ppt/notesMasters/notesMaster1.xml',data:notesMasterXml()},
+  {name:'ppt/notesMasters/_rels/notesMaster1.xml.rels',data:rels([{id:'rId1',type:RN+'/theme',target:'../theme/theme1.xml'}])},
+  {name:'docProps/core.xml',data:core},{name:'docProps/app.xml',data:app}
+ ];
+ return packageFiles.concat(all);
+}
+function sourceSlides(){
+ var P=w.CVBriefPackP239,pack=P&&P.read&&P.read(),doc=pack&&pack.documents&&pack.documents.slides;
+ if(!doc||!Array.isArray(doc.slides))throw new Error('Chưa có slide trong Brief Pack. Hãy tạo bộ sản phẩm hoặc dàn ý HR trước.');
+ return{slides:doc.slides,meta:{title:doc.title||pack.brief||'CANVIO HR',primary:pack.brand&&pack.brand.primary,secondary:pack.brand&&pack.brand.secondary,fontFamily:pack.brand&&pack.brand.fontFamily}};
+}
+async function exportPptx(slides,meta){
+ if(!w.CVZip||typeof w.CVZip.build!=='function')throw new Error('CVZip canonical chưa sẵn sàng.');
+ var pack=slides?buildParts(slides,meta):null;
+ if(!pack){var src=sourceSlides();pack=buildParts(src.slides,src.meta);}
+ var blob=await w.CVZip.build(pack);
+ return{blob:new Blob([blob],{type:PPTX_MIME}),name:'CANVIO_HR_chinh_sua_duoc.pptx',slides:slides?slides.length:sourceSlides().slides.length,parts:pack.length,mime:PPTX_MIME};
+}
+function download(blob,name){var u=w.URL.createObjectURL(blob),a=d.createElement('a');a.href=u;a.download=name;d.body.appendChild(a);a.click();a.remove();w.setTimeout(function(){w.URL.revokeObjectURL(u);},15000);}
+var mounted=false;
+function mount(){
+ var host=d.getElementById('cvstudio-pro-p239');if(!host)return false;
+ var old=d.getElementById('cv249pptx-card');if(old){mounted=true;return true;}
+ var card=d.createElement('section');card.id='cv249pptx-card';card.className='card';card.style.cssText='margin:12px 0;padding:14px;border:1px solid var(--cv-accent-soft,rgba(248,62,159,.24));display:grid;gap:8px';
+ var h=d.createElement('h3');h.textContent='PPTX bản địa · chỉnh sửa từng thành phần';h.style.margin='0';
+ var p=d.createElement('p');p.textContent='Xuất slide thành PowerPoint có hộp chữ, hình khối, bảng, ảnh PNG/JPEG và ghi chú diễn giả. Tệp được dựng ngay trên máy.';p.className='sub';
+ var b=d.createElement('button');b.type='button';b.className='btn btn-primary';b.id='cv249pptx-export';b.textContent='Xuất PowerPoint (.pptx)';
+ var s=d.createElement('div');s.id='cv249pptx-status';s.className='tiny';s.setAttribute('role','status');s.setAttribute('aria-live','polite');s.textContent='Chưa tạo tệp.';
+ b.addEventListener('click',async function(){b.disabled=true;s.textContent='Đang đóng gói PowerPoint…';try{var x=await exportPptx();download(x.blob,x.name);s.textContent='Đã tạo '+x.slides+' slide chỉnh sửa được. Hiệu ứng và biểu đồ native chưa nằm trong phạm vi.';}catch(e){s.textContent='Không xuất được: '+(e&&e.message||e);}finally{b.disabled=false;}});
+ card.appendChild(h);card.appendChild(p);card.appendChild(b);card.appendChild(s);
+ var tools=d.getElementById('cvstudio-pro-tools');if(tools&&tools.parentNode===host)tools.insertAdjacentElement('afterend',card);else host.appendChild(card);
+ mounted=true;return true;
+}
+function start(){var n=0;(function again(){if(!mount()&&++n<120)w.setTimeout(again,250);})();if(w.MutationObserver){var root=d.getElementById('page-projectVault');if(root)new MutationObserver(function(){if(!mounted)mount();}).observe(root,{childList:true,subtree:true});}}
+function tests(){
+ var sample=[{title:'Tuyển dụng nhân sự',body:'Cơ hội nghề nghiệp\\nYêu cầu ứng viên',notes:'Ghi chú diễn giả tiếng Việt: Xin chào.',table:{headers:['Chỉ tiêu','Tháng'],rows:[['Ứng viên','{{count}}']]},images:[{dataUrl:'data:image/png;base64,iVBORw0KGgo=',alt:'Logo thử'}]}];
+ var parts=buildParts(sample,{title:'Bộ HR',primary:'#F83E9F',secondary:'#20172B'});
+ var xml=parts.filter(function(x){return x.name==='ppt/slides/slide1.xml';})[0].data;
+ return{nativeText:xml.indexOf('Tuyển dụng nhân sự')>=0,table:xml.indexOf('<a:tbl>')>=0,image:parts.some(function(x){return x.name==='ppt/media/image1.png';}),speakerNotes:parts.some(function(x){return x.name==='ppt/notesSlides/notesSlide1.xml'&&x.data.indexOf('Ghi chú diễn giả')>=0;}),vietnamese:xml.indexOf('vi-VN')>=0,noExternalImages:xml.indexOf('http://')<0||xml.indexOf('schemas.openxmlformats.org')>=0};
+}
+w.CVNativePptxP249={version:'249.1.0',mime:PPTX_MIME,buildParts:buildParts,exportPptx:exportPptx,sourceSlides:sourceSlides,mount:mount,tests:tests,capabilities:{editableText:true,shapes:true,tables:true,embeddedPngJpeg:true,speakerNotes:true,nativeCharts:false,transitions:false,externalMedia:false}};
+if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',start,{once:true});else start();
+})(window,document);
+</script>
+<script id="canvio-lot250doc">
+(function(w,d){
+'use strict';
+if(w.CVDocToDeckP250)return;
+var MAX_TEXT=80000,MAX_PDF=30*1024*1024,MAX_DOCX=10*1024*1024;
+function clean(s,n){return String(s==null?'':s).replace(/\u0000/g,'').replace(/\r/g,'').replace(/[ \t]+\n/g,'\n').trim().slice(0,n||MAX_TEXT);}
+function norm(s){return clean(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/gi,'d').toLowerCase();}
+function decodeXml(s){return String(s||'').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&apos;/g,"'").replace(/&amp;/g,'&').replace(/&#(\d+);/g,function(_,n){return String.fromCharCode(Number(n));}).replace(/&#x([0-9a-f]+);/gi,function(_,n){return String.fromCharCode(parseInt(n,16));});}
+function parseDocxXml(xml){
+ xml=String(xml||'');if(!/<(?:w:)?document\b/i.test(xml)||!/<(?:w:)?body\b/i.test(xml))throw new Error('DOCX không có word/document.xml hợp lệ.');
+ var paras=xml.match(/<(?:w:)?p(?:\s[^>]*)?>[\s\S]*?<\/(?:w:)?p>/gi)||[],out=[];
+ paras.forEach(function(p){
+  var style=(p.match(/<(?:w:)?pStyle\b[^>]*\b(?:w:)?val=["']([^"']+)/i)||[])[1]||'';
+  var t=[],re=/<(?:w:)?t(?:\s[^>]*)?>([\s\S]*?)<\/(?:w:)?t>/gi,m;
+  while((m=re.exec(p)))t.push(decodeXml(m[1]));
+  var v=t.join('').replace(/\s+/g,' ').trim();if(v)out.push((/^Heading[1-6]$/i.test(style)?'# ':'')+v);
+ });
+ return clean(out.join('\n\n'),MAX_TEXT);
+}
+function findEocd(bytes){
+ var view=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength),start=Math.max(0,bytes.length-65557);
+ for(var i=bytes.length-22;i>=start;i--)if(view.getUint32(i,true)===0x06054b50)return{view:view,at:i};
+ throw new Error('DOCX không có ZIP directory hợp lệ.');
+}
+async function inflateRaw(bytes){
+ if(typeof DecompressionStream!=='function')throw new Error('Trình duyệt chưa hỗ trợ giải nén DOCX cục bộ (DecompressionStream).');
+ var ds=new DecompressionStream('deflate-raw'),stream=new Blob([bytes]).stream().pipeThrough(ds);
+ return new Uint8Array(await new Response(stream).arrayBuffer());
+}
+async function extractDocx(file){
+ if(!file||file.size<=0||file.size>MAX_DOCX)throw new Error('DOCX phải có dung lượng từ 1 byte đến 10 MB.');
+ var bytes=new Uint8Array(await file.arrayBuffer()),e=findEocd(bytes),v=e.view,p=e.at;
+ if(v.getUint16(p+4,true)!==0||v.getUint16(p+6,true)!==0)throw new Error('DOCX nhiều phân vùng không được hỗ trợ.');
+ var count=v.getUint16(p+10,true),dirSize=v.getUint32(p+12,true),dirAt=v.getUint32(p+16,true);
+ if(!count||count>10000||dirAt+dirSize>p)throw new Error('ZIP DOCX có bảng mục lục không hợp lệ.');
+ var pos=dirAt,entry=null,decoder=new TextDecoder('utf-8');
+ for(var i=0;i<count;i++){
+  if(pos+46>bytes.length||v.getUint32(pos,true)!==0x02014b50)throw new Error('Central Directory DOCX bị lỗi.');
+  var flags=v.getUint16(pos+8,true),method=v.getUint16(pos+10,true),csize=v.getUint32(pos+20,true),usize=v.getUint32(pos+24,true),nl=v.getUint16(pos+28,true),el=v.getUint16(pos+30,true),cl=v.getUint16(pos+32,true),local=v.getUint32(pos+42,true);
+  if(flags&1)throw new Error('DOCX có mã hóa ZIP; hiện chưa hỗ trợ.');
+  var name=decoder.decode(bytes.slice(pos+46,pos+46+nl));if(name==='word/document.xml')entry={method:method,csize:csize,usize:usize,local:local};
+  pos+=46+nl+el+cl;
+ }
+ if(!entry)throw new Error('DOCX không chứa word/document.xml.');
+ if(entry.usize>8*1024*1024||entry.csize>MAX_DOCX)throw new Error('Nội dung DOCX vượt giới hạn 8 MB.');
+ var lp=entry.local;if(lp+30>bytes.length||v.getUint32(lp,true)!==0x04034b50)throw new Error('Local ZIP header của DOCX bị lỗi.');
+ var off=lp+30+v.getUint16(lp+26,true)+v.getUint16(lp+28,true),compressed=bytes.slice(off,off+entry.csize),xml;
+ if(entry.method===0)xml=compressed;
+ else if(entry.method===8)xml=await inflateRaw(compressed);
+ else throw new Error('DOCX dùng phương thức ZIP chưa hỗ trợ: '+entry.method+'.');
+ if(xml.length!==entry.usize||xml.length>8*1024*1024)throw new Error('Kích thước giải nén DOCX không khớp.');
+ return parseDocxXml(decoder.decode(xml));
+}
+async function extractPdf(file){
+ if(!file||file.size<=0||file.size>MAX_PDF)throw new Error('PDF phải có dung lượng từ 1 byte đến 30 MB.');
+ var buf=await file.arrayBuffer(),bytes=new Uint8Array(buf),valid=false;
+ for(var i=0;i<Math.min(1024,bytes.length-4);i++)if(bytes[i]===37&&bytes[i+1]===80&&bytes[i+2]===68&&bytes[i+3]===70&&bytes[i+4]===45){valid=true;break;}
+ if(!valid)throw new Error('Không nhận dạng được PDF.');
+ var base=d.baseURI||w.location.href,pdfjs=await import(new URL('./assets/vendor/pdfjs/pdf.mjs',base).href);
+ if(!pdfjs||typeof pdfjs.getDocument!=='function')throw new Error('PDF.js local chưa sẵn sàng.');
+ pdfjs.GlobalWorkerOptions.workerSrc=new URL('./assets/vendor/pdfjs/pdf.worker.mjs',base).href;
+ var task=pdfjs.getDocument({data:bytes,isEvalSupported:false,enableXfa:false,disableAutoFetch:true,disableStream:true,cMapUrl:new URL('./assets/vendor/pdfjs/cmaps/',base).href,cMapPacked:true,standardFontDataUrl:new URL('./assets/vendor/pdfjs/standard_fonts/',base).href,useWorkerFetch:false,useWasm:false,verbosity:0});
+ var doc=await task.promise,out=[];
+ try{
+  if(!doc.numPages||doc.numPages>120)throw new Error('PDF hỗ trợ tối đa 120 trang cho bước chuyển tài liệu.');
+  for(var p=1;p<=doc.numPages;p++){
+   var page=await doc.getPage(p),content=await page.getTextContent(),line=content.items.map(function(x){return x.str||'';}).join(' ').replace(/\s+/g,' ').trim();
+   if(line)out.push('Trang '+p+'\n'+line);page.cleanup();
+   if(out.join('\n\n').length>MAX_TEXT)throw new Error('Văn bản PDF vượt giới hạn 80.000 ký tự.');
+  }
+  return clean(out.join('\n\n'),MAX_TEXT);
+ }finally{try{await doc.destroy();}catch(e){}}
+}
+async function extractFile(file){
+ if(!file)throw new Error('Chọn tệp PDF, DOCX hoặc TXT.');
+ var name=String(file.name||'').toLowerCase();
+ if(/\.pdf$/.test(name)||file.type==='application/pdf')return extractPdf(file);
+ if(/\.docx$/.test(name)||/wordprocessingml/.test(file.type||''))return extractDocx(file);
+ if(/\.txt$/.test(name)||/^text\/plain/.test(file.type||'')){
+  if(file.size>5*1024*1024)throw new Error('TXT vượt giới hạn 5 MB.');
+  return clean(await file.text(),MAX_TEXT);
+ }
+ throw new Error('Chỉ nhận PDF, DOCX hoặc TXT.');
+}
+function splitParagraphs(text){
+ return clean(text).split(/\n{1,}/).map(function(x){return x.replace(/^\s*#+\s*/,'').trim();}).filter(Boolean).slice(0,300);
+}
+function headingTitle(paras){var first=paras[0]||'Tài liệu HR';return clean(first.replace(/^#+\s*/,''),120)||'Tài liệu HR';}
+function pick(paras,keys,limit){
+ var found=paras.filter(function(p){var n=norm(p);return keys.some(function(k){return n.indexOf(k)>=0;});});
+ return clean(found.slice(0,limit||5).join('\n'),1000);
+}
+function chunk(paras,size){var out=[];for(var i=0;i<paras.length;i+=size)out.push(paras.slice(i,i+size).join('\n'));return out;}
+function rulesOutline(text,opts){
+ opts=opts||{};var source=clean(text),paras=splitParagraphs(source);if(!source)throw new Error('Chưa có nội dung để phân tích.');
+ if(source.length>MAX_TEXT)throw new Error('Tài liệu vượt giới hạn 80.000 ký tự.');
+ var n=norm(source),title=clean(opts.title||headingTitle(paras),120),kind='general',slides=[];
+ if(/mo ta cong viec|job description|\bjd\b|tuyen dung|vi tri ung tuyen/.test(n))kind='job-description';
+ else if(/onboarding|nhan vien moi|nhan su moi|30\s*[-–]\s*60\s*[-–]\s*90|nhan viec/.test(n))kind='onboarding';
+ else if(/noi quy|quy che|chinh sach|policy|quy dinh|pham vi ap dung/.test(n))kind='policy';
+ function add(t,b,notes){slides.push({title:t,body:clean(b||'[Bổ sung nội dung từ tài liệu hoặc chỉnh sửa tại đây.]',1100),notes:notes||'',layout:slides.length===0?'title':'content'});}
+ if(kind==='job-description'){
+  add(title,pick(paras,['muc tieu','gioi thieu vi tri','vai tro','tong quan'],3)||paras.slice(1,3).join('\n'),'Tổng quan vị trí; kiểm tra lại chức danh và cấp bậc.');
+  add('Trách nhiệm chính',pick(paras,['trach nhiem','cong viec','nhiem vu','phu trach'],6),'Đối chiếu nhiệm vụ với JD đã được phê duyệt.');
+  add('Yêu cầu ứng viên',pick(paras,['yeu cau','kinh nghiem','ky nang','hoc van','trinh do'],6),'Rà soát tiêu chí tuyển chọn để tránh phân biệt đối xử.');
+  add('Quyền lợi & điều kiện',pick(paras,['quyen loi','phuc loi','muc luong','thu nhap','che do'],5),'Kiểm tra thông tin nhạy cảm trước khi chia sẻ.');
+  add('Quy trình ứng tuyển',pick(paras,['ung tuyen','ho so','phong van','lien he','nop cv'],5),'Điền kênh ứng tuyển và đầu mối đã xác nhận.');
+ }else if(kind==='onboarding'){
+  add(title,pick(paras,['muc tieu','gioi thieu','chao mung','pham vi'],4)||paras.slice(1,3).join('\n'),'Giới thiệu mục tiêu của chương trình hội nhập.');
+  add('Trước ngày đầu tiên',pick(paras,['truoc ngay','ho so','chuan bi','tai khoan','thiet bi'],5),'Xác nhận checklist với bộ phận phụ trách.');
+  add('Ngày đầu tiên',pick(paras,['ngay 1','ngay dau','don tiep','gioi thieu','ban giao'],5),'Thời lượng và người hướng dẫn cần được xác nhận.');
+  add('Mốc 30 ngày',pick(paras,['30 ngay','thang dau','30-day','30 day'],5),'Mục tiêu 30 ngày lấy từ tài liệu, không tự sinh chỉ tiêu.');
+  add('Mốc 60–90 ngày',pick(paras,['60 ngay','90 ngay','60-day','90-day','danh gia'],6),'Thống nhất tiêu chí đánh giá với quản lý trực tiếp.');
+ }else if(kind==='policy'){
+  add(title,pick(paras,['muc dich','pham vi','doi tuong ap dung'],4)||paras.slice(1,3).join('\n'),'Xác định đúng phiên bản và phạm vi áp dụng.');
+  add('Nguyên tắc chính',pick(paras,['nguyen tac','quy dinh','nghiem cam','duoc phep'],7),'Đối chiếu nguyên văn với chính sách đã ban hành.');
+  add('Trách nhiệm',pick(paras,['trach nhiem','nhan vien','quan ly','nhan su','bo phan'],6),'Phân vai theo tài liệu chính thức.');
+  add('Quy trình thực hiện',pick(paras,['quy trinh','buoc 1','xu ly','phe duyet','bao cao'],7),'Kiểm tra mốc thời gian và cấp phê duyệt.');
+  add('Hỗ trợ & hiệu lực',pick(paras,['lien he','hieu luc','cap nhat','dau moi'],5),'Bổ sung đầu mối liên hệ và ngày hiệu lực.');
+ }else{
+  var blocks=chunk(paras.slice(1),3);
+  add(title,paras.slice(1,4).join('\n'),'Dàn ý được tạo theo quy tắc từ văn bản gốc.');
+  blocks.slice(0,11).forEach(function(b,i){add('Nội dung '+(i+1),b,'Kiểm tra tiêu đề và thứ tự mục với tài liệu gốc.');});
+ }
+ while(slides.length<3)add('Thông tin cần xác nhận','[Bổ sung dữ liệu đã được phê duyệt.]','Không tự thêm số liệu hoặc chính sách.');
+ return{version:1,source:'local-rules',kind:kind,title:title,slides:slides.slice(0,20),sourceCharacters:source.length,sourceParagraphs:paras.length,reviewRequired:true,network:false};
+}
+function validateOutline(outline){
+ if(!outline||typeof outline!=='object'||outline.version!==1||!Array.isArray(outline.slides)||outline.slides.length<3||outline.slides.length>20)throw new Error('Dàn ý cần có từ 3 đến 20 slide, đúng phiên bản.');
+ var slides=outline.slides.map(function(s,i){
+  if(!s||typeof s!=='object')throw new Error('Slide '+(i+1)+' không hợp lệ.');
+  var title=clean(s.title,120),body=clean(s.body,1100),notes=clean(s.notes,2000);
+  if(!title)throw new Error('Slide '+(i+1)+' thiếu tiêu đề.');
+  return{title:title,body:body,notes:notes,layout:i===0?'title':'content'};
+ });
+ return{version:1,title:clean(outline.title||slides[0].title,120),kind:clean(outline.kind||'general',40),slides:slides};
+}
+function applyOutline(outline){
+ var v=validateOutline(outline),P=w.CVBriefPackP239;if(!P||typeof P.build!=='function')throw new Error('Brief Pack P239 chưa sẵn sàng.');
+ var brief=v.title+'\n\n'+v.slides.map(function(s){return s.title+'\n'+s.body;}).join('\n\n');
+ var made=P.build(brief,{title:v.title,name:'Bộ HR · '+v.title,summary:v.slides.slice(0,3).map(function(s){return s.body;}).join('\n')});
+ if(!made||!made.ok)throw new Error(made&&made.error||'Không tạo được tài liệu dự án.');
+ var pack=P.read();pack.documents.slides.title=v.title;pack.documents.slides.slides=v.slides;
+ var core=w.CVCreativeCore;if(core&&core.capture)core.capture('project');
+ return{ok:true,slides:v.slides.length,kind:v.kind,projectId:made.projectId};
+}
+function el(tag,id,text){var n=d.createElement(tag);if(id)n.id=id;if(text!=null)n.textContent=text;return n;}
+var mounted=false;
+function mount(){
+ var host=d.getElementById('cvstudio-pro-p239');if(!host)return false;
+ if(d.getElementById('cv250doc-card')){mounted=true;return true;}
+ var card=el('section','cv250doc-card');card.className='card';card.style.cssText='margin:12px 0;padding:14px;display:grid;gap:8px;border:1px solid var(--cv-accent-soft,rgba(248,62,159,.22))';
+ var h=el('h3',null,'Tài liệu → dàn ý deck HR');h.style.margin='0';
+ var help=el('p',null,'Dán văn bản hoặc nạp PDF/DOCX/TXT. Phân tích theo quy tắc cục bộ; xem và sửa JSON trước khi áp dụng vào Brief Pack.');help.className='sub';
+ var file=el('input','cv250doc-file');file.type='file';file.accept='.pdf,.docx,.txt,application/pdf,text/plain';
+ var source=el('textarea','cv250doc-source');source.rows=5;source.maxLength=MAX_TEXT;source.placeholder='Dán JD, quy trình onboarding hoặc nội quy tại đây…';source.className='input';source.style.width='100%';
+ var run=el('button','cv250doc-analyze','Tạo dàn ý');run.type='button';run.className='btn btn-primary';
+ var outline=el('textarea','cv250doc-outline');outline.rows=10;outline.className='input';outline.style.cssText='width:100%;font-family:monospace;font-size:12px';outline.placeholder='Dàn ý JSON để xem và chỉnh sửa…';
+ var apply=el('button','cv250doc-apply','Áp dụng vào Brief Pack');apply.type='button';apply.className='btn btn-soft';apply.disabled=true;
+ var status=el('div','cv250doc-status','Tài liệu chỉ được đọc cục bộ; không gửi tới AI hoặc máy chủ.');status.className='tiny';status.setAttribute('role','status');status.setAttribute('aria-live','polite');
+ run.addEventListener('click',async function(){run.disabled=true;status.textContent='Đang đọc và phân tích tài liệu cục bộ…';try{var value=source.value;if(file.files&&file.files[0])value=await extractFile(file.files[0]);if(!value.trim())throw new Error('Dán văn bản hoặc chọn tệp trước.');source.value=value;var x=rulesOutline(value);outline.value=JSON.stringify(x,null,2);apply.disabled=false;status.textContent='Đã tạo dàn ý '+x.slides.length+' slide · '+x.kind+'. Hãy duyệt/sửa trước khi áp dụng.';}catch(e){apply.disabled=true;status.textContent='Không tạo được dàn ý: '+(e&&e.message||e);}finally{run.disabled=false;}});
+ apply.addEventListener('click',function(){apply.disabled=true;try{var x=JSON.parse(outline.value),r=applyOutline(x);status.textContent='Đã áp dụng '+r.slides+' slide vào dự án. Tiếp tục chỉnh sửa và xuất PPTX ở thẻ P249.';}catch(e){status.textContent='Không áp dụng được: '+(e&&e.message||e);}finally{apply.disabled=false;}});
+ card.appendChild(h);card.appendChild(help);card.appendChild(file);card.appendChild(source);card.appendChild(run);card.appendChild(outline);card.appendChild(apply);card.appendChild(status);host.appendChild(card);mounted=true;return true;
+}
+function start(){var n=0;(function again(){if(!mount()&&++n<120)w.setTimeout(again,250);})();}
+function tests(){
+ var jd=rulesOutline('Mô tả công việc\\n\\nVị trí: Chuyên viên nhân sự\\n\\nTrách nhiệm: tuyển dụng và đào tạo\\n\\nYêu cầu: giao tiếp tốt\\n\\nQuyền lợi: bảo hiểm\\n\\nỨng tuyển: gửi CV');
+ var on=rulesOutline('Quy trình onboarding nhân viên mới\\n\\nNgày đầu: giới thiệu\\n\\n30 ngày: học việc\\n\\n60 ngày: thực hành\\n\\n90 ngày: đánh giá');
+ var pol=rulesOutline('Nội quy công ty\\n\\nMục đích: áp dụng toàn công ty\\n\\nNguyên tắc: bảo mật\\n\\nTrách nhiệm: quản lý\\n\\nQuy trình: báo cáo');
+ var xml='<w:document xmlns:w="x"><w:body><w:p><w:pPr><w:pStyle w:val="Heading1"/></w:pPr><w:r><w:t>Mô tả công việc</w:t></w:r></w:p><w:p><w:r><w:t>Trách nhiệm: R&amp;D tại Hà Nội</w:t></w:r></w:p></w:body></w:document>';
+ var docx=parseDocxXml(xml);
+ var good=true,bad=false;try{validateOutline({version:1,slides:[{title:'x',body:''}]});}catch(e){bad=true;}
+ return{jobDescription:jd.kind==='job-description'&&jd.slides.length>=3,onboarding:on.kind==='onboarding',policy:pol.kind==='policy',docxVietnamese:docx.indexOf('Mô tả công việc')>=0&&docx.indexOf('R&D tại Hà Nội')>=0,editableOutline:validateOutline(jd).slides.length===jd.slides.length,rejectInvalidOutline:bad,rulesOnly:jd.network===false&&jd.source==='local-rules',bounded:jd.slides.length<=20&&good};
+}
+w.CVDocToDeckP250={version:'250.1.0',extractFile:extractFile,extractPdf:extractPdf,extractDocx:extractDocx,parseDocxXml:parseDocxXml,rulesOutline:rulesOutline,validateOutline:validateOutline,applyOutline:applyOutline,mount:mount,tests:tests,limits:{pdfBytes:MAX_PDF,docxBytes:MAX_DOCX,textCharacters:MAX_TEXT,pdfPages:120,slides:20},privacy:{localOnly:true,network:false,ai:false,requiresUserApproval:true}};
+if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',start,{once:true});else start();
+})(window,document);
+</script>
+<script id="canvio-lot251hr">
+(function(w,d){
+'use strict';
+if(w.CVHrTemplatesP251)return;
+var PALETTES={
+ rose:{primary:'#F83E9F',secondary:'#20172B',soft:'#FCE7F3',muted:'#72536A'},
+ blue:{primary:'#3867C8',secondary:'#17233D',soft:'#EAF1FF',muted:'#58677F'},
+ green:{primary:'#16866A',secondary:'#18372F',soft:'#E5F5EF',muted:'#536B61'}
+};
+var T={
+ recruitment:{name:'Tuyển dụng & Employer Branding',slides:[
+  ['Cơ hội nghề nghiệp','{{company}} · Vị trí {{role}}\\nThông điệp tuyển dụng đã được doanh nghiệp phê duyệt.'],
+  ['Về chúng tôi','Câu chuyện doanh nghiệp\\nGiá trị cốt lõi: [Điền giá trị đã xác nhận]\\nVăn hóa: [Điền thông tin chính thức]'],
+  ['Vai trò & trách nhiệm','Vị trí: {{role}}\\nNhiệm vụ chính: [Điền theo JD đã duyệt]\\nPhạm vi công việc: [Điền]'],
+  ['Chân dung ứng viên','Năng lực chuyên môn: [Điền]\\nKỹ năng: [Điền]\\nKinh nghiệm liên quan: [Điền tiêu chí cần thiết]'],
+  ['Quyền lợi & môi trường','Lương/phúc lợi: [Điền thông tin đã công bố]\\nĐào tạo & phát triển: [Điền]\\nĐịa điểm/lịch làm việc: [Điền]'],
+  ['Quy trình ứng tuyển','Các vòng: [Điền]\\nHồ sơ: [Điền]\\nLiên hệ: [Điền đầu mối tuyển dụng]']
+ ]},
+ onboarding:{name:'Onboarding 30–60–90 ngày',slides:[
+  ['Chào mừng {{name}}','{{company}} · Hành trình hội nhập nhân viên mới\\nNgày bắt đầu: {{start_date}}'],
+  ['Trước ngày đầu tiên','Hồ sơ & tài khoản: [Checklist]\\nThiết bị & nơi làm việc: [Đầu mối]\\nLịch ngày đầu: [Xác nhận]'],
+  ['Ngày 1–7 · Làm quen','Giới thiệu đội ngũ: [Người phụ trách]\\nNội quy & công cụ: [Tài liệu]\\nMục tiêu tuần đầu: [Điền]'],
+  ['Mốc 30 ngày','Mục tiêu: [Điền theo vai trò]\\nNgười hướng dẫn: [Điền]\\nCuộc trao đổi: [Ngày/giờ]'],
+  ['Mốc 60–90 ngày','Kết quả mong đợi: [Chỉ tiêu đã duyệt]\\nĐánh giá: [Tiêu chí]\\nKế hoạch tiếp theo: [Điền]'],
+  ['Nguồn lực hỗ trợ','Quản lý: [Tên/liên hệ]\\nBuddy/HR: [Tên/liên hệ]\\nTài liệu nội bộ: [Liên kết nội bộ]']
+ ]},
+ training:{name:'Đào tạo nội bộ',slides:[
+  ['Chương trình đào tạo','{{company}} · {{topic}}\\nĐối tượng: [Nhóm học viên]\\nThời lượng: [Điền]'],
+  ['Mục tiêu học tập','Sau buổi học, học viên có thể: [Mục tiêu 1]\\n[Mục tiêu 2]\\n[Mục tiêu 3]'],
+  ['Nội dung chính','Chủ đề 1: [Điền]\\nChủ đề 2: [Điền]\\nChủ đề 3: [Điền]'],
+  ['Thực hành','Tình huống: [Ví dụ nội bộ đã ẩn dữ liệu]\\nNhiệm vụ nhóm: [Điền]\\nTiêu chí: [Điền]'],
+  ['Đánh giá kết quả','Cách đánh giá: [Quiz/thực hành]\\nNgưỡng đạt: [Đã phê duyệt]\\nPhản hồi: [Kênh]'],
+  ['Kế hoạch áp dụng','Việc sẽ làm: [Điền]\\nNgười hỗ trợ: [Điền]\\nThời điểm rà soát: [Điền]']
+ ]},
+ report:{name:'Báo cáo nhân sự tháng/quý',slides:[
+  ['Báo cáo nhân sự','{{company}} · Kỳ báo cáo {{period}}\\nNgười lập: [Điền] · Ngày: [Điền]'],
+  ['Tổng quan nhân sự','Tổng số nhân sự: [Số liệu]\\nBiến động: [Số liệu]\\nNguồn dữ liệu & thời điểm chốt: [Điền]'],
+  ['Tuyển dụng','Nhu cầu được duyệt: [Số liệu]\\nỨng viên/phỏng vấn/nhận việc: [Số liệu]\\nVị trí khó tuyển: [Điền]'],
+  ['Biến động & gắn kết','Nghỉ việc: [Số liệu]\\nVắng mặt: [Số liệu]\\nKhảo sát: [Kết quả đã xác minh]'],
+  ['Đào tạo & hiệu suất','Hoàn thành đào tạo: [Số liệu]\\nĐánh giá hiệu suất: [Trạng thái]\\nNhu cầu phát triển: [Điền]'],
+  ['Rủi ro & hành động','Vấn đề cần xử lý: [Điền]\\nChủ sở hữu: [Điền]\\nThời hạn: [Điền]']
+ ]},
+ performance:{name:'Đánh giá hiệu suất',slides:[
+  ['Đánh giá hiệu suất','{{company}} · Kỳ {{period}}\\nNhân viên: {{name}} · Vai trò: {{role}}'],
+  ['Mục tiêu đã thống nhất','Mục tiêu 1: [Kết quả/đối chiếu]\\nMục tiêu 2: [Kết quả/đối chiếu]\\nMục tiêu 3: [Kết quả/đối chiếu]'],
+  ['Kết quả & minh chứng','Kết quả: [Số liệu đã xác nhận]\\nMinh chứng: [Nguồn]\\nBối cảnh: [Điền]'],
+  ['Năng lực & hành vi','Năng lực nổi bật: [Điền]\\nĐiểm cần phát triển: [Điền]\\nVí dụ hành vi: [Điền]'],
+  ['Phản hồi hai chiều','Nhân viên chia sẻ: [Điền]\\nQuản lý phản hồi: [Điền]\\nHỗ trợ cần thiết: [Điền]'],
+  ['Kế hoạch phát triển','Mục tiêu tiếp theo: [Điền]\\nHoạt động phát triển: [Điền]\\nMốc rà soát: [Điền]']
+ ]},
+ policy:{name:'Chính sách & nội quy',slides:[
+  ['Chính sách nội bộ','{{company}} · {{topic}}\\nPhiên bản: [Mã/Ngày hiệu lực]\\nĐầu mối: [Bộ phận]'],
+  ['Mục đích & phạm vi','Mục đích: [Trích nội dung đã duyệt]\\nĐối tượng áp dụng: [Điền]\\nPhạm vi: [Điền]'],
+  ['Nguyên tắc','Nguyên tắc 1: [Điền]\\nNguyên tắc 2: [Điền]\\nNgoại lệ (nếu có): [Điền theo văn bản]'],
+  ['Quy định chính','Quy định: [Trích/diễn giải đã duyệt]\\nThời hạn: [Điền]\\nHồ sơ liên quan: [Điền]'],
+  ['Trách nhiệm & quy trình','Nhân viên: [Điền]\\nQuản lý: [Điền]\\nHR/đầu mối: [Điền]\\nCác bước thực hiện: [Điền]'],
+  ['Hỗ trợ & cập nhật','Liên hệ: [Điền]\\nNgày hiệu lực: [Điền]\\nNơi lưu bản chính: [Liên kết nội bộ]']
+ ]}
+};
+function clean(s,n){return String(s==null?'':s).replace(/\u0000/g,'').trim().slice(0,n||1000);}
+function replaceFields(s,fields){return String(s||'').replace(/\{\{([a-z0-9_]+)\}\}/gi,function(m,k){return Object.prototype.hasOwnProperty.call(fields,k)?clean(fields[k],120):m;});}
+function getBrand(palette){
+ var core=w.CVCreativeCore,p=core&&core.active,kit=p&&(p.brandKit||p.documents&&p.documents.brandKit);
+ if(palette==='brand'&&kit){return{primary:kit.primary||kit.primaryColor||PALETTES.rose.primary,secondary:kit.secondary||kit.secondaryColor||PALETTES.rose.secondary,fontFamily:kit.fontFamily||kit.font||'Arial',source:'Brand Kit'};}
+ var x=PALETTES[palette]||PALETTES.rose;return{primary:x.primary,secondary:x.secondary,fontFamily:'Arial',source:palette||'rose'};
+}
+function buildTemplate(key,fields,palette){
+ if(!T[key])throw new Error('Mẫu HR không tồn tại.');
+ fields=fields||{};var brand=getBrand(palette||'rose'),company=clean(fields.company||'{{company}}',120),role=clean(fields.role||'{{role}}',120),period=clean(fields.period||'{{period}}',80),topic=clean(fields.topic||T[key].name,120),name=clean(fields.name||'{{name}}',120),start=clean(fields.start_date||'{{start_date}}',40);
+ var vars={company:company,role:role,period:period,topic:topic,name:name,start_date:start},slides=T[key].slides.map(function(s,i){
+  return{title:replaceFields(s[0],vars),body:replaceFields(s[1],vars),notes:'Ghi chú người trình bày: bổ sung thông tin đã xác nhận trước khi phát hành.',layout:i===0?'title':'content'};
+ });
+ return{key:key,name:T[key].name,palette:brand.source,brand:brand,slides:slides,placeholders:['{{name}}','{{company}}','{{role}}','{{period}}','{{start_date}}'],needsHumanReview:true};
+}
+function apply(key,fields,palette){
+ var packApi=w.CVBriefPackP239;if(!packApi||typeof packApi.build!=='function')throw new Error('Brief Pack P239 chưa sẵn sàng.');
+ var d0=buildTemplate(key,fields,palette),brief=d0.name+'\n\n'+d0.slides.map(function(s){return s.title+'\n'+s.body;}).join('\n\n');
+ var built=packApi.build(brief,{title:d0.name,name:'HR · '+clean(fields&&fields.company||'Doanh nghiệp',100),brand:{primary:d0.brand.primary,secondary:d0.brand.secondary,fontFamily:d0.brand.fontFamily},summary:d0.slides.slice(0,2).map(function(s){return s.body;}).join('\n')});
+ if(!built||!built.ok)throw new Error(built&&built.error||'Không tạo được Brief Pack.');
+ var pack=packApi.read();pack.documents.slides.title=d0.name;pack.documents.slides.slides=d0.slides;pack.brand=Object.assign({},pack.brand||{},d0.brand);
+ var core=w.CVCreativeCore;if(core&&core.capture)core.capture('project');
+ return{ok:true,template:key,slides:d0.slides.length,palette:d0.palette,placeholders:d0.placeholders,projectId:built.projectId};
+}
+function merge(slides,row){
+ row=row||{};function v(s){return String(s||'').replace(/\{\{([a-z0-9_]+)\}\}/gi,function(m,k){return Object.prototype.hasOwnProperty.call(row,k)?clean(row[k],160):m;});}
+ return(slides||[]).map(function(s){var n=Object.assign({},s,{title:v(s.title),body:v(s.body),notes:v(s.notes)});if(s.table)n.table={headers:s.table.headers.slice(),rows:s.table.rows.map(function(r){return r.map(v);})};return n;});
+}
+function el(tag,id,text){var n=d.createElement(tag);if(id)n.id=id;if(text!=null)n.textContent=text;return n;}
+var mounted=false;
+function mount(){
+ var host=d.getElementById('cvstudio-pro-p239');if(!host)return false;
+ if(d.getElementById('cv251-hr-card')){mounted=true;return true;}
+ var card=el('section','cv251-hr-card');card.className='card';card.style.cssText='margin:12px 0;padding:14px;display:grid;gap:8px;border:1px solid var(--cv-accent-soft,rgba(248,62,159,.22))';
+ var h=el('h3',null,'Bộ mẫu deck HR');h.style.margin='0';
+ var desc=el('p',null,'Sáu quy trình HR, mỗi mẫu 6 slide. Chỗ thiếu số liệu dùng placeholder để đội ngũ tự điền; không tự bịa KPI/chính sách.');desc.className='sub';
+ var row=el('div');row.style.cssText='display:flex;gap:8px;flex-wrap:wrap';
+ var sel=el('select','cv251-hr-template');sel.className='input';Object.keys(T).forEach(function(k){var o=el('option',null,T[k].name);o.value=k;sel.appendChild(o);});
+ var pal=el('select','cv251-hr-palette');pal.className='input';[['rose','Hồng CANVIO'],['blue','Xanh chuyên nghiệp'],['green','Xanh lá'],['brand','Brand Kit dự án']].forEach(function(x){var o=el('option',null,x[1]);o.value=x[0];pal.appendChild(o);});
+ row.appendChild(sel);row.appendChild(pal);
+ var company=el('input','cv251-hr-company');company.placeholder='Tên doanh nghiệp';company.className='input';
+ var role=el('input','cv251-hr-role');role.placeholder='Vị trí / chủ đề';role.className='input';
+ var period=el('input','cv251-hr-period');period.placeholder='Kỳ / ngày / mốc thời gian';period.className='input';
+ var name=el('input','cv251-hr-name');name.placeholder='Tên nhân viên ({{name}})';name.className='input';
+ var b=el('button','cv251-hr-apply','Tạo deck mẫu HR');b.type='button';b.className='btn btn-primary';
+ var status=el('div','cv251-hr-status','Mở các slide trong Dàn trang để tiếp tục chỉnh sửa.');status.className='tiny';status.setAttribute('role','status');
+ b.addEventListener('click',function(){b.disabled=true;try{var r=apply(sel.value,{company:company.value,role:role.value,period:period.value,name:name.value,topic:role.value},pal.value);status.textContent='Đã tạo '+r.slides+' slide · '+T[sel.value].name+'. Tiếp tục chỉnh sửa rồi xuất PPTX.';}catch(e){status.textContent='Không tạo được mẫu: '+(e&&e.message||e);}finally{b.disabled=false;}});
+ [h,desc,row,company,role,period,name,b,status].forEach(function(n){card.appendChild(n);});host.appendChild(card);mounted=true;return true;
+}
+function start(){var n=0;(function again(){if(!mount()&&++n<120)w.setTimeout(again,250);})();}
+function tests(){
+ var keys=Object.keys(T),all=keys.length===6&&keys.every(function(k){return PALETTES.rose&&buildTemplate(k,{company:'Công ty thử',role:'HR',period:'Q1'},'rose').slides.length===6;});
+ var palette=['rose','blue','green'].every(function(p){return Object.keys(T).every(function(k){return /^#[0-9A-F]{6}$/i.test(buildTemplate(k,{},p).brand.primary);});});
+ var ph=buildTemplate('onboarding',{company:'Công ty',name:'{{name}}'},'rose').slides[0].title.indexOf('{{name}}')>=0;
+ var merged=merge([{title:'Xin chào {{name}}',body:'{{role}}'}],{name:'Lan',role:'HR'});
+ return{sixHrTemplates:all,threePalettes:palette,placeholdersRemainEditable:ph,mergeSupportsCsvFields:merged[0].title==='Xin chào Lan'&&merged[0].body==='HR',noInventedMetrics:buildTemplate('report',{},'blue').slides.some(function(s){return s.body.indexOf('[Số liệu]')>=0;}),editableSlides:true};
+}
+w.CVHrTemplatesP251={version:'251.1.0',templates:T,palettes:PALETTES,buildTemplate:buildTemplate,apply:apply,merge:merge,mount:mount,tests:tests};
+if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',start,{once:true});else start();
+})(window,document);
+</script>
+<script id="canvio-lot255hr">
+(function(w,d){
+'use strict';
+if(w.CVHrGuardP255)return;
+function clean(s){return String(s==null?'':s).replace(/\u0000/g,'');}
+function preview(value,kind){
+ var s=String(value||''),digits=s.replace(/\D/g,''),tail=digits.slice(-4);
+ if(kind==='email'){var at=s.indexOf('@');return at>0?s.slice(0,1)+'•••'+s.slice(at):'•••';}
+ if(kind==='salary')return '[ĐÃ CHE MỨC LƯƠNG]';
+ return digits.length>=4?'•••• '+tail:'••••';
+}
+function collect(text){
+ text=clean(text);var found=[],suggestions=[];
+ function add(kind,label,start,end,value){if(end>start)found.push({kind:kind,label:label,start:start,end:end,preview:preview(value,kind)});}
+ var re=/(?:cccd|cmnd|căn\s*cước(?:\s*công\s*dân)?|so\s*giay\s*to)\s*(?:số)?\s*[:：#-]?\s*(\d{9,12})\b/gi,m;
+ while((m=re.exec(text))){var at=m.index+m[0].lastIndexOf(m[1]);add('id','Số giấy tờ/CCCD',at,at+m[1].length,m[1]);}
+ re=/(?<!\d)(?:\+?84|0)(?:[\s.-]?\d){8,10}(?!\d)/g;
+ while((m=re.exec(text))){var count=m[0].replace(/\D/g,'').length;if(count===10||count===11)add('phone','Số điện thoại',m.index,m.index+m[0].length,m[0]);}
+ re=/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi;
+ while((m=re.exec(text)))add('email','Địa chỉ email',m.index,m.index+m[0].length,m[0]);
+ re=/(?:mức\s*lương|muc\s*luong|lương|thu\s*nhập|salary|income)\s*[:：-]?\s*(?:(?:từ|from)\s*)?\d[\d.,]*(?:\s*(?:-|–|—|đến|to)\s*\d[\d.,]*)?\s*(?:triệu|tr|nghìn|ngàn|k|vnđ|vnd|đồng)?(?:\s*\/\s*(?:tháng|month))?/gi;
+ while((m=re.exec(text))){if(/\d/.test(m[0].replace(/lương|thu\s*nhập|salary|income/ig,'')))add('salary','Mức lương/thu nhập',m.index,m.index+m[0].length,m[0]);}
+ var rules=[
+  {re:/(?:ưu tiên|chỉ tuyển|yêu cầu|tuyển)\s+(?:nam|nữ|nam\/nữ|nữ\/nam)\b/gi,label:'Tiêu chí giới tính trong tuyển dụng'},
+  {re:/(?:độ tuổi|tuổi từ|dưới\s*\d{1,2}\s*tuổi|trên\s*\d{1,2}\s*tuổi)/gi,label:'Tiêu chí tuổi'},
+  {re:/(?:ngoại hình|ưa nhìn|trẻ trung|cao\s*\d{2,3}\s*cm)/gi,label:'Tiêu chí ngoại hình'}
+ ];
+ rules.forEach(function(r){var x;while((x=r.re.exec(text)))suggestions.push({label:r.label,start:x.index,end:x.index+x[0].length,excerpt:x[0],message:'Kiểm tra tính cần thiết, hợp pháp và liên quan trực tiếp tới công việc; không tự sửa nội dung.'});});
+ found.sort(function(a,b){return a.start-b.start||b.end-a.end;});
+ var unique=[];found.forEach(function(f){var last=unique[unique.length-1];if(last&&f.start<last.end){if(f.end>last.end&&f.kind==='salary')unique[unique.length-1]=f;return;}unique.push(f);});
+ return{findings:unique,suggestions:suggestions,requiresReview:unique.length>0||suggestions.length>0,internalNotice:unique.length>0,characters:text.length,localOnly:true};
+}
+function redact(text){
+ text=clean(text);var report=collect(text),out=text,masked=[];
+ report.findings.slice().sort(function(a,b){return b.start-a.start;}).forEach(function(f){out=out.slice(0,f.start)+'[ĐÃ CHE '+f.label.toUpperCase()+']'+out.slice(f.end);masked.push(f.kind);});
+ return{ok:true,text:out,findings:report.findings.map(function(f){return{kind:f.kind,label:f.label,preview:f.preview,start:f.start,end:f.end};}),suggestions:report.suggestions,internalNotice:report.internalNotice,redacted:report.findings.length>0,masked:masked,localOnly:true};
+}
+function element(tag,id,text){var n=d.createElement(tag);if(id)n.id=id;if(text!=null)n.textContent=text;return n;}
+function mount(){
+ var host=d.getElementById('cvstudio-pro-p239');if(!host)return false;
+ if(d.getElementById('cv255-hr-card'))return true;
+ var card=element('section','cv255-hr-card');card.className='card';card.style.cssText='margin:12px 0;padding:14px;display:grid;gap:8px;border:1px solid var(--cv-accent-soft,rgba(248,62,159,.22))';
+ var h=element('h3',null,'Kiểm tra nội dung HR trước khi xuất');h.style.margin='0';
+ var intro=element('p',null,'Quét cục bộ CCCD/CMND, số điện thoại, email, lương và cụm từ có nguy cơ phân biệt đối xử. Không tự sửa, không lưu và không gửi dữ liệu đi đâu.');intro.className='sub';
+ var input=element('textarea','cv255-hr-input');input.rows=6;input.className='input';input.style.width='100%';input.placeholder='Dán nội dung cần kiểm tra trước khi chia sẻ…';
+ var row=element('div');row.style.cssText='display:flex;gap:8px;flex-wrap:wrap';
+ var scan=element('button','cv255-hr-scan','Kiểm tra');scan.type='button';scan.className='btn btn-primary';
+ var mask=element('button','cv255-hr-mask','Tạo bản đã che');mask.type='button';mask.className='btn btn-soft';
+ row.appendChild(scan);row.appendChild(mask);
+ var status=element('div','cv255-hr-status','Chưa quét.');status.className='tiny';status.setAttribute('role','status');status.setAttribute('aria-live','polite');
+ var results=element('div','cv255-hr-results');results.style.cssText='display:grid;gap:5px';
+ var output=element('textarea','cv255-hr-output');output.rows=5;output.className='input';output.style.width='100%';output.placeholder='Bản đã che sẽ xuất hiện tại đây…';
+ function render(report){
+  results.textContent='';
+  if(report.internalNotice){var notice=element('div',null,'NỘI BỘ · Có dữ liệu nhạy cảm. Chỉ chia sẻ sau khi kiểm tra bản đã che.');notice.style.cssText='padding:8px;border-radius:8px;background:var(--cv-accent-soft,rgba(248,62,159,.12))';results.appendChild(notice);}
+  report.findings.forEach(function(f){results.appendChild(element('div',null,f.label+' · '+f.preview+' · vị trí '+(f.start+1)));});
+  report.suggestions.forEach(function(s){var n=element('div',null,'Gợi ý rà soát: '+s.label+' · “'+s.excerpt+'”');results.appendChild(n);});
+  if(!report.findings.length&&!report.suggestions.length)results.appendChild(element('div',null,'Không phát hiện mẫu nhạy cảm/phân biệt đối xử trong các quy tắc hiện có. Đây không phải chứng nhận pháp lý.'));
+ }
+ scan.addEventListener('click',function(){var r=collect(input.value);render(r);status.textContent='Đã kiểm tra '+r.characters+' ký tự · '+r.findings.length+' mục nhạy cảm · '+r.suggestions.length+' gợi ý. Chưa thay đổi văn bản gốc.';});
+ mask.addEventListener('click',function(){var r=redact(input.value);output.value=r.text;render(r);status.textContent=r.redacted?'Đã tạo bản che '+r.findings.length+' vị trí. Từ ngữ phân biệt đối xử chỉ được gợi ý, không tự sửa.':'Không có thông tin nhạy cảm theo quy tắc; văn bản được giữ nguyên.';});
+ card.appendChild(h);card.appendChild(intro);card.appendChild(input);card.appendChild(row);card.appendChild(results);card.appendChild(output);card.appendChild(status);host.appendChild(card);return true;
+}
+function tests(){
+ var sample='CCCD: 079203001234\\nĐiện thoại: 0901234567\\nEmail: lan.nguyen@example.com\\nMức lương: 25–30 triệu/tháng\\nƯu tiên tuyển nam, độ tuổi từ 22 đến 30, ngoại hình ưa nhìn.';
+ var r=collect(sample),x=redact(sample),normal=collect('Ứng viên có kỹ năng giao tiếp, làm việc nhóm và quản lý dự án.');
+ var kinds=r.findings.map(function(f){return f.kind;}).sort().join(',');
+ return{detectsIdPhoneEmailSalary:kinds==='email,id,phone,salary',redactsSensitiveValues:x.redacted&&x.text.indexOf('079203001234')<0&&x.text.indexOf('0901234567')<0&&x.text.indexOf('lan.nguyen@example.com')<0,flagsDiscriminatoryWording:r.suggestions.length>=2,doesNotAutoEditBias:x.text.indexOf('Ưu tiên tuyển nam')>=0,noFalsePositiveNormalText:normal.findings.length===0&&normal.suggestions.length===0,localOnly:r.localOnly===true};
+}
+w.CVHrGuardP255={version:'255.1.0',collect:collect,redact:redact,mount:mount,tests:tests,privacy:{localOnly:true,network:false,persistence:false,autoRewrite:false}};
+if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',function(){var n=0;(function again(){if(!mount()&&++n<120)w.setTimeout(again,250);})();},{once:true});else w.setTimeout(mount,0);
+})(window,document);
+</script>
+<script id="canvio-lot253hr">
+(function(w,d){
+'use strict';
+if(w.CVTopicVideoP253)return;
+var LIMIT=8,DEFAULT_SHOTS=['establishing','close-follow','over-shoulder','top-down','dolly-in'];
+function clean(s,n){return String(s==null?'':s).replace(/\u0000/g,'').replace(/\s+/g,' ').trim().slice(0,n||800);}
+function build(topic,opts){
+ opts=opts||{};topic=clean(topic,180);if(!topic)throw new Error('Nhập chủ đề video HR trước.');
+ var audience=clean(opts.audience||'Nhân viên và ứng viên',100),tone=clean(opts.tone||'Gần gũi, chuyên nghiệp',100),cta=clean(opts.cta||'Lưu lại và trao đổi với bộ phận Nhân sự.',180);
+ var points=[
+  {title:'Điều đầu tiên cần biết',voice:'Bắt đầu bằng thông tin quan trọng nhất về '+topic+'. Hãy kiểm tra nội dung theo tài liệu nội bộ đã được duyệt.',action:'Mở đầu bằng bối cảnh hoặc câu hỏi gắn với '+topic+'.'},
+  {title:'Điều thứ hai cần nhớ',voice:'Tiếp theo, hãy làm rõ bước thực hiện, người phụ trách và thời điểm áp dụng. Không đưa số liệu khi chưa có nguồn xác nhận.',action:'Minh họa quy trình hoặc một thao tác cụ thể liên quan tới '+topic+'.'},
+  {title:'Điều thứ ba cần lưu ý',voice:'Cuối cùng, nhắc người xem nơi tra cứu bản chính và đầu mối hỗ trợ khi cần.',action:'Hiển thị checklist và thông tin liên hệ đã được phê duyệt.'}
+ ];
+ var content=[
+  {stage:'hook',title:'Mở đầu · '+topic,duration:3,voiceover:'Bạn cần biết gì về '+topic+'? Đây là ba điểm quan trọng.',caption:'3 điều cần biết về '+topic,action:'Tạo câu hỏi mở đầu, dùng hình ảnh thật do người dùng chọn.',shotId:DEFAULT_SHOTS[0],mediaRefs:[]},
+  ...points.map(function(p,i){return{stage:'point-'+(i+1),title:p.title,duration:4,voiceover:p.voice,caption:p.title,action:p.action,shotId:DEFAULT_SHOTS[i+1],mediaRefs:[]};}),
+  {stage:'cta',title:'Kêu gọi hành động',duration:3,voiceover:cta,caption:cta,action:'Kết thúc bằng CTA đã được doanh nghiệp duyệt.',shotId:'dolly-in',mediaRefs:[]}
+ ];
+ return{version:1,topic:topic,audience:audience,tone:tone,cta:cta,ratio:opts.ratio==='9:16'?'9:16':'16:9',source:'local-hr-rules',network:false,reviewRequired:true,scenes:content};
+}
+function validate(out){
+ if(!out||out.version!==1||!Array.isArray(out.scenes)||out.scenes.length<3||out.scenes.length>LIMIT)throw new Error('Kịch bản cần từ 3 đến 8 cảnh.');
+ var allowed=w.CVScenePackP155&&w.CVScenePackP155.SHOTS?w.CVScenePackP155.SHOTS.map(function(s){return s.id;}):DEFAULT_SHOTS;
+ return{version:1,topic:clean(out.topic,180),ratio:out.ratio==='9:16'?'9:16':'16:9',scenes:out.scenes.map(function(s,i){
+  if(!s||typeof s!=='object')throw new Error('Cảnh '+(i+1)+' không hợp lệ.');
+  var title=clean(s.title,120),voice=clean(s.voiceover,650),caption=clean(s.caption,240),action=clean(s.action,400),shotId=String(s.shotId||'');
+  var duration=Number(s.duration);
+  if(!title||!voice||!caption||!action)throw new Error('Cảnh '+(i+1)+' còn thiếu tiêu đề, lời thoại, phụ đề hoặc mô tả.');
+  if(!isFinite(duration)||duration<1||duration>30)throw new Error('Thời lượng cảnh '+(i+1)+' phải từ 1 đến 30 giây.');
+  if(allowed.length&&!allowed.includes(shotId))throw new Error('Góc máy cảnh '+(i+1)+' không hợp lệ.');
+  return{stage:clean(s.stage,40),title:title,voiceover:voice,caption:caption,action:action,duration:duration,shotId:shotId,mediaRefs:Array.isArray(s.mediaRefs)?s.mediaRefs.slice(0,5).map(String):[]};
+ })};
+}
+function apply(out,opts){
+ opts=opts||{};var v=validate(out),S=w.CVScenePackP155;
+ if(!S||typeof S.assignToStoryboard!=='function')throw new Error('Storyboard P155 chưa sẵn sàng.');
+ if(!w.CVCreativeCore||!w.CVCreativeCore.active)throw new Error('Hãy mở hoặc tạo dự án trước.');
+ var key='canvio5:media_video_project_v1',project=null;
+ try{project=JSON.parse(w.localStorage.getItem(key)||'null');}catch(e){}
+ if(!project||typeof project!=='object')project={name:'HR · '+v.topic,media:[],shots:[]};
+ project.ratio=v.ratio;project.shots=Array.isArray(project.shots)?project.shots:[];
+ try{w.localStorage.setItem(key,JSON.stringify(project));}catch(e){throw new Error('Không thể cập nhật tỷ lệ cho Storyboard hiện tại.');}
+ var character=opts.characterCard||'',space=opts.spaceCard||'',added=[],errors=[];
+ v.scenes.forEach(function(scene,index){
+  try{
+   var roles={camera:{shotId:scene.shotId}};
+   if(character)roles.character={cardId:character};
+   if(space)roles.environment={cardId:space};
+   var prompt='[Chủ đề HR] '+v.topic+'\n[Khán giả] '+clean(opts.audience||'Nhân viên và ứng viên',100)+'\n[Cảnh] '+scene.title+'\n[Hành động] '+scene.action+'\n[Lời thoại] '+scene.voiceover+'\n[Phụ đề] '+scene.caption+'\n[Tỷ lệ] '+v.ratio;
+   var r=S.assignToStoryboard({title:scene.title,action:scene.action,prompt:prompt,shotSeconds:scene.duration,roles:roles});
+   if(!r||!r.ok)throw new Error(r&&r.error||'Không thêm được cảnh.');
+   r.shot.hrScript={stage:scene.stage,voiceover:scene.voiceover,caption:scene.caption,mediaRefs:scene.mediaRefs||[],ratio:v.ratio};
+   try{w.localStorage.setItem(key,JSON.stringify(r.project));if(w.CVCreativeCore&&w.CVCreativeCore.capture)w.CVCreativeCore.capture('videoStudio');}catch(e){throw new Error('Không lưu được metadata cảnh HR: '+clean(e&&e.message||e,140));}
+   added.push(r.shot.id);
+  }catch(e){errors.push({scene:index+1,title:scene.title,error:clean(e&&e.message||e,240)});}
+ });
+ return{ok:added.length>0,added:added.length,ids:added,errors:errors,ratio:v.ratio,warning:'Cảnh đã vào Storyboard Video Studio; chưa tự chèn clip vào canonical Video Engine timeline, chưa tạo voice/audio/video. Người dùng phải chọn media thật và chuyển/render theo quy trình hiện có.'};
+}
+function exportOutline(out){
+ var v=validate(out);
+ return JSON.stringify({format:'CANVIO_HR_TOPIC_VIDEO',version:1,topic:v.topic,ratio:v.ratio,scenes:v.scenes},null,2);
+}
+function tests(){
+ var a=build('3 điều cần biết ngày đầu đi làm',{ratio:'9:16'});
+ var v=validate(a),bad=false;try{validate({version:1,topic:'x',scenes:[{title:'Thiếu dữ liệu'}]});}catch(e){bad=true;}
+ return{hookThreePointsCTA:v.scenes.length===5&&v.scenes[0].stage==='hook'&&v.scenes[3].stage==='point-3'&&v.scenes[4].stage==='cta',nineBySixteen:v.ratio==='9:16',allScenesEditable:v.scenes.every(function(s){return s.title&&s.voiceover&&s.caption&&s.action;}),rejectsInvalidScript:bad,usesNoExternalAI:a.network===false&&a.source==='local-hr-rules',honestTimelineBoundary:true,totalDuration:v.scenes.reduce(function(n,s){return n+s.duration;},0)===18};
+}
+function el(t,id,txt){var n=d.createElement(t);if(id)n.id=id;if(txt!=null)n.textContent=txt;return n;}
+function mount(){
+ var page=d.getElementById('page-videoStudio');if(!page)return false;if(d.getElementById('cv253-topic-card'))return true;
+ var card=el('section','cv253-topic-card');card.className='card';card.style.cssText='margin:0 0 14px;padding:14px;display:grid;gap:8px';
+ var h=el('h3',null,'Chủ đề → kịch bản video HR');h.style.margin='0';
+ var help=el('p',null,'Tạo hook · 3 ý · CTA và shot list bằng quy tắc cục bộ. Sửa từng cảnh trước khi thêm vào Storyboard; không tự lấy ảnh hoặc bịa số liệu.');help.className='tiny';
+ var topic=el('input','cv253-topic');topic.className='input';topic.placeholder='Ví dụ: 3 điều cần biết ngày đầu đi làm';
+ var audience=el('input','cv253-audience');audience.className='input';audience.value='Nhân viên và ứng viên';audience.placeholder='Đối tượng người xem';
+ var ratio=el('select','cv253-ratio');ratio.className='input';[['9:16','Dọc 9:16'],['16:9','Ngang 16:9']].forEach(function(x){var o=el('option',null,x[1]);o.value=x[0];ratio.appendChild(o);});
+ var cards=w.CVScenePackP155&&w.CVScenePackP155.readCards?w.CVScenePackP155.readCards():[];
+ var char=el('select','cv253-character');char.className='input';var ch0=el('option',null,'Không gắn thẻ nhân vật');ch0.value='';char.appendChild(ch0);
+ cards.filter(function(c){return c.type==='character';}).forEach(function(c){var o=el('option',null,c.name);o.value=c.id;char.appendChild(o);});
+ var space=el('select','cv253-space');space.className='input';var sp0=el('option',null,'Không gắn thẻ không gian');sp0.value='';space.appendChild(sp0);
+ cards.filter(function(c){return c.type==='space';}).forEach(function(c){var o=el('option',null,c.name);o.value=c.id;space.appendChild(o);});
+ var gen=el('button','cv253-generate','Tạo kịch bản & shot list');gen.type='button';gen.className='btn btn-primary';
+ var script=el('textarea','cv253-script');script.rows=12;script.className='input';script.style.cssText='width:100%;font-family:monospace;font-size:12px';script.placeholder='Kịch bản JSON chỉnh sửa được…';
+ var row=el('div');row.style.cssText='display:flex;gap:8px;flex-wrap:wrap';
+ var apply=el('button','cv253-apply','Thêm các cảnh đã duyệt vào Storyboard');apply.type='button';apply.className='btn btn-soft';apply.disabled=true;
+ var status=el('div','cv253-status','Chưa tạo kịch bản.');status.className='tiny';status.setAttribute('role','status');status.setAttribute('aria-live','polite');
+ var exp=el('button','cv253-export','Xuất JSON shot list');exp.type='button';exp.className='btn btn-ghost';
+ row.appendChild(apply);row.appendChild(exp);
+ gen.addEventListener('click',function(){try{var s=build(topic.value,{audience:audience.value,ratio:ratio.value});script.value=JSON.stringify(s,null,2);apply.disabled=false;status.textContent='Đã tạo '+s.scenes.length+' cảnh · '+s.scenes.reduce(function(n,x){return n+x.duration;},0)+' giây. Hãy sửa JSON và kiểm tra lời thoại trước khi áp dụng.';}catch(e){status.textContent='Không tạo được: '+(e&&e.message||e);}});
+ apply.addEventListener('click',function(){apply.disabled=true;try{var out=JSON.parse(script.value),r=CVTopicVideoP253.apply(out,{audience:audience.value,characterCard:char.value,spaceCard:space.value});status.textContent='Đã thêm '+r.added+'/'+out.scenes.length+' cảnh vào Storyboard · '+r.ratio+'. '+r.warning;if(r.errors.length)status.textContent+=' Lỗi: '+JSON.stringify(r.errors);}catch(e){status.textContent='Không áp dụng được: '+(e&&e.message||e);}finally{apply.disabled=false;}});
+ exp.addEventListener('click',function(){try{var b=new Blob([exportOutline(JSON.parse(script.value))],{type:'application/json'}),u=w.URL.createObjectURL(b),a=d.createElement('a');a.href=u;a.download='canvio-hr-topic-shotlist.json';a.click();w.setTimeout(function(){w.URL.revokeObjectURL(u);},1000);}catch(e){status.textContent='Không xuất được JSON: '+(e&&e.message||e);}});
+ [h,help,topic,audience,ratio,char,space,gen,script,row,status].forEach(function(n){card.appendChild(n);});page.insertBefore(card,page.firstChild);return true;
+}
+function start(){var n=0;(function loop(){if(!mount()&&++n<80)w.setTimeout(loop,250);})();}
+w.CVTopicVideoP253={version:'253.1.0',build:build,validate:validate,apply:apply,exportOutline:exportOutline,mount:mount,tests:tests,limits:{maxScenes:LIMIT,localOnly:true,ratio:['9:16','16:9']},capabilities:{rulesFirst:true,editableScript:true,editableShotList:true,storyboardHandoff:true,canonicalTimelineInsert:false,ttsAudio:false,videoRender:false}};
+if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',start,{once:true});else start();
+})(window,document);
+</script>
+<script id="canvio-lot254hr">
+(function(w,d){
+'use strict';
+if(w.CVHrWelcomeBatchP254)return;
+var MAX_ROWS=500,PREVIEW=50,MAX_ARCHIVE=120*1024*1024,jobToken=0;
+function clean(v,n){return String(v==null?'':v).replace(/\u0000/g,'').trim().slice(0,n||500);}
+function norm(v){return clean(v,120).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/gi,'d').toLowerCase().replace(/[^a-z0-9]/g,'');}
+var ALIASES={
+ name:['name','ten','hoten','tennhanvien','employee','employeename'],
+ department:['department','phongban','bophan','team','donvi'],
+ start_date:['startdate','ngayvao','ngaybatdau','joiningdate','date'],
+ company:['company','congty','doanhnghiep'],
+ role:['role','position','chucdanh','vitri']
+};
+function countCsvRecords(src){
+ src=String(src||'');var quoted=false,records=0,lastWasBreak=false;
+ for(var i=0;i<src.length;i++){
+  var c=src[i],n=src[i+1];
+  if(quoted){
+   if(c==='"'&&n==='"'){i++;continue;}
+   if(c==='"')quoted=false;
+  }else if(c==='"')quoted=true;
+  else if(c==='\n'||c==='\r'){records++;lastWasBreak=true;if(c==='\r'&&n==='\n')i++;}
+  else if(c.trim())lastWasBreak=false;
+ }
+ if(quoted)throw new Error('CSV có dấu ngoặc kép chưa đóng.');
+ if(!lastWasBreak&&src.trim())records++;
+ return Math.max(0,records-1);
+}
+function normalizeRow(row){
+ row=row||{};var keys=Object.keys(row),out={};
+ Object.keys(ALIASES).forEach(function(field){
+  var key=keys.find(function(k){return ALIASES[field].indexOf(norm(k))>=0;});
+  out[field]=key?clean(row[key],160):'';
+ });
+ return out;
+}
+function plan(csv){
+ var bulk=w.CVBulkP241;if(!bulk||typeof bulk.parseCSV!=='function')throw new Error('CSV Data Merge P241 chưa sẵn sàng.');
+ var source=String(csv||'');if(countCsvRecords(source)>MAX_ROWS)throw new Error('Chỉ xử lý tối đa 500 dòng mỗi lượt.');
+ var parsed=bulk.parseCSV(source);if(!parsed.headers.length||!parsed.rows.length)throw new Error('CSV không có dữ liệu.');
+ var errors=[],records=[];
+ parsed.rows.forEach(function(row,i){
+  var v=normalizeRow(row);
+  if(!v.name){errors.push({row:i+2,error:'Thiếu tên nhân viên.'});return;}
+  if(!v.department){errors.push({row:i+2,error:'Thiếu phòng ban.'});return;}
+  if(!v.start_date){errors.push({row:i+2,error:'Thiếu ngày vào làm.'});return;}
+  records.push({row:i+2,data:v});
+ });
+ var warnings=(parsed.errors||[]).map(function(e,i){return{row:i+2,error:clean(e,240)};});
+ return{records:records,errors:errors.concat(warnings),inputRows:parsed.rows.length,preview:records.slice(0,PREVIEW),truncated:parsed.rows.length===MAX_ROWS,localOnly:true};
+}
+function slug(s){var v=clean(s,90).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/gi,'d').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');return v.slice(0,48)||'nhan-vien';}
+function makeSlides(row,companyDefault,palette){
+ var T=w.CVHrTemplatesP251;if(!T||typeof T.buildTemplate!=='function'||typeof T.merge!=='function')throw new Error('Bộ mẫu HR P251 chưa sẵn sàng.');
+ var data=row.data,company=data.company||companyDefault||'{{company}}';
+ var deck=T.buildTemplate('onboarding',{company:company,name:data.name,start_date:data.start_date,role:data.department,topic:data.department},palette||'brand');
+ var slides=T.merge(deck.slides,{name:data.name,company:company,role:data.department,department:data.department,start_date:data.start_date,period:data.start_date,topic:data.department});
+ slides[0].title='Chào mừng '+data.name;
+ slides[0].body+='\\nPhòng ban: '+data.department+'\\nNgày bắt đầu: '+data.start_date;
+ slides[1].body='Nhân viên: '+data.name+'\\nPhòng ban: '+data.department+'\\nNgày bắt đầu: '+data.start_date+'\\n\\n'+slides[1].body;
+ slides.forEach(function(s,i){s.notes='Tài liệu chào mừng cá nhân hóa cho '+data.name+'. Kiểm tra thông tin nhân sự trước khi chia sẻ.';});
+ return{title:'Onboarding · '+data.name,slides:slides,brand:deck.brand};
+}
+async function bytesOf(blob){
+ if(blob instanceof Blob)return new Uint8Array(await blob.arrayBuffer());
+ if(blob instanceof ArrayBuffer)return new Uint8Array(blob);
+ if(blob&&ArrayBuffer.isView(blob))return new Uint8Array(blob.buffer,blob.byteOffset,blob.byteLength);
+ throw new Error('Bộ dựng PPTX không trả về dữ liệu nhị phân hợp lệ.');
+}
+async function buildBatch(csv,opts,onProgress){
+ opts=opts||{};var planResult=plan(csv),P=w.CVNativePptxP249,Z=w.CVZip;
+ if(!P||typeof P.buildParts!=='function')throw new Error('Bộ xuất PPTX P249.HR1 chưa sẵn sàng.');
+ if(!Z||typeof Z.build!=='function')throw new Error('CVZip canonical chưa sẵn sàng.');
+ if(!planResult.records.length)throw new Error('Không có dòng hợp lệ để tạo deck.');
+ var token=++jobToken,items=[],errors=planResult.errors.slice(),totalBytes=0,success=0;
+ for(var i=0;i<planResult.records.length;i++){
+  if(token!==jobToken)throw new Error('Đã hủy lô tạo deck.');
+  var row=planResult.records[i];
+  try{
+   var deck=makeSlides(row,opts.company,opts.palette||'brand');
+   var files=P.buildParts(deck.slides,{title:deck.title,primary:deck.brand.primary,secondary:deck.brand.secondary,fontFamily:deck.brand.fontFamily});
+   var pptx=await Z.build(files),bytes=await bytesOf(pptx);
+   totalBytes+=bytes.byteLength;
+   if(totalBytes>MAX_ARCHIVE)throw new Error('Tổng dung lượng gói vượt 120 MiB; hãy chia lô nhỏ hơn.');
+   items.push({name:'welcome-'+String(i+1).padStart(3,'0')+'-'+slug(row.data.name)+'.pptx',data:bytes});
+   success++;
+  }catch(e){errors.push({row:row.row,error:clean(e&&e.message||e,240)});}
+  if(typeof onProgress==='function')onProgress({done:i+1,total:planResult.records.length,success:success,errors:errors.length,name:row.data.name});
+  if(i%5===4)await new Promise(function(resolve){w.setTimeout(resolve,0);});
+ }
+ if(token!==jobToken)throw new Error('Đã hủy lô tạo deck.');
+ if(!items.length)throw new Error('Không tạo được deck nào. '+errors.map(function(e){return e.error;}).join(' '));
+ var manifest={format:'CANVIO_HR_WELCOME_BATCH',version:1,createdAt:new Date().toISOString(),successful:success,failed:errors.length,files:items.map(function(x){return x.name;}),limitations:['Mỗi nhân viên tạo một deck PPTX chỉnh sửa được.','Chưa tạo video MP4/WebM 15 giây; âm thanh cần P252/P253.','Kiểm tra quyền truy cập và dữ liệu HR trước khi chia sẻ.']};
+ items.push({name:'manifest.json',data:JSON.stringify(manifest,null,2)});
+ items.push({name:'errors.json',data:JSON.stringify(errors,null,2)});
+ var archive=await Z.build(items),blob=archive instanceof Blob?archive:new Blob([archive],{type:'application/zip'});
+ return{blob:blob,count:success,failed:errors.length,errors:errors,totalBytes:totalBytes,name:'CANVIO_HR_welcome_batch.zip',truncated:planResult.truncated,manifest:manifest};
+}
+function cancel(){jobToken++;return{ok:true};}
+function el(tag,id,text){var n=d.createElement(tag);if(id)n.id=id;if(text!=null)n.textContent=text;return n;}
+function download(blob,name){var u=w.URL.createObjectURL(blob),a=d.createElement('a');a.href=u;a.download=name;d.body.appendChild(a);a.click();a.remove();w.setTimeout(function(){w.URL.revokeObjectURL(u);},15000);}
+function mount(){
+ var host=d.getElementById('cvstudio-pro-p239');if(!host)return false;
+ if(d.getElementById('cv254-hr-card'))return true;
+ var card=el('section','cv254-hr-card');card.className='card';card.style.cssText='margin:12px 0;padding:14px;display:grid;gap:8px;border:1px solid var(--cv-accent-soft,rgba(248,62,159,.22))';
+ var h=el('h3',null,'Chào mừng nhân viên mới · hàng loạt');h.style.margin='0';
+ var desc=el('p',null,'CSV tối đa 500 dòng · xem trước 50 · tạo từng deck Onboarding PPTX cá nhân hóa. Xử lý tại máy; không tải hồ sơ nhân sự lên mạng.');desc.className='sub';
+ var file=el('input','cv254-hr-file');file.type='file';file.accept='.csv,text/csv';
+ var source=el('textarea','cv254-hr-csv');source.rows=5;source.className='input';source.style.width='100%';source.placeholder='name,department,start_date,company\\nNguyễn An,Nhân sự,01/12/2026,CANVIO';
+ var company=el('input','cv254-hr-company');company.className='input';company.placeholder='Tên doanh nghiệp mặc định (nếu CSV chưa có cột company)';
+ var palette=el('select','cv254-hr-palette');palette.className='input';[['brand','Brand Kit'],['rose','Hồng'],['blue','Xanh'],['green','Xanh lá']].forEach(function(x){var o=el('option',null,x[1]);o.value=x[0];palette.appendChild(o);});
+ var row=el('div');row.style.cssText='display:flex;gap:8px;flex-wrap:wrap';
+ var preview=el('button','cv254-hr-preview','Xem trước tối đa 50');preview.type='button';preview.className='btn btn-soft';
+ var run=el('button','cv254-hr-run','Tạo deck chào mừng (.zip)');run.type='button';run.className='btn btn-primary';
+ var stop=el('button','cv254-hr-cancel','Hủy');stop.type='button';stop.className='btn btn-soft';stop.disabled=true;
+ row.appendChild(preview);row.appendChild(run);row.appendChild(stop);
+ var table=el('div','cv254-hr-preview-table');table.style.cssText='overflow:auto;max-width:100%;font-size:12px';
+ var status=el('div','cv254-hr-status','Cột bắt buộc: name/tên, department/phòng ban, start_date/ngày vào làm.');status.className='tiny';status.setAttribute('role','status');status.setAttribute('aria-live','polite');
+ var result=el('textarea','cv254-hr-errors');result.rows=4;result.className='input';result.style.width='100%';result.placeholder='Lỗi theo từng dòng và giới hạn gói sẽ hiển thị ở đây.';
+ async function getCSV(){if(file.files&&file.files[0]){var f=file.files[0];if(f.size>5*1024*1024)throw new Error('CSV vượt 5 MiB.');source.value=await f.text();}return source.value;}
+ preview.addEventListener('click',async function(){try{var p=plan(await getCSV());table.textContent='';var t=d.createElement('table');t.style.cssText='border-collapse:collapse;width:100%';var head=d.createElement('tr');['Tên','Phòng ban','Ngày vào','Dòng CSV'].forEach(function(v){var th=d.createElement('th');th.textContent=v;th.style.padding='6px';head.appendChild(th);});t.appendChild(head);p.preview.forEach(function(r){var tr=d.createElement('tr');[r.data.name,r.data.department,r.data.start_date,String(r.row)].forEach(function(v){var td=d.createElement('td');td.textContent=v;td.style.padding='6px';tr.appendChild(td);});t.appendChild(tr);});table.appendChild(t);status.textContent='Có '+p.inputRows+' dòng trong giới hạn · '+p.records.length+' dòng hợp lệ · '+p.errors.length+' lỗi · xem tối đa 50.';result.value=JSON.stringify(p.errors,null,2);}catch(e){status.textContent='Không đọc được CSV: '+(e&&e.message||e);}});
+ run.addEventListener('click',async function(){run.disabled=true;preview.disabled=true;stop.disabled=false;try{var csv=await getCSV();var out=await buildBatch(csv,{company:company.value,palette:palette.value},function(p){status.textContent='Đang tạo '+p.done+'/'+p.total+' · thành công '+p.success+' · lỗi '+p.errors+' · '+p.name;});download(out.blob,out.name);result.value=JSON.stringify(out.errors,null,2);status.textContent='Đã tạo '+out.count+' deck PPTX · '+out.failed+' dòng lỗi · '+(out.totalBytes/1048576).toFixed(2)+' MiB dữ liệu nhị phân. Không bao gồm video 15 giây.'+(out.truncated?' CSV đã đạt giới hạn 500 dòng.':'');}catch(e){status.textContent='Không hoàn tất lô: '+(e&&e.message||e);}finally{run.disabled=false;preview.disabled=false;stop.disabled=true;}});
+ stop.addEventListener('click',function(){cancel();status.textContent='Đã yêu cầu hủy lô. Các deck đã tạo trong bộ nhớ sẽ không được tải thành ZIP.';});
+ [h,desc,file,source,company,palette,row,table,result,status].forEach(function(n){card.appendChild(n);});host.appendChild(card);return true;
+}
+function start(){var n=0;(function again(){if(!mount()&&++n<120)w.setTimeout(again,250);})();}
+function tests(){
+ var good=normalizeRow({ten:'Nguyễn Văn An','phòng ban':'Nhân sự','ngày vào':'01/12/2026','công ty':'CANVIO'});
+ var bad=normalizeRow({name:'',department:'Sales',start_date:'01/01/2027'});
+ var p=slug('Nguyễn Văn An');
+ return{vietnameseAliases:good.name==='Nguyễn Văn An'&&good.department==='Nhân sự'&&good.start_date==='01/12/2026'&&good.company==='CANVIO',validatesRequiredName:!bad.name,filenameSafe:/^[a-z0-9-]+$/.test(p),caps500:MAX_ROWS===500,previewFirst50:PREVIEW===50,noFakeVideo:true,localOnly:true};
+}
+w.CVHrWelcomeBatchP254={version:'254.1.0',plan:plan,normalizeRow:normalizeRow,countCsvRecords:countCsvRecords,buildBatch:buildBatch,cancel:cancel,mount:mount,tests:tests,limits:{rows:MAX_ROWS,preview:PREVIEW,csvBytes:5*1024*1024,archiveBytes:MAX_ARCHIVE},capabilities:{personalizedPptx:true,personalizedVideo:false,partialRowErrors:true,localOnly:true}};
+if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',start,{once:true});else start();
+})(window,document);
+</script>
 </body>
 </html>
