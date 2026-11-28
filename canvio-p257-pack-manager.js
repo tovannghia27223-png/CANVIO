@@ -48,8 +48,8 @@ function validateManifest(m){
  if(!SPDX[m.license])errors.push('SPDX chưa được cho phép hoặc chưa được rà soát: '+text(m.license,50));
  var s=m.source||{};
  if(!text(s.name,140)||!/^([a-f0-9]{40})$/i.test(String(s.commit||'')))errors.push('thiếu tên nguồn hoặc commit SHA-1 40 ký tự');
- var repo=s.repository?sameOriginUrl(s.repository,appBase()):null;
- if(!repo||repo.origin!==w.location.origin)errors.push('nguồn repository phải cùng origin với CANVIO');
+ var repo=null;try{repo=new URL(String(s.repository||''));}catch(e){}
+ if(!repo||repo.protocol!=='https:'||repo.username||repo.password)errors.push('nguồn repository phải là URL HTTPS an toàn');
  if(!Array.isArray(m.files)||!m.files.length||m.files.length>MAX_FILES)errors.push('số lượng tệp phải từ 1 đến '+MAX_FILES);
  var total=0,seen=Object.create(null);
  (Array.isArray(m.files)?m.files:[]).forEach(function(f,i){
