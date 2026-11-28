@@ -190,7 +190,7 @@ jobs:
           console.log('P145.5 local template factory integrated');
           NODE
 
-      - name: Integrate P145.6–P145.10 Asset Library modules
+      - name: Integrate P145.6–P145.10 and P257 Asset Library modules
         shell: bash
         run: |
           set -euo pipefail
@@ -200,7 +200,8 @@ jobs:
             {name:'P145.6 original SVG icon pack',file:'canvio-p145-icons.js',id:'canvio-lot1456',contract:'window.CVOriginalIconPackP1456'},
             {name:'P145.7 system typography presets',file:'canvio-p145-typography.js',id:'canvio-lot1457',contract:'window.CVTypographyPresetsP1457'},
             {name:'P145.8 original SVG illustrations',file:'canvio-p145-visual-assets.js',id:'canvio-lot1458',contract:'window.CVOriginalVectorAssetsP1458'},
-            {name:'P145.9/10 Asset Search and Quality Gate',file:'canvio-p145-search-gate.js',id:'canvio-lot145910',contract:'window.CVAssetSearchGateP145910'}
+            {name:'P145.9/10 Asset Search and Quality Gate',file:'canvio-p145-search-gate.js',id:'canvio-lot145910',contract:'window.CVAssetSearchGateP145910'},
+            {name:'P257 Asset Pack Manager',file:'canvio-p257-pack-manager.js',id:'canvio-lot257pack',contract:'window.CVPackManagerP257'}
           ];
           const file='index.html';let html=fs.readFileSync(file,'utf8');
           for(const spec of specs){
@@ -956,7 +957,8 @@ jobs:
           node tests/p146/run-p146-tests.cjs
           node tests/p239/run-p239-248-tests.cjs
           node tests/hr-content/run-hr-content-tests.cjs
-          for file in canvio-p74-p81-three-viewer.js canvio-p85-studio.js canvio-p102-background-removal.js canvio-p105-p107-depth-parallax.js canvio-p68-p70.js canvio-p72-glb-viewer.js canvio-p73-offline-site.js canvio-p82-p84-vector-pdf.js canvio-p87-cv-docx.js canvio-p90-p96.js canvio-p97-p101.js canvio-p104.js canvio-p127-duck.js canvio-p145-shader.js canvio-p119-video.js canvio-p119-website.js canvio-p153-board.js canvio-p155-scene-pack.js canvio-p159-integration.js canvio-p160-collections.js canvio-p161-spatial-workspace.js canvio-p162-reference-canvas.js canvio-p163-character-continuity.js canvio-p164-shotlist.js canvio-p165-ai-workflow.js canvio-p166-landing-studio.js canvio-p159u-dock.js canvio-p167-blocking.js canvio-p168-motion.js canvio-p169-character-studio.js canvio-p170-storage-hub.js canvio-p171-nav-drawer.js canvio-p231-editor-shell.js canvio-p232-poster-shell.js canvio-p233-video-shell.js canvio-p234-native-studio-shell.js canvio-p235-editor-inputs.js canvio-p236-editor-experience.js canvio-p239-brief-pack.js canvio-p240-magic-resize.js canvio-p241-csv-bulk.js canvio-p242-project-bundle.js canvio-p243-website-publish.js canvio-p244-caption-voice.js canvio-p245-beat-editor.js canvio-p246-collab-lite.js canvio-p247-performance-pwa.js canvio-p248-local-models.js canvio-p239-p248-ui.js assets/canvio-rmbg-worker.js assets/canvio-depth-worker.js assets/canvio-whisper-worker.js canvio-p132-pdf-import.js canvio-p249-native-pptx.js canvio-p250-doc-to-deck.js canvio-p251-hr-templates.js canvio-p255-hr-guard.js canvio-p253-topic-video.js canvio-p254-hr-welcome-batch.js; do node --check "$file"; done
+          node tests/p257/run-p257-tests.cjs
+          for file in canvio-p74-p81-three-viewer.js canvio-p85-studio.js canvio-p102-background-removal.js canvio-p105-p107-depth-parallax.js canvio-p68-p70.js canvio-p72-glb-viewer.js canvio-p73-offline-site.js canvio-p82-p84-vector-pdf.js canvio-p87-cv-docx.js canvio-p90-p96.js canvio-p97-p101.js canvio-p104.js canvio-p127-duck.js canvio-p145-shader.js canvio-p119-video.js canvio-p119-website.js canvio-p153-board.js canvio-p155-scene-pack.js canvio-p159-integration.js canvio-p160-collections.js canvio-p161-spatial-workspace.js canvio-p162-reference-canvas.js canvio-p163-character-continuity.js canvio-p164-shotlist.js canvio-p165-ai-workflow.js canvio-p166-landing-studio.js canvio-p159u-dock.js canvio-p167-blocking.js canvio-p168-motion.js canvio-p169-character-studio.js canvio-p170-storage-hub.js canvio-p171-nav-drawer.js canvio-p231-editor-shell.js canvio-p232-poster-shell.js canvio-p233-video-shell.js canvio-p234-native-studio-shell.js canvio-p235-editor-inputs.js canvio-p236-editor-experience.js canvio-p239-brief-pack.js canvio-p240-magic-resize.js canvio-p241-csv-bulk.js canvio-p242-project-bundle.js canvio-p243-website-publish.js canvio-p244-caption-voice.js canvio-p245-beat-editor.js canvio-p246-collab-lite.js canvio-p247-performance-pwa.js canvio-p248-local-models.js canvio-p239-p248-ui.js assets/canvio-rmbg-worker.js assets/canvio-depth-worker.js assets/canvio-whisper-worker.js canvio-p132-pdf-import.js canvio-p249-native-pptx.js canvio-p250-doc-to-deck.js canvio-p251-hr-templates.js canvio-p255-hr-guard.js canvio-p253-topic-video.js canvio-p254-hr-welcome-batch.js canvio-p257-pack-manager.js; do node --check "$file"; done
 
       - name: P143 standalone source and canonical lot parity audit
         shell: bash
@@ -1210,12 +1212,49 @@ jobs:
           /tmp/canvio-playwright/bin/python tests/p145/run-p139-browser.py
           /tmp/canvio-playwright/bin/python tests/p145/run-p135-browser.py
           /tmp/canvio-playwright/bin/python tests/p145/run-p133w-browser.py
+          /tmp/canvio-playwright/bin/python tests/p257/run-p257-browser.py
 
       - name: Refresh Guide, Roadmap, QA, Acceptance Matrix and Manifest
         shell: bash
         run: |
           set -euo pipefail
-          if ! grep -q '## 111. CANVIO 23.3.111 hosted runtime integration' CANVIO_AI_GUIDE.md; then
+          if ! grep -q '## P257 Asset Pack Manager — verified contract' CANVIO_AI_GUIDE.md; then
+            cat >> CANVIO_AI_GUIDE.md <<'GUIDE'
+
+          ## P257 Asset Pack Manager — verified contract
+
+          - Owner: `canvio-p257-pack-manager.js`, `CVPackManagerP257`, canonical lot `canvio-lot257pack`, source registered in P143 parity. P257 uses the existing `CV.assets.list/addBlob/remove` owner and P145.1 `canvio145:meta` license/provenance metadata. It does not create another IndexedDB/localStorage asset store.
+          - Package format: `CANVIO_ASSET_PACK` v1; catalog `packs/catalog.json`; starter `canvio-hr-starter@1.0.0`, five original CANVIO HR SVG icons, CC0-1.0. Manifest stores per-file byte counts and SHA-256, source repository and exact source commit.
+          - Fetching starts only after the user presses “Kiểm tra gói” or “Cài gói”. Catalog, manifest and files must be same-origin; redirects are rejected. Installer validates manifest/schema, safe relative paths, allowlisted SPDX identifiers, SVG active-content restrictions, byte/file limits and SHA-256 before any asset is added.
+          - Install is transactional on a best-effort rollback basis. Pack ID/version/hash/source/tags are attached to existing P145.1 metadata. New versions are installed side-by-side; old versions stay until the user explicitly uninstalls them so existing designs do not silently lose their asset IDs. Uninstall removes only assets tagged with that exact pack ID/version.
+          - Limits: 5,000 files, 25 MiB/file, 300 MiB/pack; browser quota is estimated and user confirmation is required when space is low or unavailable. A browser without Web Crypto / required Asset Library APIs cannot install; there is no fallback to unverified imports.
+          - Acceptance: Node package lifecycle/rollback/hash tests plus same-origin Chromium catalog→install→license metadata→mobile layout→uninstall preserving a user-owned asset; P143 source parity, full canonical inventory and normal hosted regressions. This package manager is not yet a complete P257–P283 image library; later pack families and image search providers remain open.
+          GUIDE
+          fi
+          if ! grep -q '## P257 — Asset Pack Manager (hosted candidate)' CANVIO_QA_REPORT.md; then
+            cat >> CANVIO_QA_REPORT.md <<'QA'
+
+          ## P257 — Asset Pack Manager (hosted candidate)
+
+          - The hosted workflow embeds the P257 module in canonical `index.html`, runs its Node contracts and same-origin Chromium acceptance, and verifies P143 standalone/embedded source parity. This section is emitted only after those test steps pass; record the exact run ID and merge SHA in a separate mainline acceptance note after merge.
+          - The Node suite checks manifest schema, safe path/SPDX/hash/SVG validation, quota bounds, same-origin-only fetch, versioned install, rollback on hash mismatch, selective uninstall and the committed starter-pack SHA-256 manifest.
+          - Chromium uses a same-origin test server; it checks no background pack requests, explicit catalog/install interaction, five assets imported into existing `CV.assets`, P145.1 CC0/source metadata, 390 px layout and uninstall retaining a separately created user asset. This is automated integration evidence, not a review of larger image catalogue quality.
+          - Scope remains a package manager and five original HR SVG starter icons. Stock/photo catalogue breadth, image provider licensing audits, advanced search/indexing, optional encryption, user-folder references and the rest of P258–P283 remain open. P70 remains fail-closed with fourteen manual gates.
+          QA
+          fi
+          if ! grep -q '## P257 Asset Pack Manager — dependency foundation' CANVIO_ROADMAP.md; then
+            cat >> CANVIO_ROADMAP.md <<'ROADMAP'
+
+          ## P257 Asset Pack Manager — dependency foundation (2026-11-29)
+
+          - Added the first local pack catalog and versioned asset-pack format, with manifest hashes, SPDX allowlist, source commit, same-origin-only retrieval, redirect rejection, SVG active-content checks, byte/file quotas, user-driven install, rollback and selective uninstall.
+          - Asset bytes and asset IDs remain owned by existing `CV.assets`; provenance/license stays in existing P145.1 metadata. No duplicate database, paid dependency, third-party stock binary or background network task is introduced.
+          - First pack: five original CANVIO HR SVG starters under CC0-1.0. This is a small verified starter pack, not a complete media/stock catalogue.
+          - Next dependencies: P268/268.1 user folder handles and index/optional encryption, then pack families P258/259/260/261 and unified insertion P264; continue through P262/263/269–283 in roadmap order. Preserve explicit user authorization, licence/attribution and SHA-256 review for every imported third-party pack.
+          - P252 durable narration capture, actual P253 video render, actual P254 personalized MP4/WebM and P256 end-to-end media acceptance remain separate/open. P70 has fourteen real-world gates and remains uncertified.
+          ROADMAP
+          fi
+                    if ! grep -q '## 111. CANVIO 23.3.111 hosted runtime integration' CANVIO_AI_GUIDE.md; then
             cat >> CANVIO_AI_GUIDE.md <<'GUIDE'
 
           ## 111. CANVIO 23.3.111 hosted runtime integration
@@ -1304,6 +1343,7 @@ jobs:
           | P246 Review | Project-local pinned comments, snapshots and read-only share payload | Not Supabase multi-user/RLS/E2E cloud collaboration |
           | P247 Performance/PWA | Navigation/resource metrics and existing Service Worker readiness | Full main-index code splitting and viewport/editor performance matrix remain open |
           | P248 Local Models | Metadata catalogue, bounded SHA for small files and explicit loopback ComfyUI model inventory | No model downloads, model inference or physical GPU certification |
+          | P257 Asset Pack Manager | Node lifecycle/rollback/hash tests; same-origin Chromium catalog→install→P145.1 metadata→uninstall; P143 parity | First package has five original HR SVG starters only; broader photo/stock catalogue, packs P258+ and user-folder/encryption paths remain open |
           | P70 Stable release | Fourteen fail-closed manual gates | releaseCertified:false until every gate has reviewed production evidence |
 
           ## Required manual gates
@@ -2004,7 +2044,17 @@ jobs:
           - Acceptance gate: Node metadata/CRC/32-layer checks, Chromium snapshot→reload→restore, P143 standalone/embedded parity. Not a claim of cloud sync or independent-device Project Vault validation.
           TRACKER
           fi
-          if ! grep -q 'P135.2 project snapshot persistence' CANVIO_NEXT_AI_PROMPT.md; then
+          if ! grep -q '## P257 pack manager continuation — 2026-11-29' CANVIO_NEXT_AI_PROMPT.md; then
+            cat >> CANVIO_NEXT_AI_PROMPT.md <<'PROMPT'
+
+          ## P257 pack manager continuation — 2026-11-29
+
+          - P257 manager is in the existing CV.assets/P145.1 owner: do not add another DB or clone asset IDs. Preserve same-origin-only user-triggered fetch, SHA-256, SPDX/source, quotas, safe SVG validation, rollback and version retention.
+          - First pack is only five original CC0 HR SVG starters. Next build P268/268.1 user folder reference/index with reauthorization and optional local encryption; then P258/P259/P260/P261 pack families and P264 unified insertion. Add representative browser round-trips and pack upgrade/uninstall protection before expanding.
+          - Continue P252 only with durable local audio capture (not a SpeechSynthesis preview claim), P253 real scene media/timeline/render, P254 real personalized MP4/WebM, then full P256. Keep P70 fail-closed.
+          PROMPT
+          fi
+                    if ! grep -q 'P135.2 project snapshot persistence' CANVIO_NEXT_AI_PROMPT.md; then
             cat >> CANVIO_NEXT_AI_PROMPT.md <<'PROMPT'
 
           ## P135.2 project snapshot persistence — 2026-11-21
