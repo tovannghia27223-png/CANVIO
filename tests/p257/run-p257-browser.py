@@ -34,6 +34,7 @@ with sync_playwright() as p:
  page.wait_for_function("document.querySelector('#cv257-catalog')?.textContent.includes('HR Starter SVG')",timeout=15000)
  checks['catalog loads only after explicit user click']=any(u.endswith('/packs/catalog.json') for u in requests)
  checks['catalog pack card shows version and CC0']=('1.0.0' in page.locator('#cv257-catalog').inner_text() and 'CC0-1.0' in page.locator('#cv257-catalog').inner_text())
+ checks['live status region does not intercept install button']=page.evaluate("getComputedStyle(document.querySelector('#cv257-status')).pointerEvents==='none'")
  page.locator('#cv257-catalog button').first.click()
  page.wait_for_function("window.CVPackManagerP257.installed().some(x=>x.id==='canvio-hr-starter'&&x.version==='1.0.0'&&x.count===5)",timeout=30000,polling=250)
  checks['five SVG files install into canonical CV.assets']=page.evaluate("CV.assets.list().filter(a=>{const m=JSON.parse(localStorage.getItem('canvio145:meta')||'{}')[a.id];return m&&m.packId==='canvio-hr-starter'&&m.packVersion==='1.0.0'}).length===5")
