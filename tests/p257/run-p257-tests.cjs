@@ -78,6 +78,17 @@ function sandbox(routes){
  assert.equal(api.installed().length,1,'only selected pack version is removed');
  assert.equal(env.calls.every(c=>new URL(c.url).origin===env.location.origin),true,'no cross-origin requests');
  assert.equal(env.calls.every(c=>c.opts.redirect==='error'),true,'redirects are rejected');
- console.log('P257 tests: schema/manifest/path/SPDX/SVG/quota bounds, same-origin fetch, SHA verification, install, immutable update, rollback and uninstall passed.');
- console.log('P257 checks: '+Object.keys(contract).length+' pure contracts + integration lifecycle assertions.');
+ const diskManifest=JSON.parse(fs.readFileSync('packs/canvio-hr-starter/manifest.json','utf8'));
+ assert.equal(api.validateManifest(diskManifest).ok,true,'checked-in starter manifest validates');
+ assert.equal(diskManifest.source.commit,'5938789c424e7e7f54f2ff1e949243e114ff949f','starter source points to the artwork commit');
+ for(const entry of diskManifest.files){
+  const bytes=fs.readFileSync('packs/canvio-hr-starter/'+entry.path);
+  assert.equal(bytes.length,entry.bytes,'starter file byte count '+entry.path);
+  assert.equal(await sha(bytes),entry.sha256,'starter file SHA-256 '+entry.path);
+ }
+ const diskCatalog=JSON.parse(fs.readFileSync('packs/catalog.json','utf8'));
+ assert.equal(diskCatalog.format,'CANVIO_PACK_CATALOG');
+ assert.equal(diskCatalog.packs.some(x=>x.id===diskManifest.id&&x.version===diskManifest.version),true,'catalog references the verified starter pack');
+ console.log('P257 tests: schema/manifest/path/SPDX/SVG/quota bounds, same-origin fetch, SHA verification, install, immutable update, rollback, uninstall and checked-in pack integrity passed.');
+ console.log('P257 checks: '+Object.keys(contract).length+' pure contracts + integration lifecycle assertions + '+diskManifest.files.length+' real pack file hashes.');
 })().catch(e=>{console.error(e);process.exitCode=1;});
