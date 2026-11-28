@@ -1738,3 +1738,19 @@ Module `canvio-p250-studio-complete.js` (`CVStudioCompleteP250`, lot `canvio-lot
 - P247 tách `index.html`: trái với mô hình một tệp đang dùng, rủi ro boot-order; cần người dùng quyết định.
 - P248 chạy suy luận thử: cần ComfyUI và mô hình thật.
 - Cần nghiệm thu thật: Whisper, giọng đọc, nhạc, xuất bản GitHub, Supabase, ComfyUI, thiết bị.
+
+
+## HR Content Pack continuation — 2026-11-29 (candidate branch)
+- Main already assigned P249 to poster artwork and P250 to Studio Pro completion. To avoid duplicate lot IDs or silently rewriting history, the uploaded HR roadmap's conflicting items use lane suffixes: P249.HR1 native PPTX, P250.HR1 document-to-deck, P251.HR1 HR templates and P255.HR1 HR content guard.
+- **P249.HR1:** new OOXML/OPC writer reuses CVZip.build() and current Brief Pack slides; emits editable DrawingML text/shapes/basic tables, embeds local PNG/JPEG, and creates one notes-slide part per slide. Existing P249 poster art and P250 PDF/image deck exports are retained. Real Office/LibreOffice visual/editability checks remain OPEN; charts, transitions, imported themes and embedded-font packaging are not implemented.
+- **P250.HR1:** user-selected TXT/DOCX/PDF content is extracted locally; rules classify JD/onboarding/policy/general material and return an editable outline. User approval is required before the existing P239 Brief Pack is modified. There is no external AI, upload, or server request in this rules lane.
+- **P251.HR1:** six editable HR template decks, six slides each, three palette presets plus optional Brand Kit. Empty data stays visibly placeholder text; six templates are starter layouts, not legal HR templates or certified policy language.
+- **P255.HR1:** local privacy scan and explicit redaction for identity/phone/email/salary; discrimination-related language is surfaced as a suggestion only and never auto-rewritten.
+- P256 is PARTIAL: automated flow covers document→deck approval, HR starter template, native PPTX package and guard. It does not create actual narration audio or a short-form video.
+- **Open beyond this tranche:** P252/P253/P254 and the entire Asset Library work P257–P283. Keep P70 fail-closed; do not claim all roadmap items or production acceptance.
+
+
+### HR video and personalized welcome extension — 2026-11-29 (candidate)
+- P253 partial: a local rules-first five-scene planner creates hook/three points/CTA, captions, shot IDs, narration text and transfers user-approved scenes into existing P155 Video Studio Storyboard with saved HR metadata. No TTS audio file, no automatic media acquisition, no canonical Video Engine timeline insertion and no video render are claimed.
+- P254 partial: uses existing P241 CSV parser and P251 Onboarding template to batch-create individual editable PPTX welcome decks. Limits are 500 data rows, first 50 preview rows, 5 MiB CSV and 120 MiB nested deck data; required name/department/start_date are validated per row and failures exported. The 15-second personalized video is still OPEN.
+- P252 remains OPEN beyond existing P244 SpeechSynthesis preview: no durable captured speech audio inserted into Video Engine. P256 remains PARTIAL and is not a release gate pass.

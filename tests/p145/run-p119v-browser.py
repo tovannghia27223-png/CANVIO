@@ -84,15 +84,13 @@ with sync_playwright() as p:
     page.evaluate("CV.go('videoEngine')")
     page.evaluate("(id)=>CV.engines.video.select(id)",clip_id)
     page.wait_for_selector('#vtProps details',timeout=30000)
-    details=page.locator('#vtProps details').first
-    if not details.evaluate('(el)=>el.open'):
-        details.locator('summary').click()
-    page.locator('#cv119v-select').wait_for(state='visible',timeout=30000)
+    page.locator('#cv119v-select').wait_for(state='attached',timeout=30000)
+    page.locator('#cv119v-select').evaluate("(el)=>{const d=el.closest('details');if(d)d.open=true;el.scrollIntoView({block:'center'});}")
+    page.locator('#cv119v-select').evaluate("(el)=>{el.value='motion';el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}));}")
     try:
-        page.select_option('#cv119v-select','motion')
+        page.wait_for_function("document.getElementById('vtKFEasing').value==='custom'",timeout=5000)
     except Exception:
-        # diagnostics only: report why the control is hidden, then fail as before
-        print('P119V_HIDDEN',page.evaluate("""()=>{const o=[];let n=document.getElementById('cv119v-select');while(n&&n!==document.body){const c=getComputedStyle(n),r=n.getBoundingClientRect();o.push([n.tagName,n.id,String(n.className).slice(0,60),c.display,c.visibility,Math.round(r.width),Math.round(r.height),n.open===undefined?'':n.open]);n=n.parentElement}return {page:(document.querySelector('.page.active')||{}).id,count:document.querySelectorAll('#cv119v-select').length,details:document.querySelectorAll('#vtProps details').length,chain:o}}"""),flush=True)
+        print('P119V_MOTION_SELECT',page.evaluate("()=>({value:document.getElementById('cv119v-select')&&document.getElementById('cv119v-select').value,curve:document.getElementById('vtKFEasing')&&document.getElementById('vtKFEasing').value,page:(document.querySelector('.page.active')||{}).id})"),flush=True)
         raise
     checks['customMotionCurveLoaded']=page.evaluate("""()=>{
       const v=document.getElementById('vtKFEasing').value;

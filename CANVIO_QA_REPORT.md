@@ -859,3 +859,18 @@ Chạy CI thật trên GitHub cho PR #107; thử trên Chrome thật, bàn phím
 ## P250 — Kết quả kiểm thử (2026-11-28, máy cloud, Chrome headless)
 - `tests/p250/run-p250-browser.py`: 29/29 PASS (dữ liệu giả lập: WAV tổng hợp, Supabase giả).
 - Toàn bộ suite và GitHub CI: xem PR.
+
+
+## HR Content Pack candidate — 2026-11-29 (hosted run pending)
+- Added tests/hr-content/run-hr-content-tests.cjs: Node VM tests for native PPTX package parts, document parsing/rules, six HR template families/palettes and local HR redaction rules.
+- Added tests/hr-content/run-hr-content-browser.py: same-origin Chromium workflow covering panel mounting, local DOCX read, user approval into Brief Pack, six-slide HR starter, PPTX ZIP/XML/relationship checks, native notes/table/image parts, personal-data redaction and 390 px layout.
+- Workflow now embeds four suffix-named lots, adds them to P143 parity and runs the Node/Chromium suites. This entry records test intent only. Results remain PENDING until the exact branch's hosted workflow completes; no local/hosted PASS is inferred here.
+- Manual acceptance remains open: open PPTX in PowerPoint and LibreOffice and edit Vietnamese text; test customer DOCX/PDFs; validate PDF.js text extraction on real PDFs; test all six templates and three palettes; review redaction false positives/negatives and HR legal wording.
+- P252/P253/P254 and P257–P283 are not covered by these suites. P70 remains independently blocked with fourteen real-world acceptance gates.
+
+
+## P253/P254 hosted candidate tests — 2026-11-29 (pending rerun)
+- P253 adds source contract checks and a browser test verifying five user-approved scenes persist in the existing Video Studio Storyboard with voice/caption metadata. It explicitly checks that no TTS audio/render is claimed.
+- P254 adds Node contract checks for aliases, hard 500-row cap, archive generation and per-row errors; Chromium generates a 50-person ZIP containing 50 independently editable PPTX files and opens the first nested package to verify Vietnamese names/department data.
+- P119V's existing browser harness now opens the exact details ancestor containing its select and dispatches the Motion preset change, instead of clicking the first unrelated disclosure element. The prior exact-head failure was a Playwright visibility/detachment issue in that harness; no application page errors were reported before it.
+- Results are PENDING until the new exact-head hosted workflow finishes. P252 and the actual MP4/WebM video in P254 remain OPEN.
