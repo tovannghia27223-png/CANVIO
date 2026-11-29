@@ -4695,3 +4695,14 @@ Module `canvio-p250-studio-complete.js` (`CVStudioCompleteP250`, lot `canvio-lot
 ## P258 security hardening — 2026-11-29
 - Public SVG export/insertion now resolves icon IDs against the fixed 16-item catalogue. Caller-supplied `label` or `d` path data is never trusted; unknown IDs are rejected.
 - Added Node contracts for object-path injection and unknown-object rejection. The PR remains a candidate until the hosted exact-head Node, P143 parity and same-origin Chromium acceptance complete.
+
+
+## P259 — Vietnamese Font Library (candidate 2026-11-29)
+
+- Source module: `canvio-p259-font-library.js`, embedded lot `canvio-lot259fonts`, public API `CVFontLibraryP259`.
+- Starter pack: `packs/canvio-font-vietnamese/manifest.json`; 10 families × normal 400/700 = 20 WOFF2 Vietnamese subsets, 140,604 bytes total. Families: Inter, Be Vietnam Pro, Montserrat, Source Sans 3, Noto Sans, Merriweather, Playfair Display, IBM Plex Sans, Fira Sans and Manrope.
+- Upstream is pinned to Fontsource font-files commit `5a72889057f592bb0659629e38337359f94d53b2`. Each family license was inspected as SIL OFL-1.1; original license texts are retained under `packs/canvio-font-vietnamese/licenses/`, with source and per-file SHA-256 in the pack metadata.
+- User flow: explicit P259 install button → P257 same-origin catalog/manifest and SHA-256 verification → existing `CV.assets.addBlob` → P145.1 license/source metadata → local `FontFace` from the stored data URL. No Google Fonts/CDN requests or boot-time downloads.
+- P259 includes Vietnamese search, Sans/Serif filters, 5 heading/body pairings, local preview and self-contained CSS export with embedded WOFF2 data URLs.
+- Limits: starter pack is 10 of the planned 60–100 families; only normal 400/700 weights are bundled. Italic/variable axes, 60–100 family coverage, cross-app font picker integration and native PPTX font embedding are not claimed complete. P249 PPTX font embedding remains separate work.
+- Integration tests are wired into the hosted workflow and P143 source map. This branch is stacked on P257/P258; wait for exact-head hosted acceptance before merging or marking P259 complete.
