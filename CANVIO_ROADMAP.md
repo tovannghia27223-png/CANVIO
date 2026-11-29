@@ -1821,5 +1821,5 @@ Module `canvio-p250-studio-complete.js` (`CVStudioCompleteP250`, lot `canvio-lot
 - Goal: make CANVIO feel like a professional creative workspace while keeping its existing tools and workflows easy to discover.
 - Design direction: refined hierarchy, consistent spacing and component geometry, restrained surface treatments, readable typography, theme-aware accent use, visible keyboard focus and motion/accessibility preferences.
 - Implementation: additive visual layer over P230 unified theme tokens and P231–P236 editor shells. No duplicate state owner or data persistence.
-- Candidate validation: P262 Node contract 15 assertions; CI still must verify exact-head canonical embedding, P143 parity, whole-app regressions, static HTML/JS audits and same-origin browser acceptance.
+- Candidate validation: P262 Node contract 18 assertions; CI still must verify exact-head canonical embedding, P143 parity, whole-app regressions, static HTML/JS audits and same-origin browser acceptance.
 - Do not declare visual completion until all main workspace pages, theme modes, editor shells and responsive breakpoints have been reviewed in browser.
