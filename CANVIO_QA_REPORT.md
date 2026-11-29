@@ -983,3 +983,9 @@ Chạy CI thật trên GitHub cho PR #107; thử trên Chrome thật, bàn phím
 - Added 17 chart renderers and eight HR/analytics sample datasets, with quoted CSV parsing and Vietnamese number parsing.
 - Node tests cover all chart type contracts, named accessible SVG groups, input bounds and shape-based PPTX model. Chromium test covers Assets panel, all 17 types, quoted Vietnamese CSV, saving to `CV.assets` with P145.1 CC0 metadata, P249 PPTX ZIP signature and 390px layout.
 - Exact-head hosted CI has not yet passed. No P260 PASS is claimed. PPTX output is editable shape-based artwork, not a native data-linked chart.
+
+
+## P261 candidate QA — 2026-11-29
+- Added local image color extraction, OKLCH palette generation, WCAG contrast auditing, P259 font pairings, multi-kit project storage and SHA-256 Brand Kit JSON import/export.
+- Browser acceptance uses a local PNG fixture and verifies logo extraction, project document persistence, brand application, logo variants and 390px layout. Test asserts no network requests from P261 interactions.
+- Hosted exact-head run is pending; no PASS is claimed. Raster logo tinting is a preview/filter treatment, not true vectorization.
