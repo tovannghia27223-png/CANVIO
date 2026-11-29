@@ -907,3 +907,12 @@ Chạy CI thật trên GitHub cho PR #107; thử trên Chrome thật, bàn phím
 - Found and fixed an unsafe public API boundary: `svg()`/`add()` previously accepted arbitrary icon objects, allowing caller-provided path data to enter exported SVG.
 - Both APIs now resolve IDs only against the fixed catalogue; unknown IDs are rejected. Added regression assertions for malicious path injection and unknown IDs.
 - Hosted exact-head CI has not yet completed for this change. No PASS is claimed here.
+
+
+## P259 — Vietnamese font starter pack (2026-11-29 · candidate)
+
+- Added 20 WOFF2 font files: 10 families × weights 400/700, normal style, Vietnamese subset. Total binary size: 140,604 bytes.
+- Verified each selected upstream family directory exposes SIL OFL-1.1; preserved the full license text for each family under `packs/canvio-font-vietnamese/licenses/`. Upstream source is pinned to commit `5a72889057f592bb0659629e38337359f94d53b2`.
+- P259 module, Node contract test and Chromium acceptance were added. The hosted workflow now embeds the module, checks syntax, runs P259 tests and verifies same-origin install, P145.1 license metadata, Vietnamese FontFace rendering, CSS data-URI export, responsive layout and offline use.
+- **No test PASS is claimed yet.** P259 is stacked on P257/P258 and awaits the full hosted exact-head workflow after those dependencies are merged/retargeted to main.
+- Known scope gap: 10 families only (target 60–100), normal 400/700 only; no italics/variable axes or native PPTX font embedding.
