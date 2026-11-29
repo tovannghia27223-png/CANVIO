@@ -13,12 +13,12 @@
     },
     {
       "id": "canvio-font-vietnamese",
-      "title": "Vietnamese Type Essentials · 10 families",
-      "version": "1.0.0",
+      "title": "Vietnamese Type Essentials · 31 families",
+      "version": "1.1.0",
       "license": "OFL-1.1",
       "manifest": "canvio-font-vietnamese/manifest.json",
-      "totalBytes": 140604,
-      "description": "10 font families with Vietnamese glyph coverage; 400 and 700 normal weights; self-hosted WOFF2 subsets."
+      "totalBytes": 377588,
+      "description": "31 SIL OFL-1.1 font families with Vietnamese WOFF2 subsets; 400 and 700 normal weights; self-hosted and offline after install."
     }
   ]
 }
