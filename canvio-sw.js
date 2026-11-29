@@ -21,6 +21,17 @@ self.addEventListener('fetch',event=>{
   if(req.mode==='navigate'){
     event.respondWith((async()=>{const cache=await caches.open(CACHE);try{const response=await fetch(req);if(response.ok)await cache.put(req,response.clone());return response;}catch(_e){return(await cache.match(req))||(await cache.match(shellUrl))||Response.error();}})());return;
   }
+  /* Asset Pack requests are explicitly user-triggered. Refresh same-origin content first so updates are not hidden by stale cache. */
+  if(url.pathname.includes('/packs/')){
+    event.respondWith((async()=>{
+      const cache=await caches.open(CACHE);
+      try{
+        const response=await fetch(req,{cache:'no-store'});
+        if(response.ok&&response.type!=='opaque')await cache.put(req,response.clone());
+        return response;
+      }catch(_e){return(await cache.match(req))||Response.error();}
+    })());return;
+  }
   if(!/\.(?:js|mjs|css|wasm|json|webmanifest|svg|png|webp|woff2?)$/i.test(url.pathname))return;
   event.respondWith((async()=>{const cache=await caches.open(CACHE),hit=await cache.match(req);if(hit)return hit;try{const response=await fetch(req);if(response.ok&&response.type!=='opaque')await cache.put(req,response.clone());return response;}catch(_e){return hit||Response.error();}})());
 });

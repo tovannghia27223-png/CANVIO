@@ -1,14 +1,14 @@
 {
   "format": "CANVIO_P143_STYLE_TEMPLATE_LOADER_INVENTORY",
   "version": 1,
-  "generatedAt": "2026-11-29T17:34:16.218Z",
+  "generatedAt": "2026-11-29T18:53:55.305Z",
   "source": "restored canonical index.html after all workflow-managed module integration steps",
   "purpose": "Inventory inline styles, template elements, dynamic resource-loader call sites and lexical global-reference ordering candidates. Global references are not a human-reviewed semantic boot-order or runtime data-flow graph.",
-  "htmlBytes": 6675290,
+  "htmlBytes": 6698637,
   "styles": {
     "blockCount": 125,
-    "inlineStyleAttributeCount": 1734,
-    "totalStyleBytes": 450884,
+    "inlineStyleAttributeCount": 1738,
+    "totalStyleBytes": 451008,
     "blocks": [
       {
         "order": 0,
@@ -14722,6 +14722,30 @@
         "element": "div",
         "bytes": 37,
         "sha256": "963a61bc0a651f4f4e320ee57f153ae1c047b1b1cd36b253737696a1786f6244"
+      },
+      {
+        "order": 1734,
+        "element": "div",
+        "bytes": 41,
+        "sha256": "c7fa36b5ce6ce3b9526ba27de467bea4292b482200e4c3e17636bbf439b757f8"
+      },
+      {
+        "order": 1735,
+        "element": "input",
+        "bytes": 32,
+        "sha256": "c3599de942b042b0305a5b903c50a6e7d75fea78d6a8a7c0362196d861f5ea63"
+      },
+      {
+        "order": 1736,
+        "element": "div",
+        "bytes": 14,
+        "sha256": "43a97fe4943c812e3f8666ff8ae23b50fea757d4fd93892a735ac53715135c6d"
+      },
+      {
+        "order": 1737,
+        "element": "div",
+        "bytes": 37,
+        "sha256": "fbe2b4886d21632c2e6b6f679d96f5f3ac37c11b17dc6568a18fde8fc257fc64"
       }
     ]
   },
@@ -14730,11 +14754,11 @@
     "blocks": []
   },
   "dynamicLoaders": {
-    "count": 93,
+    "count": 96,
     "countsByKind": {
       "dynamic-script-element": 4,
       "dedicated-worker": 5,
-      "dynamic-fetch": 64,
+      "dynamic-fetch": 67,
       "document-write": 3,
       "script-src-assignment": 4,
       "dynamic-import": 13
@@ -15390,6 +15414,27 @@
         "scriptId": "canvio-lot252hr",
         "offset": 6592,
         "excerpt": "(cần khoảng '+mb(m.model.bytes*1.5)+' MB).');} var response=await w.fetch(m.model.url,{signal:ctl.signal,credentials:'omit',referrerPolicy:'no-referrer'}); if(!response.ok||!response.body)throw new Error('T"
+      },
+      {
+        "kind": "dynamic-fetch",
+        "scriptOrder": 216,
+        "scriptId": "canvio-lot257",
+        "offset": 5764,
+        "excerpt": "w Error('Asset không có dữ liệu cục bộ để xác minh.'); var r=await w.fetch(a.data);if(!r.ok)throw new Error('Không đọc được dữ liệu asset cục bộ.'); return r.blob(); } function registryPrefix(id){return REG_P"
+      },
+      {
+        "kind": "dynamic-fetch",
+        "scriptOrder": 216,
+        "scriptId": "canvio-lot257",
+        "offset": 8753,
+        "excerpt": "a sẵn sàng.'); var manifestUrl=sameOriginUrl(value),response=await w.fetch(manifestUrl.href,{credentials:'same-origin',cache:'no-store',redirect:'error'}); if(!response.ok)throw new Error('Không tải được mani"
+      },
+      {
+        "kind": "dynamic-fetch",
+        "scriptOrder": 216,
+        "scriptId": "canvio-lot257",
+        "offset": 11129,
+        "excerpt": "i],url=sameOriginUrl(entry.path,manifestUrl.href); var res=await w.fetch(url.href,{credentials:'same-origin',cache:'no-store',redirect:'error'});if(!res.ok)throw new Error('Không tải được '+entry.path+' ('+r"
       }
     ]
   },
