@@ -26,7 +26,8 @@
         "style:normal",
         "subset:vietnamese",
         "category:sans-serif"
-      ]
+      ],
+      "sourcePath": "fonts/google/inter/files/inter-vietnamese-400-normal.woff2"
     },
     {
       "path": "fonts/inter-vietnamese-700-normal.woff2",
@@ -42,7 +43,8 @@
         "style:normal",
         "subset:vietnamese",
         "category:sans-serif"
-      ]
+      ],
+      "sourcePath": "fonts/google/inter/files/inter-vietnamese-700-normal.woff2"
     },
     {
       "path": "fonts/be-vietnam-pro-vietnamese-400-normal.woff2",
@@ -58,7 +60,8 @@
         "style:normal",
         "subset:vietnamese",
         "category:sans-serif"
-      ]
+      ],
+      "sourcePath": "fonts/google/be-vietnam-pro/files/be-vietnam-pro-vietnamese-400-normal.woff2"
     },
     {
       "path": "fonts/be-vietnam-pro-vietnamese-700-normal.woff2",
@@ -74,7 +77,8 @@
         "style:normal",
         "subset:vietnamese",
         "category:sans-serif"
-      ]
+      ],
+      "sourcePath": "fonts/google/be-vietnam-pro/files/be-vietnam-pro-vietnamese-700-normal.woff2"
     },
     {
       "path": "fonts/montserrat-vietnamese-400-normal.woff2",
@@ -90,7 +94,8 @@
         "style:normal",
         "subset:vietnamese",
         "category:sans-serif"
-      ]
+      ],
+      "sourcePath": "fonts/google/montserrat/files/montserrat-vietnamese-400-normal.woff2"
     },
     {
       "path": "fonts/montserrat-vietnamese-700-normal.woff2",
@@ -106,7 +111,8 @@
         "style:normal",
         "subset:vietnamese",
         "category:sans-serif"
-      ]
+      ],
+      "sourcePath": "fonts/google/montserrat/files/montserrat-vietnamese-700-normal.woff2"
     },
     {
       "path": "fonts/source-sans-3-vietnamese-400-normal.woff2",
@@ -122,7 +128,8 @@
         "style:normal",
         "subset:vietnamese",
         "category:sans-serif"
-      ]
+      ],
+      "sourcePath": "fonts/google/source-sans-3/files/source-sans-3-vietnamese-400-normal.woff2"
     },
     {
       "path": "fonts/source-sans-3-vietnamese-700-normal.woff2",
@@ -138,7 +145,8 @@
         "style:normal",
         "subset:vietnamese",
         "category:sans-serif"
-      ]
+      ],
+      "sourcePath": "fonts/google/source-sans-3/files/source-sans-3-vietnamese-700-normal.woff2"
     },
     {
       "path": "fonts/noto-sans-vietnamese-400-normal.woff2",
@@ -154,7 +162,8 @@
         "style:normal",
         "subset:vietnamese",
         "category:sans-serif"
-      ]
+      ],
+      "sourcePath": "fonts/google/noto-sans/files/noto-sans-vietnamese-400-normal.woff2"
     },
     {
       "path": "fonts/noto-sans-vietnamese-700-normal.woff2",
@@ -170,7 +179,8 @@
         "style:normal",
         "subset:vietnamese",
         "category:sans-serif"
-      ]
+      ],
+      "sourcePath": "fonts/google/noto-sans/files/noto-sans-vietnamese-700-normal.woff2"
     },
     {
       "path": "fonts/merriweather-vietnamese-400-normal.woff2",
@@ -186,7 +196,8 @@
         "style:normal",
         "subset:vietnamese",
         "category:serif"
-      ]
+      ],
+      "sourcePath": "fonts/google/merriweather/files/merriweather-vietnamese-400-normal.woff2"
     },
     {
       "path": "fonts/merriweather-vietnamese-700-normal.woff2",
@@ -202,7 +213,8 @@
         "style:normal",
         "subset:vietnamese",
         "category:serif"
-      ]
+      ],
+      "sourcePath": "fonts/google/merriweather/files/merriweather-vietnamese-700-normal.woff2"
     },
     {
       "path": "fonts/playfair-display-vietnamese-400-normal.woff2",
@@ -218,7 +230,8 @@
         "style:normal",
         "subset:vietnamese",
         "category:serif"
-      ]
+      ],
+      "sourcePath": "fonts/google/playfair-display/files/playfair-display-vietnamese-400-normal.woff2"
     },
     {
       "path": "fonts/playfair-display-vietnamese-700-normal.woff2",
@@ -234,7 +247,8 @@
         "style:normal",
         "subset:vietnamese",
         "category:serif"
-      ]
+      ],
+      "sourcePath": "fonts/google/playfair-display/files/playfair-display-vietnamese-700-normal.woff2"
     },
     {
       "path": "fonts/ibm-plex-sans-vietnamese-400-normal.woff2",
@@ -250,7 +264,8 @@
         "style:normal",
         "subset:vietnamese",
         "category:sans-serif"
-      ]
+      ],
+      "sourcePath": "fonts/google/ibm-plex-sans/files/ibm-plex-sans-vietnamese-400-normal.woff2"
     },
     {
       "path": "fonts/ibm-plex-sans-vietnamese-700-normal.woff2",
@@ -266,7 +281,8 @@
         "style:normal",
         "subset:vietnamese",
         "category:sans-serif"
-      ]
+      ],
+      "sourcePath": "fonts/google/ibm-plex-sans/files/ibm-plex-sans-vietnamese-700-normal.woff2"
     },
     {
       "path": "fonts/fira-sans-vietnamese-400-normal.woff2",
@@ -282,7 +298,8 @@
         "style:normal",
         "subset:vietnamese",
         "category:sans-serif"
-      ]
+      ],
+      "sourcePath": "fonts/google/fira-sans/files/fira-sans-vietnamese-400-normal.woff2"
     },
     {
       "path": "fonts/fira-sans-vietnamese-700-normal.woff2",
@@ -298,7 +315,8 @@
         "style:normal",
         "subset:vietnamese",
         "category:sans-serif"
-      ]
+      ],
+      "sourcePath": "fonts/google/fira-sans/files/fira-sans-vietnamese-700-normal.woff2"
     },
     {
       "path": "fonts/manrope-vietnamese-400-normal.woff2",
@@ -314,7 +332,8 @@
         "style:normal",
         "subset:vietnamese",
         "category:sans-serif"
-      ]
+      ],
+      "sourcePath": "fonts/google/manrope/files/manrope-vietnamese-400-normal.woff2"
     },
     {
       "path": "fonts/manrope-vietnamese-700-normal.woff2",
@@ -330,7 +349,8 @@
         "style:normal",
         "subset:vietnamese",
         "category:sans-serif"
-      ]
+      ],
+      "sourcePath": "fonts/google/manrope/files/manrope-vietnamese-700-normal.woff2"
     },
     {
       "path": "fonts/lora-vietnamese-400-normal.woff2",
@@ -346,7 +366,8 @@
         "style:normal",
         "subset:vietnamese",
         "category:serif"
-      ]
+      ],
+      "sourcePath": "fonts/google/lora/files/lora-vietnamese-400-normal.woff2"
     },
     {
       "path": "fonts/lora-vietnamese-700-normal.woff2",
@@ -362,7 +383,8 @@
         "style:normal",
         "subset:vietnamese",
         "category:serif"
-      ]
+      ],
+      "sourcePath": "fonts/google/lora/files/lora-vietnamese-700-normal.woff2"
     },
     {
       "path": "fonts/crimson-pro-vietnamese-400-normal.woff2",
@@ -378,7 +400,8 @@
         "style:normal",
         "subset:vietnamese",
         "category:serif"
-      ]
+      ],
+      "sourcePath": "fonts/google/crimson-pro/files/crimson-pro-vietnamese-400-normal.woff2"
     },
     {
       "path": "fonts/crimson-pro-vietnamese-700-normal.woff2",
@@ -394,7 +417,8 @@
         "style:normal",
         "subset:vietnamese",
         "category:serif"
-      ]
+      ],
+      "sourcePath": "fonts/google/crimson-pro/files/crimson-pro-vietnamese-700-normal.woff2"
     },
     {
       "path": "fonts/spectral-vietnamese-400-normal.woff2",
@@ -410,7 +434,8 @@
         "style:normal",
         "subset:vietnamese",
         "category:serif"
-      ]
+      ],
+      "sourcePath": "fonts/google/spectral/files/spectral-vietnamese-400-normal.woff2"
     },
     {
       "path": "fonts/spectral-vietnamese-700-normal.woff2",
@@ -426,7 +451,8 @@
         "style:normal",
         "subset:vietnamese",
         "category:serif"
-      ]
+      ],
+      "sourcePath": "fonts/google/spectral/files/spectral-vietnamese-700-normal.woff2"
     },
     {
       "path": "fonts/space-grotesk-vietnamese-400-normal.woff2",
@@ -442,7 +468,8 @@
         "style:normal",
         "subset:vietnamese",
         "category:sans-serif"
-      ]
+      ],
+      "sourcePath": "fonts/google/space-grotesk/files/space-grotesk-vietnamese-400-normal.woff2"
     },
     {
       "path": "fonts/space-grotesk-vietnamese-700-normal.woff2",
@@ -458,7 +485,8 @@
         "style:normal",
         "subset:vietnamese",
         "category:sans-serif"
-      ]
+      ],
+      "sourcePath": "fonts/google/space-grotesk/files/space-grotesk-vietnamese-700-normal.woff2"
     },
     {
       "path": "fonts/space-mono-vietnamese-400-normal.woff2",
@@ -474,7 +502,8 @@
         "style:normal",
         "subset:vietnamese",
         "category:monospace"
-      ]
+      ],
+      "sourcePath": "fonts/google/space-mono/files/space-mono-vietnamese-400-normal.woff2"
     },
     {
       "path": "fonts/space-mono-vietnamese-700-normal.woff2",
@@ -490,7 +519,8 @@
         "style:normal",
         "subset:vietnamese",
         "category:monospace"
-      ]
+      ],
+      "sourcePath": "fonts/google/space-mono/files/space-mono-vietnamese-700-normal.woff2"
     },
     {
       "path": "fonts/archivo-vietnamese-400-normal.woff2",
@@ -506,7 +536,8 @@
         "style:normal",
         "subset:vietnamese",
         "category:sans-serif"
-      ]
+      ],
+      "sourcePath": "fonts/google/archivo/files/archivo-vietnamese-400-normal.woff2"
     },
     {
       "path": "fonts/archivo-vietnamese-700-normal.woff2",
@@ -522,7 +553,8 @@
         "style:normal",
         "subset:vietnamese",
         "category:sans-serif"
-      ]
+      ],
+      "sourcePath": "fonts/google/archivo/files/archivo-vietnamese-700-normal.woff2"
     },
     {
       "path": "fonts/quicksand-vietnamese-400-normal.woff2",
@@ -538,7 +570,8 @@
         "style:normal",
         "subset:vietnamese",
         "category:sans-serif"
-      ]
+      ],
+      "sourcePath": "fonts/google/quicksand/files/quicksand-vietnamese-400-normal.woff2"
     },
     {
       "path": "fonts/quicksand-vietnamese-700-normal.woff2",
@@ -554,7 +587,8 @@
         "style:normal",
         "subset:vietnamese",
         "category:sans-serif"
-      ]
+      ],
+      "sourcePath": "fonts/google/quicksand/files/quicksand-vietnamese-700-normal.woff2"
     },
     {
       "path": "fonts/noto-serif-vietnamese-400-normal.woff2",
@@ -570,7 +604,8 @@
         "style:normal",
         "subset:vietnamese",
         "category:serif"
-      ]
+      ],
+      "sourcePath": "fonts/google/noto-serif/files/noto-serif-vietnamese-400-normal.woff2"
     },
     {
       "path": "fonts/noto-serif-vietnamese-700-normal.woff2",
@@ -586,7 +621,8 @@
         "style:normal",
         "subset:vietnamese",
         "category:serif"
-      ]
+      ],
+      "sourcePath": "fonts/google/noto-serif/files/noto-serif-vietnamese-700-normal.woff2"
     },
     {
       "path": "fonts/source-serif-4-vietnamese-400-normal.woff2",
@@ -602,7 +638,8 @@
         "style:normal",
         "subset:vietnamese",
         "category:serif"
-      ]
+      ],
+      "sourcePath": "fonts/google/source-serif-4/files/source-serif-4-vietnamese-400-normal.woff2"
     },
     {
       "path": "fonts/source-serif-4-vietnamese-700-normal.woff2",
@@ -618,7 +655,8 @@
         "style:normal",
         "subset:vietnamese",
         "category:serif"
-      ]
+      ],
+      "sourcePath": "fonts/google/source-serif-4/files/source-serif-4-vietnamese-700-normal.woff2"
     },
     {
       "path": "fonts/bitter-vietnamese-400-normal.woff2",
@@ -634,7 +672,8 @@
         "style:normal",
         "subset:vietnamese",
         "category:serif"
-      ]
+      ],
+      "sourcePath": "fonts/google/bitter/files/bitter-vietnamese-400-normal.woff2"
     },
     {
       "path": "fonts/bitter-vietnamese-700-normal.woff2",
@@ -650,7 +689,8 @@
         "style:normal",
         "subset:vietnamese",
         "category:serif"
-      ]
+      ],
+      "sourcePath": "fonts/google/bitter/files/bitter-vietnamese-700-normal.woff2"
     },
     {
       "path": "fonts/exo-2-vietnamese-400-normal.woff2",
@@ -666,7 +706,8 @@
         "style:normal",
         "subset:vietnamese",
         "category:sans-serif"
-      ]
+      ],
+      "sourcePath": "fonts/google/exo-2/files/exo-2-vietnamese-400-normal.woff2"
     },
     {
       "path": "fonts/exo-2-vietnamese-700-normal.woff2",
@@ -682,7 +723,8 @@
         "style:normal",
         "subset:vietnamese",
         "category:sans-serif"
-      ]
+      ],
+      "sourcePath": "fonts/google/exo-2/files/exo-2-vietnamese-700-normal.woff2"
     },
     {
       "path": "fonts/inconsolata-vietnamese-400-normal.woff2",
@@ -698,7 +740,8 @@
         "style:normal",
         "subset:vietnamese",
         "category:monospace"
-      ]
+      ],
+      "sourcePath": "fonts/google/inconsolata/files/inconsolata-vietnamese-400-normal.woff2"
     },
     {
       "path": "fonts/inconsolata-vietnamese-700-normal.woff2",
@@ -714,7 +757,8 @@
         "style:normal",
         "subset:vietnamese",
         "category:monospace"
-      ]
+      ],
+      "sourcePath": "fonts/google/inconsolata/files/inconsolata-vietnamese-700-normal.woff2"
     },
     {
       "path": "fonts/jetbrains-mono-vietnamese-400-normal.woff2",
@@ -730,7 +774,8 @@
         "style:normal",
         "subset:vietnamese",
         "category:monospace"
-      ]
+      ],
+      "sourcePath": "fonts/google/jetbrains-mono/files/jetbrains-mono-vietnamese-400-normal.woff2"
     },
     {
       "path": "fonts/jetbrains-mono-vietnamese-700-normal.woff2",
@@ -746,7 +791,8 @@
         "style:normal",
         "subset:vietnamese",
         "category:monospace"
-      ]
+      ],
+      "sourcePath": "fonts/google/jetbrains-mono/files/jetbrains-mono-vietnamese-700-normal.woff2"
     },
     {
       "path": "fonts/plus-jakarta-sans-vietnamese-400-normal.woff2",
@@ -762,7 +808,8 @@
         "style:normal",
         "subset:vietnamese",
         "category:sans-serif"
-      ]
+      ],
+      "sourcePath": "fonts/google/plus-jakarta-sans/files/plus-jakarta-sans-vietnamese-400-normal.woff2"
     },
     {
       "path": "fonts/plus-jakarta-sans-vietnamese-700-normal.woff2",
@@ -778,7 +825,8 @@
         "style:normal",
         "subset:vietnamese",
         "category:sans-serif"
-      ]
+      ],
+      "sourcePath": "fonts/google/plus-jakarta-sans/files/plus-jakarta-sans-vietnamese-700-normal.woff2"
     },
     {
       "path": "fonts/work-sans-vietnamese-400-normal.woff2",
@@ -794,7 +842,8 @@
         "style:normal",
         "subset:vietnamese",
         "category:sans-serif"
-      ]
+      ],
+      "sourcePath": "fonts/google/work-sans/files/work-sans-vietnamese-400-normal.woff2"
     },
     {
       "path": "fonts/work-sans-vietnamese-700-normal.woff2",
@@ -810,7 +859,8 @@
         "style:normal",
         "subset:vietnamese",
         "category:sans-serif"
-      ]
+      ],
+      "sourcePath": "fonts/google/work-sans/files/work-sans-vietnamese-700-normal.woff2"
     },
     {
       "path": "fonts/oswald-vietnamese-400-normal.woff2",
@@ -826,7 +876,8 @@
         "style:normal",
         "subset:vietnamese",
         "category:sans-serif"
-      ]
+      ],
+      "sourcePath": "fonts/google/oswald/files/oswald-vietnamese-400-normal.woff2"
     },
     {
       "path": "fonts/oswald-vietnamese-700-normal.woff2",
@@ -842,7 +893,8 @@
         "style:normal",
         "subset:vietnamese",
         "category:sans-serif"
-      ]
+      ],
+      "sourcePath": "fonts/google/oswald/files/oswald-vietnamese-700-normal.woff2"
     },
     {
       "path": "fonts/raleway-vietnamese-400-normal.woff2",
@@ -858,7 +910,8 @@
         "style:normal",
         "subset:vietnamese",
         "category:sans-serif"
-      ]
+      ],
+      "sourcePath": "fonts/google/raleway/files/raleway-vietnamese-400-normal.woff2"
     },
     {
       "path": "fonts/raleway-vietnamese-700-normal.woff2",
@@ -874,7 +927,8 @@
         "style:normal",
         "subset:vietnamese",
         "category:sans-serif"
-      ]
+      ],
+      "sourcePath": "fonts/google/raleway/files/raleway-vietnamese-700-normal.woff2"
     },
     {
       "path": "fonts/cabin-vietnamese-400-normal.woff2",
@@ -890,7 +944,8 @@
         "style:normal",
         "subset:vietnamese",
         "category:sans-serif"
-      ]
+      ],
+      "sourcePath": "fonts/google/cabin/files/cabin-vietnamese-400-normal.woff2"
     },
     {
       "path": "fonts/cabin-vietnamese-700-normal.woff2",
@@ -906,7 +961,8 @@
         "style:normal",
         "subset:vietnamese",
         "category:sans-serif"
-      ]
+      ],
+      "sourcePath": "fonts/google/cabin/files/cabin-vietnamese-700-normal.woff2"
     },
     {
       "path": "fonts/barlow-vietnamese-400-normal.woff2",
@@ -922,7 +978,8 @@
         "style:normal",
         "subset:vietnamese",
         "category:sans-serif"
-      ]
+      ],
+      "sourcePath": "fonts/google/barlow/files/barlow-vietnamese-400-normal.woff2"
     },
     {
       "path": "fonts/barlow-vietnamese-700-normal.woff2",
@@ -938,7 +995,8 @@
         "style:normal",
         "subset:vietnamese",
         "category:sans-serif"
-      ]
+      ],
+      "sourcePath": "fonts/google/barlow/files/barlow-vietnamese-700-normal.woff2"
     },
     {
       "path": "fonts/josefin-sans-vietnamese-400-normal.woff2",
@@ -954,7 +1012,8 @@
         "style:normal",
         "subset:vietnamese",
         "category:sans-serif"
-      ]
+      ],
+      "sourcePath": "fonts/google/josefin-sans/files/josefin-sans-vietnamese-400-normal.woff2"
     },
     {
       "path": "fonts/josefin-sans-vietnamese-700-normal.woff2",
@@ -970,7 +1029,8 @@
         "style:normal",
         "subset:vietnamese",
         "category:sans-serif"
-      ]
+      ],
+      "sourcePath": "fonts/google/josefin-sans/files/josefin-sans-vietnamese-700-normal.woff2"
     },
     {
       "path": "fonts/ibm-plex-mono-vietnamese-400-normal.woff2",
@@ -986,7 +1046,8 @@
         "style:normal",
         "subset:vietnamese",
         "category:monospace"
-      ]
+      ],
+      "sourcePath": "fonts/google/ibm-plex-mono/files/ibm-plex-mono-vietnamese-400-normal.woff2"
     },
     {
       "path": "fonts/ibm-plex-mono-vietnamese-700-normal.woff2",
@@ -1002,7 +1063,165 @@
         "style:normal",
         "subset:vietnamese",
         "category:monospace"
-      ]
+      ],
+      "sourcePath": "fonts/google/ibm-plex-mono/files/ibm-plex-mono-vietnamese-700-normal.woff2"
+    }
+  ],
+  "licenseNotices": [
+    {
+      "family": "inter",
+      "spdx": "OFL-1.1",
+      "path": "licenses/inter-OFL.txt"
+    },
+    {
+      "family": "be-vietnam-pro",
+      "spdx": "OFL-1.1",
+      "path": "licenses/be-vietnam-pro-OFL.txt"
+    },
+    {
+      "family": "montserrat",
+      "spdx": "OFL-1.1",
+      "path": "licenses/montserrat-OFL.txt"
+    },
+    {
+      "family": "source-sans-3",
+      "spdx": "OFL-1.1",
+      "path": "licenses/source-sans-3-OFL.txt"
+    },
+    {
+      "family": "noto-sans",
+      "spdx": "OFL-1.1",
+      "path": "licenses/noto-sans-OFL.txt"
+    },
+    {
+      "family": "merriweather",
+      "spdx": "OFL-1.1",
+      "path": "licenses/merriweather-OFL.txt"
+    },
+    {
+      "family": "playfair-display",
+      "spdx": "OFL-1.1",
+      "path": "licenses/playfair-display-OFL.txt"
+    },
+    {
+      "family": "ibm-plex-sans",
+      "spdx": "OFL-1.1",
+      "path": "licenses/ibm-plex-sans-OFL.txt"
+    },
+    {
+      "family": "fira-sans",
+      "spdx": "OFL-1.1",
+      "path": "licenses/fira-sans-OFL.txt"
+    },
+    {
+      "family": "manrope",
+      "spdx": "OFL-1.1",
+      "path": "licenses/manrope-OFL.txt"
+    },
+    {
+      "family": "lora",
+      "spdx": "OFL-1.1",
+      "path": "licenses/lora-OFL.txt"
+    },
+    {
+      "family": "crimson-pro",
+      "spdx": "OFL-1.1",
+      "path": "licenses/crimson-pro-OFL.txt"
+    },
+    {
+      "family": "spectral",
+      "spdx": "OFL-1.1",
+      "path": "licenses/spectral-OFL.txt"
+    },
+    {
+      "family": "space-grotesk",
+      "spdx": "OFL-1.1",
+      "path": "licenses/space-grotesk-OFL.txt"
+    },
+    {
+      "family": "space-mono",
+      "spdx": "OFL-1.1",
+      "path": "licenses/space-mono-OFL.txt"
+    },
+    {
+      "family": "archivo",
+      "spdx": "OFL-1.1",
+      "path": "licenses/archivo-OFL.txt"
+    },
+    {
+      "family": "quicksand",
+      "spdx": "OFL-1.1",
+      "path": "licenses/quicksand-OFL.txt"
+    },
+    {
+      "family": "noto-serif",
+      "spdx": "OFL-1.1",
+      "path": "licenses/noto-serif-OFL.txt"
+    },
+    {
+      "family": "source-serif-4",
+      "spdx": "OFL-1.1",
+      "path": "licenses/source-serif-4-OFL.txt"
+    },
+    {
+      "family": "bitter",
+      "spdx": "OFL-1.1",
+      "path": "licenses/bitter-OFL.txt"
+    },
+    {
+      "family": "exo-2",
+      "spdx": "OFL-1.1",
+      "path": "licenses/exo-2-OFL.txt"
+    },
+    {
+      "family": "inconsolata",
+      "spdx": "OFL-1.1",
+      "path": "licenses/inconsolata-OFL.txt"
+    },
+    {
+      "family": "jetbrains-mono",
+      "spdx": "OFL-1.1",
+      "path": "licenses/jetbrains-mono-OFL.txt"
+    },
+    {
+      "family": "plus-jakarta-sans",
+      "spdx": "OFL-1.1",
+      "path": "licenses/plus-jakarta-sans-OFL.txt"
+    },
+    {
+      "family": "work-sans",
+      "spdx": "OFL-1.1",
+      "path": "licenses/work-sans-OFL.txt"
+    },
+    {
+      "family": "oswald",
+      "spdx": "OFL-1.1",
+      "path": "licenses/oswald-OFL.txt"
+    },
+    {
+      "family": "raleway",
+      "spdx": "OFL-1.1",
+      "path": "licenses/raleway-OFL.txt"
+    },
+    {
+      "family": "cabin",
+      "spdx": "OFL-1.1",
+      "path": "licenses/cabin-OFL.txt"
+    },
+    {
+      "family": "barlow",
+      "spdx": "OFL-1.1",
+      "path": "licenses/barlow-OFL.txt"
+    },
+    {
+      "family": "josefin-sans",
+      "spdx": "OFL-1.1",
+      "path": "licenses/josefin-sans-OFL.txt"
+    },
+    {
+      "family": "ibm-plex-mono",
+      "spdx": "OFL-1.1",
+      "path": "licenses/ibm-plex-mono-OFL.txt"
     }
   ]
 }
