@@ -969,3 +969,11 @@ Chạy CI thật trên GitHub cho PR #107; thử trên Chrome thật, bàn phím
 - Root cause refinement: the global card-tilt MutationObserver re-added `data-tilt` and `hot` whenever the panel retained generic class `.card`, so removing those flags once during mount was transient.
 - Final fix removes the generic `.card` class and replaces it with `.cv1455-card`, preserving visual treatment through explicit styles. Added a browser contract proving no global tilt marker/class is attached; test still performs the real save click.
 - Await exact-head Chromium run; no PASS is claimed at this point.
+
+
+## 2026-11-29 — P257/P258/P259 candidate QA update
+- P250 full-bundle round-trip regression now passes in the latest P257 candidate run (29/29 browser assertions), including timeline restore and tamper rejection.
+- Latest P257 hosted run then failed at the P257 install-button click because the `.card` tilt observer kept the target unstable. Corrected P257 and P258 panel shells to use dedicated non-card classes; P257 test asserts no global tilt/animation and allows post-catalog reflow to settle before the pointer click.
+- P258 now rejects icon additions at capacity and reserves the final free slot while asynchronous additions are pending; Node tests cover full and concurrent 200-item states.
+- P259 manifest contains 31 families/62 WOFF2 variants, 377,588 bytes. All 31 family OFL texts are included; test checks WOFF2 signature, per-file SHA-256 and P257 manifest validation.
+- These fixes are not yet verified by a passing hosted exact-head run. P257/P258/P259 remain unmerged candidates.
