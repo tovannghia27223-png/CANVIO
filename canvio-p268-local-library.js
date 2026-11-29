@@ -37,7 +37,7 @@ function mapLicense(value){
  return LICENSES[key]||({'cc0':'cc0','cc0-1.0':'cc0','mit':'mit','isc':'mit','apache-2.0':'apache-2.0','ofl':'ofl','ofl-1.1':'ofl','cc-by':'cc-by','cc-by-4.0':'cc-by','own':'own'}[key.toLowerCase()]||'unknown');
 }
 function sizeLabel(n){n=Number(n)||0;if(n<1024)return n+' B';if(n<1048576)return(n/1024).toFixed(1)+' KB';if(n<1073741824)return(n/1048576).toFixed(1)+' MB';return(n/1073741824).toFixed(2)+' GB';}
-function idFor(path){return 'p268:'+String(path||'').replace(/[^A-Za-z0-9._/-]/g,'_');}
+function idFor(path){return 'p268:'+encodeURIComponent(String(path||''));}
 function owner(){var a=w.CV&&w.CV.assets;return a&&typeof a.list==='function'&&typeof a.addBlob==='function'?a:null;}
 function readMeta(){
  try{var raw=w.localStorage&&w.localStorage.getItem('canvio145:meta'),v=raw?JSON.parse(raw):{};return v&&typeof v==='object'&&!Array.isArray(v)?v:{};}
@@ -96,7 +96,7 @@ async function readStoredZip(file){
  if(file.size>MAX_ZIP_BYTES)throw new Error('ZIP vượt giới hạn 250 MiB.');
  var bytes=new Uint8Array(await file.arrayBuffer()),view=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength),eocd=findEocd(bytes);
  if(eocd<0||eocd+22>bytes.length)throw new Error('Không tìm thấy ZIP End of Central Directory.');
- if(view.getUint16(eocd+4,true)!==0||view.getUint16(eocd+6,true)!==0)throw new Error('Không hỗ trợ ZIP nhiều đĩa.');
+ if(view.getUint16(eocd+4,true)!==0||view.getUint16(eocd+6,true)!==0||view.getUint16(eocd+8,true)!==view.getUint16(eocd+10,true))throw new Error('Không hỗ trợ ZIP nhiều đĩa hoặc entry count lệch.');
  var count=view.getUint16(eocd+10,true),cdSize=view.getUint32(eocd+12,true),cdOffset=view.getUint32(eocd+16,true);
  if(count>MAX_ZIP_ENTRIES||cdOffset+cdSize>eocd)throw new Error('ZIP Central Directory vượt giới hạn.');
  var decoder=new TextDecoder('utf-8',{fatal:false}),seen=Object.create(null),entries=[],at=cdOffset,total=0;
@@ -109,6 +109,7 @@ async function readStoredZip(file){
   at+=46+nameLen+extraLen+commentLen;
   if(!name)continue;
   if(!safePath(name))throw new Error('ZIP có đường dẫn không an toàn: '+name);
+  if(name.split('/').length>MAX_DEPTH)throw new Error('ZIP có đường dẫn lồng quá sâu: '+name);
   if(isDirectory)continue;
   if(seen[name])throw new Error('ZIP có đường dẫn trùng: '+name);seen[name]=1;
   if(local+30>bytes.length||view.getUint32(local,true)!==0x04034b50)throw new Error('ZIP Local Header không hợp lệ.');
@@ -118,7 +119,7 @@ async function readStoredZip(file){
   var localPath=decoder.decode(bytes.subarray(local+30,local+30+localName)).replace(/\/$/,'');
   if(localPath!==name)throw new Error('ZIP Local Header có tên khác Central Directory.');
   var dataStart=local+30+localName+localExtra;
-  if(dataStart+plain>bytes.length)throw new Error('ZIP payload bị cắt ngắn.');
+  if(dataStart+plain>cdOffset)throw new Error('ZIP payload chồng lấn Central Directory.');
   var content=bytes.slice(dataStart,dataStart+plain);
   if(crc32(content)!==crc)throw new Error('ZIP CRC32 không khớp: '+name);
   total+=plain;if(total>MAX_ZIP_BYTES)throw new Error('Tổng dữ liệu trong ZIP vượt 250 MiB.');
@@ -218,11 +219,20 @@ async function insertItem(id){
  if(file.size>MAX_INSERT_BYTES)throw new Error('Asset Library hiện hỗ trợ chèn tệp tối đa 25 MiB. Tệp lớn vẫn nằm an toàn trong thư mục gốc.');
  var a=owner();if(!a)throw new Error('CV.assets hiện chưa sẵn sàng.');
  var before=new Set(a.list().map(function(x){return String(x.id);}));
+ if(item.kind==='svg'){
+  var security=w.CANVIOSecurity;
+  if(!security||typeof security.sanitizeSvg!=='function')throw new Error('P131 SVG sanitizer chưa sẵn sàng; không chèn SVG chưa làm sạch.');
+  var cleaned=security.sanitizeSvg(await file.text());
+  if(!cleaned||!cleaned.svg)throw new Error('P131 không tạo được SVG an toàn.');
+  file=new File([cleaned.svg],item.name,{type:'image/svg+xml',lastModified:item.lastModified||Date.now()});
+ }
  var named=new File([file],item.name,{type:item.mime||file.type||'application/octet-stream',lastModified:item.lastModified||Date.now()});
  await a.addBlob(named);
  var added=a.list().find(function(x){return x&&x.id&&!before.has(String(x.id))&&x.name===item.name;});
  if(!added)throw new Error('Asset Library chưa xác nhận tài nguyên được thêm.');
- var meta=readMeta();meta[String(added.id)]={license:item.license||'unknown',source:item.source||'',author:item.author||'',url:item.url||''};writeMeta(meta);
+ var meta;
+ try{meta=readMeta();meta[String(added.id)]={license:item.license||'unknown',source:item.source||'',author:item.author||'',url:item.url||''};writeMeta(meta);}
+ catch(e){try{if(typeof a.remove==='function')await Promise.resolve(a.remove(added.id));}catch(ignore){}throw new Error('Không lưu được license P145; đã thử rollback asset: '+clean(e.message,160));}
  item.inserted=true;try{if(a.render)a.render();}catch(e){}
  return{id:String(added.id),name:item.name,license:item.license||'unknown'};
 }
