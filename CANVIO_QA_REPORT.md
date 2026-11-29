@@ -950,6 +950,6 @@ Chạy CI thật trên GitHub cho PR #107; thử trên Chrome thật, bàn phím
 ## P262 — Premium Design Language (2026-11-30 · candidate QA)
 - Scope: global design-token and component-surface refinement layered over P230 theme variables and P231–P236 editor shells.
 - Static intent: no external dependencies, no new storage namespace, no project/timeline mutations, and no new network calls. Primary controls inherit the current accent; secondary controls remain neutral.
-- Node contract is defined at \`tests/p262/run-p262-tests.cjs\` (15 assertions). It covers mounting/idempotence, theme-token inheritance, focus styling, responsive rules and reduced-motion CSS.
+- Node contract is defined at \`tests/p262/run-p262-tests.cjs\` (18 assertions). It covers mounting/idempotence, theme-token inheritance, focus styling, responsive rules and reduced-motion CSS.
 - Hosted validation has not yet been established for this candidate. Exact-head CI, P143 parity, retained regressions, full inline syntax/ID audit and browser visual review remain OPEN.
 - This visual layer does not close CANVIO's existing P70 real-world acceptance gates.
