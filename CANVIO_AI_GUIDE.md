@@ -4743,3 +4743,8 @@ Module `canvio-p250-studio-complete.js` (`CVStudioCompleteP250`, lot `canvio-lot
 - Reuses the existing P230 theme variables and P231–P236 editor shell. No second theme store, data store, project state, remote dependency or new provider.
 - Candidate source: \`canvio-p262-premium-design-system.js\`, embedded as \`canvio-lot262\`. Node contract: \`tests/p262/run-p262-tests.cjs\` (15 assertions).
 - Status: candidate until exact-head hosted workflow, P143 source parity, retained regressions, full inline syntax/ID audit and same-origin browser checks pass. Visual review across all theme modes and narrow/mobile viewports is still required.
+
+
+### P262 follow-up — P55 compatibility adjustment (2026-11-30)
+- P262 advances the Studio Pro candidate title to 23.3.113. P55's retained lineage assertions now expect the P262 candidate title/version while continuing to assert the P62 lineage marker.
+- The P262-specific source contract remains 18 assertions. This is a test-fixture compatibility update, not a change to P55 release-certification policy.
