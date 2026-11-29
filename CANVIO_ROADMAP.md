@@ -1835,3 +1835,10 @@ Module `canvio-p250-studio-complete.js` (`CVStudioCompleteP250`, lot `canvio-lot
 - Lần sửa trước chưa đủ vì MutationObserver trang trí toàn cục gắn lại `data-tilt`/`hot` cho mọi phần tử còn class chung `.card` sau khi mount.
 - Đã đổi P145.5 sang class riêng `.cv1455-card`, giữ lại nền/border/radius/shadow/padding bằng style trực tiếp; card không còn bị global tilt nhận diện. Các nút/ô nhập vẫn ở lớp tương tác cao hơn.
 - Browser test bổ sung assertion card không có class `.card`/`data-tilt`; thao tác click nút Lưu mẫu vẫn được chạy thật và phải xanh ở exact-head CI tiếp theo.
+
+
+## 2026-11-29 candidate fixes — P257–P259
+- P257/P258 panel shells now opt out of the global `.card` tilt observer by using dedicated CSS classes. P257 browser acceptance verifies the shell stays static and clicks the install button only after reflow settles.
+- P258 guards the 200-item `CV.assets` ceiling with an in-flight reservation; unknown SVG objects are rejected and only trusted icon catalogue geometry can be exported/added.
+- P259 now carries 31 OFL-1.1 Vietnamese font families × 400/700 = 62 WOFF2 files (377,588 bytes), with upstream commit pin, SHA-256 for each binary, and a preserved license notice per family. Still short of 60–100; no italics, variable axes or PPTX font embedding yet.
+- Hosted full-runtime CI must pass on the exact branch head before merge. The current PR #118 remains a candidate.
