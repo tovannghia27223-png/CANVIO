@@ -977,3 +977,9 @@ Chạy CI thật trên GitHub cho PR #107; thử trên Chrome thật, bàn phím
 - P258 now rejects icon additions at capacity and reserves the final free slot while asynchronous additions are pending; Node tests cover full and concurrent 200-item states.
 - P259 manifest contains 31 families/62 WOFF2 variants, 377,588 bytes. All 31 family OFL texts are included; test checks WOFF2 signature, per-file SHA-256 and P257 manifest validation.
 - These fixes are not yet verified by a passing hosted exact-head run. P257/P258/P259 remain unmerged candidates.
+
+
+## P260 candidate QA — 2026-11-29
+- Added 17 chart renderers and eight HR/analytics sample datasets, with quoted CSV parsing and Vietnamese number parsing.
+- Node tests cover all chart type contracts, named accessible SVG groups, input bounds and shape-based PPTX model. Chromium test covers Assets panel, all 17 types, quoted Vietnamese CSV, saving to `CV.assets` with P145.1 CC0 metadata, P249 PPTX ZIP signature and 390px layout.
+- Exact-head hosted CI has not yet passed. No P260 PASS is claimed. PPTX output is editable shape-based artwork, not a native data-linked chart.
