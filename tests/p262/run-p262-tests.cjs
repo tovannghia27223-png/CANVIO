@@ -40,4 +40,4 @@ const countBefore = nodes.size;
 win.CVDesignSystemP262.mount();
 assert.equal(nodes.size, countBefore, 'mount must be idempotent');
 assert.equal(nodes.get('canvio-p262-premium-design-system'), style);
-console.log(JSON.stringify({ suite: 'P262 Premium Design System', passed: 15, total: 15 }, null, 2));
+console.log(JSON.stringify({ suite: 'P262 Premium Design System', passed: 18, total: 18 }, null, 2));
