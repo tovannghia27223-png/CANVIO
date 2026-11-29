@@ -12,3 +12,12 @@
 - Image/audio inputs are transferred to local browser workers. CANVIO does not call a paid inference API and embeds no API key or authorization token.
 - The model repository's declared license must be preserved together with its upstream license file before model-weight redistribution. Model weights are not redistributed by this project.
 - Quality is model-dependent: depth values are relative, not calibrated distances; background removal may need manual review around fine hair/transparent objects; transcription depends on speech/noise/accent and has no blanket accuracy guarantee.
+
+## P252 on-demand Vietnamese voice
+| Component | License | Delivery |
+|---|---|---|
+| Voice vi_VN-vais1000-medium (rhasspy/piper-voices, pinned revision) | CC BY 4.0, attribution: VAIS-1000 corpus | Downloaded from Hugging Face only after the user presses the download button; SHA-256 verified; not stored in git |
+| ONNX Runtime Web 1.22.0 | MIT | Self-hosted under `assets/tts/ort/` |
+| piper-phonemize WebAssembly (@diffusionstudio/piper-wasm 1.0.0) | MIT, **contains eSpeak NG (GPL-3.0-or-later)** | Self-hosted under `assets/tts/piper/`, run unmodified in a separate worker; source: https://github.com/espeak-ng/espeak-ng and https://github.com/rhasspy/piper-phonemize |
+
+The voice model card states it was fine-tuned from `en_US-lessac-medium`, whose underlying Lessac / Blizzard 2013 data is published for research use. Review this before commercial use. Full notices: `assets/tts/P252-TTS-NOTICE.md` and `assets/tts/licenses/`.
