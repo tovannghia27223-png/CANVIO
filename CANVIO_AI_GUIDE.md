@@ -4773,3 +4773,11 @@ Module `canvio-p250-studio-complete.js` (`CVStudioCompleteP250`, lot `canvio-lot
 - CSV import supports quoted commas, tabs/semicolons and Vietnamese number forms. SVG output uses accessible title/description and named `data-cv-shape` groups; optional pattern fills support color-blind differentiation. No chart data or requests leave the browser.
 - Saved SVGs use existing `CV.assets` and P145.1 metadata. P249 export converts each data point/label/legend to editable DrawingML shapes. This is **shape-based editing**, not a native PowerPoint chart object with an attached Excel data workbook.
 - Automated acceptance added: `tests/p260/run-p260-tests.cjs` and `tests/p260/run-p260-browser.py`. Pending exact-head hosted run; P260 is a candidate, not yet accepted/merged.
+
+
+## P261 — Advanced Brand Kit candidate (2026-11-29)
+- Module `canvio-p261-advanced-brand-kit.js`, global `CVBrandKitP261`, lot `canvio-lot261brand`; registered with the canonical embed workflow and P143 source map.
+- Supports local-only logo image sampling (downsampled canvas + median-cut), OKLCH-derived palettes, WCAG contrast ratios, forbidden-colour rules, safe-area metadata, and P259 font-pairing choices.
+- Multiple Brand Kits are stored in the active `CVCreativeCore` project document (`brandKitLibraryP261`), not a second IndexedDB/localStorage database. Applying a kit updates the existing `LS` brand and current CSS/Brand Kit paint hooks.
+- Generates local color/monochrome/reverse logo SVG wordmarks, and exports/imports `.json` with SHA-256 verification. An imported logo is kept as a data URL inside the project document; no logo upload/request is made.
+- Automated tests: `tests/p261/run-p261-tests.cjs`, `tests/p261/run-p261-browser.py`. Hosted exact-head acceptance pending. Native logo vectorization is not implemented; image logo variants apply display filters, while generated wordmarks are editable SVG.
