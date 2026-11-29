@@ -925,3 +925,17 @@ Chạy CI thật trên GitHub cho PR #107; thử trên Chrome thật, bàn phím
 - Bắt buộc đọc được key media trước/sau từng nhân viên; không tiếp tục nếu DB không khả dụng hoặc không xác định được media mới.
 - Khi có CVMediaOPFSP133, chỉ dùng remove() để xóa đúng record và OPFS sidecar. Không xóa riêng metadata nếu sidecar remove lỗi; chỉ fallback IDB khi module sidecar không tồn tại.
 - Bất kỳ lỗi cleanup nào đều dừng batch và phục hồi snapshot; không trả ZIP thành công một cách âm thầm.
+
+## P254.2 mainline result and P257.1 candidate QA (2026-11-29)
+
+### P254.2 — PASS in hosted CI; merged
+- PR #123 merged at `b095d7c35c62875b2fa4064bef9486df3945eae2`.
+- Hosted workflow #1118 / run `46287755517` completed successfully with **70/70 steps** on the pre-promotion integrated candidate commit. The workflow generated the canonical `index.html`, source inventories, manifest and QA update. Follow-up run #1120 `action_required` is not treated as a failed test.
+- Automated coverage includes P254 Node batch contracts and Chromium rendering through canonical P252/Video Engine, ZIP/duration metadata, temporary media key cleanup and original project/Undo/Redo restoration.
+- Manual/open: Vietnamese pronunciation, physical target laptop/phone performance and RAM, cross-browser codec playback, commercial TTS licensing. P256 PARTIAL; P70 14/14 manual gates OPEN.
+
+### P257.1 — CANDIDATE, not yet PASS
+- Added `canvio-p257-pack-manager.js` and canonical embed step planned as `canvio-lot257`; registered in P143 map as module 83.
+- Starter pack has five original CC0 SVG files with per-file byte counts and SHA-256. Manager enforces same-origin user-triggered fetch, SPDX allowlist, SHA integrity, SVG safety checks, quota reserve, bounded pack size, rollback and uninstall through the existing `CV.assets` owner.
+- Added Node contract coverage and hosted Chromium test for install → verify → preview → uninstall. These are candidate tests until the exact-head workflow completes. Do not mark P257 as PASS based on source creation alone.
+- Hash integrity is not publisher authentication. No stock archive, background download, CDN or second local database is introduced.
