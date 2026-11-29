@@ -273,6 +273,20 @@ with sync_playwright() as p:
         if shot:
             page.screenshot(path=os.path.join(shot, 'p252-%d.png' % width))
 
+    video_batch = page.evaluate('''async () => {
+        const V = CV.engines.video, before = JSON.stringify(V.snapshotState());
+        const csv = 'name,department,start_date,company\\nNguyễn An,Nhân sự,01/12/2026,CANVIO';
+        const out = await CVHrWelcomeBatchP254.buildVideoBatch(csv, {company:'CANVIO', speed:1.25});
+        return {count:out.count,failed:out.failed,bytes:out.totalBytes,zip:out.blob.type,
+                seconds:out.durations[0] && out.durations[0].durationSeconds,
+                restored:JSON.stringify(V.snapshotState())===before,
+                filename:out.durations[0] && out.durations[0].name};
+    }''')
+    check('P254 renders a real 15-second personalized WebM and restores the canonical timeline',
+          video_batch['count'] == 1 and video_batch['failed'] == 0 and video_batch['zip'] == 'application/zip'
+          and 14.0 <= video_batch['seconds'] <= 16.5 and video_batch['restored']
+          and video_batch['filename'].endswith('.webm'), str(video_batch))
+
     page.click('#cv252-remove')
     page.wait_for_selector('#cv252-download', state='visible')
     check('the voice can be deleted from the machine', not page.evaluate('CVNarratedDeckP252.status().then(s => s.installed)'))
