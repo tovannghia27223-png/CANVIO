@@ -188,7 +188,7 @@
       "kind": "font",
       "mime": "font/woff2",
       "bytes": 6664,
-      "sha256": "44677489f0ab053d13d329d5210121fecc23a9809bf392ff3e3055b3f582c172",
+      "sha256": "5343bf4c31a643c573439ef85c587095b558716fe29d63ec4c53078200d2ea2f",
       "tags": [
         "family:Merriweather",
         "family-id:merriweather",
@@ -205,7 +205,7 @@
       "kind": "font",
       "mime": "font/woff2",
       "bytes": 6660,
-      "sha256": "f44f06f68a4ab4e133c04db8961c9c66b9d72208c316d5b7e2a3e4c9acb06b91",
+      "sha256": "ffb524044bbe0844e3751f9df121587a08ecc86f6a7301b5a6c03614b01373b2",
       "tags": [
         "family:Merriweather",
         "family-id:merriweather",
@@ -222,7 +222,7 @@
       "kind": "font",
       "mime": "font/woff2",
       "bytes": 5584,
-      "sha256": "559a0832a96cb377f93551540b92accebcd2016dd83904f784ff41d5fbcd69f1",
+      "sha256": "8e05ed367ad11305be595bd17e48eea6ada9303a6414924563ceb72534342f76",
       "tags": [
         "family:Playfair Display",
         "family-id:playfair-display",
@@ -239,7 +239,7 @@
       "kind": "font",
       "mime": "font/woff2",
       "bytes": 5664,
-      "sha256": "de896f05c5b4e4483f0c18747b34245fd6ace781e2b96f79a88a1fe47b068d5b",
+      "sha256": "560402596d5f067fab1884bd39cadedbc8da9b01f85e39f134c06fb4d4472f2d",
       "tags": [
         "family:Playfair Display",
         "family-id:playfair-display",
@@ -256,7 +256,7 @@
       "kind": "font",
       "mime": "font/woff2",
       "bytes": 8204,
-      "sha256": "87dbca8c21fcb80fd3ede6a6846912c66d04654d229c53f30d2d07307d08e115",
+      "sha256": "771538f7f26551bd13ab97d585de6ce7ebe3b432837999d5b743391b48f4946a",
       "tags": [
         "family:IBM Plex Sans",
         "family-id:ibm-plex-sans",
@@ -273,7 +273,7 @@
       "kind": "font",
       "mime": "font/woff2",
       "bytes": 8220,
-      "sha256": "fef74cdad050e65ce2c13f09715aa16f2bcc8c02c7d4ad8777950e758e8beddc",
+      "sha256": "b79d0c4b68b850071e071d7e496144a30d7f91651efdc1079ca9779079d648ba",
       "tags": [
         "family:IBM Plex Sans",
         "family-id:ibm-plex-sans",
@@ -290,7 +290,7 @@
       "kind": "font",
       "mime": "font/woff2",
       "bytes": 8500,
-      "sha256": "60bbd76e95fa5dacb68e7535d22ba67fe3c26da8d6529b5a6cb7ab19f1226689",
+      "sha256": "bce982a23325eeb056cae1deafa4d7da8b3cda739658738f3cd23a67662b2178",
       "tags": [
         "family:Fira Sans",
         "family-id:fira-sans",
@@ -307,7 +307,7 @@
       "kind": "font",
       "mime": "font/woff2",
       "bytes": 8848,
-      "sha256": "55f15ec64e2327e3e7822449527c778fdc95d2825ca0cfbe5ee515667c7e656b",
+      "sha256": "aa39818a6846679c0c84520b99f7f665a8dadb8436b0817a3048ad5dbbf63454",
       "tags": [
         "family:Fira Sans",
         "family-id:fira-sans",
@@ -324,7 +324,7 @@
       "kind": "font",
       "mime": "font/woff2",
       "bytes": 4464,
-      "sha256": "982c9291d61d1d35da187eb05c3c28cf86644d26007648306b1e51edc76e9dca",
+      "sha256": "dcb0ae6367203b04f930051188cbe02e8096c42db99d5ab6b77f16287fb4fa1b",
       "tags": [
         "family:Manrope",
         "family-id:manrope",
@@ -341,7 +341,7 @@
       "kind": "font",
       "mime": "font/woff2",
       "bytes": 4552,
-      "sha256": "6e69405e84d9f5ddfa32f6ec81cf12531ce02e475929807a767ef4e0825fe0d9",
+      "sha256": "36c3f8e0a1c59e1bc2fd2a9cabab5b478b488882beebb534e4bd1a8360bf845b",
       "tags": [
         "family:Manrope",
         "family-id:manrope",
@@ -817,7 +817,7 @@
       "kind": "font",
       "mime": "font/woff2",
       "bytes": 4268,
-      "sha256": "4f0ca047ff37b3639dbd890f8e8518f34689ee89ffede5aa761663c02a0966b5",
+      "sha256": "4dda300501fe09bb074a0559f9d58d8deede6cb9c34a06190d62d91f4790bc58",
       "tags": [
         "family:Plus Jakarta Sans",
         "family-id:plus-jakarta-sans",
