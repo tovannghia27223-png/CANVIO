@@ -1818,3 +1818,8 @@ Module `canvio-p250-studio-complete.js` (`CVStudioCompleteP250`, lot `canvio-lot
 - Đối chiếu lại toàn bộ **62 tệp WOFF2** bằng dữ liệu binary trong repository: kích thước khai báo, chữ ký `wOF2` và SHA-256. Đã sửa 11 giá trị SHA sai trong manifest: Merriweather (2), Playfair Display (2), IBM Plex Sans (2), Fira Sans (2), Manrope (2), Plus Jakarta Sans 700 (1). Không thay đổi binary font.
 - CI trước đó dừng ở `Merriweather 400` vì SHA trong manifest không trùng dữ liệu thật. Đã sửa cả 11 mục được phát hiện trong đợt kiểm tra đủ 62 tệp.
 - Chưa ghi nhận P259 đạt nghiệm thu cho tới khi Node và Chromium chạy xanh trên exact head.
+
+
+## P258 sửa lỗi parser khi nhúng script — candidate
+- P143 phát hiện assertion chống SVG injection trong P258 chứa chuỗi `</script>` nguyên văn bên trong chuỗi JavaScript. HTML parser vẫn coi đây là thẻ đóng script, dù nội dung nằm trong string.
+- Đã ghép chuỗi kiểm thử từ nhiều phần để giữ nguyên tình huống dữ liệu độc hại nhưng không còn token đóng script nguyên văn. Cần CI P143 tiếp theo xác nhận parity source/inline.
