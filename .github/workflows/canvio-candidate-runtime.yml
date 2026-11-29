@@ -964,14 +964,33 @@ jobs:
           console.log('P238, P249, P250 and HR Content Pack lots embedded in canonical index.html');
           NODE
 
+      - name: Integrate P257 Asset Pack Manager into canonical index
+        shell: bash
+        run: |
+          set -euo pipefail
+          node <<'NODE'
+          const fs=require('node:fs');
+          const file='index.html',id='canvio-lot257',source=fs.readFileSync('canvio-p257-pack-manager.js','utf8').trim();
+          if(!/window\\.CVPackP257\\s*=/.test(source))throw new Error('P257 public API contract missing');
+          let html=fs.readFileSync(file,'utf8');
+          const re=new RegExp('(<script\\\\b(?=[^>]*\\\\bid="'+id+'"[^>]*)[^>]*>)[\\\\s\\\\S]*?(<\\\\/script\\\\s*>)','i');
+          const tag='<script id="'+id+'">\\n'+source+'\\n</script>';
+          if(re.test(html))html=html.replace(re,()=>tag);
+          else{const at=html.lastIndexOf('</body>');if(at<0)throw new Error('index.html has no closing body tag');html=html.slice(0,at)+tag+'\\n'+html.slice(at);}
+          if((html.match(/id="canvio-lot257"/g)||[]).length!==1)throw new Error('P257 canonical lot duplicate/missing');
+          fs.writeFileSync(file,html,'utf8');
+          console.log('P257 Asset Pack Manager embedded into canonical index.html');
+          NODE
+
       - name: Extract and syntax-check integrated modules and workers
         run: |
           set -euo pipefail
           node scripts/extract-integrated-modules.mjs
           node tests/p146/run-p146-tests.cjs
           node tests/p239/run-p239-248-tests.cjs
+          node tests/p257/run-p257-tests.cjs
           node tests/hr-content/run-hr-content-tests.cjs
-          for file in canvio-p74-p81-three-viewer.js canvio-p85-studio.js canvio-p102-background-removal.js canvio-p105-p107-depth-parallax.js canvio-p68-p70.js canvio-p72-glb-viewer.js canvio-p73-offline-site.js canvio-p82-p84-vector-pdf.js canvio-p87-cv-docx.js canvio-p90-p96.js canvio-p97-p101.js canvio-p104.js canvio-p127-duck.js canvio-p145-shader.js canvio-p119-video.js canvio-p119-website.js canvio-p153-board.js canvio-p155-scene-pack.js canvio-p159-integration.js canvio-p160-collections.js canvio-p161-spatial-workspace.js canvio-p162-reference-canvas.js canvio-p163-character-continuity.js canvio-p164-shotlist.js canvio-p165-ai-workflow.js canvio-p166-landing-studio.js canvio-p159u-dock.js canvio-p167-blocking.js canvio-p168-motion.js canvio-p169-character-studio.js canvio-p170-storage-hub.js canvio-p171-nav-drawer.js canvio-p231-editor-shell.js canvio-p232-poster-shell.js canvio-p233-video-shell.js canvio-p234-native-studio-shell.js canvio-p235-editor-inputs.js canvio-p236-editor-experience.js canvio-p239-brief-pack.js canvio-p240-magic-resize.js canvio-p241-csv-bulk.js canvio-p242-project-bundle.js canvio-p243-website-publish.js canvio-p244-caption-voice.js canvio-p245-beat-editor.js canvio-p246-collab-lite.js canvio-p247-performance-pwa.js canvio-p248-local-models.js canvio-p239-p248-ui.js assets/canvio-rmbg-worker.js assets/canvio-depth-worker.js assets/canvio-whisper-worker.js canvio-p132-pdf-import.js canvio-p249-native-pptx.js canvio-p250-doc-to-deck.js canvio-p251-hr-templates.js canvio-p255-hr-guard.js canvio-p253-topic-video.js canvio-p254-hr-welcome-batch.js canvio-p252-narrated-deck.js assets/canvio-vi-tts-worker.js; do node --check "$file"; done
+          for file in canvio-p74-p81-three-viewer.js canvio-p85-studio.js canvio-p102-background-removal.js canvio-p105-p107-depth-parallax.js canvio-p68-p70.js canvio-p72-glb-viewer.js canvio-p73-offline-site.js canvio-p82-p84-vector-pdf.js canvio-p87-cv-docx.js canvio-p90-p96.js canvio-p97-p101.js canvio-p104.js canvio-p127-duck.js canvio-p145-shader.js canvio-p119-video.js canvio-p119-website.js canvio-p153-board.js canvio-p155-scene-pack.js canvio-p159-integration.js canvio-p160-collections.js canvio-p161-spatial-workspace.js canvio-p162-reference-canvas.js canvio-p163-character-continuity.js canvio-p164-shotlist.js canvio-p165-ai-workflow.js canvio-p166-landing-studio.js canvio-p159u-dock.js canvio-p167-blocking.js canvio-p168-motion.js canvio-p169-character-studio.js canvio-p170-storage-hub.js canvio-p171-nav-drawer.js canvio-p231-editor-shell.js canvio-p232-poster-shell.js canvio-p233-video-shell.js canvio-p234-native-studio-shell.js canvio-p235-editor-inputs.js canvio-p236-editor-experience.js canvio-p239-brief-pack.js canvio-p240-magic-resize.js canvio-p241-csv-bulk.js canvio-p242-project-bundle.js canvio-p243-website-publish.js canvio-p244-caption-voice.js canvio-p245-beat-editor.js canvio-p246-collab-lite.js canvio-p247-performance-pwa.js canvio-p248-local-models.js canvio-p239-p248-ui.js assets/canvio-rmbg-worker.js assets/canvio-depth-worker.js assets/canvio-whisper-worker.js canvio-p132-pdf-import.js canvio-p249-native-pptx.js canvio-p250-doc-to-deck.js canvio-p251-hr-templates.js canvio-p255-hr-guard.js canvio-p253-topic-video.js canvio-p254-hr-welcome-batch.js canvio-p252-narrated-deck.js canvio-p257-pack-manager.js assets/canvio-vi-tts-worker.js; do node --check "$file"; done
 
       - name: P143 standalone source and canonical lot parity audit
         shell: bash
@@ -1169,6 +1188,7 @@ jobs:
           /tmp/canvio-playwright/bin/python tests/p146/run-p146-browser.py
           /tmp/canvio-playwright/bin/python tests/p145/run-p1455-browser.py
           /tmp/canvio-playwright/bin/python tests/p145/run-p1456-browser.py
+          /tmp/canvio-playwright/bin/python tests/p257/run-p257-browser.py
           /tmp/canvio-playwright/bin/python tests/p145/run-p1457-browser.py
           /tmp/canvio-playwright/bin/python tests/p145/run-p1458-browser.py
           /tmp/canvio-playwright/bin/python tests/p145/run-p145910-browser.py
@@ -1304,6 +1324,7 @@ jobs:
           | P125.4 split-asset storyboard ZIP | Node package/path/manifest checks + hosted Chromium ZIP integrity, image signatures and offline final-frame decode | Hosted synthetic WebM/desktop browser only; no audio, touch/mobile and long real-media performance remain manual |
           | P145.2 shader transitions/FX | Standalone/embedded parity + hosted Chromium render endpoints and PNG smoke | SwiftShader/software rendering only; physical 60 fps and real-footage acceptance remain open; optional MP4 is video-only |
           | P145.6 Offline SVG icons | 25 original icons, category/search/filter, preview, SVG/sprite/contact-sheet exports; Node + Chromium | Larger stock catalogue and creative review remain open |
+          | P257 Asset Pack Manager | Same-origin user-triggered install, SPDX allowlist, per-file SHA-256, quota guard, rollback, reuse CV.assets and uninstall; Node + hosted Chromium | No CDN/auto-download; SHA proves integrity, not publisher identity; P258+ catalogue expansion remains open |
           | P145.7 Typography presets | Six system-font presets, bounded controls, CSS export and physical Playwright hit-test | No bundled commercial fonts; OS typography review remains manual |
           | P145.8 Vector illustrations | Eight original SVG illustrations, four palettes, filter/preview/vector export; Node + Chromium | Starter pack only; not stock photography or a large illustration catalogue |
           | P145.9/.10 Asset Search & Quality Gate | Read-only local search/filter and shared license/source/size/hash gate | Full live Asset Vault enumeration and hashing every uploaded binary require canonical provider |
