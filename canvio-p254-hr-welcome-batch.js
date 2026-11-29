@@ -132,8 +132,8 @@ async function deleteTempMedia(ids,engine){
  for(var i=0;i<ids.length;i++){
   var id=String(ids[i]||'');if(!id||seen.has(id))continue;seen.add(id);
   var ok=false;
-  if(sidecar&&typeof sidecar.remove==='function')try{ok=!!(await sidecar.remove(id,state));}catch(e){}
-  if(!ok&&db)ok=await new Promise(function(resolve){
+  if(sidecar&&typeof sidecar.remove==='function'){try{ok=!!(await sidecar.remove(id,state));}catch(e){ok=false;}}
+  else if(db)ok=await new Promise(function(resolve){
    var tx;try{tx=db.transaction('media','readwrite');tx.objectStore('media').delete(id);tx.oncomplete=function(){resolve(true);};tx.onerror=tx.onabort=function(){resolve(false);};}
    catch(e){resolve(false);}
   });
@@ -201,7 +201,10 @@ async function buildVideoBatch(csv,opts,onProgress){
    var row=rows[i];
    if(token!==videoJobToken)break;
    var mediaBefore=null;
-   try{mediaBefore=await listTempMediaKeys(V);}catch(e){}
+   try{
+    mediaBefore=await listTempMediaKeys(V);
+    if(!Array.isArray(mediaBefore))throw new Error('Không thể đọc kho media hiện có; dừng để tránh tạo media tạm không thể dọn.');
+   }catch(e){throw new Error('Không thể kiểm tra kho media trước batch: '+clean(e&&e.message||e,180));}
    try{
     var scenes=welcomeVideoScenes(row,opts.company);
     var speed=Math.max(.75,Math.min(1.35,Number(opts.speed)||1.25));
@@ -238,14 +241,16 @@ async function buildVideoBatch(csv,opts,onProgress){
    }finally{
     if(V&&emptySnapshot){
      try{
-      var mediaAfter=null,tempIds=[];
-      try{mediaAfter=await listTempMediaKeys(V);}catch(e){}
-      if(Array.isArray(mediaBefore)&&Array.isArray(mediaAfter)){
-       var priorKeys=new Set(mediaBefore);tempIds=mediaAfter.filter(function(id){return !priorKeys.has(id);});
-      }
-      if(!tempIds.length)tempIds=V._state().clips.filter(function(c){return c&&c.type!=='text';}).map(function(c){return c.mediaId||c.id;}).filter(Boolean);
+      var mediaAfter=await listTempMediaKeys(V),tempIds=[];
+      if(!Array.isArray(mediaAfter))throw new Error('Không thể đọc kho media sau khi render.');
+      var priorKeys=new Set(mediaBefore);tempIds=mediaAfter.filter(function(id){return !priorKeys.has(id);});
+      var expectedMedia=V._state().clips.filter(function(c){return c&&c.type!=='text';}).length;
+      if(expectedMedia&&!tempIds.length)throw new Error('Không xác định được media tạm mới trong kho CANVIO.');
       clearTimeline();
-      if(tempIds.length){var cleaned=await deleteTempMedia(tempIds,V);cleanupCount+=cleaned.removed;cleanupFailures+=cleaned.failed;if(cleaned.failed)errors.push({row:row.row,error:'Không xóa được '+cleaned.failed+' media tạm khỏi kho Video Engine.'});}
+      if(tempIds.length){
+       var cleaned=await deleteTempMedia(tempIds,V);cleanupCount+=cleaned.removed;cleanupFailures+=cleaned.failed;
+       if(cleaned.failed)throw new Error('Không xóa được '+cleaned.failed+' media tạm khỏi kho Video Engine.');
+      }
      }catch(e){errors.push({row:row.row,error:'Không thể dọn timeline/media tạm: '+clean(e&&e.message||e,160)});throw e;}
     }
    }
@@ -327,6 +332,6 @@ function tests(){
  var scenes=welcomeVideoScenes({data:{name:'Nguyễn An',department:'Nhân sự',start_date:'01/12/2026',company:'CANVIO'}});
  return{vietnameseAliases:good.name==='Nguyễn Văn An'&&good.department==='Nhân sự'&&good.start_date==='01/12/2026'&&good.company==='CANVIO',validatesRequiredName:!bad.name,filenameSafe:/^[a-z0-9-]+$/.test(p),caps500:MAX_ROWS===500,previewFirst50:PREVIEW===50,threePersonalizedVideoScenes:scenes.length===3&&scenes.every(function(s){return s.narration&&s.title.indexOf('undefined')<0;}),target15Seconds:VIDEO_SECONDS===15,max10VideoBatch:MAX_VIDEO_ROWS===10,localOnly:true};
 }
-w.CVHrWelcomeBatchP254={version:'254.2.1',plan:plan,normalizeRow:normalizeRow,countCsvRecords:countCsvRecords,buildBatch:buildBatch,welcomeVideoScenes:welcomeVideoScenes,buildVideoBatch:buildVideoBatch,cancelVideoBatch:cancelVideoBatch,cancel:cancel,mount:mount,tests:tests,limits:{rows:MAX_ROWS,preview:PREVIEW,csvBytes:5*1024*1024,archiveBytes:MAX_ARCHIVE,videoRows:MAX_VIDEO_ROWS,videoSeconds:VIDEO_SECONDS,videoFileBytes:MAX_VIDEO_FILE,videoArchiveBytes:MAX_VIDEO_ARCHIVE},capabilities:{personalizedPptx:true,personalizedVideo:true,videoFormat:'webm',videoSeconds:15,partialRowErrors:true,localOnly:true,canonicalTimelineOwner:true}};
+w.CVHrWelcomeBatchP254={version:'254.2.2',plan:plan,normalizeRow:normalizeRow,countCsvRecords:countCsvRecords,buildBatch:buildBatch,welcomeVideoScenes:welcomeVideoScenes,buildVideoBatch:buildVideoBatch,cancelVideoBatch:cancelVideoBatch,cancel:cancel,mount:mount,tests:tests,limits:{rows:MAX_ROWS,preview:PREVIEW,csvBytes:5*1024*1024,archiveBytes:MAX_ARCHIVE,videoRows:MAX_VIDEO_ROWS,videoSeconds:VIDEO_SECONDS,videoFileBytes:MAX_VIDEO_FILE,videoArchiveBytes:MAX_VIDEO_ARCHIVE},capabilities:{personalizedPptx:true,personalizedVideo:true,videoFormat:'webm',videoSeconds:15,partialRowErrors:true,localOnly:true,canonicalTimelineOwner:true}};
 if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',start,{once:true});else start();
 })(window,document);
