@@ -333,7 +333,11 @@
     {
       "source": "canvio-p258-business-hr-icons.js",
       "scriptId": "canvio-lot258icons"
+    },
+    {
+      "source": "canvio-p259-font-library.js",
+      "scriptId": "canvio-lot259fonts"
     }
   ],
-  "totalModules": 83
+  "totalModules": 84
 }
