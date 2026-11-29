@@ -18,7 +18,9 @@ Các mục 0–7 bên dưới mô tả hiện trạng tại commit `bafea5a` **t
 
 Kiểm thử `tests/e1/run-e1-data-safety-browser.py` (thay cho kịch bản tái hiện nêu ở T5): 45/45. Test nguồn 40 bước OK; 67/67 suite trình duyệt OK trên máy audit. Chưa thử trên thiết bị thật. Dữ liệu đã bị ghi đè trước bản sửa chỉ lấy lại được từ phiên bản còn trong Project Vault.
 
-Còn mở: B8–B11. Quan sát thêm: `p250` "scenes are placed back to back" từng fail 2 lần trên `main` (1 trong bộ đầy đủ, 1 trong 3 lần chạy lại) rồi đạt; nghi tranh chấp với khôi phục Vault ngay sau khi mở trang video, chưa xác minh.
+`p133w` đo trong lúc app còn khởi động nên fail ngẫu nhiên (cả trên `main`); đã thêm bước chờ khởi động xong, giữ nguyên ngưỡng.
+
+Còn mở: B8 phần `p119v`, B9–B11. Quan sát thêm: `p250` "scenes are placed back to back" từng fail 2 lần trên `main` (1 trong bộ đầy đủ, 1 trong 3 lần chạy lại) rồi đạt; nghi tranh chấp với khôi phục Vault ngay sau khi mở trang video, chưa xác minh.
 
 ## 0. Kết luận ngắn
 

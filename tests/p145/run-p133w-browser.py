@@ -13,8 +13,9 @@ c = {}; errs = []
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path=CHROME, headless=True, args=['--no-sandbox', '--disable-dev-shm-usage', '--disable-gpu', '--host-resolver-rules=MAP * ~NOTFOUND , EXCLUDE 127.0.0.1'])
     page = b.new_context(viewport={'width': 1200, 'height': 800}, reduced_motion='reduce').new_page(); page.on('pageerror', lambda e: errs.append(str(e)[:200]))
-    page.goto(url, wait_until='commit', timeout=60000)
+    page.goto(url, wait_until='load', timeout=90000)
     page.wait_for_function('!!(window.CV && CV.go && window.CVDenoiseP138 && CVDenoiseP138.denoiseAsync)', timeout=90000, polling=500)
+    page.wait_for_timeout(12000)  # measure the worker, not the app's own start-up work
     r = page.evaluate("""async()=>{var sr=16000,n=sr*30,x=new Float32Array(n),s=5;for(var i=0;i<n;i++){s=(s*1664525+1013904223)>>>0;x[i]=(Math.floor(i/(sr/2))%2===0?0.4*Math.sin(2*Math.PI*440*i/sr):0)+0.05*(s/4294967296*2-1)}
       var ticks=0,t0=performance.now(),iv=setInterval(()=>ticks++,10);
       var a=await CVDenoiseP138.denoiseAsync(x,{strength:0.6});var dt=performance.now()-t0;clearInterval(iv);
