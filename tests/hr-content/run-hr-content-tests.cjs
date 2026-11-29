@@ -75,7 +75,10 @@ function passed(name,checks){const vals=Object.entries(checks);const failures=va
   progress:bridged.opts.onProgress===progress
  });
  const videoRows=Array.from({length:11},(_,i)=>({name:'Nhân viên '+(i+1),department:'HR',start_date:'01/12/2026',company:'CANVIO'}));
- const videoState={clips:[{id:'keep-original',type:'image',name:'Original',start:0,duration:4,track:1}],selected:'keep-original',duration:30,time:2,_undoStack:['undo-before'],_redoStack:['redo-before']};
+ const mediaKeys=new Set(['keep-original']);
+ const videoState={clips:[{id:'keep-original',type:'image',name:'Original',start:0,duration:4,track:1}],selected:'keep-original',duration:30,time:2,_undoStack:['undo-before'],_redoStack:['redo-before'],
+  db:{transaction:mode=>{const tx={objectStore:()=>({getAllKeys:()=>{const req={};Promise.resolve().then(()=>{req.result=Array.from(mediaKeys);if(req.onsuccess)req.onsuccess();});return req;},delete:id=>{mediaKeys.delete(String(id));Promise.resolve().then(()=>{if(tx.oncomplete)tx.oncomplete();});}})};return tx;}}
+ };
  const videoApi={
   _state:()=>videoState,
   snapshotState:()=>({clips:videoState.clips.map(c=>Object.assign({},c)),selected:videoState.selected,duration:videoState.duration,time:videoState.time}),
@@ -88,6 +91,7 @@ function passed(name,checks){const vals=Object.entries(checks);const failures=va
   setTimeout:fn=>{fn();return 0;},
   CVBulkP241:{parseCSV:()=>({headers:['name','department','start_date','company'],rows:videoRows,errors:[]})},
   CVZip:{build:async files=>new Blob([JSON.stringify(files.map(x=>x.name))],{type:'application/zip'})},
+  CVMediaOPFSP133:{remove:async id=>mediaKeys.delete(String(id))},
   CVNarratedDeckP252:{
    status:async()=>({installed:true}),
    openEngine:async()=>videoApi,
@@ -99,6 +103,7 @@ function passed(name,checks){const vals=Object.entries(checks);const failures=va
      const start=i*3,visualId='visual-'+i+'-'+scene.title,audioId='audio-'+i+'-'+scene.title;
      state.clips.push({id:visualId,type:'image',name:scene.title,start:start,duration:3,track:1});
      state.clips.push({id:audioId,type:'audio',name:'Voice',start:start,duration:3,track:2});
+     mediaKeys.add(visualId);mediaKeys.add(audioId);
      return{start:start,duration:3,visualId:visualId,audioId:audioId};
     });
     state.duration=30;videoApi.commit();
@@ -115,7 +120,9 @@ function passed(name,checks){const vals=Object.entries(checks);const failures=va
   perEmployeeFiles:videoOut.durations.length===10&&videoOut.durations.every(x=>x.durationSeconds===15)&&videoOut.manifest.files.every(x=>x.endsWith('.webm')),
   originalTimelineRestored:JSON.stringify(videoApi.snapshotState())===originalTimeline,
   undoHistoryRestored:JSON.stringify(videoState._undoStack)===JSON.stringify(originalUndo)&&JSON.stringify(videoState._redoStack)===JSON.stringify(originalRedo),
-  timelineExportedAt15Seconds:videoState.duration===30
+  timelineExportedAt15Seconds:videoState.duration===30,
+  temporaryMediaRemoved:mediaKeys.size===1&&mediaKeys.has('keep-original'),
+  cleanupManifest:videoOut.manifest.temporaryMediaCleanupFailures===0&&videoOut.manifest.temporaryMediaCleaned===60
  });
  w7.CVNarratedDeckP252.status=async()=>({installed:false});
  let missingVoiceRejected=false;try{await videoBatch.buildVideoBatch('fixture',{company:'CANVIO'});}catch(e){missingVoiceRejected=/P252/.test(e.message);}
