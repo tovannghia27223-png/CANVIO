@@ -4700,3 +4700,5 @@ Module `canvio-p250-studio-complete.js` (`CVStudioCompleteP250`, lot `canvio-lot
 ## P258 asset-capacity protection — 2026-11-29
 - The manual icon-add API now checks the canonical 200-item `CV.assets` limit before calling `addBlob`. When full, it rejects the operation without mutating or evicting existing assets.
 - Added a Node regression with 200 existing assets and an assertion that `addBlob` is never called.
+
+- Added an in-flight reservation around manual icon writes so two rapid add actions cannot both pass the final free slot and exceed the 200-item limit.
