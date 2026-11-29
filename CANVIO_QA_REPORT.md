@@ -907,3 +907,8 @@ Chạy CI thật trên GitHub cho PR #107; thử trên Chrome thật, bàn phím
 - Found and fixed an unsafe public API boundary: `svg()`/`add()` previously accepted arbitrary icon objects, allowing caller-provided path data to enter exported SVG.
 - Both APIs now resolve IDs only against the fixed catalogue; unknown IDs are rejected. Added regression assertions for malicious path injection and unknown IDs.
 - Hosted exact-head CI has not yet completed for this change. No PASS is claimed here.
+
+
+## P258 asset-capacity guard — candidate
+- Added a preflight to the public icon-add API so a full 200-item canonical asset library rejects the operation before mutation. This avoids silent eviction of existing user assets.
+- Added a Node regression proving `CV.assets.addBlob` is not called when the store is full. Await hosted exact-head CI.
