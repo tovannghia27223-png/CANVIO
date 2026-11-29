@@ -596,3 +596,18 @@ Nối tiếp P231–P236 (editor vừa khít màn hình). Người dùng muốn 
 - The P119V browser harness now targets the actual containing details node before changing the Motion easing selector; verify the follow-up hosted run before accepting the fix.
 - Continue with P252 real local audio capture, P254 real MP4/WebM batch rendering and P256 full acceptance only after a real browser/media path exists.
 - Asset Library P257–P283 remains OPEN. Next build Asset Pack Manager only after manifest/SPDX/SHA, same-origin install, quota warning and rollback tests are designed. Then P268 local folder references with user reauthorization; no cloud sync.
+
+## P254.2 continuation (2026-11-29 · candidate)
+- New stacked branch feat/p254-personalized-welcome-video builds on P253.2 and adds P252 API openEngine() plus P254 personalized 15-second WebM batches (10 employees/run, ≤20 MiB/video, ≤120 MiB ZIP).
+- P254 reuses only CV.engines.video, snapshots/restores the active project and undo/redo history, uses local P252 voice, and exports WebM; never force an MP4 suffix without native H.264 support.
+- Node and P252 Chromium real-WebM acceptance were added. Wait for the exact-head hosted workflow after P253 PR #121 lands; fix any browser/media failure before merging the P254 branch. The P254 branch is stacked on P253 and must be retargeted to main once PR #121 is merged.
+- Then perform P256 full HR workflow acceptance. P256 stays PARTIAL until P252→P253→P254 browser evidence passes and target laptop/phone timing and memory have been measured. P70 remains fail-closed with 14 manual gates open.
+
+## P254.2.1 continuation (2026-11-29)
+- P254 displays an edit-lock/progress/cancel overlay and returns to the previous Studio page after restoring the active project.
+- It snapshots the canonical CANVIO_81_MEDIA key set, removes only per-batch records through CVMediaOPFSP133.remove() (including OPFS sidecars) after each render, and records cleanup counts/failures in the ZIP manifest.
+- Unit coverage simulates 10 employees/60 new media keys and ensures original media remains; P252 Chromium acceptance now checks real IDB key-set equality and overlay lifecycle. Exact-head hosted browser CI is still required.
+
+## P254.2.2 continuation
+- Media key enumeration is a required precondition for batch generation. Cleanup uses the P133 sidecar owner if present, and never deletes only an IDB pointer after a sidecar failure.
+- Cleanup failure aborts the batch and restores the original timeline; do not bypass this gate.

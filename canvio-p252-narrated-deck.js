@@ -373,6 +373,6 @@ function mount(){
 }
 function start(){var tries=0;(function tick(){if(!mount()&&++tries<40)setTimeout(tick,500);})();}
 
-w.CVNarratedDeckP252={version:'252.2.0',normalize:normalize,chunks:chunks,validate:validate,fromDeck:fromDeck,fromTopic:fromTopic,mediaKind:mediaKind,localDuration:localDuration,status:status,download:download,cancelDownload:cancelDownload,remove:remove,synthesizeScene:synthesizeScene,slideImage:slideImage,build:build,cancel:cancel,open:open,mount:mount};
+w.CVNarratedDeckP252={version:'252.3.0',normalize:normalize,chunks:chunks,validate:validate,fromDeck:fromDeck,fromTopic:fromTopic,mediaKind:mediaKind,localDuration:localDuration,status:status,download:download,cancelDownload:cancelDownload,remove:remove,synthesizeScene:synthesizeScene,slideImage:slideImage,build:build,openEngine:openEngine,cancel:cancel,open:open,mount:mount};
 if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',start,{once:true});else start();
 })(window,document);
