@@ -1251,6 +1251,7 @@ jobs:
           /tmp/canvio-playwright/bin/python tests/p145/run-p169-browser.py
           /tmp/canvio-playwright/bin/python tests/p145/run-p170-browser.py
           /tmp/canvio-playwright/bin/python tests/p145/run-p230-browser.py
+          /tmp/canvio-playwright/bin/python tests/p262/run-p262-browser.py
           /tmp/canvio-playwright/bin/python tests/p145/run-p171-browser.py
           /tmp/canvio-playwright/bin/python tests/p231/run-p231-browser.py
           /tmp/canvio-playwright/bin/python tests/p233/run-p233-browser.py
