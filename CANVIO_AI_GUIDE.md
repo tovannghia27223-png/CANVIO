@@ -4752,3 +4752,9 @@ Module `canvio-p250-studio-complete.js` (`CVStudioCompleteP250`, lot `canvio-lot
 - Fixed a hosted Chromium interaction failure in the existing Template Factory card: global `.card.hot` / `data-tilt` decoration intercepted pointer events intended for `#cv1455-save` and other controls.
 - P145.5 now removes the tilt marker/hot class from its dynamic card, isolates the card stacking context, and raises native buttons/inputs/selects/labels above decoration with explicit pointer events. No feature or save behavior was removed.
 - This is a browser-test-stability and actual control-hit-target correction; rerun the full hosted Chromium acceptance before merge.
+
+
+## P145.5 card isolation follow-up — 2026-11-29
+- The first overlay fix was insufficient because the global tilt MutationObserver re-added `data-tilt`/`hot` to any element retaining the generic `.card` class after mount.
+- Final fix: P145.5 now uses a dedicated `.cv1455-card` class with equivalent explicit surface, border, radius, shadow and padding. The global `.card` decoration no longer attaches to this panel. Native controls keep explicit pointer-event/z-index handling.
+- Browser acceptance adds an assertion that the card stays outside the global tilt decoration; the actual save-button click remains in the test and must pass on the next exact-head run.
