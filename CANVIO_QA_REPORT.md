@@ -915,3 +915,9 @@ Chạy CI thật trên GitHub cho PR #107; thử trên Chrome thật, bàn phím
 - Node contract mới kiểm tra 10 video mô phỏng, giới hạn lô, yêu cầu mô hình giọng đọc và khôi phục timeline. P252 Chromium suite được thêm một phép dựng WebM thật và kiểm tra duration/zip/restoration.
 - Trạng thái: CANDIDATE — CHƯA PASS. Chưa có kết quả exact-head hosted CI cho commit P254.2; không coi kiểm thử mô phỏng là bằng chứng video thật.
 - Còn mở: kiểm tra codec/độ phân giải trên Chrome thực tế, đọc duyệt phát âm, đo RAM và thời gian trên laptop/điện thoại mục tiêu, review licence TTS. P256 vẫn PARTIAL; P70 giữ 14/14 manual gates OPEN.
+
+### P254.2.1 — QA bổ sung bảo toàn kho media
+- Thêm overlay khóa thao tác, trạng thái tiến độ và nút hủy; tự đóng overlay và quay về trang trước sau khi phục hồi dự án.
+- Thêm dọn media tạm theo chênh lệch danh sách key của CANVIO_81_MEDIA; ưu tiên CVMediaOPFSP133.remove() để xóa cả OPFS sidecar, fallback IDB nếu cần. Giữ lại media có trước batch.
+- Node coverage mô phỏng 10 nhân viên/60 media mới và yêu cầu giữ media gốc. Chromium coverage đo key-set trước/sau và xác nhận overlay/snapshot.
+- Trạng thái: CANDIDATE — chưa PASS cho đến khi hosted browser job chạy trên đúng head P254.2.1. P256 vẫn PARTIAL và P70 vẫn giữ 14 manual gates OPEN.

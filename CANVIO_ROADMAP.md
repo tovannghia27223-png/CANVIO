@@ -1780,3 +1780,9 @@ Module `canvio-p250-studio-complete.js` (`CVStudioCompleteP250`, lot `canvio-lot
 - WebM mặc định; không ép MP4 nếu native H.264 không được xác nhận. Mô hình TTS phải do người dùng chủ động tải trong P252; nội dung HR được xử lý tại máy.
 - Kiểm thử Node mô phỏng batch/khôi phục và Chromium thật (được bổ sung vào P252 browser suite) đang chờ hosted CI trên nhánh kế thừa P253. Chưa tuyên bố P254 hoàn tất trước khi exact-head run đạt.
 - P256 vẫn PARTIAL cho đến khi toàn bộ P252→P253→P254 được nghiệm thu và đo hiệu năng thiết bị thật; P70 vẫn giữ 14 manual gates mở.
+
+### P254.2.1 — Batch isolation và media cleanup
+- Add a full-screen progress/cancel overlay to prevent edits while the existing canonical Video Engine renders multiple employees; restore the previous project/page after completion.
+- Compare CANVIO_81_MEDIA keys before/after each employee render. After clearing temporary timeline clips, remove only newly created records via CVMediaOPFSP133.remove() (therefore also cleaning OPFS sidecar), with IDB delete fallback. Pre-existing media IDs must remain untouched.
+- Record temporary-media-cleanup counts/failures in the ZIP manifest. Node test simulates 10 employees and verifies 60 generated media records are removed while the original record remains. Chromium test checks real IDB key-set equality, overlay visibility/removal and canonical snapshot restoration.
+- Exact-head hosted browser acceptance remains pending. If media DB enumeration, cleanup or snapshot restoration fails, mark the batch unsuccessful rather than claiming a clean completion. Keep the tab open while rendering.

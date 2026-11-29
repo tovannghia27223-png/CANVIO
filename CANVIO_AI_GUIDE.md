@@ -4700,3 +4700,9 @@ Module `canvio-p250-studio-complete.js` (`CVStudioCompleteP250`, lot `canvio-lot
 - Chỉ WebM là định dạng mặc định được bảo đảm; không đổi đuôi thành MP4 khi trình duyệt chưa xác nhận native H.264. Mô hình giọng đọc chỉ tải khi người dùng mở P252 và bấm nút tải.
 - Kiểm thử candidate: Node contract bao phủ giới hạn 10 video, ZIP, thiếu mô hình và phục hồi timeline/Undo/Redo; Chromium P252 browser acceptance được nối thêm phép dựng WebM thật và đo thời lượng. Chỉ ghi PASS sau exact-head hosted CI.
 - Còn mở: duyệt phát âm tiếng Việt; đo thời gian/RAM trên laptop mục tiêu và điện thoại thật; xác minh output video ở các cấu hình trình duyệt/codec khác nhau; review licence giọng đọc trước khi dùng thương mại. P256 vẫn PARTIAL; P70 tiếp tục fail-closed với 14 manual gates OPEN.
+
+### P254.2.1 — Batch lock và dọn media tạm
+- Khi chạy batch, CANVIO hiển thị lớp khóa toàn màn hình có trạng thái và nút hủy; ngăn người dùng thay đổi timeline trong khi từng video dùng chung Video Engine. Sau khi phục hồi, module đóng lớp khóa và quay lại trang trước nếu còn trong phiên.
+- Với từng nhân viên, P254 so sánh key của store media hiện có trước/sau khi dựng; sau khi clear timeline tạm, xóa chỉ các media key mới qua CVMediaOPFSP133.remove() để dọn cả IDB pointer và OPFS sidecar. Fallback xóa key trong store CANVIO_81_MEDIA khi cần; không chạm tài nguyên có trước batch.
+- Manifest ghi số media tạm đã dọn và lỗi dọn. Kiểm thử Node mô phỏng xác nhận 60 media được dọn sau batch 10 nhân viên mà vẫn giữ nguyên media gốc; Chromium acceptance kiểm tra kho media trước/sau, overlay xuất hiện/biến mất, snapshot timeline được phục hồi.
+- Trạng thái vẫn CANDIDATE cho tới exact-head hosted Chromium CI; việc dọn media được đánh giá FAIL-CLOSED nếu không đọc được kho media hoặc không khôi phục được dự án. Giữ tab mở đến khi batch kết thúc.
