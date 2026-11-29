@@ -77,8 +77,10 @@ with sync_playwright() as p:
     page.evaluate("sessionStorage.setItem('canvio.test.p135.snapshot',window.__p135Snapshot)")
     page.reload(wait_until='commit',timeout=60000)
     page.wait_for_function("!!(window.CVNativeEngines?.pixel?.restoreState && window.CVPixelAdjustmentsP135?.version==='135.2.0')",timeout=90000,polling=500)
+    page.wait_for_timeout(9000)  # let the Project Vault's own start-up restore finish first, or it overwrites this one
     page.evaluate("()=>{CV.go('pixelStudio');return CVNativeEngines.pixel.restoreState(sessionStorage.getItem('canvio.test.p135.snapshot'))}")
     page.wait_for_function("window.CVPixelAdjustmentsP135.getState().layers.length===1 && window.CVNativeEngines.pixel.canvas.width===48 && window.CVNativeEngines.pixel.canvas.style.filter.includes('brightness(150%)')",timeout=30000)
+    page.wait_for_timeout(5000)  # the restored value must still be there, not only in a passing moment
     checks['snapshotSurvivesReloadAndProjectRestore']=page.evaluate("CVPixelAdjustmentsP135.getState().layers[0].value===150")
     checks['noPageErrors']=len(errors)==0
     b.close()
