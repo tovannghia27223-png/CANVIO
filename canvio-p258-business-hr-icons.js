@@ -23,6 +23,7 @@ var ICONS=[
 {id:'handbook',label:'Sổ tay nhân viên',cat:'hr',d:'M4 4h7a3 3 0 0 1 3 3v13a3 3 0 0 0-3-3H4z M20 4h-3a3 3 0 0 0-3 3v13a3 3 0 0 1 3-3h3z'},
 {id:'career-path',label:'Lộ trình nghề nghiệp',cat:'hr',d:'M4 20h16 M6 17V9h4v8 M14 17V4h4v13 M8 6l4-3 4 1'}
 ];
+var addInFlight=0;
 function fold(s){return String(s||'').toLowerCase().replace(/đ/g,'d').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function search(q,cat){var f=fold(q);return ICONS.filter(function(x){return(!cat||cat==='all'||x.cat===cat)&&(!f||fold(x.id+' '+x.label+' '+x.cat).indexOf(f)>=0);}).map(function(x){return Object.assign({},x);});}
@@ -31,8 +32,8 @@ function svg(x){var item=canonical(x);if(!item)throw new Error('Không tìm th�
 function add(x){
  x=canonical(x);if(!x)return Promise.reject(new Error('Biểu tượng không thuộc thư viện CANVIO.'));
  if(!w.CV||!w.CV.assets||typeof w.CV.assets.addBlob!=='function'||typeof w.CV.assets.list!=='function')return Promise.reject(new Error('Thư viện tài nguyên hiện tại chưa sẵn sàng.'));
- var current=w.CV.assets.list();if(current.length>=200)return Promise.reject(new Error('Thư viện tài nguyên đã đạt giới hạn 200 mục; hãy dọn bớt trước khi thêm biểu tượng.'));var filename='canvio-'+x.id+'.svg',file=new w.File([svg(x)],filename,{type:'image/svg+xml'}),before=current.map(function(a){return String(a.id);});
- return Promise.resolve(w.CV.assets.addBlob(file)).then(function(result){
+ var current=w.CV.assets.list();if(current.length+addInFlight>=200)return Promise.reject(new Error('Thư viện tài nguyên đã đạt giới hạn 200 mục; hãy dọn bớt trước khi thêm biểu tượng.'));addInFlight++;var filename='canvio-'+x.id+'.svg',file=new w.File([svg(x)],filename,{type:'image/svg+xml'}),before=current.map(function(a){return String(a.id);});
+ return Promise.resolve().then(function(){return w.CV.assets.addBlob(file);}).then(function(result){
   var id=result&&(result.id||result.asset&&result.asset.id);
   if(!id){var after=w.CV.assets.list();for(var i=after.length-1;i>=0;i--){if(before.indexOf(String(after[i].id))<0&&(after[i].name===filename||after[i].filename===filename)){id=after[i].id;break;}}}
   if(!id)throw new Error('Không lấy được ID tài nguyên vừa thêm.');
@@ -41,7 +42,7 @@ function add(x){
   try{w.localStorage.setItem('canvio145:meta',JSON.stringify(meta));}
   catch(e){return Promise.resolve(w.CV.assets.remove&&w.CV.assets.remove(id)).then(function(){throw new Error('Không lưu được metadata CC0; đã hoàn tác thêm tài nguyên.');});}
   return{id:String(id),name:filename,license:'CC0-1.0'};
- });
+ }).finally(function(){addInFlight=Math.max(0,addInFlight-1);});
 }
 function mount(){
  var host=d.getElementById('page-assets');if(!host||d.getElementById('cv258-card'))return false;
