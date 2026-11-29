@@ -6,11 +6,7 @@
   "title": "Vietnamese Type Essentials · 31 families",
   "description": "31 SIL OFL-1.1 font families with Vietnamese WOFF2 subsets; 400 and 700 normal weights; self-hosted and offline after install.",
   "license": "OFL-1.1",
-  "source": {
-    "name": "Fontsource font-files · curated Google Fonts subsets",
-    "repository": "https://github.com/fontsource/font-files",
-    "commit": "5a72889057f592bb0659629e38337359f94d53b2"
-  },
+  "source": "Fontsource font-files · curated Google Fonts subsets · 5a72889057f592bb0659629e38337359f94d53b2 · https://github.com/fontsource/font-files",
   "files": [
     {
       "path": "fonts/inter-vietnamese-400-normal.woff2",
@@ -27,7 +23,11 @@
         "subset:vietnamese",
         "category:sans-serif"
       ],
-      "sourcePath": "fonts/google/inter/files/inter-vietnamese-400-normal.woff2"
+      "sourcePath": "fonts/google/inter/files/inter-vietnamese-400-normal.woff2",
+      "spdx": "OFL-1.1",
+      "source": "Fontsource font-files @ 5a72889057f592bb0659629e38337359f94d53b2: fonts/google/inter/files/inter-vietnamese-400-normal.woff2",
+      "author": "Fontsource font authors",
+      "notice": "licenses/inter-OFL.txt"
     },
     {
       "path": "fonts/inter-vietnamese-700-normal.woff2",
@@ -44,7 +44,11 @@
         "subset:vietnamese",
         "category:sans-serif"
       ],
-      "sourcePath": "fonts/google/inter/files/inter-vietnamese-700-normal.woff2"
+      "sourcePath": "fonts/google/inter/files/inter-vietnamese-700-normal.woff2",
+      "spdx": "OFL-1.1",
+      "source": "Fontsource font-files @ 5a72889057f592bb0659629e38337359f94d53b2: fonts/google/inter/files/inter-vietnamese-700-normal.woff2",
+      "author": "Fontsource font authors",
+      "notice": "licenses/inter-OFL.txt"
     },
     {
       "path": "fonts/be-vietnam-pro-vietnamese-400-normal.woff2",
@@ -61,7 +65,11 @@
         "subset:vietnamese",
         "category:sans-serif"
       ],
-      "sourcePath": "fonts/google/be-vietnam-pro/files/be-vietnam-pro-vietnamese-400-normal.woff2"
+      "sourcePath": "fonts/google/be-vietnam-pro/files/be-vietnam-pro-vietnamese-400-normal.woff2",
+      "spdx": "OFL-1.1",
+      "source": "Fontsource font-files @ 5a72889057f592bb0659629e38337359f94d53b2: fonts/google/be-vietnam-pro/files/be-vietnam-pro-vietnamese-400-normal.woff2",
+      "author": "Fontsource font authors",
+      "notice": "licenses/be-vietnam-pro-OFL.txt"
     },
     {
       "path": "fonts/be-vietnam-pro-vietnamese-700-normal.woff2",
@@ -78,7 +86,11 @@
         "subset:vietnamese",
         "category:sans-serif"
       ],
-      "sourcePath": "fonts/google/be-vietnam-pro/files/be-vietnam-pro-vietnamese-700-normal.woff2"
+      "sourcePath": "fonts/google/be-vietnam-pro/files/be-vietnam-pro-vietnamese-700-normal.woff2",
+      "spdx": "OFL-1.1",
+      "source": "Fontsource font-files @ 5a72889057f592bb0659629e38337359f94d53b2: fonts/google/be-vietnam-pro/files/be-vietnam-pro-vietnamese-700-normal.woff2",
+      "author": "Fontsource font authors",
+      "notice": "licenses/be-vietnam-pro-OFL.txt"
     },
     {
       "path": "fonts/montserrat-vietnamese-400-normal.woff2",
@@ -95,7 +107,11 @@
         "subset:vietnamese",
         "category:sans-serif"
       ],
-      "sourcePath": "fonts/google/montserrat/files/montserrat-vietnamese-400-normal.woff2"
+      "sourcePath": "fonts/google/montserrat/files/montserrat-vietnamese-400-normal.woff2",
+      "spdx": "OFL-1.1",
+      "source": "Fontsource font-files @ 5a72889057f592bb0659629e38337359f94d53b2: fonts/google/montserrat/files/montserrat-vietnamese-400-normal.woff2",
+      "author": "Fontsource font authors",
+      "notice": "licenses/montserrat-OFL.txt"
     },
     {
       "path": "fonts/montserrat-vietnamese-700-normal.woff2",
@@ -112,7 +128,11 @@
         "subset:vietnamese",
         "category:sans-serif"
       ],
-      "sourcePath": "fonts/google/montserrat/files/montserrat-vietnamese-700-normal.woff2"
+      "sourcePath": "fonts/google/montserrat/files/montserrat-vietnamese-700-normal.woff2",
+      "spdx": "OFL-1.1",
+      "source": "Fontsource font-files @ 5a72889057f592bb0659629e38337359f94d53b2: fonts/google/montserrat/files/montserrat-vietnamese-700-normal.woff2",
+      "author": "Fontsource font authors",
+      "notice": "licenses/montserrat-OFL.txt"
     },
     {
       "path": "fonts/source-sans-3-vietnamese-400-normal.woff2",
@@ -129,7 +149,11 @@
         "subset:vietnamese",
         "category:sans-serif"
       ],
-      "sourcePath": "fonts/google/source-sans-3/files/source-sans-3-vietnamese-400-normal.woff2"
+      "sourcePath": "fonts/google/source-sans-3/files/source-sans-3-vietnamese-400-normal.woff2",
+      "spdx": "OFL-1.1",
+      "source": "Fontsource font-files @ 5a72889057f592bb0659629e38337359f94d53b2: fonts/google/source-sans-3/files/source-sans-3-vietnamese-400-normal.woff2",
+      "author": "Fontsource font authors",
+      "notice": "licenses/source-sans-3-OFL.txt"
     },
     {
       "path": "fonts/source-sans-3-vietnamese-700-normal.woff2",
@@ -146,7 +170,11 @@
         "subset:vietnamese",
         "category:sans-serif"
       ],
-      "sourcePath": "fonts/google/source-sans-3/files/source-sans-3-vietnamese-700-normal.woff2"
+      "sourcePath": "fonts/google/source-sans-3/files/source-sans-3-vietnamese-700-normal.woff2",
+      "spdx": "OFL-1.1",
+      "source": "Fontsource font-files @ 5a72889057f592bb0659629e38337359f94d53b2: fonts/google/source-sans-3/files/source-sans-3-vietnamese-700-normal.woff2",
+      "author": "Fontsource font authors",
+      "notice": "licenses/source-sans-3-OFL.txt"
     },
     {
       "path": "fonts/noto-sans-vietnamese-400-normal.woff2",
@@ -163,7 +191,11 @@
         "subset:vietnamese",
         "category:sans-serif"
       ],
-      "sourcePath": "fonts/google/noto-sans/files/noto-sans-vietnamese-400-normal.woff2"
+      "sourcePath": "fonts/google/noto-sans/files/noto-sans-vietnamese-400-normal.woff2",
+      "spdx": "OFL-1.1",
+      "source": "Fontsource font-files @ 5a72889057f592bb0659629e38337359f94d53b2: fonts/google/noto-sans/files/noto-sans-vietnamese-400-normal.woff2",
+      "author": "Fontsource font authors",
+      "notice": "licenses/noto-sans-OFL.txt"
     },
     {
       "path": "fonts/noto-sans-vietnamese-700-normal.woff2",
@@ -180,7 +212,11 @@
         "subset:vietnamese",
         "category:sans-serif"
       ],
-      "sourcePath": "fonts/google/noto-sans/files/noto-sans-vietnamese-700-normal.woff2"
+      "sourcePath": "fonts/google/noto-sans/files/noto-sans-vietnamese-700-normal.woff2",
+      "spdx": "OFL-1.1",
+      "source": "Fontsource font-files @ 5a72889057f592bb0659629e38337359f94d53b2: fonts/google/noto-sans/files/noto-sans-vietnamese-700-normal.woff2",
+      "author": "Fontsource font authors",
+      "notice": "licenses/noto-sans-OFL.txt"
     },
     {
       "path": "fonts/merriweather-vietnamese-400-normal.woff2",
@@ -197,7 +233,11 @@
         "subset:vietnamese",
         "category:serif"
       ],
-      "sourcePath": "fonts/google/merriweather/files/merriweather-vietnamese-400-normal.woff2"
+      "sourcePath": "fonts/google/merriweather/files/merriweather-vietnamese-400-normal.woff2",
+      "spdx": "OFL-1.1",
+      "source": "Fontsource font-files @ 5a72889057f592bb0659629e38337359f94d53b2: fonts/google/merriweather/files/merriweather-vietnamese-400-normal.woff2",
+      "author": "Fontsource font authors",
+      "notice": "licenses/merriweather-OFL.txt"
     },
     {
       "path": "fonts/merriweather-vietnamese-700-normal.woff2",
@@ -214,7 +254,11 @@
         "subset:vietnamese",
         "category:serif"
       ],
-      "sourcePath": "fonts/google/merriweather/files/merriweather-vietnamese-700-normal.woff2"
+      "sourcePath": "fonts/google/merriweather/files/merriweather-vietnamese-700-normal.woff2",
+      "spdx": "OFL-1.1",
+      "source": "Fontsource font-files @ 5a72889057f592bb0659629e38337359f94d53b2: fonts/google/merriweather/files/merriweather-vietnamese-700-normal.woff2",
+      "author": "Fontsource font authors",
+      "notice": "licenses/merriweather-OFL.txt"
     },
     {
       "path": "fonts/playfair-display-vietnamese-400-normal.woff2",
@@ -231,7 +275,11 @@
         "subset:vietnamese",
         "category:serif"
       ],
-      "sourcePath": "fonts/google/playfair-display/files/playfair-display-vietnamese-400-normal.woff2"
+      "sourcePath": "fonts/google/playfair-display/files/playfair-display-vietnamese-400-normal.woff2",
+      "spdx": "OFL-1.1",
+      "source": "Fontsource font-files @ 5a72889057f592bb0659629e38337359f94d53b2: fonts/google/playfair-display/files/playfair-display-vietnamese-400-normal.woff2",
+      "author": "Fontsource font authors",
+      "notice": "licenses/playfair-display-OFL.txt"
     },
     {
       "path": "fonts/playfair-display-vietnamese-700-normal.woff2",
@@ -248,7 +296,11 @@
         "subset:vietnamese",
         "category:serif"
       ],
-      "sourcePath": "fonts/google/playfair-display/files/playfair-display-vietnamese-700-normal.woff2"
+      "sourcePath": "fonts/google/playfair-display/files/playfair-display-vietnamese-700-normal.woff2",
+      "spdx": "OFL-1.1",
+      "source": "Fontsource font-files @ 5a72889057f592bb0659629e38337359f94d53b2: fonts/google/playfair-display/files/playfair-display-vietnamese-700-normal.woff2",
+      "author": "Fontsource font authors",
+      "notice": "licenses/playfair-display-OFL.txt"
     },
     {
       "path": "fonts/ibm-plex-sans-vietnamese-400-normal.woff2",
@@ -265,7 +317,11 @@
         "subset:vietnamese",
         "category:sans-serif"
       ],
-      "sourcePath": "fonts/google/ibm-plex-sans/files/ibm-plex-sans-vietnamese-400-normal.woff2"
+      "sourcePath": "fonts/google/ibm-plex-sans/files/ibm-plex-sans-vietnamese-400-normal.woff2",
+      "spdx": "OFL-1.1",
+      "source": "Fontsource font-files @ 5a72889057f592bb0659629e38337359f94d53b2: fonts/google/ibm-plex-sans/files/ibm-plex-sans-vietnamese-400-normal.woff2",
+      "author": "Fontsource font authors",
+      "notice": "licenses/ibm-plex-sans-OFL.txt"
     },
     {
       "path": "fonts/ibm-plex-sans-vietnamese-700-normal.woff2",
@@ -282,7 +338,11 @@
         "subset:vietnamese",
         "category:sans-serif"
       ],
-      "sourcePath": "fonts/google/ibm-plex-sans/files/ibm-plex-sans-vietnamese-700-normal.woff2"
+      "sourcePath": "fonts/google/ibm-plex-sans/files/ibm-plex-sans-vietnamese-700-normal.woff2",
+      "spdx": "OFL-1.1",
+      "source": "Fontsource font-files @ 5a72889057f592bb0659629e38337359f94d53b2: fonts/google/ibm-plex-sans/files/ibm-plex-sans-vietnamese-700-normal.woff2",
+      "author": "Fontsource font authors",
+      "notice": "licenses/ibm-plex-sans-OFL.txt"
     },
     {
       "path": "fonts/fira-sans-vietnamese-400-normal.woff2",
@@ -299,7 +359,11 @@
         "subset:vietnamese",
         "category:sans-serif"
       ],
-      "sourcePath": "fonts/google/fira-sans/files/fira-sans-vietnamese-400-normal.woff2"
+      "sourcePath": "fonts/google/fira-sans/files/fira-sans-vietnamese-400-normal.woff2",
+      "spdx": "OFL-1.1",
+      "source": "Fontsource font-files @ 5a72889057f592bb0659629e38337359f94d53b2: fonts/google/fira-sans/files/fira-sans-vietnamese-400-normal.woff2",
+      "author": "Fontsource font authors",
+      "notice": "licenses/fira-sans-OFL.txt"
     },
     {
       "path": "fonts/fira-sans-vietnamese-700-normal.woff2",
@@ -316,7 +380,11 @@
         "subset:vietnamese",
         "category:sans-serif"
       ],
-      "sourcePath": "fonts/google/fira-sans/files/fira-sans-vietnamese-700-normal.woff2"
+      "sourcePath": "fonts/google/fira-sans/files/fira-sans-vietnamese-700-normal.woff2",
+      "spdx": "OFL-1.1",
+      "source": "Fontsource font-files @ 5a72889057f592bb0659629e38337359f94d53b2: fonts/google/fira-sans/files/fira-sans-vietnamese-700-normal.woff2",
+      "author": "Fontsource font authors",
+      "notice": "licenses/fira-sans-OFL.txt"
     },
     {
       "path": "fonts/manrope-vietnamese-400-normal.woff2",
@@ -333,7 +401,11 @@
         "subset:vietnamese",
         "category:sans-serif"
       ],
-      "sourcePath": "fonts/google/manrope/files/manrope-vietnamese-400-normal.woff2"
+      "sourcePath": "fonts/google/manrope/files/manrope-vietnamese-400-normal.woff2",
+      "spdx": "OFL-1.1",
+      "source": "Fontsource font-files @ 5a72889057f592bb0659629e38337359f94d53b2: fonts/google/manrope/files/manrope-vietnamese-400-normal.woff2",
+      "author": "Fontsource font authors",
+      "notice": "licenses/manrope-OFL.txt"
     },
     {
       "path": "fonts/manrope-vietnamese-700-normal.woff2",
@@ -350,7 +422,11 @@
         "subset:vietnamese",
         "category:sans-serif"
       ],
-      "sourcePath": "fonts/google/manrope/files/manrope-vietnamese-700-normal.woff2"
+      "sourcePath": "fonts/google/manrope/files/manrope-vietnamese-700-normal.woff2",
+      "spdx": "OFL-1.1",
+      "source": "Fontsource font-files @ 5a72889057f592bb0659629e38337359f94d53b2: fonts/google/manrope/files/manrope-vietnamese-700-normal.woff2",
+      "author": "Fontsource font authors",
+      "notice": "licenses/manrope-OFL.txt"
     },
     {
       "path": "fonts/lora-vietnamese-400-normal.woff2",
@@ -367,7 +443,11 @@
         "subset:vietnamese",
         "category:serif"
       ],
-      "sourcePath": "fonts/google/lora/files/lora-vietnamese-400-normal.woff2"
+      "sourcePath": "fonts/google/lora/files/lora-vietnamese-400-normal.woff2",
+      "spdx": "OFL-1.1",
+      "source": "Fontsource font-files @ 5a72889057f592bb0659629e38337359f94d53b2: fonts/google/lora/files/lora-vietnamese-400-normal.woff2",
+      "author": "Fontsource font authors",
+      "notice": "licenses/lora-OFL.txt"
     },
     {
       "path": "fonts/lora-vietnamese-700-normal.woff2",
@@ -384,7 +464,11 @@
         "subset:vietnamese",
         "category:serif"
       ],
-      "sourcePath": "fonts/google/lora/files/lora-vietnamese-700-normal.woff2"
+      "sourcePath": "fonts/google/lora/files/lora-vietnamese-700-normal.woff2",
+      "spdx": "OFL-1.1",
+      "source": "Fontsource font-files @ 5a72889057f592bb0659629e38337359f94d53b2: fonts/google/lora/files/lora-vietnamese-700-normal.woff2",
+      "author": "Fontsource font authors",
+      "notice": "licenses/lora-OFL.txt"
     },
     {
       "path": "fonts/crimson-pro-vietnamese-400-normal.woff2",
@@ -401,7 +485,11 @@
         "subset:vietnamese",
         "category:serif"
       ],
-      "sourcePath": "fonts/google/crimson-pro/files/crimson-pro-vietnamese-400-normal.woff2"
+      "sourcePath": "fonts/google/crimson-pro/files/crimson-pro-vietnamese-400-normal.woff2",
+      "spdx": "OFL-1.1",
+      "source": "Fontsource font-files @ 5a72889057f592bb0659629e38337359f94d53b2: fonts/google/crimson-pro/files/crimson-pro-vietnamese-400-normal.woff2",
+      "author": "Fontsource font authors",
+      "notice": "licenses/crimson-pro-OFL.txt"
     },
     {
       "path": "fonts/crimson-pro-vietnamese-700-normal.woff2",
@@ -418,7 +506,11 @@
         "subset:vietnamese",
         "category:serif"
       ],
-      "sourcePath": "fonts/google/crimson-pro/files/crimson-pro-vietnamese-700-normal.woff2"
+      "sourcePath": "fonts/google/crimson-pro/files/crimson-pro-vietnamese-700-normal.woff2",
+      "spdx": "OFL-1.1",
+      "source": "Fontsource font-files @ 5a72889057f592bb0659629e38337359f94d53b2: fonts/google/crimson-pro/files/crimson-pro-vietnamese-700-normal.woff2",
+      "author": "Fontsource font authors",
+      "notice": "licenses/crimson-pro-OFL.txt"
     },
     {
       "path": "fonts/spectral-vietnamese-400-normal.woff2",
@@ -435,7 +527,11 @@
         "subset:vietnamese",
         "category:serif"
       ],
-      "sourcePath": "fonts/google/spectral/files/spectral-vietnamese-400-normal.woff2"
+      "sourcePath": "fonts/google/spectral/files/spectral-vietnamese-400-normal.woff2",
+      "spdx": "OFL-1.1",
+      "source": "Fontsource font-files @ 5a72889057f592bb0659629e38337359f94d53b2: fonts/google/spectral/files/spectral-vietnamese-400-normal.woff2",
+      "author": "Fontsource font authors",
+      "notice": "licenses/spectral-OFL.txt"
     },
     {
       "path": "fonts/spectral-vietnamese-700-normal.woff2",
@@ -452,7 +548,11 @@
         "subset:vietnamese",
         "category:serif"
       ],
-      "sourcePath": "fonts/google/spectral/files/spectral-vietnamese-700-normal.woff2"
+      "sourcePath": "fonts/google/spectral/files/spectral-vietnamese-700-normal.woff2",
+      "spdx": "OFL-1.1",
+      "source": "Fontsource font-files @ 5a72889057f592bb0659629e38337359f94d53b2: fonts/google/spectral/files/spectral-vietnamese-700-normal.woff2",
+      "author": "Fontsource font authors",
+      "notice": "licenses/spectral-OFL.txt"
     },
     {
       "path": "fonts/space-grotesk-vietnamese-400-normal.woff2",
@@ -469,7 +569,11 @@
         "subset:vietnamese",
         "category:sans-serif"
       ],
-      "sourcePath": "fonts/google/space-grotesk/files/space-grotesk-vietnamese-400-normal.woff2"
+      "sourcePath": "fonts/google/space-grotesk/files/space-grotesk-vietnamese-400-normal.woff2",
+      "spdx": "OFL-1.1",
+      "source": "Fontsource font-files @ 5a72889057f592bb0659629e38337359f94d53b2: fonts/google/space-grotesk/files/space-grotesk-vietnamese-400-normal.woff2",
+      "author": "Fontsource font authors",
+      "notice": "licenses/space-grotesk-OFL.txt"
     },
     {
       "path": "fonts/space-grotesk-vietnamese-700-normal.woff2",
@@ -486,7 +590,11 @@
         "subset:vietnamese",
         "category:sans-serif"
       ],
-      "sourcePath": "fonts/google/space-grotesk/files/space-grotesk-vietnamese-700-normal.woff2"
+      "sourcePath": "fonts/google/space-grotesk/files/space-grotesk-vietnamese-700-normal.woff2",
+      "spdx": "OFL-1.1",
+      "source": "Fontsource font-files @ 5a72889057f592bb0659629e38337359f94d53b2: fonts/google/space-grotesk/files/space-grotesk-vietnamese-700-normal.woff2",
+      "author": "Fontsource font authors",
+      "notice": "licenses/space-grotesk-OFL.txt"
     },
     {
       "path": "fonts/space-mono-vietnamese-400-normal.woff2",
@@ -503,7 +611,11 @@
         "subset:vietnamese",
         "category:monospace"
       ],
-      "sourcePath": "fonts/google/space-mono/files/space-mono-vietnamese-400-normal.woff2"
+      "sourcePath": "fonts/google/space-mono/files/space-mono-vietnamese-400-normal.woff2",
+      "spdx": "OFL-1.1",
+      "source": "Fontsource font-files @ 5a72889057f592bb0659629e38337359f94d53b2: fonts/google/space-mono/files/space-mono-vietnamese-400-normal.woff2",
+      "author": "Fontsource font authors",
+      "notice": "licenses/space-mono-OFL.txt"
     },
     {
       "path": "fonts/space-mono-vietnamese-700-normal.woff2",
@@ -520,7 +632,11 @@
         "subset:vietnamese",
         "category:monospace"
       ],
-      "sourcePath": "fonts/google/space-mono/files/space-mono-vietnamese-700-normal.woff2"
+      "sourcePath": "fonts/google/space-mono/files/space-mono-vietnamese-700-normal.woff2",
+      "spdx": "OFL-1.1",
+      "source": "Fontsource font-files @ 5a72889057f592bb0659629e38337359f94d53b2: fonts/google/space-mono/files/space-mono-vietnamese-700-normal.woff2",
+      "author": "Fontsource font authors",
+      "notice": "licenses/space-mono-OFL.txt"
     },
     {
       "path": "fonts/archivo-vietnamese-400-normal.woff2",
@@ -537,7 +653,11 @@
         "subset:vietnamese",
         "category:sans-serif"
       ],
-      "sourcePath": "fonts/google/archivo/files/archivo-vietnamese-400-normal.woff2"
+      "sourcePath": "fonts/google/archivo/files/archivo-vietnamese-400-normal.woff2",
+      "spdx": "OFL-1.1",
+      "source": "Fontsource font-files @ 5a72889057f592bb0659629e38337359f94d53b2: fonts/google/archivo/files/archivo-vietnamese-400-normal.woff2",
+      "author": "Fontsource font authors",
+      "notice": "licenses/archivo-OFL.txt"
     },
     {
       "path": "fonts/archivo-vietnamese-700-normal.woff2",
@@ -554,7 +674,11 @@
         "subset:vietnamese",
         "category:sans-serif"
       ],
-      "sourcePath": "fonts/google/archivo/files/archivo-vietnamese-700-normal.woff2"
+      "sourcePath": "fonts/google/archivo/files/archivo-vietnamese-700-normal.woff2",
+      "spdx": "OFL-1.1",
+      "source": "Fontsource font-files @ 5a72889057f592bb0659629e38337359f94d53b2: fonts/google/archivo/files/archivo-vietnamese-700-normal.woff2",
+      "author": "Fontsource font authors",
+      "notice": "licenses/archivo-OFL.txt"
     },
     {
       "path": "fonts/quicksand-vietnamese-400-normal.woff2",
@@ -571,7 +695,11 @@
         "subset:vietnamese",
         "category:sans-serif"
       ],
-      "sourcePath": "fonts/google/quicksand/files/quicksand-vietnamese-400-normal.woff2"
+      "sourcePath": "fonts/google/quicksand/files/quicksand-vietnamese-400-normal.woff2",
+      "spdx": "OFL-1.1",
+      "source": "Fontsource font-files @ 5a72889057f592bb0659629e38337359f94d53b2: fonts/google/quicksand/files/quicksand-vietnamese-400-normal.woff2",
+      "author": "Fontsource font authors",
+      "notice": "licenses/quicksand-OFL.txt"
     },
     {
       "path": "fonts/quicksand-vietnamese-700-normal.woff2",
@@ -588,7 +716,11 @@
         "subset:vietnamese",
         "category:sans-serif"
       ],
-      "sourcePath": "fonts/google/quicksand/files/quicksand-vietnamese-700-normal.woff2"
+      "sourcePath": "fonts/google/quicksand/files/quicksand-vietnamese-700-normal.woff2",
+      "spdx": "OFL-1.1",
+      "source": "Fontsource font-files @ 5a72889057f592bb0659629e38337359f94d53b2: fonts/google/quicksand/files/quicksand-vietnamese-700-normal.woff2",
+      "author": "Fontsource font authors",
+      "notice": "licenses/quicksand-OFL.txt"
     },
     {
       "path": "fonts/noto-serif-vietnamese-400-normal.woff2",
@@ -605,7 +737,11 @@
         "subset:vietnamese",
         "category:serif"
       ],
-      "sourcePath": "fonts/google/noto-serif/files/noto-serif-vietnamese-400-normal.woff2"
+      "sourcePath": "fonts/google/noto-serif/files/noto-serif-vietnamese-400-normal.woff2",
+      "spdx": "OFL-1.1",
+      "source": "Fontsource font-files @ 5a72889057f592bb0659629e38337359f94d53b2: fonts/google/noto-serif/files/noto-serif-vietnamese-400-normal.woff2",
+      "author": "Fontsource font authors",
+      "notice": "licenses/noto-serif-OFL.txt"
     },
     {
       "path": "fonts/noto-serif-vietnamese-700-normal.woff2",
@@ -622,7 +758,11 @@
         "subset:vietnamese",
         "category:serif"
       ],
-      "sourcePath": "fonts/google/noto-serif/files/noto-serif-vietnamese-700-normal.woff2"
+      "sourcePath": "fonts/google/noto-serif/files/noto-serif-vietnamese-700-normal.woff2",
+      "spdx": "OFL-1.1",
+      "source": "Fontsource font-files @ 5a72889057f592bb0659629e38337359f94d53b2: fonts/google/noto-serif/files/noto-serif-vietnamese-700-normal.woff2",
+      "author": "Fontsource font authors",
+      "notice": "licenses/noto-serif-OFL.txt"
     },
     {
       "path": "fonts/source-serif-4-vietnamese-400-normal.woff2",
@@ -639,7 +779,11 @@
         "subset:vietnamese",
         "category:serif"
       ],
-      "sourcePath": "fonts/google/source-serif-4/files/source-serif-4-vietnamese-400-normal.woff2"
+      "sourcePath": "fonts/google/source-serif-4/files/source-serif-4-vietnamese-400-normal.woff2",
+      "spdx": "OFL-1.1",
+      "source": "Fontsource font-files @ 5a72889057f592bb0659629e38337359f94d53b2: fonts/google/source-serif-4/files/source-serif-4-vietnamese-400-normal.woff2",
+      "author": "Fontsource font authors",
+      "notice": "licenses/source-serif-4-OFL.txt"
     },
     {
       "path": "fonts/source-serif-4-vietnamese-700-normal.woff2",
@@ -656,7 +800,11 @@
         "subset:vietnamese",
         "category:serif"
       ],
-      "sourcePath": "fonts/google/source-serif-4/files/source-serif-4-vietnamese-700-normal.woff2"
+      "sourcePath": "fonts/google/source-serif-4/files/source-serif-4-vietnamese-700-normal.woff2",
+      "spdx": "OFL-1.1",
+      "source": "Fontsource font-files @ 5a72889057f592bb0659629e38337359f94d53b2: fonts/google/source-serif-4/files/source-serif-4-vietnamese-700-normal.woff2",
+      "author": "Fontsource font authors",
+      "notice": "licenses/source-serif-4-OFL.txt"
     },
     {
       "path": "fonts/bitter-vietnamese-400-normal.woff2",
@@ -673,7 +821,11 @@
         "subset:vietnamese",
         "category:serif"
       ],
-      "sourcePath": "fonts/google/bitter/files/bitter-vietnamese-400-normal.woff2"
+      "sourcePath": "fonts/google/bitter/files/bitter-vietnamese-400-normal.woff2",
+      "spdx": "OFL-1.1",
+      "source": "Fontsource font-files @ 5a72889057f592bb0659629e38337359f94d53b2: fonts/google/bitter/files/bitter-vietnamese-400-normal.woff2",
+      "author": "Fontsource font authors",
+      "notice": "licenses/bitter-OFL.txt"
     },
     {
       "path": "fonts/bitter-vietnamese-700-normal.woff2",
@@ -690,7 +842,11 @@
         "subset:vietnamese",
         "category:serif"
       ],
-      "sourcePath": "fonts/google/bitter/files/bitter-vietnamese-700-normal.woff2"
+      "sourcePath": "fonts/google/bitter/files/bitter-vietnamese-700-normal.woff2",
+      "spdx": "OFL-1.1",
+      "source": "Fontsource font-files @ 5a72889057f592bb0659629e38337359f94d53b2: fonts/google/bitter/files/bitter-vietnamese-700-normal.woff2",
+      "author": "Fontsource font authors",
+      "notice": "licenses/bitter-OFL.txt"
     },
     {
       "path": "fonts/exo-2-vietnamese-400-normal.woff2",
@@ -707,7 +863,11 @@
         "subset:vietnamese",
         "category:sans-serif"
       ],
-      "sourcePath": "fonts/google/exo-2/files/exo-2-vietnamese-400-normal.woff2"
+      "sourcePath": "fonts/google/exo-2/files/exo-2-vietnamese-400-normal.woff2",
+      "spdx": "OFL-1.1",
+      "source": "Fontsource font-files @ 5a72889057f592bb0659629e38337359f94d53b2: fonts/google/exo-2/files/exo-2-vietnamese-400-normal.woff2",
+      "author": "Fontsource font authors",
+      "notice": "licenses/exo-2-OFL.txt"
     },
     {
       "path": "fonts/exo-2-vietnamese-700-normal.woff2",
@@ -724,7 +884,11 @@
         "subset:vietnamese",
         "category:sans-serif"
       ],
-      "sourcePath": "fonts/google/exo-2/files/exo-2-vietnamese-700-normal.woff2"
+      "sourcePath": "fonts/google/exo-2/files/exo-2-vietnamese-700-normal.woff2",
+      "spdx": "OFL-1.1",
+      "source": "Fontsource font-files @ 5a72889057f592bb0659629e38337359f94d53b2: fonts/google/exo-2/files/exo-2-vietnamese-700-normal.woff2",
+      "author": "Fontsource font authors",
+      "notice": "licenses/exo-2-OFL.txt"
     },
     {
       "path": "fonts/inconsolata-vietnamese-400-normal.woff2",
@@ -741,7 +905,11 @@
         "subset:vietnamese",
         "category:monospace"
       ],
-      "sourcePath": "fonts/google/inconsolata/files/inconsolata-vietnamese-400-normal.woff2"
+      "sourcePath": "fonts/google/inconsolata/files/inconsolata-vietnamese-400-normal.woff2",
+      "spdx": "OFL-1.1",
+      "source": "Fontsource font-files @ 5a72889057f592bb0659629e38337359f94d53b2: fonts/google/inconsolata/files/inconsolata-vietnamese-400-normal.woff2",
+      "author": "Fontsource font authors",
+      "notice": "licenses/inconsolata-OFL.txt"
     },
     {
       "path": "fonts/inconsolata-vietnamese-700-normal.woff2",
@@ -758,7 +926,11 @@
         "subset:vietnamese",
         "category:monospace"
       ],
-      "sourcePath": "fonts/google/inconsolata/files/inconsolata-vietnamese-700-normal.woff2"
+      "sourcePath": "fonts/google/inconsolata/files/inconsolata-vietnamese-700-normal.woff2",
+      "spdx": "OFL-1.1",
+      "source": "Fontsource font-files @ 5a72889057f592bb0659629e38337359f94d53b2: fonts/google/inconsolata/files/inconsolata-vietnamese-700-normal.woff2",
+      "author": "Fontsource font authors",
+      "notice": "licenses/inconsolata-OFL.txt"
     },
     {
       "path": "fonts/jetbrains-mono-vietnamese-400-normal.woff2",
@@ -775,7 +947,11 @@
         "subset:vietnamese",
         "category:monospace"
       ],
-      "sourcePath": "fonts/google/jetbrains-mono/files/jetbrains-mono-vietnamese-400-normal.woff2"
+      "sourcePath": "fonts/google/jetbrains-mono/files/jetbrains-mono-vietnamese-400-normal.woff2",
+      "spdx": "OFL-1.1",
+      "source": "Fontsource font-files @ 5a72889057f592bb0659629e38337359f94d53b2: fonts/google/jetbrains-mono/files/jetbrains-mono-vietnamese-400-normal.woff2",
+      "author": "Fontsource font authors",
+      "notice": "licenses/jetbrains-mono-OFL.txt"
     },
     {
       "path": "fonts/jetbrains-mono-vietnamese-700-normal.woff2",
@@ -792,7 +968,11 @@
         "subset:vietnamese",
         "category:monospace"
       ],
-      "sourcePath": "fonts/google/jetbrains-mono/files/jetbrains-mono-vietnamese-700-normal.woff2"
+      "sourcePath": "fonts/google/jetbrains-mono/files/jetbrains-mono-vietnamese-700-normal.woff2",
+      "spdx": "OFL-1.1",
+      "source": "Fontsource font-files @ 5a72889057f592bb0659629e38337359f94d53b2: fonts/google/jetbrains-mono/files/jetbrains-mono-vietnamese-700-normal.woff2",
+      "author": "Fontsource font authors",
+      "notice": "licenses/jetbrains-mono-OFL.txt"
     },
     {
       "path": "fonts/plus-jakarta-sans-vietnamese-400-normal.woff2",
@@ -809,7 +989,11 @@
         "subset:vietnamese",
         "category:sans-serif"
       ],
-      "sourcePath": "fonts/google/plus-jakarta-sans/files/plus-jakarta-sans-vietnamese-400-normal.woff2"
+      "sourcePath": "fonts/google/plus-jakarta-sans/files/plus-jakarta-sans-vietnamese-400-normal.woff2",
+      "spdx": "OFL-1.1",
+      "source": "Fontsource font-files @ 5a72889057f592bb0659629e38337359f94d53b2: fonts/google/plus-jakarta-sans/files/plus-jakarta-sans-vietnamese-400-normal.woff2",
+      "author": "Fontsource font authors",
+      "notice": "licenses/plus-jakarta-sans-OFL.txt"
     },
     {
       "path": "fonts/plus-jakarta-sans-vietnamese-700-normal.woff2",
@@ -826,7 +1010,11 @@
         "subset:vietnamese",
         "category:sans-serif"
       ],
-      "sourcePath": "fonts/google/plus-jakarta-sans/files/plus-jakarta-sans-vietnamese-700-normal.woff2"
+      "sourcePath": "fonts/google/plus-jakarta-sans/files/plus-jakarta-sans-vietnamese-700-normal.woff2",
+      "spdx": "OFL-1.1",
+      "source": "Fontsource font-files @ 5a72889057f592bb0659629e38337359f94d53b2: fonts/google/plus-jakarta-sans/files/plus-jakarta-sans-vietnamese-700-normal.woff2",
+      "author": "Fontsource font authors",
+      "notice": "licenses/plus-jakarta-sans-OFL.txt"
     },
     {
       "path": "fonts/work-sans-vietnamese-400-normal.woff2",
@@ -843,7 +1031,11 @@
         "subset:vietnamese",
         "category:sans-serif"
       ],
-      "sourcePath": "fonts/google/work-sans/files/work-sans-vietnamese-400-normal.woff2"
+      "sourcePath": "fonts/google/work-sans/files/work-sans-vietnamese-400-normal.woff2",
+      "spdx": "OFL-1.1",
+      "source": "Fontsource font-files @ 5a72889057f592bb0659629e38337359f94d53b2: fonts/google/work-sans/files/work-sans-vietnamese-400-normal.woff2",
+      "author": "Fontsource font authors",
+      "notice": "licenses/work-sans-OFL.txt"
     },
     {
       "path": "fonts/work-sans-vietnamese-700-normal.woff2",
@@ -860,7 +1052,11 @@
         "subset:vietnamese",
         "category:sans-serif"
       ],
-      "sourcePath": "fonts/google/work-sans/files/work-sans-vietnamese-700-normal.woff2"
+      "sourcePath": "fonts/google/work-sans/files/work-sans-vietnamese-700-normal.woff2",
+      "spdx": "OFL-1.1",
+      "source": "Fontsource font-files @ 5a72889057f592bb0659629e38337359f94d53b2: fonts/google/work-sans/files/work-sans-vietnamese-700-normal.woff2",
+      "author": "Fontsource font authors",
+      "notice": "licenses/work-sans-OFL.txt"
     },
     {
       "path": "fonts/oswald-vietnamese-400-normal.woff2",
@@ -877,7 +1073,11 @@
         "subset:vietnamese",
         "category:sans-serif"
       ],
-      "sourcePath": "fonts/google/oswald/files/oswald-vietnamese-400-normal.woff2"
+      "sourcePath": "fonts/google/oswald/files/oswald-vietnamese-400-normal.woff2",
+      "spdx": "OFL-1.1",
+      "source": "Fontsource font-files @ 5a72889057f592bb0659629e38337359f94d53b2: fonts/google/oswald/files/oswald-vietnamese-400-normal.woff2",
+      "author": "Fontsource font authors",
+      "notice": "licenses/oswald-OFL.txt"
     },
     {
       "path": "fonts/oswald-vietnamese-700-normal.woff2",
@@ -894,7 +1094,11 @@
         "subset:vietnamese",
         "category:sans-serif"
       ],
-      "sourcePath": "fonts/google/oswald/files/oswald-vietnamese-700-normal.woff2"
+      "sourcePath": "fonts/google/oswald/files/oswald-vietnamese-700-normal.woff2",
+      "spdx": "OFL-1.1",
+      "source": "Fontsource font-files @ 5a72889057f592bb0659629e38337359f94d53b2: fonts/google/oswald/files/oswald-vietnamese-700-normal.woff2",
+      "author": "Fontsource font authors",
+      "notice": "licenses/oswald-OFL.txt"
     },
     {
       "path": "fonts/raleway-vietnamese-400-normal.woff2",
@@ -911,7 +1115,11 @@
         "subset:vietnamese",
         "category:sans-serif"
       ],
-      "sourcePath": "fonts/google/raleway/files/raleway-vietnamese-400-normal.woff2"
+      "sourcePath": "fonts/google/raleway/files/raleway-vietnamese-400-normal.woff2",
+      "spdx": "OFL-1.1",
+      "source": "Fontsource font-files @ 5a72889057f592bb0659629e38337359f94d53b2: fonts/google/raleway/files/raleway-vietnamese-400-normal.woff2",
+      "author": "Fontsource font authors",
+      "notice": "licenses/raleway-OFL.txt"
     },
     {
       "path": "fonts/raleway-vietnamese-700-normal.woff2",
@@ -928,7 +1136,11 @@
         "subset:vietnamese",
         "category:sans-serif"
       ],
-      "sourcePath": "fonts/google/raleway/files/raleway-vietnamese-700-normal.woff2"
+      "sourcePath": "fonts/google/raleway/files/raleway-vietnamese-700-normal.woff2",
+      "spdx": "OFL-1.1",
+      "source": "Fontsource font-files @ 5a72889057f592bb0659629e38337359f94d53b2: fonts/google/raleway/files/raleway-vietnamese-700-normal.woff2",
+      "author": "Fontsource font authors",
+      "notice": "licenses/raleway-OFL.txt"
     },
     {
       "path": "fonts/cabin-vietnamese-400-normal.woff2",
@@ -945,7 +1157,11 @@
         "subset:vietnamese",
         "category:sans-serif"
       ],
-      "sourcePath": "fonts/google/cabin/files/cabin-vietnamese-400-normal.woff2"
+      "sourcePath": "fonts/google/cabin/files/cabin-vietnamese-400-normal.woff2",
+      "spdx": "OFL-1.1",
+      "source": "Fontsource font-files @ 5a72889057f592bb0659629e38337359f94d53b2: fonts/google/cabin/files/cabin-vietnamese-400-normal.woff2",
+      "author": "Fontsource font authors",
+      "notice": "licenses/cabin-OFL.txt"
     },
     {
       "path": "fonts/cabin-vietnamese-700-normal.woff2",
@@ -962,7 +1178,11 @@
         "subset:vietnamese",
         "category:sans-serif"
       ],
-      "sourcePath": "fonts/google/cabin/files/cabin-vietnamese-700-normal.woff2"
+      "sourcePath": "fonts/google/cabin/files/cabin-vietnamese-700-normal.woff2",
+      "spdx": "OFL-1.1",
+      "source": "Fontsource font-files @ 5a72889057f592bb0659629e38337359f94d53b2: fonts/google/cabin/files/cabin-vietnamese-700-normal.woff2",
+      "author": "Fontsource font authors",
+      "notice": "licenses/cabin-OFL.txt"
     },
     {
       "path": "fonts/barlow-vietnamese-400-normal.woff2",
@@ -979,7 +1199,11 @@
         "subset:vietnamese",
         "category:sans-serif"
       ],
-      "sourcePath": "fonts/google/barlow/files/barlow-vietnamese-400-normal.woff2"
+      "sourcePath": "fonts/google/barlow/files/barlow-vietnamese-400-normal.woff2",
+      "spdx": "OFL-1.1",
+      "source": "Fontsource font-files @ 5a72889057f592bb0659629e38337359f94d53b2: fonts/google/barlow/files/barlow-vietnamese-400-normal.woff2",
+      "author": "Fontsource font authors",
+      "notice": "licenses/barlow-OFL.txt"
     },
     {
       "path": "fonts/barlow-vietnamese-700-normal.woff2",
@@ -996,7 +1220,11 @@
         "subset:vietnamese",
         "category:sans-serif"
       ],
-      "sourcePath": "fonts/google/barlow/files/barlow-vietnamese-700-normal.woff2"
+      "sourcePath": "fonts/google/barlow/files/barlow-vietnamese-700-normal.woff2",
+      "spdx": "OFL-1.1",
+      "source": "Fontsource font-files @ 5a72889057f592bb0659629e38337359f94d53b2: fonts/google/barlow/files/barlow-vietnamese-700-normal.woff2",
+      "author": "Fontsource font authors",
+      "notice": "licenses/barlow-OFL.txt"
     },
     {
       "path": "fonts/josefin-sans-vietnamese-400-normal.woff2",
@@ -1013,7 +1241,11 @@
         "subset:vietnamese",
         "category:sans-serif"
       ],
-      "sourcePath": "fonts/google/josefin-sans/files/josefin-sans-vietnamese-400-normal.woff2"
+      "sourcePath": "fonts/google/josefin-sans/files/josefin-sans-vietnamese-400-normal.woff2",
+      "spdx": "OFL-1.1",
+      "source": "Fontsource font-files @ 5a72889057f592bb0659629e38337359f94d53b2: fonts/google/josefin-sans/files/josefin-sans-vietnamese-400-normal.woff2",
+      "author": "Fontsource font authors",
+      "notice": "licenses/josefin-sans-OFL.txt"
     },
     {
       "path": "fonts/josefin-sans-vietnamese-700-normal.woff2",
@@ -1030,7 +1262,11 @@
         "subset:vietnamese",
         "category:sans-serif"
       ],
-      "sourcePath": "fonts/google/josefin-sans/files/josefin-sans-vietnamese-700-normal.woff2"
+      "sourcePath": "fonts/google/josefin-sans/files/josefin-sans-vietnamese-700-normal.woff2",
+      "spdx": "OFL-1.1",
+      "source": "Fontsource font-files @ 5a72889057f592bb0659629e38337359f94d53b2: fonts/google/josefin-sans/files/josefin-sans-vietnamese-700-normal.woff2",
+      "author": "Fontsource font authors",
+      "notice": "licenses/josefin-sans-OFL.txt"
     },
     {
       "path": "fonts/ibm-plex-mono-vietnamese-400-normal.woff2",
@@ -1047,7 +1283,11 @@
         "subset:vietnamese",
         "category:monospace"
       ],
-      "sourcePath": "fonts/google/ibm-plex-mono/files/ibm-plex-mono-vietnamese-400-normal.woff2"
+      "sourcePath": "fonts/google/ibm-plex-mono/files/ibm-plex-mono-vietnamese-400-normal.woff2",
+      "spdx": "OFL-1.1",
+      "source": "Fontsource font-files @ 5a72889057f592bb0659629e38337359f94d53b2: fonts/google/ibm-plex-mono/files/ibm-plex-mono-vietnamese-400-normal.woff2",
+      "author": "Fontsource font authors",
+      "notice": "licenses/ibm-plex-mono-OFL.txt"
     },
     {
       "path": "fonts/ibm-plex-mono-vietnamese-700-normal.woff2",
@@ -1064,7 +1304,11 @@
         "subset:vietnamese",
         "category:monospace"
       ],
-      "sourcePath": "fonts/google/ibm-plex-mono/files/ibm-plex-mono-vietnamese-700-normal.woff2"
+      "sourcePath": "fonts/google/ibm-plex-mono/files/ibm-plex-mono-vietnamese-700-normal.woff2",
+      "spdx": "OFL-1.1",
+      "source": "Fontsource font-files @ 5a72889057f592bb0659629e38337359f94d53b2: fonts/google/ibm-plex-mono/files/ibm-plex-mono-vietnamese-700-normal.woff2",
+      "author": "Fontsource font authors",
+      "notice": "licenses/ibm-plex-mono-OFL.txt"
     }
   ],
   "licenseNotices": [
@@ -1223,5 +1467,8 @@
       "spdx": "OFL-1.1",
       "path": "licenses/ibm-plex-mono-OFL.txt"
     }
-  ]
+  ],
+  "name": "Vietnamese Type Essentials · 31 families",
+  "sourceRevision": "5a72889057f592bb0659629e38337359f94d53b2",
+  "notice": "packs/canvio-font-vietnamese/NOTICE.md"
 }
