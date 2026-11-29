@@ -1809,3 +1809,12 @@ Module `canvio-p250-studio-complete.js` (`CVStudioCompleteP250`, lot `canvio-lot
 - P115 Service Worker đã có nhánh `/packs/` network-first cho lần cài/cập nhật do người dùng gọi; chỉ khi offline mới dùng cache same-origin đã lưu. API và model vẫn giữ loại trừ.
 - Giới hạn 200 file, 25 MiB/file, 32 MiB/gói; quota reserve; cài lỗi thì rollback; gỡ xóa các asset do pack sở hữu. SHA chứng minh tính toàn vẹn so với manifest, không xác thực danh tính người phát hành.
 - Chờ `tests/p257/run-p257-tests.cjs`, Chromium `tests/p257/run-p257-browser.py`, P143 standalone/inline parity và workflow hosted exact-head PASS. Chưa nâng P257 lên DONE trước khi CI xanh.
+
+## P268 — Thư viện thư mục cục bộ (candidate · 2026-11-30)
+- CVLocalLibraryP268 reads a user-selected folder locally; does not upload or create another IndexedDB namespace. The directory handle exists only in page memory and must be re-selected after reload.
+- Indexes images/SVG/fonts/GLB/glTF/video/audio up to 10,000 entries and 16 nested levels. Search normalizes Vietnamese text in a same-origin worker; optional SHA-256 is bounded to 64 MiB/file. The list shows 40 entries per page and small image/SVG previews. Video/3D/audio previews are not implemented yet.
+- License sidecars <asset-path>.license.json feed the existing P145 ledger. Unknown licenses remain unknown; public reuse policy stays with the existing P145 gate. SVG insertion requires P131 sanitizer.
+- Chèn copies only the user-selected file into the existing CV.assets owner (maximum 25 MiB) and writes its P145 license metadata. Lưu chỉ mục writes .canvio-library-index.json into the selected folder only after the user presses the button.
+- Fallback ZIP reader accepts stored/uncompressed ZIP only; checks EOCD, entry bounds, local/central header agreement, traversal/duplicate paths and CRC32. Deflate, encrypted ZIP and data-descriptor ZIP are intentionally rejected.
+- Added tests: tests/p268/run-p268-tests.cjs, tests/p268/run-p268-worker-tests.cjs, tests/p268/run-p268-browser.py (mock 2,000-file folder). P268 is not DONE until hosted exact-head CI confirms all three, canonical index.html embedding and P143 parity.
+- Open/manual: real user folder permissions and revocation, 7 GB RAM/GTX 1650 and mobile timing, Safari/Firefox fallback, video/GLB thumbnail extraction, P268.1 encryption, and multi-device sync (not claimed).
