@@ -131,7 +131,7 @@ async function installFromUrl(value){
    var res=await w.fetch(url.href,{credentials:'same-origin',cache:'no-store'});if(!res.ok)throw new Error('Không tải được '+entry.path+' ('+res.status+').');
    var blob=await res.blob();if(blob.size!==entry.bytes)throw new Error('Kích thước không khớp: '+entry.path);
    if((await sha256(blob)).toLowerCase()!==entry.sha256.toLowerCase())throw new Error('SHA-256 không khớp: '+entry.path);
-   if(entry.mime==='image/svg+xml')await safeSvg(blob);
+   if(String(entry.mime||'').toLowerCase()==='image/svg+xml')await safeSvg(blob);
    var storedName=filePrefix(manifest.id)+manifest.version+'--'+entry.path.replace(/\//g,'_');
    var file=new File([blob],storedName,{type:entry.mime}),saved=await addOwned(file);
    addedIds.push(saved.id);stored.push({path:entry.path,name:entry.name,mime:entry.mime,bytes:entry.bytes,sha256:entry.sha256,spdx:entry.spdx,source:entry.source,author:entry.author||'',storedName:storedName,assetId:String(saved.id)});
