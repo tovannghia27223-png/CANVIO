@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Chromium acceptance for P262 computed styles across all P230 skins/workspaces."""
+"""Chromium acceptance for P262 computed styles across P230 skins and workspaces."""
 import functools, http.server, json, os, shutil, socketserver, sys, threading
 from playwright.sync_api import sync_playwright
 
@@ -24,28 +24,35 @@ SNAPSHOT = """() => {
     ctx.fillStyle = value || 'transparent';
     return ctx.fillStyle.toLowerCase();
   };
-  const root = getComputedStyle(document.body);
+  const probe = document.createElement('div');
+  probe.style.cssText = 'position:fixed;left:-10000px;top:0;width:1px;height:1px';
+  document.body.appendChild(probe);
+  const resolve = expression => {
+    probe.style.backgroundColor = expression;
+    return normalize(getComputedStyle(probe).backgroundColor);
+  };
   const active = document.querySelector('#side .nav :is(a,button).active');
   const primary = document.getElementById('p262-primary');
   const secondary = document.getElementById('p262-secondary');
   const activeStyle = active && getComputedStyle(active);
   const primaryStyle = getComputedStyle(primary);
   const secondaryStyle = getComputedStyle(secondary);
-  return {
+  const result = {
     activeFound: !!active,
     activeBackground: activeStyle && normalize(activeStyle.backgroundColor),
     activeColor: activeStyle && normalize(activeStyle.color),
     activeBorder: activeStyle && normalize(activeStyle.borderColor),
     activeShadow: activeStyle && activeStyle.boxShadow,
-    expectedActiveBackground: normalize(root.getPropertyValue('--cv-accent-soft').trim()),
-    expectedActiveColor: normalize(root.getPropertyValue('--cv-accent-ink').trim()),
-    expectedActiveBorder: normalize(root.getPropertyValue('--cv-accent-line').trim()),
+    expectedActiveBackground: resolve('var(--cv-accent-soft, var(--brand-soft, #eef0ff))'),
+    expectedActiveColor: resolve('var(--cv-accent-ink, var(--brand-ink, #3f37c9))'),
+    expectedActiveBorder: resolve('var(--cv-accent-line, var(--brand-line, #dfe2ff))'),
     primaryBackground: normalize(primaryStyle.backgroundColor),
-    expectedPrimaryBackground: normalize(root.getPropertyValue('--cv-accent').trim()),
+    expectedPrimaryBackground: resolve('var(--cv-accent, var(--brand, #4f46e5))'),
     secondaryBackground: normalize(secondaryStyle.backgroundColor),
-    expectedSecondaryBackground: normalize(root.getPropertyValue('--surface-3').trim() || '#f3f6fc'),
-    expectedSecondaryHover: normalize(root.getPropertyValue('--cv-accent-soft').trim())
+    expectedSecondaryBackground: resolve('var(--surface-3, #f3f6fc)')
   };
+  probe.remove();
+  return result;
 }"""
 
 try:
@@ -90,10 +97,11 @@ try:
             }""")
 
             selected_themes = themes if label == 'desktop' else ['graffiti', 'midnight', 'neonlight']
+            selected_workspaces = workspaces if label == 'desktop' else ['design', 'media', 'ai']
             for theme in selected_themes:
                 page.evaluate('(theme) => CV229.setTheme(theme)', theme)
                 page.wait_for_timeout(200)
-                for workspace in (workspaces if label == 'desktop' else ['design', 'media', 'ai']):
+                for workspace in selected_workspaces:
                     page.evaluate('(workspace) => CVWS.open(workspace)', workspace)
                     page.wait_for_timeout(250)
                     state = page.evaluate(SNAPSHOT)
@@ -113,13 +121,23 @@ try:
 
                 page.locator('#p262-secondary').hover()
                 hover = page.evaluate("getComputedStyle(document.getElementById('p262-secondary')).backgroundColor")
-                expected = page.evaluate("getComputedStyle(document.body).getPropertyValue('--cv-accent-soft').trim()")
-                # Both values are browser-computed CSS colors, so normalize through CSS.supports/canvas.
-                same = page.evaluate("([a,b])=>{const c=document.createElement('canvas').getContext('2d');c.fillStyle=a;const x=c.fillStyle;c.fillStyle=b;return x===c.fillStyle}", [hover, expected])
+                expected = page.evaluate("""() => {
+                  const p=document.createElement('div');
+                  p.style.backgroundColor='var(--cv-accent-soft, var(--brand-soft, #eef0ff))';
+                  document.body.appendChild(p);
+                  const value=getComputedStyle(p).backgroundColor;p.remove();return value;
+                }""")
+                same = page.evaluate("""([a,b]) => {
+                  const c=document.createElement('canvas').getContext('2d');
+                  c.fillStyle=a;const x=c.fillStyle;c.fillStyle=b;return x===c.fillStyle;
+                }""", [hover, expected])
                 check(label + '/' + theme + ': secondary hover remains a soft accent', same)
 
             if label == 'mobile':
-                mobile = page.evaluate("({w:innerWidth,minHeight:getComputedStyle(document.getElementById('p262-secondary')).minHeight,overflow:document.documentElement.scrollWidth<=innerWidth+1})")
+                mobile = page.evaluate("""() => ({
+                  minHeight:getComputedStyle(document.getElementById('p262-secondary')).minHeight,
+                  overflow:document.documentElement.scrollWidth<=innerWidth+1
+                })""")
                 check('mobile: secondary controls receive touch-friendly height',
                       float(mobile['minHeight'].replace('px','')) >= 40)
                 check('mobile: document has no horizontal overflow', mobile['overflow'])
