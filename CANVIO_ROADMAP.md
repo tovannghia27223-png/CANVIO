@@ -1807,3 +1807,8 @@ Module `canvio-p250-studio-complete.js` (`CVStudioCompleteP250`, lot `canvio-lot
 - Đã thêm Node và Chromium acceptance vào workflow, đăng ký P143 source map (84 modules). Chờ chạy trên exact head sau khi P257/P258 được tích hợp vào main.
 
 - Manifest bổ sung `sourcePath` cho đủ 62 tệp và 31 đường dẫn license OFL; kiểm thử Node xác nhận nguồn và giấy phép theo từng họ.
+
+
+## P259 sửa tính toàn vẹn manifest — candidate update (2026-11-29)
+- Đối chiếu byte thực tế của toàn bộ 62 WOFF2 và sửa 47 giá trị SHA-256 trong manifest. Không thay đổi binary, kích thước, tên họ phông, giấy phép hoặc nguồn upstream.
+- Node test kiểm tra byte count, chữ ký `wOF2` và SHA-256 của từng tệp. Chỉ đánh dấu nghiệm thu khi CI trên exact head và Chromium install/offline đều PASS.

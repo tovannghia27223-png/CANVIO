@@ -4730,3 +4730,8 @@ Module `canvio-p250-studio-complete.js` (`CVStudioCompleteP250`, lot `canvio-lot
 - Integration tests are wired into the hosted workflow and P143 source map. This branch is stacked on P257/P258; wait for exact-head hosted acceptance before merging or marking P259 complete.
 
 - The manifest now records the exact upstream source path for every WOFF2 file and a 31-entry `licenseNotices` map; Node acceptance checks both before install.
+
+
+## P259 manifest integrity correction — 2026-11-29
+- Recomputed SHA-256 directly from all 62 checked-in WOFF2 binaries. Corrected 47 stale/incorrect manifest digests; no font binary, family list, license, size or upstream source was changed.
+- `tests/p259/run-p259-tests.cjs` validates every file's byte count, `wOF2` signature and SHA-256 against the manifest. Keep P259 as candidate until this exact-head test and hosted Chromium install/offline acceptance pass.

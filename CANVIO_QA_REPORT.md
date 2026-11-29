@@ -941,3 +941,8 @@ Chạy CI thật trên GitHub cho PR #107; thử trên Chrome thật, bàn phím
 - Known scope gap: 31 families only (target 60–100), normal 400/700 only; no italics/variable axes or native PPTX font embedding.
 
 - Added explicit upstream `sourcePath` to all 62 font records and 31 per-family OFL notice entries; the Node suite validates these fields along with file signatures and SHA-256.
+
+
+## P259 font manifest hash correction — 2026-11-29
+- Initial hosted Node acceptance exposed a SHA-256 mismatch in the bundled font manifest. Recomputed digest from the checked-in bytes for all 62 WOFF2 files and corrected 47 manifest values. The underlying WOFF2 bytes and license texts were not modified.
+- P257 and P258 Node suites passed in the same run; P259 remains pending until the full 62-file integrity test and hosted Chromium acceptance pass on the corrected exact head.
