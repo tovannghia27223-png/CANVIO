@@ -1754,3 +1754,11 @@ Module `canvio-p250-studio-complete.js` (`CVStudioCompleteP250`, lot `canvio-lot
 - P253 partial: a local rules-first five-scene planner creates hook/three points/CTA, captions, shot IDs, narration text and transfers user-approved scenes into existing P155 Video Studio Storyboard with saved HR metadata. No TTS audio file, no automatic media acquisition, no canonical Video Engine timeline insertion and no video render are claimed.
 - P254 partial: uses existing P241 CSV parser and P251 Onboarding template to batch-create individual editable PPTX welcome decks. Limits are 500 data rows, first 50 preview rows, 5 MiB CSV and 120 MiB nested deck data; required name/department/start_date are validated per row and failures exported. The 15-second personalized video is still OPEN.
 - P252 remains OPEN beyond existing P244 SpeechSynthesis preview: no durable captured speech audio inserted into Video Engine. P256 remains PARTIAL and is not a release gate pass.
+
+
+## P257 — Asset Pack Manager foundation (2026-11-29 · candidate)
+- Adopt the existing Asset Library owner and provenance metadata; do not create a second database or shadow asset store.
+- Add a user-triggered, same-origin pack catalog with strict manifest, SPDX, source commit, safe path/SVG, quota, byte-limit and SHA-256 verification. Reject redirects/cross-origin requests and never fetch packs during app boot.
+- Starter pack contains five original HR SVG icons under CC0-1.0. Preserve old versions on update; uninstall only the selected pack ID/version and warn that designs may reference those assets.
+- Browser and Node acceptance must cover catalog/install/uninstall, user asset preservation, rollback on bad hash, exact source parity and zero page errors. Candidate remains unmerged until exact-head hosted CI passes.
+- Next: extend the manager with P258 Business/HR/Finance icon families and search/insertion, then proceed through P259–P283 in dependency order. Keep P252 durable narration capture, P253 real video rendering, P254 MP4/WebM personalized export and P256 end-to-end acceptance separately open.
