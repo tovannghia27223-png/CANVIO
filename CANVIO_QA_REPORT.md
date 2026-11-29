@@ -895,3 +895,9 @@ Chạy CI thật trên GitHub cho PR #107; thử trên Chrome thật, bàn phím
 - Exact acceptance required: Node schema/hash/quota/install/update/rollback/uninstall suite; P143 standalone-to-inline parity; same-origin Chromium explicit catalog→install→metadata→uninstall flow with a user-owned asset preserved; no page errors.
 - Previous PR #114 browser failure was traced to the global card-tilt decoration intercepting the install button. Candidate disables pointer hit-testing on the card shell and re-enables it on its child controls. This fix is not accepted until the new exact-head browser run passes.
 - Scope is only the package-manager foundation and five HR SVG starter assets. P258 icon-family breadth, image/photo catalogue, P259–P283 and manual P70 gates remain open.
+
+
+## P258 Business / HR / Finance icons — candidate (2026-11-29)
+- Adds 16 original editable SVGs, Vietnamese diacritic-insensitive search and category filters.
+- Explicit user action inserts SVG through CV.assets.addBlob and records CC0 provenance in P145.1 metadata; no separate store or network fetch.
+- Exact-head Node and same-origin Chromium suites are wired into PR #119. Acceptance remains pending until hosted workflow passes.
