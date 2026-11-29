@@ -945,3 +945,11 @@ Chạy CI thật trên GitHub cho PR #107; thử trên Chrome thật, bàn phím
 - Trước đó P253 tạo video dọc nhưng hình bị ép về 16:9 và không xuất được 720×1280.
 - Sửa bước CI «Integrate P257» (biểu thức chính quy thiếu dấu thoát làm main fail).
 - Kiểm thử: tests/video-frame/run-video-frame-browser.py và tests/p252. Chưa kiểm trên máy thật.
+
+
+## P262 — Premium Design Language (2026-11-30 · candidate QA)
+- Scope: global design-token and component-surface refinement layered over P230 theme variables and P231–P236 editor shells.
+- Static intent: no external dependencies, no new storage namespace, no project/timeline mutations, and no new network calls. Primary controls inherit the current accent; secondary controls remain neutral.
+- Node contract is defined at \`tests/p262/run-p262-tests.cjs\` (15 assertions). It covers mounting/idempotence, theme-token inheritance, focus styling, responsive rules and reduced-motion CSS.
+- Hosted validation has not yet been established for this candidate. Exact-head CI, P143 parity, retained regressions, full inline syntax/ID audit and browser visual review remain OPEN.
+- This visual layer does not close CANVIO's existing P70 real-world acceptance gates.
