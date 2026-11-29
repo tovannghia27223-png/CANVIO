@@ -1762,3 +1762,8 @@ Module `canvio-p250-studio-complete.js` (`CVStudioCompleteP250`, lot `canvio-lot
 - Starter pack contains five original HR SVG icons under CC0-1.0. Preserve old versions on update; uninstall only the selected pack ID/version and warn that designs may reference those assets.
 - Browser and Node acceptance must cover catalog/install/uninstall, user asset preservation, rollback on bad hash, exact source parity and zero page errors. Candidate remains unmerged until exact-head hosted CI passes.
 - Next: extend the manager with P258 Business/HR/Finance icon families and search/insertion, then proceed through P259–P283 in dependency order. Keep P252 durable narration capture, P253 real video rendering, P254 MP4/WebM personalized export and P256 end-to-end acceptance separately open.
+
+
+## P135 test stabilization — candidate update (2026-11-29)
+- Ported the P135 browser test timing fix into the P257 integration branch: wait for Project Vault startup restore, apply the test snapshot, then verify the value remains after asynchronous restore settles.
+- The assertion is unchanged; only timing is stabilized. Await exact-head hosted workflow evidence before marking this regression green.
