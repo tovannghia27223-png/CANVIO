@@ -1842,3 +1842,10 @@ Module `canvio-p250-studio-complete.js` (`CVStudioCompleteP250`, lot `canvio-lot
 - P258 guards the 200-item `CV.assets` ceiling with an in-flight reservation; unknown SVG objects are rejected and only trusted icon catalogue geometry can be exported/added.
 - P259 now carries 31 OFL-1.1 Vietnamese font families × 400/700 = 62 WOFF2 files (377,588 bytes), with upstream commit pin, SHA-256 for each binary, and a preserved license notice per family. Still short of 60–100; no italics, variable axes or PPTX font embedding yet.
 - Hosted full-runtime CI must pass on the exact branch head before merge. The current PR #118 remains a candidate.
+
+
+## P260 — Thư viện Biểu đồ (candidate · 2026-11-29)
+- Đã thêm 17 kiểu: cột, cột nhóm/xếp chồng, đường, vùng, tròn, donut, scatter, bubble, radar, funnel, gauge, heatmap, treemap, waterfall, Gantt/timeline và sơ đồ tổ chức.
+- Có 8 bộ dữ liệu HR/analytics: headcount theo phòng ban, nghỉ việc, phễu tuyển dụng, 9-box, thang lương, sơ đồ tổ chức, nguồn tuyển dụng và cơ cấu nhân sự.
+- CSV hỗ trợ ô có dấu phẩy trong ngoặc kép, tab/dấu chấm phẩy và số Việt/US. SVG có title/desc, từng phần tử có nhóm và tên. Lưu SVG vào `CV.assets`; xuất PPTX qua P249 thành shape có thể sửa từng phần tử.
+- Giới hạn phải ghi rõ: PPTX đầu ra hiện là shape DrawingML rời, chưa phải native chart có workbook dữ liệu kèm theo. CI Node/Chromium mới đang chờ chạy, chưa đánh dấu nghiệm thu.
