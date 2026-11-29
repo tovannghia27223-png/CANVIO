@@ -105,9 +105,9 @@ async function readStoredZip(file){
   var flags=view.getUint16(at+8,true),method=view.getUint16(at+10,true),crc=view.getUint32(at+16,true),compressed=view.getUint32(at+20,true),plain=view.getUint32(at+24,true),nameLen=view.getUint16(at+28,true),extraLen=view.getUint16(at+30,true),commentLen=view.getUint16(at+32,true),local=view.getUint32(at+42,true);
   if(flags&1||flags&8||method!==0||compressed!==plain)throw new Error('Chỉ hỗ trợ ZIP STORE không mã hóa, không data descriptor.');
   if(at+46+nameLen+extraLen+commentLen>bytes.length)throw new Error('ZIP entry bị cắt ngắn.');
-  var name=decoder.decode(bytes.subarray(at+46,at+46+nameLen)).replace(/\/$/,'');
+  var rawName=decoder.decode(bytes.subarray(at+46,at+46+nameLen)),isDirectory=/\/$/.test(rawName),name=rawName.replace(/\/$/,'');
   at+=46+nameLen+extraLen+commentLen;
-  if(!name||/\/$/.test(name)||!safePath(name))continue;
+  if(isDirectory||!name||!safePath(name))continue;
   if(seen[name])throw new Error('ZIP có đường dẫn trùng: '+name);seen[name]=1;
   if(local+30>bytes.length||view.getUint32(local,true)!==0x04034b50)throw new Error('ZIP Local Header không hợp lệ.');
   var localName=view.getUint16(local+26,true),localExtra=view.getUint16(local+28,true),dataStart=local+30+localName+localExtra;
@@ -118,11 +118,7 @@ async function readStoredZip(file){
   entries.push({name:name,blob:new Blob([content],{type:mimeOf(name,'')}),size:plain,crc:crc});
  }
  var sidecars=Object.create(null),files=[];
- entries.forEach(function(e){
-  if(/\.license\.json$/i.test(e.name)&&e.size<=MAX_LICENSE_BYTES){
-   var parent=e.name.slice(0,-13);try{sidecars[parent]=JSON.parse(new TextDecoder().decode(e.blob instanceof Blob?new Uint8Array([]):e.blob));}catch(err){}
-  }else if(kindOf(e.name,e.blob.type))files.push(e);
- });
+ entries.forEach(function(e){if(!/\.license\.json$/i.test(e.name)&&kindOf(e.name,e.blob.type))files.push(e);});
  // Re-read license sidecars as text (the sidecar is metadata, never exposed as an asset).
  for(var s=0;s<entries.length;s++){
   var side=entries[s];if(/\.license\.json$/i.test(side.name)&&side.size<=MAX_LICENSE_BYTES){var target=side.name.slice(0,-13);try{sidecars[target]=JSON.parse(await side.blob.text());}catch(e){}}
@@ -181,7 +177,7 @@ async function scanDirectory(root){
 async function scanZip(file){
  var parsed=await readStoredZip(file);
  items=[];handleMap=Object.create(null);sidecarMap=parsed.sidecars||{};zipBlobMap=Object.create(null);
- parsed.files.forEach(function(x){addItem(x.name.split('/').slice(0,-1).join('/'),x.name.split('/').pop(),x.blob,null,licenseFromSidecar(parsed.sidecars[x.name]));});
+ parsed.files.forEach(function(x){addItem(x.name,x.name.split('/').pop(),x.blob,null,licenseFromSidecar(parsed.sidecars[x.name]));});
  items.forEach(function(x){var m=parsed.sidecars[x.path];if(m)Object.assign(x,licenseFromSidecar(m));});
  zipMode=true;rootHandle=null;rootName=file.name||'ZIP';
  return{count:items.length,skipped:parsed.entryCount-items.length,licenseKnown:items.filter(function(x){return x.license!=='unknown';}).length,totalBytes:parsed.totalBytes,archiveEntries:parsed.entryCount};
@@ -205,7 +201,7 @@ async function hashItem(id){
  var file=zipBlobMap[id]||null;if(!file){var h=handleMap[id];if(!h)throw new Error('Hãy chọn lại thư mục hoặc nhập ZIP.');file=await h.getFile();}
  if(file.size>MAX_SHA_BYTES)throw new Error('SHA-256 theo yêu cầu giới hạn tệp 64 MiB để tránh dùng quá nhiều RAM.');
  var buffer=await file.arrayBuffer();
- try{item.sha256=await workerCall('hash',{buffer:buffer},[buffer]);}
+ try{item.sha256=await workerCall('hash',{buffer:buffer});}
  catch(e){var hash=await crypto.subtle.digest('SHA-256',buffer);item.sha256=Array.from(new Uint8Array(hash)).map(function(x){return x.toString(16).padStart(2,'0');}).join('');}
  return item.sha256;
 }
