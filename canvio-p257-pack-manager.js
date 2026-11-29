@@ -229,7 +229,7 @@ function apiStatus(){
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function mount(){
  var page=w.document&&w.document.querySelector('#page-assets');if(!page||page.querySelector('#cv257-card'))return false;
- var card=w.document.createElement('section');card.id='cv257-card';card.className='card';card.removeAttribute('data-tilt');card.classList.remove('hot');card.style.cssText='margin-top:12px;padding:16px;min-width:0;transform:none!important;will-change:auto!important;position:relative;z-index:1;isolation:isolate;';
+ var card=w.document.createElement('section');card.id='cv257-card';card.className='cv257-card-shell';card.style.cssText='margin-top:12px;padding:16px;min-width:0;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);transform:none!important;will-change:auto!important;transition:none!important;animation:none!important;position:relative;z-index:1;isolation:isolate;';
  card.innerHTML='<div class="cardTop"><h3>Asset Pack Manager · P257</h3><span class="sub">Cài gói offline · cùng origin · kiểm SHA-256</span></div>'+
  '<p class="tiny">Gói được cài theo thao tác của bạn. Dữ liệu đi vào Thư viện hiện có <b>CV.assets</b>; giấy phép/nguồn dùng metadata P145.1. Không có request nền hay kho dữ liệu thứ hai.</p>'+
  '<div class="row" style="gap:8px;flex-wrap:wrap"><button type="button" class="btn btn-primary sm" id="cv257-refresh">Kiểm tra gói</button><button type="button" class="btn btn-soft sm" id="cv257-rescan">Làm mới thư viện</button></div>'+
@@ -237,9 +237,8 @@ function mount(){
  '<div id="cv257-catalog" style="display:grid;gap:8px;margin-top:10px"></div><div class="divider" style="margin:12px 0;border-top:1px solid var(--line,#e5e9f0)"></div>'+
  '<h4 style="margin:0 0 8px">Gói đã cài</h4><div id="cv257-installed" style="display:grid;gap:8px"></div>'+
  '<p class="tiny" style="margin:10px 0 0">Giới hạn P257: tối đa 5.000 tệp/gói, 25 MiB/tệp, 300 MiB/gói. Gỡ gói có thể làm mất asset đang được thiết kế tham chiếu; bản cũ được giữ khi cập nhật để tránh tự động phá liên kết.</p>';
- // Dynamic card-tilt decoration can be re-applied by the global observer after mount.
- // Keep the shell transparent to hit-testing while preserving real pointer interaction on controls.
- card.style.pointerEvents='none';Array.prototype.forEach.call(card.children,function(child){child.style.pointerEvents='auto';});
+ // Use a dedicated shell class, not the global .card decoration/tilt selector.
+
  var after=page.querySelector('#cv145910-card')||page.querySelector('#cv1458-card')||page.querySelector('#cv1457-card')||page.querySelector('#cv1456-card');
  if(after&&after.parentNode)after.parentNode.insertBefore(card,after.nextSibling);else page.appendChild(card);
  var $=function(s){return card.querySelector(s);};
