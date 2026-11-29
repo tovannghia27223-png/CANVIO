@@ -1774,3 +1774,8 @@ Module `canvio-p250-studio-complete.js` (`CVStudioCompleteP250`, lot `canvio-lot
 ## P258 security hardening — candidate update (2026-11-29)
 - SVG generation and asset insertion resolve the requested ID against the fixed CANVIO icon catalogue; arbitrary caller-provided SVG path data is ignored and unknown IDs are rejected.
 - Added source-level Node assertions for hostile object input. Hosted exact-head CI remains the acceptance gate; P258 is not marked complete until that run passes and the branch is merged.
+
+
+## P258 bảo vệ dung lượng thư viện — candidate
+- Nút thêm biểu tượng kiểm tra trước giới hạn 200 mục của `CV.assets`; khi đã đầy, thao tác bị từ chối trước khi gọi `addBlob`, không làm mất tài nguyên cũ.
+- Có kiểm thử thư viện đủ 200 mục và xác nhận không phát sinh thao tác thêm asset.
