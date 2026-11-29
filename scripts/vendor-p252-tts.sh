@@ -25,7 +25,8 @@ first(){ out="$1"; shift; for u in "$@"; do if get "$u" "$out"; then return 0; f
 get https://raw.githubusercontent.com/espeak-ng/espeak-ng/master/COPYING "$STAGE/licenses/ESPEAK-NG-GPL-3.0.txt"
 P=https://raw.githubusercontent.com/rhasspy/piper-phonemize
 first "$STAGE/licenses/PIPER-PHONEMIZE-MIT.txt" "$P/master/LICENSE.md" "$P/master/LICENSE" https://raw.githubusercontent.com/diffusion-studio/piper-wasm/main/LICENSE
-get https://raw.githubusercontent.com/microsoft/onnxruntime/v$ORT_VERSION/LICENSE "$STAGE/licenses/ONNXRUNTIME-MIT.txt"
+O=https://raw.githubusercontent.com/microsoft/onnxruntime
+first "$STAGE/licenses/ONNXRUNTIME-MIT.txt" "$O/v$ORT_VERSION/LICENSE" "$O/rel-$ORT_VERSION/LICENSE" "$O/main/LICENSE"
 # Pin the model revision: reuse the committed pin, otherwise resolve it once.
 REV="${P252_MODEL_REVISION:-}"
 if test -z "$REV" && test -s "$DEST/P252-TTS-MANIFEST.json"; then
