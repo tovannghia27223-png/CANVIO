@@ -28,7 +28,7 @@ assert.ok(api,'P259 API is exposed');
 const families=api.list();
 const manifestCheck=w.CVPackManagerP257.validateManifest(manifest);
 check(manifestCheck.ok,'P257 validates the P259 manifest: '+manifestCheck.errors.join('; '));
-check(manifest.files.length===62,'manifest has 20 WOFF2 variants');
+check(manifest.files.length===62,'manifest has 62 WOFF2 variants');
 check(catalog.packs.some(x=>x.id==='canvio-font-vietnamese'&&x.version==='1.1.0'),'catalog exposes the pinned P259 pack');
 check(manifest.source.commit==='5a72889057f592bb0659629e38337359f94d53b2','upstream font source is pinned to an exact commit');
 for(const f of manifest.files){
@@ -50,11 +50,11 @@ for(const f of families)for(const weight of [400,700]){
 (async()=>{
  const contracts=api.tests();
  for(const [key,value] of Object.entries(contracts)){assert.equal(value,true,'contract '+key);assertions++;}
- check(families.length===31,'ten families are exposed');
- check(api.installed().length===62,'20 installed variants are recognized');
+ check(families.length===31,'31 families are exposed');
+ check(api.installed().length===62,'62 installed variants are recognized');
  check(api.search('BE VIETNAM PRO').length===1,'case-insensitive family search works');
  check(api.search('viet').length===31,'Vietnamese search token finds all families');
- check(api.pairings().length===9,'five typography pairings are available');
+ check(api.pairings().length===9,'nine typography pairings are available');
  const face=await api.load('be-vietnam-pro',400);
  check(face.family==='Be Vietnam Pro','FontFace family is correct');
  check(face.descriptors.weight==='400','FontFace weight is correct');
