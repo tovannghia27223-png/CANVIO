@@ -1769,3 +1769,8 @@ Module `canvio-p250-studio-complete.js` (`CVStudioCompleteP250`, lot `canvio-lot
 - User action adds the selected SVG to the existing CV.assets library and records CC0/source metadata in P145.1. Do not add a shadow asset store or network-based icon provider.
 - Acceptance: Node uniqueness/search/SVG tests; same-origin Chromium checks 16 icons, search/filter, add to existing asset library, CC0 provenance, mobile no-overflow and zero page errors.
 - Continue next with P259+ asset families and unified insertion/search. This is not broad stock-photo coverage or completion of P257–P283.
+
+
+## P258 security hardening — candidate update (2026-11-29)
+- SVG generation and asset insertion resolve the requested ID against the fixed CANVIO icon catalogue; arbitrary caller-provided SVG path data is ignored and unknown IDs are rejected.
+- Added source-level Node assertions for hostile object input. Hosted exact-head CI remains the acceptance gate; P258 is not marked complete until that run passes and the branch is merged.
