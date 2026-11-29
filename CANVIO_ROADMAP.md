@@ -1849,3 +1849,10 @@ Module `canvio-p250-studio-complete.js` (`CVStudioCompleteP250`, lot `canvio-lot
 - Có 8 bộ dữ liệu HR/analytics: headcount theo phòng ban, nghỉ việc, phễu tuyển dụng, 9-box, thang lương, sơ đồ tổ chức, nguồn tuyển dụng và cơ cấu nhân sự.
 - CSV hỗ trợ ô có dấu phẩy trong ngoặc kép, tab/dấu chấm phẩy và số Việt/US. SVG có title/desc, từng phần tử có nhóm và tên. Lưu SVG vào `CV.assets`; xuất PPTX qua P249 thành shape có thể sửa từng phần tử.
 - Giới hạn phải ghi rõ: PPTX đầu ra hiện là shape DrawingML rời, chưa phải native chart có workbook dữ liệu kèm theo. CI Node/Chromium mới đang chờ chạy, chưa đánh dấu nghiệm thu.
+
+
+## P261 — Bộ Thương hiệu nâng cao (candidate · 2026-11-29)
+- Có trích màu cục bộ từ logo/ảnh bằng median-cut, tạo palette OKLCH, đo tương phản WCAG, cảnh báo màu cấm và lưu vùng an toàn logo.
+- Hỗ trợ nhiều Brand Kit theo từng dự án, gợi ý cặp phông từ P259, áp vào Brand Kit và biến CSS hiện có; không tạo kho dữ liệu riêng.
+- Tạo xem trước logo màu/đơn sắc/đảo màu; xuất/nhập gói JSON có kiểm SHA-256. Ảnh logo chỉ đọc ở máy, không tải lên mạng. Ảnh raster chưa được vector hóa; biến thể đơn sắc/đảo màu dùng bộ lọc hiển thị.
+- Đã thêm Node/Chromium acceptance; chưa nghiệm thu cho đến khi CI chạy xanh trên exact head.
