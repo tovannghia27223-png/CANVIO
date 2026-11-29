@@ -1783,3 +1783,5 @@ Module `canvio-p250-studio-complete.js` (`CVStudioCompleteP250`, lot `canvio-lot
 - P259 dùng P257 để cài theo thao tác rõ ràng, xác minh hash rồi lưu vào `CV.assets`; metadata giấy phép/nguồn đi qua P145.1. Không dùng CDN, không tải lúc khởi động. Có tìm kiếm không phân biệt dấu, lọc Sans/Serif, 5 cặp heading/body, xem trước và xuất CSS nhúng dữ liệu WOFF2.
 - **Chưa hoàn tất tiêu chí P259:** hiện mới 31/60–100 họ; chưa có italic/variable axes, chưa kiểm đầy đủ trên các trình duyệt khác và chưa nhúng phông vào PPTX. Không đánh dấu P259 hoàn thành.
 - Đã thêm Node và Chromium acceptance vào workflow, đăng ký P143 source map (84 modules). Chờ chạy trên exact head sau khi P257/P258 được tích hợp vào main.
+
+- Manifest bổ sung `sourcePath` cho đủ 62 tệp và 31 đường dẫn license OFL; kiểm thử Node xác nhận nguồn và giấy phép theo từng họ.
