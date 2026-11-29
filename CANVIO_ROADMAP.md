@@ -1772,3 +1772,8 @@ Module `canvio-p250-studio-complete.js` (`CVStudioCompleteP250`, lot `canvio-lot
 ## P250 full-bundle restore fix — candidate
 - Reacquire `CV.engines.video._state()` after `CVProjectBundleP242.importBundle()` creates the destination project. This prevents writing media references into a stale pre-import state object.
 - Browser acceptance now compares stable clip fields (ID, media ID, type, track, start, duration and text), not volatile object serialization. Await exact-head CI before closing the regression.
+
+
+## P257 bảo vệ dung lượng thư viện — candidate
+- P257 kiểm tra trước giới hạn 200 mục của kho `CV.assets`. Nếu cài gói sẽ vượt giới hạn, thao tác bị từ chối trước khi tải binary; không tự xóa asset cũ hoặc phiên bản gói đang được tham chiếu.
+- Bổ sung kiểm thử thư viện đủ 200 mục: cài đặt bị chặn, số asset giữ nguyên và không tải tệp nhị phân.
