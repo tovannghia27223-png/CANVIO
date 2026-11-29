@@ -28,8 +28,8 @@ assert.ok(api,'P259 API is exposed');
 const families=api.list();
 const manifestCheck=w.CVPackManagerP257.validateManifest(manifest);
 check(manifestCheck.ok,'P257 validates the P259 manifest: '+manifestCheck.errors.join('; '));
-check(manifest.files.length===20,'manifest has 20 WOFF2 variants');
-check(catalog.packs.some(x=>x.id==='canvio-font-vietnamese'&&x.version==='1.0.0'),'catalog exposes the pinned P259 pack');
+check(manifest.files.length===62,'manifest has 20 WOFF2 variants');
+check(catalog.packs.some(x=>x.id==='canvio-font-vietnamese'&&x.version==='1.1.0'),'catalog exposes the pinned P259 pack');
 check(manifest.source.commit==='5a72889057f592bb0659629e38337359f94d53b2','upstream font source is pinned to an exact commit');
 for(const f of manifest.files){
  const bytes=fs.readFileSync(path.join(packDir,f.path));
@@ -45,23 +45,23 @@ check(fs.readFileSync(path.join(packDir,'NOTICE.md'),'utf8').includes('OFL-1.1')
 for(const f of families)for(const weight of [400,700]){
  const id='font-'+(++seq),tags=['family:'+f.name,'family-id:'+f.id,'weight:'+weight,'style:normal','subset:vietnamese','category:'+f.category];
  assets.push({id,name:f.id+'-'+weight+'.woff2',type:'font/woff2',size:4,data:'data:font/woff2;base64,d09GMg=='});
- metadata[id]={packId:'canvio-font-vietnamese',packVersion:'1.0.0',kind:'font',license:'ofl',tags};
+ metadata[id]={packId:'canvio-font-vietnamese',packVersion:'1.1.0',kind:'font',license:'ofl',tags};
 }
 (async()=>{
  const contracts=api.tests();
  for(const [key,value] of Object.entries(contracts)){assert.equal(value,true,'contract '+key);assertions++;}
- check(families.length===10,'ten families are exposed');
- check(api.installed().length===20,'20 installed variants are recognized');
+ check(families.length===31,'ten families are exposed');
+ check(api.installed().length===62,'20 installed variants are recognized');
  check(api.search('BE VIETNAM PRO').length===1,'case-insensitive family search works');
- check(api.search('viet').length===10,'Vietnamese search token finds all families');
- check(api.pairings().length===5,'five typography pairings are available');
+ check(api.search('viet').length===31,'Vietnamese search token finds all families');
+ check(api.pairings().length===9,'five typography pairings are available');
  const face=await api.load('be-vietnam-pro',400);
  check(face.family==='Be Vietnam Pro','FontFace family is correct');
  check(face.descriptors.weight==='400','FontFace weight is correct');
  check(loaded.length===1,'FontFace was added to document.fonts');
  await assert.rejects(api.load('unknown-family',400),/Không tìm thấy/);
  const css=api.exportCss();
- check((css.match(/@font-face/g)||[]).length===20,'CSS includes 20 @font-face rules');
+ check((css.match(/@font-face/g)||[]).length===62,'CSS includes 20 @font-face rules');
  check(css.includes('data:font/woff2;base64,'),'CSS embeds local WOFF2 data URLs');
  assert.ok(!/https?:\/\//i.test(css));
  check(!/<script|@import|javascript:/i.test(css),'CSS has no executable or imported content');
