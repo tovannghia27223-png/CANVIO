@@ -1,0 +1,14 @@
+'use strict';
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const source=fs.readFileSync(require('node:path').join(__dirname,'../../canvio-p257-p258-asset-packs.js'),'utf8');
+const document={readyState:'loading',addEventListener(){},getElementById(){return null},createElement(){return{};}};
+const window={document,location:{href:'https://canvio.test/index.html',origin:'https://canvio.test'},addEventListener(){},MutationObserver:null,console};
+vm.runInNewContext(source,{window,document,console,Set,Map,Array,Object,String,Number,RegExp,Math,JSON,Promise,Error,TypeError,Uint8Array,TextDecoder,URL,Blob});
+const r=window.CVAssetPackRegistryP257, t=r.tests();
+const failed=Object.entries(t).filter(([k,v])=>k!=='format'&&!v);
+console.log('P257/P258 '+(failed.length?'FAIL':'PASS')+' '+Object.keys(t).length+' checks');
+if(failed.length)throw new Error(failed.map(x=>x[0]).join(', '));
+assert.equal(r.search('so do','hr').length,1);
+assert.equal(r.search('budget','finance').length,1);
+assert.throws(()=>r.iconSvg('missing'));
+assert.equal(r.list()[0].license,'CC0-1.0');
