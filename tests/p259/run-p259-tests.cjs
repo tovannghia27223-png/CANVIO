@@ -31,6 +31,8 @@ check(manifestCheck.ok,'P257 validates the P259 manifest: '+manifestCheck.errors
 check(manifest.files.length===62,'manifest has 62 WOFF2 variants');
 check(catalog.packs.some(x=>x.id==='canvio-font-vietnamese'&&x.version==='1.1.0'),'catalog exposes the pinned P259 pack');
 check(manifest.source.commit==='5a72889057f592bb0659629e38337359f94d53b2','upstream font source is pinned to an exact commit');
+check(manifest.files.every(f=>/^fonts\/google\/[a-z0-9-]+\/files\/[a-z0-9-]+-vietnamese-(400|700)-normal\.woff2$/.test(f.sourcePath||'')),'every font pins its exact upstream source path');
+check(manifest.licenseNotices.length===31&&manifest.licenseNotices.every(x=>x.spdx==='OFL-1.1'),'manifest includes 31 OFL license notice paths');
 for(const f of manifest.files){
  const bytes=fs.readFileSync(path.join(packDir,f.path));
  check(bytes.length===f.bytes,'byte size matches '+f.path);
