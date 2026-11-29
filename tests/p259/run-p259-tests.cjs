@@ -26,11 +26,11 @@ vm.runInNewContext(source,context,{filename:'canvio-p259-font-library.js'});
 const api=w.CVFontLibraryP259;
 assert.ok(api,'P259 API is exposed');
 const families=api.list();
-const manifestCheck=w.CVPackManagerP257.validateManifest(manifest);
+const manifestCheck=w.CVPackP257.validateManifest(manifest);
 check(manifestCheck.ok,'P257 validates the P259 manifest: '+manifestCheck.errors.join('; '));
 check(manifest.files.length===62,'manifest has 62 WOFF2 variants');
 check(catalog.packs.some(x=>x.id==='canvio-font-vietnamese'&&x.version==='1.1.0'),'catalog exposes the pinned P259 pack');
-check(manifest.source.commit==='5a72889057f592bb0659629e38337359f94d53b2','upstream font source is pinned to an exact commit');
+check(manifest.sourceRevision==='5a72889057f592bb0659629e38337359f94d53b2','upstream font source is pinned to an exact commit');
 check(manifest.files.every(f=>/^fonts\/google\/[a-z0-9-]+\/files\/[a-z0-9-]+-vietnamese-(400|700)-normal\.woff2$/.test(f.sourcePath||'')),'every font pins its exact upstream source path');
 check(manifest.licenseNotices.length===31&&manifest.licenseNotices.every(x=>x.spdx==='OFL-1.1'),'manifest includes 31 OFL license notice paths');
 for(const f of manifest.files){
@@ -63,7 +63,7 @@ for(const f of families)for(const weight of [400,700]){
  check(loaded.length===1,'FontFace was added to document.fonts');
  await assert.rejects(api.load('unknown-family',400),/Không tìm thấy/);
  const css=api.exportCss();
- check((css.match(/@font-face/g)||[]).length===62,'CSS includes 20 @font-face rules');
+ check((css.match(/@font-face/g)||[]).length===62,'CSS includes 62 @font-face rules');
  check(css.includes('data:font/woff2;base64,'),'CSS embeds local WOFF2 data URLs');
  assert.ok(!/https?:\/\//i.test(css));
  check(!/<script|@import|javascript:/i.test(css),'CSS has no executable or imported content');
