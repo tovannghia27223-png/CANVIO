@@ -1774,3 +1774,12 @@ Module `canvio-p250-studio-complete.js` (`CVStudioCompleteP250`, lot `canvio-lot
 ## P258 security hardening — candidate update (2026-11-29)
 - SVG generation and asset insertion resolve the requested ID against the fixed CANVIO icon catalogue; arbitrary caller-provided SVG path data is ignored and unknown IDs are rejected.
 - Added source-level Node assertions for hostile object input. Hosted exact-head CI remains the acceptance gate; P258 is not marked complete until that run passes and the branch is merged.
+
+
+## P259 — Thư viện phông tiếng Việt (candidate · 2026-11-29)
+
+- Đã tạo pack đầu tiên gồm **10 họ phông / 20 biến thể WOFF2** (400 và 700, normal, Vietnamese subset), tổng 140,604 byte: Inter, Be Vietnam Pro, Montserrat, Source Sans 3, Noto Sans, Merriweather, Playfair Display, IBM Plex Sans, Fira Sans, Manrope.
+- Tất cả 10 thư mục upstream đã được kiểm tra license SIL OFL-1.1; lưu nguyên văn license trong `packs/canvio-font-vietnamese/licenses/`. Nguồn ghim tại Fontsource font-files commit `5a72889057f592bb0659629e38337359f94d53b2`; mỗi WOFF2 có SHA-256 trong manifest.
+- P259 dùng P257 để cài theo thao tác rõ ràng, xác minh hash rồi lưu vào `CV.assets`; metadata giấy phép/nguồn đi qua P145.1. Không dùng CDN, không tải lúc khởi động. Có tìm kiếm không phân biệt dấu, lọc Sans/Serif, 5 cặp heading/body, xem trước và xuất CSS nhúng dữ liệu WOFF2.
+- **Chưa hoàn tất tiêu chí P259:** hiện mới 10/60–100 họ; chưa có italic/variable axes, chưa kiểm đầy đủ trên các trình duyệt khác và chưa nhúng phông vào PPTX. Không đánh dấu P259 hoàn thành.
+- Đã thêm Node và Chromium acceptance vào workflow, đăng ký P143 source map (84 modules). Chờ chạy trên exact head sau khi P257/P258 được tích hợp vào main.
