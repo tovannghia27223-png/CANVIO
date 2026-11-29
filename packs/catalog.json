@@ -1,0 +1,24 @@
+{
+  "format": "CANVIO_PACK_CATALOG",
+  "schemaVersion": 1,
+  "packs": [
+    {
+      "id": "canvio-hr-starter",
+      "title": "HR Starter SVG · CANVIO",
+      "version": "1.0.0",
+      "license": "CC0-1.0",
+      "manifest": "canvio-hr-starter/manifest.json",
+      "totalBytes": 3932,
+      "description": "Năm biểu tượng SVG vector nguyên bản cho tuyển dụng, đội ngũ, đào tạo, phân tích nhân sự và chính sách."
+    },
+    {
+      "id": "canvio-font-vietnamese",
+      "title": "Vietnamese Type Essentials · 31 families",
+      "version": "1.1.0",
+      "license": "OFL-1.1",
+      "manifest": "canvio-font-vietnamese/manifest.json",
+      "totalBytes": 377588,
+      "description": "31 SIL OFL-1.1 font families with Vietnamese WOFF2 subsets; 400 and 700 normal weights; self-hosted and offline after install."
+    }
+  ]
+}

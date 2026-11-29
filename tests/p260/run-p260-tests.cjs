@@ -1,0 +1,32 @@
+'use strict';
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const vm=require('node:vm');
+const source=fs.readFileSync('canvio-p260-chart-library.js','utf8');
+const document={readyState:'loading',addEventListener(){},getElementById(){return null;},querySelector(){return null;},documentElement:{}};
+const window={document,location:{href:'https://canvio.test/index.html',origin:'https://canvio.test'},setTimeout(){return 1;},URL};
+vm.runInNewContext(source,{window,document,console,Promise,Array,Object,String,Number,Math,RegExp,Error,Set,Map,JSON,Date,Uint8Array,Blob,URL});
+const api=window.CVChartLibraryP260;
+assert.ok(api);
+const contracts=api.tests();
+for(const [name,ok] of Object.entries(contracts))assert.equal(ok,true,'P260 contract '+name);
+assert.equal(api.types().length,17);
+assert.equal(api.presets().length,8);
+const quoted=api.parseCsv('Tên,Giá trị\n"Kinh doanh, Miền Bắc",1.234\n"Tài chính",2.500');
+assert.deepEqual(Array.from(quoted.labels),['Kinh doanh, Miền Bắc','Tài chính']);
+assert.equal(quoted.series[0].values[0],1234);
+const org=api.getPreset('org-chart');
+const orgSvg=api.render(org.data,{type:'org-chart',title:'Cơ cấu nhân sự'});
+assert.ok(orgSvg.includes('Tổng giám đốc'));
+const xml=api.toPptxElements(org.data,{title:'Sơ đồ tổ chức'});
+assert.ok(xml.length>10);
+for(const t of api.types()){
+ const data=t.id==='org-chart'?org.data:api.getPreset('department-headcount').data;
+ const result=api.render(data,{type:t.id,title:'HR · '+t.name,patterns:true});
+ assert.ok(result.startsWith('<svg'));
+ assert.ok(result.includes('data-cv-shape="true"'));
+ assert.ok(!/NaN|Infinity|<script|javascript:|href=/.test(result));
+}
+assert.throws(()=>api.parseCsv('chi mot dong'));
+assert.throws(()=>api.render({labels:[],series:[]},{type:'bar'}));
+console.log('P260 PASS: 17 chart types, 8 HR datasets, quoted CSV, accessible named SVG groups and editable PPTX shape model.');
