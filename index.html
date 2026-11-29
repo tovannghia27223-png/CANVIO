@@ -2725,7 +2725,7 @@ var Poster = (function(){
   }
 
   function init(){
-    if(!doc) setDoc(blankDoc('portrait'));
+    if(!doc) setDoc(Project.restore()||blankDoc('portrait'));
     bindProps();
     var st=stageEl();
     if(st) st.addEventListener('mousedown', function(e){ if(e.target===st) select(null); });
@@ -3064,14 +3064,15 @@ var Project = (function(){
   function autosave(){
     var doc = Poster.doc;
     if(!doc) return;
-    LS.set('currentDoc', doc);
+    lastWriteOk = LS.set('currentDoc', doc) !== false;
     LS.set('currentName', doc.name||'Thiết kế');
     markSaved();
   }
+  var lastWriteOk = true;
   var markSaved = U.debounce(function(){
     var el=document.getElementById('saveState');
     if(!el) return;
-    el.innerHTML='<i></i><span>Đã lưu</span>';
+    el.innerHTML = lastWriteOk ? '<i></i><span>Đã lưu</span>' : '<i></i><span>Chưa lưu được</span>';
   }, 300);
 
   function save(notify){
@@ -3082,10 +3083,9 @@ var Project = (function(){
     var found=false;
     list.forEach(function(p){ if(p.id===doc.id){ p.savedAt=new Date().toISOString(); p.doc=doc; found=true; } });
     if(!found) list.unshift({id:doc.id, name:doc.name, savedAt:new Date().toISOString(), doc:doc});
-    list = list.slice(0,24);
-    LS.set('projects', list);
+    var stored = LS.set('projects', list) !== false;
     Board.refresh();
-    if(notify) toast('Đã lưu dự án');
+    if(notify && stored) toast('Đã lưu dự án');
   }
 
   function createVersion(){
@@ -3137,6 +3137,7 @@ var Project = (function(){
     r.onload=function(){
       try{
         var data=JSON.parse(r.result);
+        if(data && Array.isArray(data.projects)){ importAll(data); return; }
         var doc = data.doc || data;
         if(!doc || !doc.layers) throw new Error('bad');
         doc.id = U.uid('doc');
@@ -3147,6 +3148,35 @@ var Project = (function(){
     };
     r.readAsText(f);
     ev.target.value='';
+  }
+
+  function importAll(data){
+    var safeId=/^[\w-]{1,80}$/;
+    var list=LS.get('projects', []), added=0;
+    var incoming=data.projects.slice();
+    var cur=data.current;
+    if(cur && !incoming.some(function(p){ return p && p.id===cur.id; })) incoming.push({id:cur.id, name:cur.name, savedAt:data.exportedAt, doc:cur});
+    incoming.forEach(function(p){
+      if(!p || !p.doc || !Array.isArray(p.doc.layers)) return;
+      var doc=JSON.parse(JSON.stringify(p.doc));
+      var id=safeId.test(String(p.id||''))? String(p.id) : U.uid('doc');
+      var same=list.filter(function(x){ return x.id===id; })[0];
+      doc.id=id;
+      if(same && JSON.stringify(same.doc)===JSON.stringify(doc)) return;
+      if(same){ id=U.uid('doc'); doc.id=id; doc.name=String(doc.name||p.name||'Thiết kế')+' (nhập)'; }
+      list.push({id:id, name:doc.name||p.name, savedAt:p.savedAt||new Date().toISOString(), doc:doc});
+      added++;
+    });
+    if(!added){ toast('Không có dự án mới trong tệp'); return; }
+    if(LS.set('projects', list) === false) return;
+    var versions=LS.get('versions', []), known={};
+    versions.forEach(function(v){ known[v.id]=1; });
+    (Array.isArray(data.versions)? data.versions : []).forEach(function(v){
+      if(v && safeId.test(String(v.id||'')) && !known[v.id] && v.doc && Array.isArray(v.doc.layers)){ known[v.id]=1; versions.push(v); }
+    });
+    LS.set('versions', versions);
+    Board.refresh();
+    toast('Đã nhập '+added+' dự án vào danh sách dự án');
   }
 
   function exportAll(){
@@ -3579,7 +3609,7 @@ var Image_ = (function(){
   function toAssets(url, prompt){
     var arr=Assets.list();
     arr.unshift({id:U.uid('as'), name:'anh-ai-'+(prompt||'image').slice(0,18).replace(/[^a-zA-Z0-9]+/g,'-')+'.jpg', mime:'image/jpeg', size:0, cat:'image', data:url, at:new Date().toISOString()});
-    LS.set('assets', arr.slice(0,200));
+    LS.set('assets', arr);
     Board.refresh();
     toast('Đã lưu ảnh vào Tài nguyên (liên kết ngoài)');
   }
@@ -3961,6 +3991,14 @@ var Assets = (function(){
       r.readAsDataURL(f);
     });
   }
+  /* Reject files that cannot be used: empty, executable, or a raster image the browser cannot decode. */
+  function checkFile(f){
+    var name=String(f&&f.name||'');
+    if(!f || !f.size) return Promise.reject(new Error('Tệp rỗng: '+name));
+    if(/\.(exe|msi|bat|cmd|com|scr|dll)$/i.test(name)) return Promise.reject(new Error('Không nhận tệp chương trình: '+name));
+    if(!/^image\/(png|jpeg|gif|webp|bmp)$/.test(f.type||'') || !window.createImageBitmap) return Promise.resolve();
+    return createImageBitmap(f).then(function(b){ if(b.close) b.close(); }, function(){ throw new Error('Ảnh bị hỏng, không đọc được: '+name); });
+  }
   function upload(ev){
     var files=Array.prototype.slice.call(ev.target.files||[]);
     if(!files.length) return;
@@ -3968,14 +4006,14 @@ var Assets = (function(){
     var pending=files.length, added=0;
     files.forEach(function(f){
       if(f.size>25*1024*1024){ toast('“'+f.name+'” quá 25 MB'); pending--; return; }
-      readFile(f).then(function(data){
+      checkFile(f).then(function(){ return readFile(f); }).catch(function(e){ toast(e.message); return null; }).then(function(data){
         if(data){
           arr.unshift({id:U.uid('as'), name:f.name, mime:f.type, size:f.size, cat:catOf(f.name,f.type), data:data, at:new Date().toISOString()});
           added++;
         }
         pending--;
         if(pending===0){
-          LS.set('assets', arr.slice(0,200));
+          if(LS.set('assets', arr) === false){ render(); return; }
           render();
           Board.log('Tải lên '+added+' tài nguyên');
           toast('Đã thêm '+added+' tài nguyên');
@@ -4015,7 +4053,7 @@ var Assets = (function(){
         var d=JSON.parse(r.result);
         var items=(d.assets||[]).filter(function(a){ return a && a.id && a.data; });
         if(!items.length) throw new Error('empty');
-        LS.set('assets', items.concat(list()).slice(0,200));
+        if(LS.set('assets', items.concat(list())) === false) return;
         render(); toast('Đã phục hồi '+items.length+' tài nguyên');
       }catch(e){ toast('Tệp sao lưu không hợp lệ'); }
     };
@@ -4036,7 +4074,7 @@ var Assets = (function(){
       });
     }
   }
-  return {init:init, render:render, upload:upload, use:use, remove:remove, backup:backup, restore:restore, list:list, addBlob:function(file){return new Promise(function(resolve,reject){var r=new FileReader();r.onload=function(){var arr=list();arr.unshift({id:U.uid('as'),name:file.name,mime:file.type,size:file.size,cat:catOf(file.name,file.type),data:r.result,at:new Date().toISOString()});LS.set('assets',arr.slice(0,200));render();resolve()};r.onerror=function(){reject(r.error||new Error("CANVIO: không tải/đọc được tài nguyên"))};r.readAsDataURL(file)})}};
+  return {init:init, render:render, upload:upload, use:use, remove:remove, backup:backup, restore:restore, list:list, addBlob:function(file){return checkFile(file).then(function(){return readFile(file)}).then(function(data){if(!data)throw new Error('CANVIO: không tải/đọc được tài nguyên');var arr=list();arr.unshift({id:U.uid('as'),name:file.name,mime:file.type,size:file.size,cat:catOf(file.name,file.type),data:data,at:new Date().toISOString()});if(LS.set('assets',arr)===false)throw new Error('CANVIO: bộ nhớ trình duyệt đã đầy, tài nguyên chưa được lưu');render()})}};
 })();
 
 /* ============================================================
@@ -14155,12 +14193,13 @@ async function saveCurrentNow(){const id=activePage();if(IDS.includes(id)){await
 async function pack(value,seen){if(value===null||value===undefined||typeof value!=='object')return value;if(value instanceof Blob){if(value.size>80*1024*1024)throw new Error('Có media lớn hơn 80 MB; hãy xuất riêng trong Asset Library/Video Studio');const buf=await value.arrayBuffer();let bin='';const bytes=new Uint8Array(buf);for(let i=0;i<bytes.length;i+=0x8000)bin+=String.fromCharCode.apply(null,bytes.subarray(i,Math.min(i+0x8000,bytes.length)));return {$cvgBlob:true,type:value.type||'application/octet-stream',name:value.name||'',data:btoa(bin)}}if(value instanceof Date)return {$cvgDate:value.toISOString()};if(Array.isArray(value)){const a=[];for(const x of value)a.push(await pack(x,seen));return a}const out={};for(const k of Object.keys(value)){if(k==='el')continue;out[k]=await pack(value[k],seen)}return out}
 function unpack(value){if(!value||typeof value!=='object')return value;if(value.$cvgBlob){const bin=atob(value.data),bytes=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);const b=new Blob([bytes],{type:value.type});return value.name&&typeof File==='function'?new File([b],value.name,{type:value.type}):b}if(value.$cvgDate)return new Date(value.$cvgDate);if(Array.isArray(value))return value.map(unpack);const out={};for(const k of Object.keys(value))out[k]=unpack(value[k]);return out}
 async function backup(){try{const rows=await all(),packed=[];for(const r of rows){const x={...r,state:await pack(r.state)};packed.push(x)}let payload={app:'CANVIO',format:'CANVIO_PERSISTENT_PROJECTS',version:1,exportedAt:new Date().toISOString(),documents:packed};if(window.CV11&&CV11.backupIntegrity&&CV11.backupIntegrity.seal)payload=await CV11.backupIntegrity.seal(payload);const blob=new Blob([JSON.stringify(payload)],{type:'application/json'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='CANVIO_PROJECT_BACKUP_'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);toast('Đã xuất '+packed.length+' bản lưu dự án')}catch(e){toast('Sao lưu chưa hoàn tất: '+e.message)}}
-async function importBackup(file){if(!file)return;try{if(window.CVProjectRecoveryDrill&&typeof CVProjectRecoveryDrill.inspectFile==='function'){const preflight=await CVProjectRecoveryDrill.inspectFile(file);if(preflight.status==='fail')throw new Error('P20 đã chặn import vì backup không an toàn: '+preflight.checks.filter(x=>x.level==='fail').map(x=>x.label).join(', '));if(preflight.status==='warn'&&!confirm('P20 phát hiện '+preflight.summary.warn+' cảnh báo (backup legacy hoặc key xung đột). Bạn đã có bản sao lưu riêng và vẫn muốn tiếp tục?'))return;}const data=JSON.parse(await file.text());if(data.format!=='CANVIO_PERSISTENT_PROJECTS'||!Array.isArray(data.documents))throw new Error('Tệp không phải bản sao lưu CANVIO 18.7.x');if(!confirm('Nhập '+data.documents.length+' bản lưu? Bản cùng mã dự án/editor sẽ được cập nhật.'))return;for(const r of data.documents){if(!r||!r.key||!IDS.includes(r.editor))continue;r.state=unpack(r.state);await put(r)}toast('Đã khôi phục bản sao lưu');await renderList()}catch(e){toast('Không nhập được bản sao lưu: '+e.message)}}
+async function putAll(records){let d=null;try{d=await dbOpen()}catch(e){}if(!d){for(const r of records)await put(r);return}await new Promise((resolve,reject)=>{const tx=d.transaction(STORE,'readwrite'),fail=()=>reject(tx.error||new Error('Không ghi được bản sao lưu; chưa có bản lưu nào bị thay đổi'));tx.oncomplete=()=>resolve(true);tx.onerror=fail;tx.onabort=fail;try{for(const r of records)tx.objectStore(STORE).put(r)}catch(e){try{tx.abort()}catch(x){}reject(e)}})}
+async function importBackup(file){if(!file)return;try{if(window.CVProjectRecoveryDrill&&typeof CVProjectRecoveryDrill.inspectFile==='function'){const preflight=await CVProjectRecoveryDrill.inspectFile(file);if(preflight.status==='fail')throw new Error('P20 đã chặn import vì backup không an toàn: '+preflight.checks.filter(x=>x.level==='fail').map(x=>x.label).join(', '));if(preflight.status==='warn'&&!confirm('P20 phát hiện '+preflight.summary.warn+' cảnh báo (backup legacy hoặc key xung đột). Bạn đã có bản sao lưu riêng và vẫn muốn tiếp tục?'))return;}const data=JSON.parse(await file.text());if(data.format!=='CANVIO_PERSISTENT_PROJECTS'||!Array.isArray(data.documents))throw new Error('Tệp không phải bản sao lưu CANVIO 18.7.x');if(!confirm('Nhập '+data.documents.length+' bản lưu? Bản cùng mã dự án/editor sẽ được cập nhật.'))return;const ready=[];for(const r of data.documents){if(!r||!r.key||!IDS.includes(r.editor))continue;ready.push({...r,state:unpack(r.state)})}await putAll(ready);toast('Đã khôi phục bản sao lưu');await renderList()}catch(e){toast('Không nhập được bản sao lưu: '+e.message)}}
 async function onPageClick(e){const b=e.target.closest('[data-pv],[data-pv-open],[data-pv-delete],[data-pv-pin],[data-pv-restore],[data-pv-vdel]');if(!b)return;if(b.dataset.pvPin){await pinVersion(b.dataset.pvPin);return}if(b.dataset.pvRestore){await restoreVersion(b.dataset.pvRestore,+b.dataset.i);return}if(b.dataset.pvVdel){await deleteVersion(b.dataset.pvVdel,+b.dataset.i);return}if(b.dataset.pvOpen){await openRecord(b.dataset.pvOpen);return}if(b.dataset.pvDelete){if(!confirm('Xóa bản lưu này?'))return;await remove(b.dataset.pvDelete);renderList();return}const a=b.dataset.pv;if(a==='refresh')renderList();if(a==='last')await openLast();if(a==='saveNow')await saveCurrentNow();if(a==='backup')await backup();if(a==='import')$('#pvImport').click();if(a==='persist'){try{const ok=navigator.storage&&navigator.storage.persist?await navigator.storage.persist():false;toast(ok?'Trình duyệt đã cấp lưu trữ bền vững':'Trình duyệt chưa cấp lưu trữ bền vững; hãy sao lưu định kỳ')}catch(err){toast('Không bật được bảo vệ lưu trữ')}}}
 function onPageChange(e){if(e.target.id==='pvImport'){importBackup(e.target.files&&e.target.files[0]);e.target.value=''}if(e.target.id==='pvAutoOpen'){try{localStorage.setItem('canvio18.7:autoOpen',e.target.checked?'1':'0')}catch(err){}}}
 async function openLast(){let key='';try{key=localStorage.getItem('canvio18.7:lastKey')||''}catch(e){}let rec=null;if(key)rec=await get(key).catch(()=>null);if(!rec){const rows=await all().catch(()=>[]);rec=rows.sort((a,b)=>String(b.savedAt).localeCompare(String(a.savedAt)))[0]}if(!rec){toast('Chưa có dự án nào được tự lưu');return}await openRecord(rec.key)}
 function targetEditor(e){const page=e.target&&e.target.closest&&e.target.closest('.page');if(!page)return '';const id=page.id.replace(/^page-/,'');const mapped=editorForPage(id);if(mapped)return mapped;if(id==='unifiedLayers'){const x=$('#ulh-editor');return x&&IDS.includes(x.value)?x.value:''}return ''}
-function queueFromEvent(e){if(busy||!pageReady)return;const id=targetEditor(e);if(!id)return;queueSave(id,e.type==='pointerup'?650:950)}
+function queueFromEvent(e){if(busy||!pageReady)return;const id=targetEditor(e);if(!id||editorForPage(activePage())!==id)return;queueSave(id,e.type==='pointerup'?650:950)}
 function wrapMethod(obj,name,editor,delay=450){if(!obj||typeof obj[name]!=='function'||obj[name].__pvWrapped)return;const fn=obj[name];const wrapped=function(){const r=fn.apply(this,arguments);const done=()=>queueSave(editor,delay);if(r&&typeof r.then==='function')r.then(done,done);else done();return r};wrapped.__pvWrapped=true;obj[name]=wrapped}
 function hookMutators(){const E=window.CVNativeEngines||{};[['pixel',['load','act','addShape'],'pixelStudio'],['color',['load','preset','applyColor'],'colorStudio'],['vector',['add','action','addPath'],'vectorForge'],['motionCut',['addFiles','action','sendToVideoEngine'],'motionCut'],['motionLab',['action','add','addPath'],'motionLab'],['layout',['addPage','insert','addImage','apply','action'],'layoutFoundry'],['clarity',['load','process','upscale','removeBg'],'clarityLab']].forEach(([k,methods,id])=>methods.forEach(n=>wrapMethod(E[k],n,id,n==='load'?1600:420)));if(CV.engines&&CV.engines.design)['addText','addRect','addEllipse','addImage','delete','duplicate','setRatio','applyPalette'].forEach(n=>wrapMethod(CV.engines.design,n,'designEngine',420));if(CV.engines&&CV.engines.video)['addFiles','importFiles','addText','addAsset','apply','remove','save','commit'].forEach(n=>wrapMethod(CV.engines.video,n,'videoStudio',700));if(CV.engines&&CV.engines.web)['save','load','newPage'].forEach(n=>wrapMethod(CV.engines.web,n,'webEngine',900));if(window.CANVIO_PORTFOLIO)['save','addImages','render'].forEach(n=>wrapMethod(CANVIO_PORTFOLIO,n,'portfolioStudio',600));if(CV.project&&CV.project.autosave)wrapMethod(CV.project,'autosave','poster',250)}
 function makeNav(){const side=$('.side'),foot=side&&side.querySelector('.sideFoot');if(side&&!$('#nav-projectVault')){const g=document.createElement('div');g.className='navgroup';g.innerHTML='<label>Dự án & lưu trữ</label><div class="nav"><button id="nav-projectVault" data-page="projectVault" onclick="CV.go(\'projectVault\')"><i>▣</i>Dự án của tôi</button></div>';foot?side.insertBefore(g,foot):side.appendChild(g)}}
@@ -22605,7 +22644,7 @@ if(gate&&typeof gate.run==='function'&&!gate.run.__canvioP56Wrapped){var oldRun=
       var license = ['unverified', 'user-created', 'commercial', 'restricted'].indexOf(String(options.license || 'unverified')) >= 0 ? String(options.license || 'unverified') : 'unverified';
       asset.license = license;
       asset.provenance = { source: String(options.source || 'user-imported-ai-output').slice(0, 240), importedAt: new Date().toISOString(), licenseStatus: license, userAsserted: true };
-      if (!window.LS || typeof LS.set !== 'function' || !LS.set('assets', list.slice(0, 40))) throw new Error('Asset đã nhập, nhưng không lưu được metadata provenance vào Asset Library. Hãy kiểm tra dung lượng lưu trữ.');
+      if (!window.LS || typeof LS.set !== 'function' || !LS.set('assets', list)) throw new Error('Asset đã nhập, nhưng không lưu được metadata provenance vào Asset Library. Hãy kiểm tra dung lượng lưu trữ.');
       if (CV.assets.render) CV.assets.render();
       if (window.CVCreativeCore && typeof CVCreativeCore.linkAsset === 'function') safeCall(function () { CVCreativeCore.linkAsset(asset.id); });
       return { ok: true, asset: { id: asset.id, name: asset.name, mime: asset.mime || prepared.type, size: asset.size || prepared.size }, license: license, source: asset.provenance.source, provenancePersisted: true, owner: 'CV.assets / existing LS assets record', noNewStore: true, uploaded: false };
