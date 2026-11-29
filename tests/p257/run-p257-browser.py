@@ -24,6 +24,8 @@ with sync_playwright() as p:
     page.evaluate("CV.go('assets')")
     page.wait_for_selector('#cv257-card',state='visible',timeout=30000)
     check('P257 mounts inside the existing Asset Library',page.locator('#cv257-card').is_visible())
+    tilt_safe=page.locator('#cv257-card').evaluate("el=>!el.classList.contains('card')&&!el.hasAttribute('data-tilt')&&getComputedStyle(el).transform==='none'&&getComputedStyle(el).pointerEvents==='auto'")
+    check('P257 opts out of global card tilt and preserves control hit targets',tilt_safe)
     check('free-license and manifest contract checks pass',page.evaluate("Object.values(CVPackP257.tests()).every(Boolean)"))
     page.click('#cv257-install')
     page.wait_for_function("document.querySelectorAll('#cv257-installed .cv257-pack').length===1",timeout=30000,polling=300)
