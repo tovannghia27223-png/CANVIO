@@ -105,7 +105,7 @@ with sync_playwright() as p:
       await new Promise(res=>{const q=indexedDB.open('CANVIO_81_MEDIA',1);q.onsuccess=()=>{const t=q.result.transaction('media','readwrite');t.objectStore('media').clear();t.oncomplete=()=>{q.result.close();res()}}});
       const y=await CVStudioCompleteP250.importFull(x.blob,()=>true);const m=await CVStudioCompleteP250.getMedia('m2');
       const bytes=new Uint8Array(await x.blob.arrayBuffer());bytes[bytes.length>>1]^=1;let tampered=false;try{await CVStudioCompleteP250.importFull(new Blob([bytes]),()=>true)}catch(e){tampered=true}
-      const stable=a=>a.map(c=>({id:c.id,mediaId:c.mediaId||null,type:c.type,name:c.name||'',track:c.track,start:Number(c.start),duration:Number(c.duration),text:c.text||''})).sort((a,b)=>String(a.id).localeCompare(String(b.id)));const after=v.snapshotState().clips;return {n:x.media,skip:x.skipped,ok:y.ok,same:JSON.stringify(stable(after))===JSON.stringify(stable(before)),timelineCount:after.length,media:!!m&&m.size>0,tampered}}""")
+      const stable=a=>a.map(c=>({id:c.id,mediaId:c.mediaId||null,type:c.type,name:c.name||'',track:c.track,start:Number(c.start),duration:Number(c.duration),text:c.text||''})).sort((a,b)=>String(a.id).localeCompare(String(b.id)));const after=v.snapshotState().clips,bs=stable(before),as=stable(after);return {n:x.media,skip:x.skipped,ok:y.ok,same:JSON.stringify(as)===JSON.stringify(bs),timelineCount:after.length,before:bs,after:as,media:!!m&&m.size>0,tampered}}""")
     print('bundle', r)
     ck('full bundle restores timeline and media after wipe', r['n'] == 3 and r['ok'] and r['same'] and r['media'])
     ck('damaged bundle is rejected', r['tampered'])
