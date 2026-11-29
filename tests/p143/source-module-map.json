@@ -329,7 +329,11 @@
     {
       "source": "canvio-p252-narrated-deck.js",
       "scriptId": "canvio-lot252hr"
+    },
+    {
+      "source": "canvio-p257-pack-manager.js",
+      "scriptId": "canvio-lot257"
     }
   ],
-  "totalModules": 82
+  "totalModules": 83
 }
