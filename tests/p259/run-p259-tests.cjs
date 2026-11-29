@@ -20,7 +20,7 @@ class MockFontFace{
 const localStorage={getItem(k){return k==='canvio145:meta'?JSON.stringify(metadata):null;}};
 const w={location:{href:'https://example.test/CANVIO/index.html',origin:'https://example.test'},localStorage,FontFace:MockFontFace,atob:s=>Buffer.from(s,'base64').toString('binary'),
  CV:{assets:{list(){return assets.slice();}}}};
-const context={window:w,document:doc,Promise,Array,Object,String,Number,Math,RegExp,Error,JSON,Set,Uint8Array,Buffer,console};
+const context={window:w,document:doc,URL,Promise,Array,Object,String,Number,Math,RegExp,Error,JSON,Set,Uint8Array,Buffer,console};
 vm.runInNewContext(fs.readFileSync('canvio-p257-pack-manager.js','utf8'),context,{filename:'canvio-p257-pack-manager.js'});
 vm.runInNewContext(source,context,{filename:'canvio-p259-font-library.js'});
 const api=w.CVFontLibraryP259;
