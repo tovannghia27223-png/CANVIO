@@ -1,6 +1,8 @@
 'use strict';
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const source=fs.readFileSync(require('node:path').join(__dirname,'../../canvio-p258-business-hr-icons.js'),'utf8');
+assert.match(source,/className='cv258-card-shell'/,'P258 uses a dedicated shell outside the global .card tilt selector');
+assert.doesNotMatch(source,/className='card';card\.removeAttribute\('data-tilt'\)/,'P258 does not depend on a one-time data-tilt removal');
 const document={readyState:'loading',addEventListener(){},getElementById(){return null;}};
 const window={document,location:{href:'https://canvio.test/index.html',origin:'https://canvio.test'},addEventListener(){},MutationObserver:null,console};
 vm.runInNewContext(source,{window,document,console,Set,Map,Array,Object,String,Number,RegExp,Math,JSON,Promise,Error,TypeError,Uint8Array,URL,Blob});
