@@ -57,7 +57,7 @@ const bytes=Buffer.from(svg),sha=webcrypto.subtle.digest('SHA-256',bytes).then(b
  const beforeBad=rows.length;manifest=makeManifest('1.0.2',svg);manifest.files[0].sha256='0'.repeat(64);
  let hashRejected=false;try{await api.installFromUrl('packs/test/manifest.json');}catch(e){hashRejected=/SHA-256/.test(e.message);}
  pass('corrupt package hash is rejected without partial writes',hashRejected&&rows.length===beforeBad);
- let externalRejected=false;try{await api.installFromUrl('https://evil.test/manifest.json');}catch(e){externalRejected=/same origin/.test(e.message);}
+ let externalRejected=false;try{await api.installFromUrl('https://evil.test/manifest.json');}catch(e){externalRejected=/same origin|cùng origin/i.test(e.message);}
  pass('cross-origin package URL is rejected',externalRejected);
  manifest=makeManifest('1.0.2','<svg xmlns="http://www.w3.org/2000/svg"><script>alert(1)</script></svg>');
  payload='<svg xmlns="http://www.w3.org/2000/svg"><script>alert(1)</script></svg>';
