@@ -1762,3 +1762,10 @@ Module `canvio-p250-studio-complete.js` (`CVStudioCompleteP250`, lot `canvio-lot
 - Starter pack contains five original HR SVG icons under CC0-1.0. Preserve old versions on update; uninstall only the selected pack ID/version and warn that designs may reference those assets.
 - Browser and Node acceptance must cover catalog/install/uninstall, user asset preservation, rollback on bad hash, exact source parity and zero page errors. Candidate remains unmerged until exact-head hosted CI passes.
 - Next: extend the manager with P258 Business/HR/Finance icon families and search/insertion, then proceed through P259–P283 in dependency order. Keep P252 durable narration capture, P253 real video rendering, P254 MP4/WebM personalized export and P256 end-to-end acceptance separately open.
+
+
+## P258 — Business / HR / Finance icon library (2026-11-29 · candidate)
+- Add 16 original CC0-1.0 editable SVG icons with Vietnamese diacritic-insensitive search and HR/Business/Finance filters.
+- User action adds the selected SVG to the existing CV.assets library and records CC0/source metadata in P145.1. Do not add a shadow asset store or network-based icon provider.
+- Acceptance: Node uniqueness/search/SVG tests; same-origin Chromium checks 16 icons, search/filter, add to existing asset library, CC0 provenance, mobile no-overflow and zero page errors.
+- Continue next with P259+ asset families and unified insertion/search. This is not broad stock-photo coverage or completion of P257–P283.
