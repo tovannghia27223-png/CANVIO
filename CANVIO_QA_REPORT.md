@@ -905,3 +905,8 @@ Chạy CI thật trên GitHub cho PR #107; thử trên Chrome thật, bàn phím
 ## P250 full-bundle restore regression — candidate fix
 - The full runtime CI failed one P250 browser assertion: the timeline comparison returned `same:false` while media restored and tamper detection passed.
 - Fixed stale-state handling by reacquiring the Video Engine state after the core bundle import creates the destination project. Updated the test to compare stable clip fields. This fix is not yet verified by a passing hosted run.
+
+
+## P257 asset-capacity guard — candidate fix
+- Added a 200-item preflight to prevent the canonical `CV.assets` store from silently truncating existing user assets when installing packs.
+- Regression fills the store to 200, verifies install is rejected before binary download, and confirms all existing assets remain. Await hosted exact-head CI.
