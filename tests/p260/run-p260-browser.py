@@ -21,6 +21,7 @@ with sync_playwright() as p:
  card=page.locator('#cv260-card')
  checks['P260 mounts in existing Asset Library']=card.is_visible()
  checks['dedicated shell bypasses global card tilt']=page.evaluate("!document.querySelector('#cv260-card').classList.contains('card')")
+ network_before_chart_actions=len(requests)
  page.locator('#cv260-preset').select_option('department-headcount')
  page.locator('#cv260-render').click()
  page.wait_for_selector('#cv260-preview svg')
@@ -61,7 +62,7 @@ with sync_playwright() as p:
   const c=document.querySelector('#cv260-card'),r=c.getBoundingClientRect();
   return r.width<=innerWidth+1&&c.scrollWidth<=r.width+1;
  }""")
- checks['no external chart requests']=not any('http://' in u[7:] or 'https://' in u[8:] for u in requests if u.startswith('http'))
+ checks['chart operations make no network requests']=len(requests)==network_before_chart_actions
  checks['no uncaught page errors']=len(errors)==0
  browser.close()
 server.shutdown()
