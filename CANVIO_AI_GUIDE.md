@@ -4701,3 +4701,20 @@ Module `canvio-p250-studio-complete.js` (`CVStudioCompleteP250`, lot `canvio-lot
 ## P257 asset-capacity protection — 2026-11-29
 - Added a preflight against the canonical `CV.assets` 200-item limit. A pack is rejected before any binary download if `currentAssets + packFiles > 200`; older assets and immutable pack versions are not evicted.
 - P257 Node regression now fills the test asset library to 200 and verifies install rejection, unchanged asset count and zero binary downloads.
+
+## P258 — Business / HR / Finance SVG icon library (2026-11-29 · candidate)
+- Module owner: `canvio-p258-business-hr-icons.js`, global `CVBusinessHrIconsP258`, canonical lot `canvio-lot258icons`; registered in P143 source map (83 standalone modules).
+- Provides 16 original editable SVG icons across HR, Business and Finance. Search folds Vietnamese diacritics (e.g. “so do” finds “Sơ đồ tổ chức”) and category filters do not call any remote service.
+- “Thêm vào thư viện” inserts a user-selected SVG through existing `CV.assets.addBlob`; license/provenance is written to existing P145.1 `canvio145:meta` as CC0. No second store, API key, stock download or boot-time network request.
+- Mobile layout is tested at 390×844; controls opt out of global card-tilt pointer interception. Automated Node contracts and same-origin Chromium insertion test are wired into the hosted workflow.
+- **Acceptance status:** candidate branch only; require exact-head workflow pass and post-merge canonical-main verification. The icon set is a small original starter library, not a 10,000-item stock/photo catalogue.
+
+## P258 security hardening — 2026-11-29
+- Public SVG export/insertion now resolves icon IDs against the fixed 16-item catalogue. Caller-supplied `label` or `d` path data is never trusted; unknown IDs are rejected.
+- Added Node contracts for object-path injection and unknown-object rejection. The PR remains a candidate until the hosted exact-head Node, P143 parity and same-origin Chromium acceptance complete.
+
+## P258 asset-capacity protection — 2026-11-29
+- The manual icon-add API now checks the canonical 200-item `CV.assets` limit before calling `addBlob`. When full, it rejects the operation without mutating or evicting existing assets.
+- Added a Node regression with 200 existing assets and an assertion that `addBlob` is never called.
+
+- Added an in-flight reservation around manual icon writes so two rapid add actions cannot both pass the final free slot and exceed the 200-item limit.
