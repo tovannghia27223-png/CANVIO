@@ -96,6 +96,51 @@ async function buildBatch(csv,opts,onProgress){
  var archive=await Z.build(items),blob=archive instanceof Blob?archive:new Blob([archive],{type:'application/zip'});
  return{blob:blob,count:success,failed:errors.length,errors:errors,totalBytes:totalBytes,name:'CANVIO_HR_welcome_batch.zip',truncated:planResult.truncated,manifest:manifest};
 }
+function showVideoOverlay(){
+ if(!d.body||!d.createElement)return false;
+ var existing=d.getElementById('cv254-video-batch-lock');if(existing)return true;
+ var overlay=d.createElement('div');if(!overlay.style||!overlay.appendChild||!overlay.setAttribute)return false;
+ overlay.id='cv254-video-batch-lock';
+ overlay.style.cssText='position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(8,15,30,.74);backdrop-filter:blur(5px);color:#fff';
+ overlay.setAttribute('role','dialog');overlay.setAttribute('aria-modal','true');overlay.setAttribute('aria-label','Video batch đang chạy');
+ var panel=d.createElement('div');panel.style.cssText='width:min(460px,100%);padding:22px;border-radius:16px;background:#111c30;border:1px solid rgba(255,255,255,.2);box-shadow:0 18px 60px rgba(0,0,0,.35);display:grid;gap:12px';
+ var title=d.createElement('strong');title.textContent='CANVIO đang dựng video chào mừng';title.style.cssText='font-size:16px';
+ var status=d.createElement('div');status.setAttribute('data-cv254-status','');status.textContent='Đang bảo vệ và chuẩn bị timeline…';status.style.cssText='font-size:13px;line-height:1.5;color:#dbe6f5';
+ var warning=d.createElement('div');warning.textContent='Timeline đang tạm khóa để tránh thay đổi ngoài ý muốn. Giữ tab mở đến khi hoàn tất.';warning.style.cssText='font-size:12px;line-height:1.5;color:#aebbd0';
+ var stop=d.createElement('button');stop.type='button';stop.className='btn btn-soft';stop.textContent='Hủy dựng video';stop.addEventListener('click',function(){cancelVideoBatch();videoOverlayStatus('Đang hủy và phục hồi dự án gốc…');});
+ panel.appendChild(title);panel.appendChild(status);panel.appendChild(warning);panel.appendChild(stop);overlay.appendChild(panel);d.body.appendChild(overlay);return true;
+}
+function videoOverlayStatus(value){
+ var box=d.getElementById('cv254-video-batch-lock'),node=box&&box.querySelector&&box.querySelector('[data-cv254-status]');
+ if(node)node.textContent=String(value||'');
+}
+function hideVideoOverlay(){
+ var box=d.getElementById('cv254-video-batch-lock');if(box&&box.parentNode)box.parentNode.removeChild(box);
+}
+async function listTempMediaKeys(engine){
+ var state=engine&&engine._state&&engine._state(),db=state&&state.db;
+ if(!db)return null;
+ return await new Promise(function(resolve,reject){
+  var req;try{req=db.transaction('media','readonly').objectStore('media').getAllKeys();}
+  catch(e){reject(e);return;}
+  req.onsuccess=function(){resolve(Array.from(req.result||[]).map(String));};
+  req.onerror=function(){reject(req.error||new Error('Không đọc được danh sách media tạm.'));};
+ });
+}
+async function deleteTempMedia(ids,engine){
+ var state=engine&&engine._state&&engine._state(),db=state&&state.db,sidecar=w.CVMediaOPFSP133,removed=0,failed=0,seen=new Set();
+ for(var i=0;i<ids.length;i++){
+  var id=String(ids[i]||'');if(!id||seen.has(id))continue;seen.add(id);
+  var ok=false;
+  if(sidecar&&typeof sidecar.remove==='function')try{ok=!!(await sidecar.remove(id,state));}catch(e){}
+  if(!ok&&db)ok=await new Promise(function(resolve){
+   var tx;try{tx=db.transaction('media','readwrite');tx.objectStore('media').delete(id);tx.oncomplete=function(){resolve(true);};tx.onerror=tx.onabort=function(){resolve(false);};}
+   catch(e){resolve(false);}
+  });
+  if(ok)removed++;else failed++;
+ }
+ return{removed:removed,failed:failed};
+}
 function welcomeVideoScenes(row,companyDefault){
  var data=row&&row.data||{},name=clean(data.name,120),department=clean(data.department,120),startDate=clean(data.start_date,80),company=clean(data.company||companyDefault||'CANVIO',120);
  if(!name||!department||!startDate)throw new Error('Thiếu dữ liệu bắt buộc để cá nhân hóa video.');
@@ -110,10 +155,11 @@ async function buildVideoBatch(csv,opts,onProgress){
  if(videoBatchBusy)throw new Error('Đang có một lô video chào mừng chạy.');
  var parsed=plan(csv),rows=parsed.records.slice(0,MAX_VIDEO_ROWS);
  if(!rows.length)throw new Error('Không có nhân viên hợp lệ để tạo video.');
- var P=w.CVNarratedDeckP252,V=null,baseSnapshot=null,oldUndo=null,oldRedo=null,emptySnapshot=null,restored=false;
+ var P=w.CVNarratedDeckP252,V=null,baseSnapshot=null,oldUndo=null,oldRedo=null,emptySnapshot=null,restored=false,previousPage=null,cleanupCount=0,cleanupFailures=0;
+ var activePage=d.querySelector&&d.querySelector('.page.active');previousPage=activePage&&activePage.id?activePage.id.replace(/^page-/,''):null;
  var token=++videoJobToken,items=[],errors=parsed.errors.slice(),durations=[],totalBytes=0,success=0,remaining=Math.max(0,parsed.records.length-rows.length);
  videoBatchBusy=true;
- function progress(done,row){if(typeof onProgress==='function')onProgress({done:done,total:rows.length,success:success,errors:errors.length,name:row&&row.data&&row.data.name||'',remaining:remaining});}
+ function progress(done,row){var message='Đang dựng '+done+'/'+rows.length+' · thành công '+success+' · lỗi '+errors.length+' · '+(row&&row.data&&row.data.name||'')+' · media tạm đã dọn '+cleanupCount;videoOverlayStatus(message);if(typeof onProgress==='function')onProgress({done:done,total:rows.length,success:success,errors:errors.length,name:row&&row.data&&row.data.name||'',remaining:remaining,cleanup:cleanupCount});}
  function setHistory(undo,redo){
   var state=V&&V._state&&V._state();if(!state)return;
   if(Array.isArray(undo))state._undoStack=undo.slice();
@@ -139,6 +185,7 @@ async function buildVideoBatch(csv,opts,onProgress){
   if(!voice.installed)throw new Error('Chưa cài giọng đọc P252. Hãy mở “Mở P252 · cài giọng đọc”, tải mô hình trên máy rồi chạy lại.');
   V=await P.openEngine();
   if(!V||!V._state||!V.snapshotState||!V.restoreState||!V.commit||typeof V.exportWebM!=='function')throw new Error('Video Engine chưa sẵn sàng để xuất WebM.');
+  showVideoOverlay();
   baseSnapshot=JSON.stringify(V.snapshotState());
   if(!baseSnapshot||baseSnapshot.length>12*1024*1024)throw new Error('Snapshot dự án đang mở quá lớn để tạm bảo vệ an toàn.');
   var priorState=V._state();
@@ -153,6 +200,8 @@ async function buildVideoBatch(csv,opts,onProgress){
   for(var i=0;i<rows.length;i++){
    var row=rows[i];
    if(token!==videoJobToken)break;
+   var mediaBefore=null;
+   try{mediaBefore=await listTempMediaKeys(V);}catch(e){}
    try{
     var scenes=welcomeVideoScenes(row,opts.company);
     var speed=Math.max(.75,Math.min(1.35,Number(opts.speed)||1.25));
@@ -188,7 +237,16 @@ async function buildVideoBatch(csv,opts,onProgress){
     errors.push({row:row.row,error:clean(e&&e.message||e,240)});
    }finally{
     if(V&&emptySnapshot){
-     try{clearTimeline();}catch(e){errors.push({row:row.row,error:'Không thể dọn timeline tạm: '+clean(e&&e.message||e,160)});throw e;}
+     try{
+      var mediaAfter=null,tempIds=[];
+      try{mediaAfter=await listTempMediaKeys(V);}catch(e){}
+      if(Array.isArray(mediaBefore)&&Array.isArray(mediaAfter)){
+       var priorKeys=new Set(mediaBefore);tempIds=mediaAfter.filter(function(id){return !priorKeys.has(id);});
+      }
+      if(!tempIds.length)tempIds=V._state().clips.filter(function(c){return c&&c.type!=='text';}).map(function(c){return c.mediaId||c.id;}).filter(Boolean);
+      clearTimeline();
+      if(tempIds.length){var cleaned=await deleteTempMedia(tempIds,V);cleanupCount+=cleaned.removed;cleanupFailures+=cleaned.failed;if(cleaned.failed)errors.push({row:row.row,error:'Không xóa được '+cleaned.failed+' media tạm khỏi kho Video Engine.'});}
+     }catch(e){errors.push({row:row.row,error:'Không thể dọn timeline/media tạm: '+clean(e&&e.message||e,160)});throw e;}
     }
    }
    progress(i+1,row);
@@ -197,14 +255,18 @@ async function buildVideoBatch(csv,opts,onProgress){
   }
   if(token!==videoJobToken&&success===0)throw new Error('Đã hủy lô trước khi tạo xong video nào.');
   if(!items.length)throw new Error('Không tạo được video nào. '+errors.slice(-3).map(function(e){return e.error;}).join(' '));
-  var manifest={format:'CANVIO_HR_PERSONALIZED_WELCOME_VIDEO',version:1,createdAt:new Date().toISOString(),targetSeconds:VIDEO_SECONDS,formatVideo:'WebM',successful:success,failed:errors.length,remainingRows:remaining,files:items.map(function(x){return x.name;}),durations:durations,limitations:['Tối đa 10 video mỗi lượt; lọc CSV để chạy các nhân viên còn lại.','Video tạo tại máy bằng P252 và Video Engine; không gửi hồ sơ HR lên máy chủ.','Thời lượng đầu ra được kiểm tra trong khoảng 14–16,5 giây.','MP4 không được ép đuôi khi trình duyệt chưa xác nhận native H.264.']};
+  var manifest={format:'CANVIO_HR_PERSONALIZED_WELCOME_VIDEO',version:2,createdAt:new Date().toISOString(),targetSeconds:VIDEO_SECONDS,formatVideo:'WebM',successful:success,failed:errors.length,remainingRows:remaining,temporaryMediaCleaned:cleanupCount,temporaryMediaCleanupFailures:cleanupFailures,files:items.map(function(x){return x.name;}),durations:durations,limitations:['Tối đa 10 video mỗi lượt; lọc CSV để chạy các nhân viên còn lại.','Video tạo tại máy bằng P252 và Video Engine; không gửi hồ sơ HR lên máy chủ.','Media tạm được xóa khỏi kho media CANVIO sau khi phục hồi timeline.','Thời lượng đầu ra được kiểm tra trong khoảng 14–16,5 giây.','MP4 không được ép đuôi khi trình duyệt chưa xác nhận native H.264.']};
   items.push({name:'manifest.json',data:JSON.stringify(manifest,null,2)});
   items.push({name:'errors.json',data:JSON.stringify(errors,null,2)});
   var Z=w.CVZip;if(!Z||typeof Z.build!=='function')throw new Error('CVZip canonical chưa sẵn sàng để đóng gói video.');
   var archive=await Z.build(items),archiveBlob=archive instanceof Blob?archive:new Blob([archive],{type:'application/zip'});
   return{blob:archiveBlob,count:success,failed:errors.length,errors:errors,totalBytes:totalBytes,name:'CANVIO_HR_welcome_15s_webm.zip',remaining:remaining,durations:durations,manifest:manifest};
  }finally{
-  try{restoreOriginal();}finally{
+  try{
+   restoreOriginal();
+   hideVideoOverlay();
+   if(previousPage&&previousPage!=='videoEngine'&&w.CV&&typeof CV.go==='function')try{CV.go(previousPage);}catch(e){}
+  }finally{
    if(w.removeEventListener){w.removeEventListener('pagehide',restoreOriginal);w.removeEventListener('beforeunload',restoreOriginal);}
    videoBatchBusy=false;
   }
@@ -215,6 +277,7 @@ function cancelVideoBatch(){
  var P=w.CVNarratedDeckP252,V=w.CV&&w.CV.engines&&w.CV.engines.video;
  if(P&&typeof P.cancel==='function')P.cancel();
  if(V&&typeof V.cancelExport==='function')try{V.cancelExport();}catch(e){}
+ videoOverlayStatus('Đang hủy và phục hồi dự án gốc…');
  return{ok:true};
 }
 function cancel(){jobToken++;return{ok:true};}
@@ -264,6 +327,6 @@ function tests(){
  var scenes=welcomeVideoScenes({data:{name:'Nguyễn An',department:'Nhân sự',start_date:'01/12/2026',company:'CANVIO'}});
  return{vietnameseAliases:good.name==='Nguyễn Văn An'&&good.department==='Nhân sự'&&good.start_date==='01/12/2026'&&good.company==='CANVIO',validatesRequiredName:!bad.name,filenameSafe:/^[a-z0-9-]+$/.test(p),caps500:MAX_ROWS===500,previewFirst50:PREVIEW===50,threePersonalizedVideoScenes:scenes.length===3&&scenes.every(function(s){return s.narration&&s.title.indexOf('undefined')<0;}),target15Seconds:VIDEO_SECONDS===15,max10VideoBatch:MAX_VIDEO_ROWS===10,localOnly:true};
 }
-w.CVHrWelcomeBatchP254={version:'254.2.0',plan:plan,normalizeRow:normalizeRow,countCsvRecords:countCsvRecords,buildBatch:buildBatch,welcomeVideoScenes:welcomeVideoScenes,buildVideoBatch:buildVideoBatch,cancelVideoBatch:cancelVideoBatch,cancel:cancel,mount:mount,tests:tests,limits:{rows:MAX_ROWS,preview:PREVIEW,csvBytes:5*1024*1024,archiveBytes:MAX_ARCHIVE,videoRows:MAX_VIDEO_ROWS,videoSeconds:VIDEO_SECONDS,videoFileBytes:MAX_VIDEO_FILE,videoArchiveBytes:MAX_VIDEO_ARCHIVE},capabilities:{personalizedPptx:true,personalizedVideo:true,videoFormat:'webm',videoSeconds:15,partialRowErrors:true,localOnly:true,canonicalTimelineOwner:true}};
+w.CVHrWelcomeBatchP254={version:'254.2.1',plan:plan,normalizeRow:normalizeRow,countCsvRecords:countCsvRecords,buildBatch:buildBatch,welcomeVideoScenes:welcomeVideoScenes,buildVideoBatch:buildVideoBatch,cancelVideoBatch:cancelVideoBatch,cancel:cancel,mount:mount,tests:tests,limits:{rows:MAX_ROWS,preview:PREVIEW,csvBytes:5*1024*1024,archiveBytes:MAX_ARCHIVE,videoRows:MAX_VIDEO_ROWS,videoSeconds:VIDEO_SECONDS,videoFileBytes:MAX_VIDEO_FILE,videoArchiveBytes:MAX_VIDEO_ARCHIVE},capabilities:{personalizedPptx:true,personalizedVideo:true,videoFormat:'webm',videoSeconds:15,partialRowErrors:true,localOnly:true,canonicalTimelineOwner:true}};
 if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',start,{once:true});else start();
 })(window,document);
