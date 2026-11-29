@@ -915,3 +915,19 @@ Chạy CI thật trên GitHub cho PR #107; thử trên Chrome thật, bàn phím
 ## P257 asset-capacity guard — candidate fix
 - Added a 200-item preflight to prevent the canonical `CV.assets` store from silently truncating existing user assets when installing packs.
 - Regression fills the store to 200, verifies install is rejected before binary download, and confirms all existing assets remain. Await hosted exact-head CI.
+
+## P258 Business / HR / Finance icons — candidate (2026-11-29)
+- Adds 16 original editable SVGs, Vietnamese diacritic-insensitive search and category filters.
+- Explicit user action inserts SVG through CV.assets.addBlob and records CC0 provenance in P145.1 metadata; no separate store or network fetch.
+- Exact-head Node and same-origin Chromium suites are wired into PR #119. Acceptance remains pending until hosted workflow passes.
+
+## P258 security review — candidate update (2026-11-29)
+- Found and fixed an unsafe public API boundary: `svg()`/`add()` previously accepted arbitrary icon objects, allowing caller-provided path data to enter exported SVG.
+- Both APIs now resolve IDs only against the fixed catalogue; unknown IDs are rejected. Added regression assertions for malicious path injection and unknown IDs.
+- Hosted exact-head CI has not yet completed for this change. No PASS is claimed here.
+
+## P258 asset-capacity guard — candidate
+- Added a preflight to the public icon-add API so a full 200-item canonical asset library rejects the operation before mutation. This avoids silent eviction of existing user assets.
+- Added a Node regression proving `CV.assets.addBlob` is not called when the store is full. Await hosted exact-head CI.
+
+- Added a concurrent-add regression at 199 existing assets; only one add reserves the final slot and the second is rejected before `addBlob`.
