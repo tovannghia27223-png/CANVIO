@@ -4690,3 +4690,8 @@ Module `canvio-p250-studio-complete.js` (`CVStudioCompleteP250`, lot `canvio-lot
 - “Thêm vào thư viện” inserts a user-selected SVG through existing `CV.assets.addBlob`; license/provenance is written to existing P145.1 `canvio145:meta` as CC0. No second store, API key, stock download or boot-time network request.
 - Mobile layout is tested at 390×844; controls opt out of global card-tilt pointer interception. Automated Node contracts and same-origin Chromium insertion test are wired into the hosted workflow.
 - **Acceptance status:** candidate branch only; require exact-head workflow pass and post-merge canonical-main verification. The icon set is a small original starter library, not a 10,000-item stock/photo catalogue.
+
+
+## P258 security hardening — 2026-11-29
+- Public SVG export/insertion now resolves icon IDs against the fixed 16-item catalogue. Caller-supplied `label` or `d` path data is never trusted; unknown IDs are rejected.
+- Added Node contracts for object-path injection and unknown-object rejection. The PR remains a candidate until the hosted exact-head Node, P143 parity and same-origin Chromium acceptance complete.
