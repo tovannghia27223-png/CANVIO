@@ -48,6 +48,9 @@ function sandbox(routes){
  routes.set(base+'packs/test-pack/'+f1.path,{content:f1.content});
  const env=sandbox(routes),api=env.api;
  const contract=api.tests();Object.keys(contract).forEach(k=>assert.equal(contract[k],true,'contract '+k));
+ assert.equal(api._contracts.capacityCheck(199,1),true,'one free slot can be used');
+ assert.equal(api._contracts.capacityCheck(199,2),false,'pack cannot exceed 200 asset records');
+ assert.equal(api._contracts.capacityCheck(200,1),false,'full library rejects additional assets');
  await api.refreshCatalog();
  const result=await api.install(cat.packs[0]);
  assert.equal(result.installed,1);assert.equal(env.assets.length,1);
