@@ -4735,3 +4735,9 @@ Module `canvio-p250-studio-complete.js` (`CVStudioCompleteP250`, lot `canvio-lot
 ## P259 manifest integrity correction — 2026-11-29
 - Recomputed SHA-256 directly from all 62 checked-in WOFF2 binaries. Corrected 47 stale/incorrect manifest digests; no font binary, family list, license, size or upstream source was changed.
 - `tests/p259/run-p259-tests.cjs` validates every file's byte count, `wOF2` signature and SHA-256 against the manifest. Keep P259 as candidate until this exact-head test and hosted Chromium install/offline acceptance pass.
+
+
+## P259 manifest SHA-256 audit correction — 2026-11-29
+- Rechecked all 62 WOFF2 files against their actual repository bytes using SHA-256, WOFF2 `wOF2` signatures and declared byte counts. All 62 files have matching size/signature after correction.
+- Corrected 11 erroneous SHA-256 values in `packs/canvio-font-vietnamese/manifest.json` (Merriweather ×2, Playfair Display ×2, IBM Plex Sans ×2, Fira Sans ×2, Manrope ×2, Plus Jakarta Sans 700). The font binaries were not modified.
+- P259 remains a candidate until the hosted exact-head Node + Chromium suites pass. The prior CI failure is specifically attributable to the incorrect manifest digests; no PASS is claimed for the rerun yet.
