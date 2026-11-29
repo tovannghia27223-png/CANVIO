@@ -991,7 +991,7 @@ jobs:
           const file='index.html',id='canvio-lot262',source=fs.readFileSync('canvio-p262-premium-design-system.js','utf8').trim();
           if(!/w\.CVDesignSystemP262\s*=/.test(source))throw new Error('P262 public API contract missing');
           let html=fs.readFileSync(file,'utf8');
-          const re=new RegExp('(<script\b(?=[^>]*\bid="'+id+'"[^>]*)[^>]*>)[\s\S]*?(<\/script\s*>)','i');
+                    const re=new RegExp('(<script\\b(?=[^>]*\\bid="'+id+'"[^>]*)[^>]*>)[\\s\\S]*?(<\\/script\\s*>)','i');
           const tag='<script id="'+id+'">\n'+source+'\n</script>';
           if(re.test(html))html=html.replace(re,()=>tag);
           else{const at=html.lastIndexOf('</body>');if(at<0)throw new Error('index.html has no closing body tag');html=html.slice(0,at)+tag+'\n'+html.slice(at);}
