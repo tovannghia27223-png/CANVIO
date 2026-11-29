@@ -341,7 +341,11 @@
     {
       "source": "canvio-p259-font-library.js",
       "scriptId": "canvio-lot259fonts"
+    },
+    {
+      "source": "canvio-p260-chart-library.js",
+      "scriptId": "canvio-lot260charts"
     }
   ],
-  "totalModules": 85
+  "totalModules": 86
 }
