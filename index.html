@@ -40199,7 +40199,14 @@ function siteHTML(form){
 }
 
 /* ---------- P244/P245: captions and beat arrangement on the Video Engine owner ---------- */
-async function videoPage(){var v=video();if(!v)throw new Error('Video Engine chưa sẵn sàng.');CV.go('videoEngine');if(!await waitFor(function(){return v._state()&&$('vtCaptionNow');}))throw new Error('Video Engine chưa mở được.');return v;}
+async function videoPage(){var v=video();if(!v)throw new Error('Video Engine chưa sẵn sàng.');var page=$('page-videoEngine');
+ if(!page||!page.classList.contains('active')){
+  CV.go('videoEngine');
+  /* Entering an editor restores its Project Vault copy shortly afterwards; editing earlier would be overwritten. */
+  await new Promise(function(done){w.setTimeout(done,700);});
+  var vault=w.CANVIOPersistentProjects;if(vault&&vault.restore)await vault.restore('videoEngine');
+ }
+ if(!await waitFor(function(){return v._state()&&$('vtCaptionNow');}))throw new Error('Video Engine chưa mở được.');return v;}
 function beatPlan(beats,clips,every){
  every=Math.max(1,Math.min(16,Math.round(every)||4));var v=video(),list=(clips||[]).filter(function(c){return c.track===1&&c.type!=='audio'&&!(v&&v.isClipLocked&&v.isClipLocked(c));}).sort(function(a,b){return a.start-b.start;});
  var marks=(beats||[]).filter(function(_,i){return i%every===0;}),out=[],at=0,m=1;

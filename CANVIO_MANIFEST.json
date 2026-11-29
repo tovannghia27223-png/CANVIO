@@ -2,10 +2,10 @@
   "format": "CANVIO_DELIVERY_MANIFEST",
   "schemaVersion": 2,
   "candidate": "23.3.112-p239-p248-studio-pro",
-  "generatedAt": "2026-11-29T09:16:11.918Z",
+  "generatedAt": "2026-11-29T09:59:03.869Z",
   "hashAlgorithm": "SHA-256",
-  "indexSha256": "c4b5b15bb2a8bddabac4deada33e06accd3f23797c1057d41392f39a6d534f1f",
-  "indexBytes": 6648120,
+  "indexSha256": "5c2cbe96bc95b5d532758b23f615daca66267e2c6af48d5148c6ec6fa954f007",
+  "indexBytes": 6648485,
   "fileCount": 627,
   "releaseCertified": false,
   "releaseStatus": "BLOCKED_PENDING_REAL_WORLD_ACCEPTANCE",
@@ -1487,8 +1487,8 @@
     },
     {
       "path": "CANVIO_SESSION_SUMMARY_2026-11-21.md",
-      "bytes": 43532,
-      "sha256": "48ec273e1db8f2b2e34ec82921ad1d270ec3ddafeb0c24c97634570168011327"
+      "bytes": 44005,
+      "sha256": "bc3ed656c2f4980fea69ecfac20466386255256fe1f085906b6932b6d65404a1"
     },
     {
       "path": "canvio-home-creative-flow.js",
@@ -1952,8 +1952,8 @@
     },
     {
       "path": "canvio-p250-studio-complete.js",
-      "bytes": 43140,
-      "sha256": "60f776c45cce06c6ef8e8e32969a77e8cf053e164a9a8a59f2eb6753ad60943e"
+      "bytes": 43505,
+      "sha256": "e6c29e8cb4c71f7b8389b1cff23317637595fba89bb62f755dc67c98c2620c80"
     },
     {
       "path": "canvio-p251-hr-templates.js",
@@ -2042,8 +2042,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 6648120,
-      "sha256": "c4b5b15bb2a8bddabac4deada33e06accd3f23797c1057d41392f39a6d534f1f"
+      "bytes": 6648485,
+      "sha256": "5c2cbe96bc95b5d532758b23f615daca66267e2c6af48d5148c6ec6fa954f007"
     },
     {
       "path": "patches/canvio-p42-r6.patch",
@@ -2188,7 +2188,7 @@
     {
       "path": "tests/hosted/hosted-runtime-report.json",
       "bytes": 18296,
-      "sha256": "72c319548e7afe0820d32ca27bd089174d432563c4a7bbbca509aa5346caf20a"
+      "sha256": "f8bae33b1e8c14bf8eebebd4d6ed17199e1a094b77760f45105327d73d004c81"
     },
     {
       "path": "tests/hosted/integrated-source-contracts.cjs",
@@ -2538,7 +2538,7 @@
     {
       "path": "tests/p143/inline-source-inventory.json",
       "bytes": 497298,
-      "sha256": "8505cddbf825b8fe282e6a4bbbada3110a3d768247e5c3951bf9f71f72d9ed77"
+      "sha256": "c6a401dbfee7d504e39136adb103c9c49c9e29760403fb25cc945f4330eb16d5"
     },
     {
       "path": "tests/p143/js-global-scanner.cjs",
@@ -2563,7 +2563,7 @@
     {
       "path": "tests/p143/style-template-loader-inventory.json",
       "bytes": 927407,
-      "sha256": "68323fc3c4375a0d07ef1ef8bdef3e73418ec704de4af09c8ddc53c407997c46"
+      "sha256": "f7d966206f0cb0c2f9843cdbd351dd171ef7a34c058395238f4e551d9f6217a8"
     },
     {
       "path": "tests/p143/verify-style-template-inventory.cjs",

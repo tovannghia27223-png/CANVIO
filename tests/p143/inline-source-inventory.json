@@ -1,10 +1,10 @@
 {
   "format": "CANVIO_P143_INLINE_SOURCE_INVENTORY",
   "version": 1,
-  "generatedAt": "2026-11-29T08:57:45.629Z",
+  "generatedAt": "2026-11-29T09:39:29.430Z",
   "source": "restored canonical index.html after hosted workflow integration steps",
   "purpose": "Complete script-tag inventory in browser execution order; known global reference detection is heuristic, not a semantic dependency DAG.",
-  "htmlBytes": 6648120,
+  "htmlBytes": 6648485,
   "scriptTagCount": 216,
   "inlineScriptCount": 216,
   "externalScriptCount": 0,
@@ -19623,8 +19623,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 43141,
-      "sha256": "e28c1bc4c07ddcb098ad35c6e9987069576e96face882c5fc8becd49709c89a8",
+      "bytes": 43506,
+      "sha256": "b5f0467a43025f959033d0ecc0298d8f82d7cf81451a057006491c0bb999c076",
       "exportedGlobals": [],
       "globalDeclarations": [],
       "globalPropertyReads": [],
@@ -19643,15 +19643,15 @@
               21,
               84,
               123,
-              170,
-              265
+              172,
+              272
             ]
           },
           {
             "name": "CVComfyP120P126",
             "count": 1,
             "lines": [
-              247
+              254
             ]
           }
         ],
