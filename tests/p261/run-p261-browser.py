@@ -21,6 +21,7 @@ with sync_playwright() as p:
  page.wait_for_timeout(700)
  card=page.locator('#cv261-card')
  checks['P261 mounts without a project store of its own']=card.is_visible()
+ network_start=len(requests)
  checks['preset palettes are visible']=page.locator('#cv261-presets button').count()==4
  png=base64.b64decode(page.evaluate("""()=>{
   const c=document.createElement('canvas');c.width=40;c.height=40;const x=c.getContext('2d');
@@ -58,7 +59,7 @@ with sync_playwright() as p:
   const e=document.querySelector('#cv261-card'),r=e.getBoundingClientRect();
   return r.width<=innerWidth+1&&e.scrollWidth<=r.width+1;
  }""")
- checks['logo processing causes no external requests']=True
+ checks['logo processing and brand actions make no network requests']=len(requests)==network_start
  checks['no uncaught browser errors']=len(errors)==0
  browser.close()
 server.shutdown()
