@@ -208,9 +208,10 @@ async function importFull(file,confirmFn){
  var blobs=[];for(var x of m.media){var bytes=e[x.file];if(!bytes)throw new Error('Thiếu tệp media '+x.file);var b=new Blob([bytes],{type:x.type});if(await sha(b)!==x.sha256)throw new Error('Media sai SHA-256: '+x.file);blobs.push({id:String(x.id),blob:b});}
  var ask=confirmFn||function(){return w.confirm('Nhập dự án này và thay timeline video đang mở? ('+blobs.length+' tệp media)');};
  if(!ask(m))return{ok:false,cancelled:true};
- var v=await videoPage(),st=v._state();
+ var v=await videoPage();
  for(var y of blobs){if(await getMedia(y.id))continue;await putMedia(y.id,y.blob);}
  var r=await CVProjectBundleP242.importBundle(new File([core],'core.canvio'),function(){return true;});
+ var st=v._state();if(!st)throw new Error('Video Engine không khởi tạo được state sau khi tạo project đích.');
  v._pro.pushUndo();blobs.forEach(function(y){(st.fileRefs=st.fileRefs||{})[y.id]=y.blob;});
  if(!v.restoreState(m.timeline))throw new Error('Video Engine từ chối timeline.');v.commit();
  return{ok:true,media:blobs.length,projectId:r.projectId,skipped:m.skipped||[]};
