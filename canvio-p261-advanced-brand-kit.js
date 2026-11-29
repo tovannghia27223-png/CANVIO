@@ -102,7 +102,8 @@ function currentFonts(){
 }
 function brandSvg(k,mode){
  k=validateKit(k);mode=mode||'color';var bg=mode==='reverse'?k.colors.secondary:k.colors.surface,fg=mode==='mono'?'#111111':mode==='reverse'?'#FFFFFF':k.colors.primary;
- return'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 180" role="img" aria-label="'+esc(k.name)+'"><rect width="640" height="180" rx="18" fill="'+bg+'"/><circle cx="82" cy="90" r="38" fill="'+fg+'"/><path d="M64 91l12 12 26-30" fill="none" stroke="'+bg+'" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><text x="145" y="106" font-family="Arial,sans-serif" font-size="40" font-weight="700" fill="'+fg+'">'+esc(k.name)+'</text></svg>';
+ var mark=k.logo&&k.logo.dataUrl?'<image href="'+k.logo.dataUrl+'" x="35" y="35" width="94" height="94" preserveAspectRatio="xMidYMid meet"'+(mode==='mono'?' style="filter:grayscale(1) contrast(1.5)"':mode==='reverse'?' style="filter:brightness(0) invert(1)"':'')+'/>':'<circle cx="82" cy="90" r="38" fill="'+fg+'"/><path d="M64 91l12 12 26-30" fill="none" stroke="'+bg+'" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>';
+ return'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 180" role="img" aria-label="'+esc(k.name)+'"><rect width="640" height="180" rx="18" fill="'+bg+'"/>'+mark+'<text x="145" y="106" font-family="Arial,sans-serif" font-size="40" font-weight="700" fill="'+fg+'">'+esc(k.name)+'</text></svg>';
 }
 function apply(k){
  k=validateKit(k);var brand={};try{brand=w.LS&&w.LS.get?w.LS.get('brand',{}):{};}catch(e){brand={};}
@@ -120,12 +121,12 @@ function save(k){
  if(idx>=0)lib.kits[idx]=k;else{if(lib.kits.length>=MAX_KITS)throw new Error('Tối đa 30 Brand Kit trong một dự án.');lib.kits.push(k);}
  lib.activeId=k.id;w.CVCreativeCore.capture&&w.CVCreativeCore.capture('project');return copy(k);
 }
-function list(){return copy(library(false).kits);}
-function get(id){var lib=library(false);var k=lib.kits.find(function(x){return x.id===id;});return k?copy(k):null;}
+function list(){try{return copy(library(false).kits);}catch(e){return[];}}
+function get(id){try{var lib=library(false);var k=lib.kits.find(function(x){return x.id===id;});return k?copy(k):null;}catch(e){return null;}}
 function bytesHex(buf){return Array.from(new Uint8Array(buf)).map(function(x){return x.toString(16).padStart(2,'0');}).join('');}
 async function sha(value){if(!w.crypto||!w.crypto.subtle)throw new Error('WebCrypto không khả dụng.');return bytesHex(await w.crypto.subtle.digest('SHA-256',new TextEncoder().encode(value)));}
 async function exportKit(id){
- var k=get(id);if(!k)throw new Error('Không tìm thấy Brand Kit.');
+ var k=id&&typeof id==='object'?validateKit(id):get(id);if(!k)throw new Error('Không tìm thấy Brand Kit.');
  var payload={format:'CANVIO_BRAND_KIT',version:1,kit:k},body=JSON.stringify(payload);
  return JSON.stringify({payload:payload,sha256:await sha(body)},null,2);
 }
@@ -136,6 +137,7 @@ async function importKit(raw){
  return save(validateKit(box.payload.kit));
 }
 function wordmark(k){return brandSvg(k,'color');}
+function base64(bytes){var out='';for(var i=0;i<bytes.length;i+=0x8000)out+=String.fromCharCode.apply(null,bytes.subarray(i,i+0x8000));return w.btoa(out);}
 function tests(){
  var mc=medianCut([[255,0,0],[250,0,0],[0,0,255],[0,0,250],[0,255,0],[0,250,0]],3),pal=makePalette('#3157D5');
  var k={id:'test',name:'CANVIO <HR>',colors:{primary:'#2456A6',secondary:'#162B4D',accent:'#2FA6A0',surface:'#FFFFFF',ink:'#14243A',muted:'#65758B'},rules:{safeAreaPct:8,forbiddenColors:['#FF0000']}};
@@ -145,7 +147,7 @@ function tests(){
 function mount(){
  var host=d&&d.getElementById('page-assets');if(!host||d.getElementById('cv261-card'))return false;
  var card=d.createElement('section');card.id='cv261-card';card.className='cv261-shell';card.style.cssText='margin:12px 0;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);';
- card.innerHTML='<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><b style="flex:1">Brand Kit Studio · P261</b><span class="tiny">Nhiều thương hiệu · OKLCH · WCAG</span></div>'+
+ card.innerHTML='<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><b style="flex:1">Brand Kit Studio · P261</b><span class="tiny">Nhiều thương hiệu · OKLCH · WCAG</span></div><div id="cv261-presets" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px"></div>'+
  '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;margin-top:10px">'+
  '<label class="tiny">Brand Kit<select id="cv261-kit" class="input" style="display:block;width:100%"></select></label>'+
  '<label class="tiny">Tên thương hiệu<input id="cv261-name" class="input" maxlength="100" value="CANVIO Business" style="display:block;width:100%"></label>'+
@@ -184,15 +186,15 @@ function mount(){
  }
  currentFonts().forEach(function(p){var o=d.createElement('option');o.value=p.id;o.textContent=p.title;$('cv261-font').appendChild(o);});
  if(currentFonts().length)$('cv261-font').value=currentFonts()[0].id;
- PRESETS.forEach(function(p){var b=d.createElement('button');b.type='button';b.className='btn btn-ghost sm';b.textContent=p.name;b.addEventListener('click',function(){colors=copy(p.colors);activeId=null;paintColors();auditNow();say('Đã nạp palette '+p.name+'. Bấm Lưu để thêm vào dự án.');});card.querySelector('.cv261-shell-presets')&&card.querySelector('.cv261-shell-presets').appendChild(b);});
+ PRESETS.forEach(function(p){var b=d.createElement('button');b.type='button';b.className='btn btn-ghost sm';b.textContent=p.name;b.addEventListener('click',function(){colors=copy(p.colors);activeId=null;$('cv261-name').value=p.name;paintColors();auditNow();say('Đã nạp palette '+p.name+'. Bấm Lưu để thêm vào dự án.');});$('cv261-presets').appendChild(b);});
  $('cv261-kit').addEventListener('change',function(){var k=get(this.value);if(!k)return;activeId=k.id;colors=copy(k.colors);$('cv261-name').value=k.name;$('cv261-font').value=k.fontPairingId;$('cv261-safe').value=k.rules.safeAreaPct;$('cv261-forbidden').value=k.rules.forbiddenColors.join(', ');logo=k.logo&&k.logo.dataUrl||null;logoName=k.logo&&k.logo.name||'';paintColors();auditNow();say('Đã nạp '+k.name+'.');});
- $('cv261-extract').addEventListener('click',async function(){var f=$('cv261-file').files[0];if(!f){say('Chọn logo/ảnh cục bộ trước.');return;}var b=this;b.disabled=true;try{var p=await extractLogoPalette(f);if(p.length<3)throw new Error('Ảnh không đủ màu để trích palette.');colors={primary:p[0],secondary:p[1],accent:p[2],surface:p[p.length-1],ink:'#172033',muted:'#65758B'};if(f.size<=MAX_LOGO&&/^image\/(png|jpeg|webp)$/i.test(f.type)){logo='data:'+f.type+';base64,'+btoa(String.fromCharCode.apply(null,new Uint8Array(await f.arrayBuffer())));logoName=f.name;}paintColors();auditNow();say('Đã trích '+p.length+' màu từ ảnh cục bộ; ảnh chưa được tải lên mạng.');}catch(e){say(e.message);}finally{b.disabled=false;}});
+ $('cv261-extract').addEventListener('click',async function(){var f=$('cv261-file').files[0];if(!f){say('Chọn logo/ảnh cục bộ trước.');return;}var b=this;b.disabled=true;try{var p=await extractLogoPalette(f);if(p.length<3)throw new Error('Ảnh không đủ màu để trích palette.');colors={primary:p[0],secondary:p[1],accent:p[2],surface:p[p.length-1],ink:'#172033',muted:'#65758B'};if(f.size<=MAX_LOGO&&/^image\/(png|jpeg|webp)$/i.test(f.type)){logo='data:'+f.type+';base64,'+base64(new Uint8Array(await f.arrayBuffer()));logoName=f.name;}paintColors();auditNow();say('Đã trích '+p.length+' màu từ ảnh cục bộ; ảnh chưa được tải lên mạng.');}catch(e){say(e.message);}finally{b.disabled=false;}});
  $('cv261-generate').addEventListener('click',function(){try{var p=makePalette(colors.primary);colors=Object.assign({},colors,p);paintColors();auditNow();say('Đã sinh palette hài hòa trong không gian OKLCH.');}catch(e){say(e.message);}});
  $('cv261-save').addEventListener('click',function(){try{var k=makeCurrent();if(!k.id||k.id==='brand-null')k.id='brand-'+Date.now();var saved=save(k);activeId=saved.id;refreshSelect(activeId);auditNow();say('Đã lưu '+saved.name+' trong tài liệu dự án hiện tại.');}catch(e){say(e.message);}});
  $('cv261-apply').addEventListener('click',function(){try{var k=makeCurrent();var r=apply(k);activeId=k.id;refreshSelect(activeId);say('Đã áp dụng '+k.name+' cho Brand Kit và biến CSS của dự án. '+(r.audit.pass?'Đạt độ tương phản mục tiêu.':'Một số cặp màu cần chỉnh.'));}catch(e){say(e.message);}});
- $('cv261-export').addEventListener('click',async function(){try{var k=makeCurrent();if(!k.id||k.id==='brand-null')k.id='brand-'+Date.now();var raw=await exportKit(k.id);download(raw,'CANVIO-BrandKit-'+idSafe(k.name)+'.json','application/json');say('Đã xuất Brand Kit.');}catch(e){say('Lưu Brand Kit trước khi xuất: '+e.message);}});
+ $('cv261-export').addEventListener('click',async function(){try{var k=makeCurrent();if(!k.id||k.id==='brand-null')k.id='brand-'+Date.now();var raw=await exportKit(k);download(raw,'CANVIO-BrandKit-'+idSafe(k.name)+'.json','application/json');say('Đã xuất Brand Kit.');}catch(e){say('Lưu Brand Kit trước khi xuất: '+e.message);}});
  $('cv261-import').addEventListener('click',function(){$('cv261-import-file').click();});
- $('cv261-import-file').addEventListener('change',async function(){var f=this.files&&this.files[0];if(!f)return;try{if(f.size>MAX_LOGO)throw new Error('Tệp Brand Kit quá lớn.');var raw=await f.text(),k=await importKit(raw);activeId=k.id;colors=copy(k.colors);$('cv261-name').value=k.name;refreshSelect(activeId);paintColors();auditNow();say('Đã nhập Brand Kit và xác minh SHA-256.');}catch(e){say('Không nhập được: '+e.message);}finally{this.value='';}});
+ $('cv261-import-file').addEventListener('change',async function(){var f=this.files&&this.files[0];if(!f)return;try{if(f.size>12*1024*1024)throw new Error('Tệp Brand Kit quá lớn.');var raw=await f.text(),k=await importKit(raw);activeId=k.id;colors=copy(k.colors);$('cv261-name').value=k.name;refreshSelect(activeId);paintColors();auditNow();say('Đã nhập Brand Kit và xác minh SHA-256.');}catch(e){say('Không nhập được: '+e.message);}finally{this.value='';}});
  $('cv261-safe').addEventListener('change',auditNow);$('cv261-forbidden').addEventListener('input',auditNow);$('cv261-font').addEventListener('change',renderLogos);
  refreshSelect();var first=PRESETS[0];colors=copy(first.colors);paintColors();auditNow();
  if(w.MutationObserver&&!d.__cv261Obs){var ob=new MutationObserver(function(){if(!d.getElementById('cv261-card'))mount();});ob.observe(d.body,{childList:true,subtree:true});d.__cv261Obs=ob;}
