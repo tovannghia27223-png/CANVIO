@@ -4706,3 +4706,5 @@ Module `canvio-p250-studio-complete.js` (`CVStudioCompleteP250`, lot `canvio-lot
 - P259 includes Vietnamese search, Sans/Serif filters, 5 heading/body pairings, local preview and self-contained CSS export with embedded WOFF2 data URLs.
 - Limits: starter pack is 31 of the planned 60–100 families; only normal 400/700 weights are bundled. Italic/variable axes, 60–100 family coverage, cross-app font picker integration and native PPTX font embedding are not claimed complete. P249 PPTX font embedding remains separate work.
 - Integration tests are wired into the hosted workflow and P143 source map. This branch is stacked on P257/P258; wait for exact-head hosted acceptance before merging or marking P259 complete.
+
+- The manifest now records the exact upstream source path for every WOFF2 file and a 31-entry `licenseNotices` map; Node acceptance checks both before install.
