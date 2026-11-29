@@ -1779,3 +1779,5 @@ Module `canvio-p250-studio-complete.js` (`CVStudioCompleteP250`, lot `canvio-lot
 ## P258 bảo vệ dung lượng thư viện — candidate
 - Nút thêm biểu tượng kiểm tra trước giới hạn 200 mục của `CV.assets`; khi đã đầy, thao tác bị từ chối trước khi gọi `addBlob`, không làm mất tài nguyên cũ.
 - Có kiểm thử thư viện đủ 200 mục và xác nhận không phát sinh thao tác thêm asset.
+
+- Có khóa lượt thêm đang chạy để hai thao tác nhấn nhanh không cùng chiếm một vị trí cuối và vượt giới hạn 200 mục.
