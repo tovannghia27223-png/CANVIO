@@ -1812,3 +1812,9 @@ Module `canvio-p250-studio-complete.js` (`CVStudioCompleteP250`, lot `canvio-lot
 ## P259 sửa tính toàn vẹn manifest — candidate update (2026-11-29)
 - Đối chiếu byte thực tế của toàn bộ 62 WOFF2 và sửa 47 giá trị SHA-256 trong manifest. Không thay đổi binary, kích thước, tên họ phông, giấy phép hoặc nguồn upstream.
 - Node test kiểm tra byte count, chữ ký `wOF2` và SHA-256 của từng tệp. Chỉ đánh dấu nghiệm thu khi CI trên exact head và Chromium install/offline đều PASS.
+
+
+## P259 — sửa SHA manifest sau khi đối chiếu binary (2026-11-29)
+- Đối chiếu lại toàn bộ **62 tệp WOFF2** bằng dữ liệu binary trong repository: kích thước khai báo, chữ ký `wOF2` và SHA-256. Đã sửa 11 giá trị SHA sai trong manifest: Merriweather (2), Playfair Display (2), IBM Plex Sans (2), Fira Sans (2), Manrope (2), Plus Jakarta Sans 700 (1). Không thay đổi binary font.
+- CI trước đó dừng ở `Merriweather 400` vì SHA trong manifest không trùng dữ liệu thật. Đã sửa cả 11 mục được phát hiện trong đợt kiểm tra đủ 62 tệp.
+- Chưa ghi nhận P259 đạt nghiệm thu cho tới khi Node và Chromium chạy xanh trên exact head.
