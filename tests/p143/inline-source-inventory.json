@@ -1,17 +1,17 @@
 {
   "format": "CANVIO_P143_INLINE_SOURCE_INVENTORY",
   "version": 1,
-  "generatedAt": "2026-11-29T06:02:28.262Z",
+  "generatedAt": "2026-11-29T08:57:45.629Z",
   "source": "restored canonical index.html after hosted workflow integration steps",
   "purpose": "Complete script-tag inventory in browser execution order; known global reference detection is heuristic, not a semantic dependency DAG.",
-  "htmlBytes": 6619586,
-  "scriptTagCount": 215,
-  "inlineScriptCount": 215,
+  "htmlBytes": 6648120,
+  "scriptTagCount": 216,
+  "inlineScriptCount": 216,
   "externalScriptCount": 0,
   "moduleScriptCount": 0,
   "asyncScriptCount": 0,
   "deferScriptCount": 0,
-  "uniqueScriptIds": 212,
+  "uniqueScriptIds": 213,
   "duplicateScriptIds": [],
   "modules": [
     {
@@ -19811,6 +19811,44 @@
       "globalReferenceEvidence": {
         "propertyReads": [],
         "knownReads": [],
+        "writes": [],
+        "scannerLimitations": [
+          "Template literal bodies and interpolation expressions are skipped as one lexical region.",
+          "Destructured globals, alias flow, computed property names, eval and dynamically assembled identifiers are not resolved.",
+          "Top-level bindings are detected only for simple var/let/const/function/class declarations.",
+          "This scanner is lexical evidence, not a JavaScript AST or proof of runtime data flow."
+        ]
+      }
+    },
+    {
+      "order": 215,
+      "id": "canvio-lot252hr",
+      "type": "classic",
+      "src": null,
+      "async": false,
+      "defer": false,
+      "noModule": false,
+      "bytes": 28495,
+      "sha256": "45b7689c0505df52117eb8a5b803726f6822a6fd388c8439fb3538dc447e3fb6",
+      "exportedGlobals": [],
+      "globalDeclarations": [],
+      "globalPropertyReads": [],
+      "knownGlobalReads": [
+        "CV"
+      ],
+      "globalReferenceEvidence": {
+        "propertyReads": [],
+        "knownReads": [
+          {
+            "name": "CV",
+            "count": 5,
+            "lines": [
+              182,
+              186,
+              302
+            ]
+          }
+        ],
         "writes": [],
         "scannerLimitations": [
           "Template literal bodies and interpolation expressions are skipped as one lexical region.",

@@ -1,10 +1,10 @@
 {
   "format": "CANVIO_P143_STYLE_TEMPLATE_LOADER_INVENTORY",
   "version": 1,
-  "generatedAt": "2026-11-29T06:02:28.470Z",
+  "generatedAt": "2026-11-29T08:57:45.839Z",
   "source": "restored canonical index.html after all workflow-managed module integration steps",
   "purpose": "Inventory inline styles, template elements, dynamic resource-loader call sites and lexical global-reference ordering candidates. Global references are not a human-reviewed semantic boot-order or runtime data-flow graph.",
-  "htmlBytes": 6619586,
+  "htmlBytes": 6648120,
   "styles": {
     "blockCount": 125,
     "inlineStyleAttributeCount": 1734,
@@ -14730,11 +14730,11 @@
     "blocks": []
   },
   "dynamicLoaders": {
-    "count": 91,
+    "count": 93,
     "countsByKind": {
       "dynamic-script-element": 4,
       "dedicated-worker": 5,
-      "dynamic-fetch": 62,
+      "dynamic-fetch": 64,
       "document-write": 3,
       "script-src-assignment": 4,
       "dynamic-import": 13
@@ -15376,18 +15376,32 @@
         "scriptId": "canvio-lot250doc",
         "offset": 4414,
         "excerpt": "ận dạng được PDF.'); var base=d.baseURI||w.location.href,pdfjs=await import(new URL('./assets/vendor/pdfjs/pdf.mjs',base).href); if(!pdfjs||typeof pdfjs.getDocument!=='function')throw new Error('PDF.js local"
+      },
+      {
+        "kind": "dynamic-fetch",
+        "scriptOrder": 215,
+        "scriptId": "canvio-lot252hr",
+        "offset": 4707,
+        "excerpt": "------ */ function manifest(){ if(!manifestPromise)manifestPromise=w.fetch(asset('tts/P252-TTS-MANIFEST.json'),{cache:'no-cache'}).then(function(r){ if(!r.ok)throw new Error('Không đọc được thông tin giọng đ"
+      },
+      {
+        "kind": "dynamic-fetch",
+        "scriptOrder": 215,
+        "scriptId": "canvio-lot252hr",
+        "offset": 6569,
+        "excerpt": "(cần khoảng '+mb(m.model.bytes*1.5)+' MB).');} var response=await w.fetch(m.model.url,{signal:ctl.signal,credentials:'omit',referrerPolicy:'no-referrer'}); if(!response.ok||!response.body)throw new Error('T"
       }
     ]
   },
   "dependencyCandidates": {
-    "count": 535,
+    "count": 536,
     "confidence": "lexical-static-order-candidate-not-semantic",
     "summary": {
-      "staticReadReferenceCount": 811,
-      "resolvedEdgeCount": 535,
+      "staticReadReferenceCount": 812,
+      "resolvedEdgeCount": 536,
       "unresolvedReferenceCount": 40,
       "sameScriptReferenceCount": 236,
-      "ambiguousMultiWriterEdges": 94,
+      "ambiguousMultiWriterEdges": 95,
       "providerGlobals": 314
     },
     "edges": [
@@ -24575,6 +24589,26 @@
         "toOrder": 208,
         "toId": "canvio-lot250",
         "toSha256": "e28c1bc4c07ddcb098ad35c6e9987069576e96face882c5fc8becd49709c89a8",
+        "priorProviderCount": 2,
+        "priorProviderOrders": [
+          1,
+          78
+        ],
+        "executionOrder": "provider-before-consumer",
+        "confidence": "lexical-multiple-prior-writers-last-in-order",
+        "evidenceKinds": [
+          "known-global-identifier-read"
+        ]
+      },
+      {
+        "global": "CV",
+        "fromOrder": 78,
+        "fromId": null,
+        "fromSha256": "343fefe667308dc1567c010a54018d9a0f6f4c8d90dd008f0714a4bb0ccc46a8",
+        "providerKind": "window-or-globalThis-assignment",
+        "toOrder": 215,
+        "toId": "canvio-lot252hr",
+        "toSha256": "45b7689c0505df52117eb8a5b803726f6822a6fd388c8439fb3538dc447e3fb6",
         "priorProviderCount": 2,
         "priorProviderOrders": [
           1,
