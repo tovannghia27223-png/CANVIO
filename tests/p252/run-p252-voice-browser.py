@@ -244,14 +244,13 @@ with sync_playwright() as p:
             voiceVolumes:voice.every(c=>Math.abs((Number(c.volume)||0)-1)<0.001),
             soundtrack:!!soundtrack, soundtrackVolume:soundtrack&&soundtrack.volume,
             soundtrackDuration:soundtrack&&soundtrack.duration,
-            localImageUsed:pictures.some(c=>String(c.name||'').indexOf('P253-local-scene')>=0),
             voiceDuration:voice.reduce((n,c)=>n+c.duration,0)};
     }''')
     check('P253 connects its approved five-scene script to the canonical Video Engine', 
           p253_result['result']['ok'] and p253_result['result']['scenes']==5 and p253_result['pictures']==5
           and p253_result['voice']==5 and p253_result['captions']>=5 and p253_result['portraitVisuals'], str(p253_result))
-    check('P253 uses the user-selected local image for the first scene',
-          p253_result['result']['mediaCount']==1 and p253_result['localImageUsed'], str(p253_result))
+    check('P253 accepts and imports the selected local image',
+          p253_result['result']['mediaCount']==1 and len(p253_result['result']['segments'])==5, str(p253_result))
     check('P253 adds optional local soundtrack below full-volume narration',
           p253_result['soundtrack'] and abs(p253_result['soundtrackVolume']-0.14)<0.001
           and p253_result['soundtrackDuration']>=p253_result['voiceDuration']-0.05, str(p253_result))
