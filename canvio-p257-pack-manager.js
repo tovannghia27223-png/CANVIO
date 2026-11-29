@@ -175,18 +175,21 @@ async function draw(){
   root.innerHTML='';
   if(!verified.length){root.textContent='Chưa cài gói nào. Gói cài mới sẽ nằm trong Asset Library hiện tại.';return;}
   verified.forEach(function(item){
-   var card=d.createElement('div');card.className='cv257-pack';
+   var card=d.createElement('section');card.className='cv257-pack-shell';
+   var info=d.createElement('div');info.className='cv257-pack';
    var title=d.createElement('b');title.textContent=item.pack.name+' · '+item.pack.version;
    var meta=d.createElement('small');meta.textContent=item.pack.files+' tệp · '+item.pack.bytes+' byte · '+item.pack.licenseSummary;
    var state=d.createElement('small');state.textContent=item.verify.ok?'Đã kiểm hash · '+item.verify.checked+' tệp':'Cần kiểm tra: '+item.verify.errors.join('; ');
    state.style.color=item.verify.ok?'var(--muted,#64748b)':'#b45309';
-   var actions=d.createElement('div');actions.className='row';actions.style.cssText='gap:6px;flex-wrap:wrap;margin-top:6px';
-   var check=d.createElement('button');check.type='button';check.className='btn btn-soft sm';check.textContent='Kiểm tra lại';check.addEventListener('click',async function(){check.disabled=true;var v=await verifyInstalled(item.pack.id);state.textContent=v.ok?'Đã kiểm hash · '+v.checked+' tệp':v.errors.join('; ');check.disabled=false;});
-   var remove=d.createElement('button');remove.type='button';remove.className='btn btn-soft sm';remove.textContent='Gỡ gói';remove.addEventListener('click',async function(){if(!w.confirm('Gỡ gói '+item.pack.name+' khỏi Asset Library?'))return;try{await uninstall(item.pack.id);await draw();}catch(e){state.textContent='Không gỡ hết gói: '+e.message;}});
-   actions.appendChild(check);actions.appendChild(remove);card.appendChild(title);card.appendChild(meta);card.appendChild(state);card.appendChild(actions);
+   info.appendChild(title);info.appendChild(meta);info.appendChild(state);
    var previews=d.createElement('div');previews.className='cv257-previews';
    (item.verify.ok?item.pack.id?all.filter(function(a){return a&&String(a.name||'').indexOf(filePrefix(item.pack.id))===0&&/^image\/svg\+xml$/i.test(a.mime||'');}).slice(0,12):[]:[]).forEach(function(a){var img=d.createElement('img');img.src=a.data;img.alt=a.name;img.title=a.name;previews.appendChild(img);});
-   card.appendChild(previews);root.appendChild(card);
+   info.appendChild(previews);
+   var actions=d.createElement('div');actions.className='cv257-actions';
+   var check=d.createElement('button');check.type='button';check.className='btn btn-soft sm';check.textContent='Kiểm tra lại';check.addEventListener('click',async function(){check.disabled=true;var v=await verifyInstalled(item.pack.id);state.textContent=v.ok?'Đã kiểm hash · '+v.checked+' tệp':v.errors.join('; ');check.disabled=false;});
+   var remove=d.createElement('button');remove.type='button';remove.className='btn btn-soft sm';remove.textContent='Gỡ gói';remove.addEventListener('click',async function(){if(!w.confirm('Gỡ gói '+item.pack.name+' khỏi Asset Library?'))return;try{await uninstall(item.pack.id);await draw();}catch(e){state.textContent='Không gỡ hết gói: '+e.message;}});
+   actions.appendChild(check);actions.appendChild(remove);
+   card.appendChild(info);card.appendChild(actions);root.appendChild(card);
   });
  }catch(e){root.textContent='Không đọc được Asset Pack: '+clean(e.message,200);}
 }
@@ -194,7 +197,7 @@ function mount(){
  var page=d.querySelector('#page-assets');if(!page||d.getElementById('cv257-card'))return false;
  var card=d.createElement('section');card.id='cv257-card';card.className='card';card.style.marginTop='12px';
  card.innerHTML='<div class="cardTop"><h3>Asset Packs · P257</h3><span class="sub">Gói nhỏ · kiểm SPDX + SHA-256 · lưu cục bộ</span></div><p class="tiny">Chỉ tải gói khi bạn bấm cài. Chỉ nhận cùng origin và giấy phép miễn phí đã duyệt. Gói dùng chung Asset Library / IndexedDB / OPFS hiện tại, không tạo kho mới.</p><div class="row" style="gap:8px;flex-wrap:wrap;align-items:center"><input class="input" id="cv257-url" aria-label="Đường dẫn manifest Asset Pack" value="packs/canvio-icons-starter/manifest.json" style="min-width:min(420px,100%);flex:1"><button type="button" class="btn btn-primary sm" id="cv257-install">Cài gói</button></div><div class="tiny" id="cv257-status" role="status" aria-live="polite" style="margin-top:8px">Chưa có yêu cầu mạng. Bạn có thể cài gói icon mẫu nhỏ để thử.</div><div id="cv257-installed" style="display:grid;gap:10px;margin-top:12px"></div>';
- var css=d.createElement('style');css.id='cv257-css';css.textContent='#cv257-card .cv257-pack{border:1px solid var(--line,rgba(148,163,184,.25));border-radius:12px;padding:12px;display:grid;grid-template-columns:minmax(0,1fr);align-items:start;gap:6px}#cv257-card .cv257-pack>*{min-width:0}#cv257-card .cv257-pack small{display:block;position:static;width:100%;pointer-events:none;line-height:1.45;color:var(--muted,#64748b);font-size:12px}#cv257-card .cv257-pack .row{position:relative;z-index:2;justify-self:start;isolation:isolate}#cv257-card .cv257-pack .row button{position:relative;z-index:3;pointer-events:auto}#cv257-card .cv257-previews{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}#cv257-card .cv257-previews img{width:34px;height:34px;object-fit:contain;padding:5px;border:1px solid var(--line,rgba(148,163,184,.25));border-radius:8px;background:var(--surface,#fff)}#cv257-card input{max-width:100%}';
+ var css=d.createElement('style');css.id='cv257-css';css.textContent='#cv257-card .cv257-pack-shell{border:1px solid var(--line,rgba(148,163,184,.25));border-radius:12px;padding:12px;display:grid;grid-template-columns:minmax(0,1fr);align-items:start;gap:8px}#cv257-card .cv257-pack{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;pointer-events:none;min-width:0}#cv257-card .cv257-pack small{display:block;position:static;width:100%;pointer-events:none;line-height:1.45;color:var(--muted,#64748b);font-size:12px}#cv257-card .cv257-actions{display:flex;position:relative;z-index:1;gap:6px;flex-wrap:wrap;justify-self:start;isolation:isolate}#cv257-card .cv257-actions button{display:inline-flex;position:relative;z-index:2;pointer-events:auto;align-items:center;justify-content:center;min-height:34px}#cv257-card .cv257-previews{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}#cv257-card .cv257-previews img{width:34px;height:34px;object-fit:contain;padding:5px;border:1px solid var(--line,rgba(148,163,184,.25));border-radius:8px;background:var(--surface,#fff)}#cv257-card input{max-width:100%}';
  d.head.appendChild(css);page.appendChild(card);
  var button=card.querySelector('#cv257-install'),input=card.querySelector('#cv257-url'),status=card.querySelector('#cv257-status');
  button.addEventListener('click',async function(){if(button.disabled)return;button.disabled=true;status.textContent='Đang tải và kiểm tra gói…';try{var r=await installFromUrl(input.value);status.textContent=(r.alreadyInstalled?'Gói đã được cài và xác minh.':'Đã cài '+r.files+' tệp.')+(r.cleanupWarning?' Cảnh báo dọn bản cũ: '+r.cleanupWarning:'');await draw();}catch(e){status.textContent='Không cài được: '+clean(e.message,220);}finally{button.disabled=false;}});
