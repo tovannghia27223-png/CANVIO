@@ -2,11 +2,11 @@
   "format": "CANVIO_DELIVERY_MANIFEST",
   "schemaVersion": 2,
   "candidate": "23.3.112-p239-p248-studio-pro",
-  "generatedAt": "2026-11-29T15:15:22.504Z",
+  "generatedAt": "2026-11-29T15:55:33.423Z",
   "hashAlgorithm": "SHA-256",
-  "indexSha256": "5c2cbe96bc95b5d532758b23f615daca66267e2c6af48d5148c6ec6fa954f007",
-  "indexBytes": 6648485,
-  "fileCount": 627,
+  "indexSha256": "35816f4a310af8d30eec591acaab89a4dfab621cd1e34d9258102637ace140f3",
+  "indexBytes": 6761175,
+  "fileCount": 744,
   "releaseCertified": false,
   "releaseStatus": "BLOCKED_PENDING_REAL_WORLD_ACCEPTANCE",
   "p70ManualGates": {
@@ -32,8 +32,8 @@
     },
     {
       "path": ".github/workflows/canvio-candidate-runtime.yml",
-      "bytes": 167175,
-      "sha256": "6f204ce10a44db83aac8046f25aa5de86989fa50346743ed160c5d08d0550f25"
+      "bytes": 168415,
+      "sha256": "20b123247ea598d17bc53d18d0fed1283d7a653178d2b6e0253bf4b0d6d40d82"
     },
     {
       "path": ".github/workflows/canvio-lottie-web.yml",
@@ -1407,8 +1407,8 @@
     },
     {
       "path": "CANVIO_AI_GUIDE.md",
-      "bytes": 530255,
-      "sha256": "6e164cdc90592b259850838416047e1d71d28efafbd47334b4482a5916df29eb"
+      "bytes": 544540,
+      "sha256": "82608607f1cea8fcacf2d08d011aaba352a7e9b4c6c30c9cdabe73f71877fb12"
     },
     {
       "path": "CANVIO_ALL_P_COMPLETION_TRACKER.md",
@@ -1477,18 +1477,18 @@
     },
     {
       "path": "CANVIO_QA_REPORT.md",
-      "bytes": 107144,
-      "sha256": "20c0eadcab335d0b94d1f0e6bf3c179645547d2ac9eafb7b8e917d01b90b361a"
+      "bytes": 117258,
+      "sha256": "14d03a26c96a54ed35de286adb879aba3005745f79d6ca47d561d0611d86b824"
     },
     {
       "path": "CANVIO_ROADMAP.md",
-      "bytes": 235265,
-      "sha256": "83ccec3e95c7994fa397b76ad266d1e9b41435a7fd5663418f1b4d6073699f4d"
+      "bytes": 247295,
+      "sha256": "67211950ebe4f547d4b7acc3e2ae8ca12e0f68d4f496499d8153a4494ea6edf4"
     },
     {
       "path": "CANVIO_SESSION_SUMMARY_2026-11-21.md",
-      "bytes": 45424,
-      "sha256": "16dbee0c4c44749d096f7f9a4fc5af9eb2664e4de8e56215fc2d39f8325bf053"
+      "bytes": 45897,
+      "sha256": "31ead8cba45ae453fbbc6d4b11279903e702c6119dd0549af4538e1734f54959"
     },
     {
       "path": "canvio-home-creative-flow.js",
@@ -1717,8 +1717,8 @@
     },
     {
       "path": "canvio-p145-templates.js",
-      "bytes": 17947,
-      "sha256": "85998a9c5ea46f2b34b9ccbb1154d22fade901001e97e99e20fda3c1f9df017a"
+      "bytes": 18374,
+      "sha256": "06569c43ec8a1a2e2b003c7ee3ff82e53201ed3726f8f72838531402cbef3109"
     },
     {
       "path": "canvio-p145-typography.js",
@@ -1952,8 +1952,8 @@
     },
     {
       "path": "canvio-p250-studio-complete.js",
-      "bytes": 43505,
-      "sha256": "e6c29e8cb4c71f7b8389b1cff23317637595fba89bb62f755dc67c98c2620c80"
+      "bytes": 43801,
+      "sha256": "76d64e4b84e0268e7a6177cbd3ba8385d68ded01516fff862b55b4776f665b0f"
     },
     {
       "path": "canvio-p251-hr-templates.js",
@@ -1979,6 +1979,31 @@
       "path": "canvio-p255-hr-guard.js",
       "bytes": 8094,
       "sha256": "a91ab3ccdea5d0815292870566b57ffc15c0b3e17d2b01b1392c48c5025d12b2"
+    },
+    {
+      "path": "canvio-p257-pack-manager.js",
+      "bytes": 25533,
+      "sha256": "d81fab96875c427d34f2bcf6d2b397287782bd2b7859be3e31f7166fe536296d"
+    },
+    {
+      "path": "canvio-p258-business-hr-icons.js",
+      "bytes": 9692,
+      "sha256": "8b8601467e87b0578d89393fb79b4bae51443ff647bcbfaf2b7f1e6543041541"
+    },
+    {
+      "path": "canvio-p259-font-library.js",
+      "bytes": 16383,
+      "sha256": "6303961d5d945e645cc3c6b964f3d760d6a64c5a99a0807b7943386133aac32a"
+    },
+    {
+      "path": "canvio-p260-chart-library.js",
+      "bytes": 35415,
+      "sha256": "0775ea4328597f51f8cb5b624af7d01735be5a16f3c379a22619ff0e33a856ab"
+    },
+    {
+      "path": "canvio-p261-advanced-brand-kit.js",
+      "bytes": 24729,
+      "sha256": "a10529a2a33d6535021c7223be0edb437fafd27217289ccd767693500eb2e660"
     },
     {
       "path": "canvio-p63-p67.js",
@@ -2042,8 +2067,518 @@
     },
     {
       "path": "index.html",
-      "bytes": 6648485,
-      "sha256": "5c2cbe96bc95b5d532758b23f615daca66267e2c6af48d5148c6ec6fa954f007"
+      "bytes": 6761175,
+      "sha256": "35816f4a310af8d30eec591acaab89a4dfab621cd1e34d9258102637ace140f3"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/fonts/archivo-vietnamese-400-normal.woff2",
+      "bytes": 5676,
+      "sha256": "df8f5bfcc9225e329063d6daba87aa2dfd76e82b09acdc7167e91cdf70669724"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/fonts/archivo-vietnamese-700-normal.woff2",
+      "bytes": 5688,
+      "sha256": "bfa65d40f59e5c2a8b038be3c739ab2715c854d97b4c51312e40b4cb9e27f656"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/fonts/barlow-vietnamese-400-normal.woff2",
+      "bytes": 7588,
+      "sha256": "fef1e3c39d06f701c21120978484610a6848dc357d1ec603421927d709016b10"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/fonts/barlow-vietnamese-700-normal.woff2",
+      "bytes": 7848,
+      "sha256": "73b48c8588dc2bf62ee6c47f6e5d3074dd4098e1cc3f9082752f0d5776097d66"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/fonts/be-vietnam-pro-vietnamese-400-normal.woff2",
+      "bytes": 11532,
+      "sha256": "dc085e2fba3414e5c5bf1e6172f921a9f81c5859946a4ed3d63c1e470d96a9e2"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/fonts/be-vietnam-pro-vietnamese-700-normal.woff2",
+      "bytes": 12468,
+      "sha256": "4f58af2d1c3e28a9ba14c51c82db2751d78344b75bdcb34de24a1031ebe59da6"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/fonts/bitter-vietnamese-400-normal.woff2",
+      "bytes": 5856,
+      "sha256": "88187102d78dbcf3ab7a3494b9ae50cee1b35ebff11313bf30755a2e68d6aa48"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/fonts/bitter-vietnamese-700-normal.woff2",
+      "bytes": 5800,
+      "sha256": "be690a6561d42882630c158a6d8f831422309a20948a78516957279ebaa0b846"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/fonts/cabin-vietnamese-400-normal.woff2",
+      "bytes": 3884,
+      "sha256": "ec5a95f0a1b4e94775b8e3f7e121aa5f15d53559eed7b9a13ddf604e4ef4315c"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/fonts/cabin-vietnamese-700-normal.woff2",
+      "bytes": 3916,
+      "sha256": "ac68763f8193d49f17030f25b84a82312a0a14d324d295ebc3d8968f887eb7ad"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/fonts/crimson-pro-vietnamese-400-normal.woff2",
+      "bytes": 5752,
+      "sha256": "87d6736ff81966d0d1e634add4fc4af20ead113204357388317e2032a4669be2"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/fonts/crimson-pro-vietnamese-700-normal.woff2",
+      "bytes": 5848,
+      "sha256": "7ae9326860880d3eb6519923b94c430ca76f70cadc2aeae4aefd4a091e304f02"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/fonts/exo-2-vietnamese-400-normal.woff2",
+      "bytes": 4528,
+      "sha256": "596b1b5bb8d47815bbec2ec79cbb2957df6a579afac356ae62b0510a882ff076"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/fonts/exo-2-vietnamese-700-normal.woff2",
+      "bytes": 4560,
+      "sha256": "a7207a4c8ac8a374ee8fb51fec727ba9bace38188a0f5f8cdc1367aa62b82cfa"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/fonts/fira-sans-vietnamese-400-normal.woff2",
+      "bytes": 8500,
+      "sha256": "bce982a23325eeb056cae1deafa4d7da8b3cda739658738f3cd23a67662b2178"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/fonts/fira-sans-vietnamese-700-normal.woff2",
+      "bytes": 8848,
+      "sha256": "aa39818a6846679c0c84520b99f7f665a8dadb8436b0817a3048ad5dbbf63454"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/fonts/ibm-plex-mono-vietnamese-400-normal.woff2",
+      "bytes": 5868,
+      "sha256": "62632b6375305e70ddcafdd895218e6ae41a184fcd280a69c739460604ca00a9"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/fonts/ibm-plex-mono-vietnamese-700-normal.woff2",
+      "bytes": 6068,
+      "sha256": "6de519604eba816d624fbe830bff8123d8e8fd4921d60182b442adc8e9d66c19"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/fonts/ibm-plex-sans-vietnamese-400-normal.woff2",
+      "bytes": 8204,
+      "sha256": "771538f7f26551bd13ab97d585de6ce7ebe3b432837999d5b743391b48f4946a"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/fonts/ibm-plex-sans-vietnamese-700-normal.woff2",
+      "bytes": 8220,
+      "sha256": "b79d0c4b68b850071e071d7e496144a30d7f91651efdc1079ca9779079d648ba"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/fonts/inconsolata-vietnamese-400-normal.woff2",
+      "bytes": 8316,
+      "sha256": "a554042f62cd6e6723d2d80826d7d4051f81036014e028c85cf4f57dea25cf41"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/fonts/inconsolata-vietnamese-700-normal.woff2",
+      "bytes": 8476,
+      "sha256": "b3f98ffceeb269f6e2d7d4aefe2c9b1f89220420f799fc886fa4e8da5df04aae"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/fonts/inter-vietnamese-400-normal.woff2",
+      "bytes": 4972,
+      "sha256": "547ad9fdaeb0ae43487f4b8a02e47c36553c0c0cb73c8aa98f93b7b615f6b55d"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/fonts/inter-vietnamese-700-normal.woff2",
+      "bytes": 5104,
+      "sha256": "5fafa3829a16d9ea5ac3a67c51e54186353122790b604a3e361f96cab188da8b"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/fonts/jetbrains-mono-vietnamese-400-normal.woff2",
+      "bytes": 3924,
+      "sha256": "efc9e0df126ca6dd1c37a022bfe1d664d23b3fcaa32979d2028ecb4c074306c8"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/fonts/jetbrains-mono-vietnamese-700-normal.woff2",
+      "bytes": 3992,
+      "sha256": "c95f3997692ba039a5d812313f82b832b3286d5f9de35a1695a2cc695548c44b"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/fonts/josefin-sans-vietnamese-400-normal.woff2",
+      "bytes": 4248,
+      "sha256": "51a50e62db1acf9b20fe0da6a70ef43c66a0fc62e3a50ccfca9181397d65e2a0"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/fonts/josefin-sans-vietnamese-700-normal.woff2",
+      "bytes": 4276,
+      "sha256": "1b91c69b52278a443a89a99a9977f013bd5fe6f4c12cb587fc4c934cd2f33823"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/fonts/lora-vietnamese-400-normal.woff2",
+      "bytes": 5292,
+      "sha256": "b30c3c155e2f2300aad1090dddc1965a6db52b0e48c840eba4a1f72cdb574ba6"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/fonts/lora-vietnamese-700-normal.woff2",
+      "bytes": 5288,
+      "sha256": "c6195d771bdd65f6d08633c6eef7320f1d5136030ed0a94c08b7a77cd8583690"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/fonts/manrope-vietnamese-400-normal.woff2",
+      "bytes": 4464,
+      "sha256": "dcb0ae6367203b04f930051188cbe02e8096c42db99d5ab6b77f16287fb4fa1b"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/fonts/manrope-vietnamese-700-normal.woff2",
+      "bytes": 4552,
+      "sha256": "36c3f8e0a1c59e1bc2fd2a9cabab5b478b488882beebb534e4bd1a8360bf845b"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/fonts/merriweather-vietnamese-400-normal.woff2",
+      "bytes": 6664,
+      "sha256": "5343bf4c31a643c573439ef85c587095b558716fe29d63ec4c53078200d2ea2f"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/fonts/merriweather-vietnamese-700-normal.woff2",
+      "bytes": 6660,
+      "sha256": "ffb524044bbe0844e3751f9df121587a08ecc86f6a7301b5a6c03614b01373b2"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/fonts/montserrat-vietnamese-400-normal.woff2",
+      "bytes": 7896,
+      "sha256": "575aa330708efd0385558f2649d4deedcfdab42059eeffbd5e53dcacddf614b0"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/fonts/montserrat-vietnamese-700-normal.woff2",
+      "bytes": 7904,
+      "sha256": "da6ed50e8a351c07e86d912207c8dd7a336c644ff6dbf2a40555a08f2406519e"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/fonts/noto-sans-vietnamese-400-normal.woff2",
+      "bytes": 5316,
+      "sha256": "0f0c8a4858f1f5b2701331cf0a471ee00824ed92d33ecb21c9248ded975e297f"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/fonts/noto-sans-vietnamese-700-normal.woff2",
+      "bytes": 5700,
+      "sha256": "81e42f41bb61f9d1b2004c243cf15ea4946dffb14be4888e76fb3ca3cb75cdf8"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/fonts/noto-serif-vietnamese-400-normal.woff2",
+      "bytes": 5240,
+      "sha256": "207dac0723db2e3832fb864c23a416dd953df68b27289acaec79ed94cd37b7ee"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/fonts/noto-serif-vietnamese-700-normal.woff2",
+      "bytes": 5820,
+      "sha256": "e2c65dbf3abb07aee564c409257b942d3baedc2f4fe2f585ae88bf3d821503fc"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/fonts/oswald-vietnamese-400-normal.woff2",
+      "bytes": 4068,
+      "sha256": "1356ffbf1775f5277b33d98fe88ac4296fc81940395204b7ba401be54c66ac13"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/fonts/oswald-vietnamese-700-normal.woff2",
+      "bytes": 4192,
+      "sha256": "915d954b1525a17b20d6dd9344f3cca74a4931080de5721958b2f9a049461496"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/fonts/playfair-display-vietnamese-400-normal.woff2",
+      "bytes": 5584,
+      "sha256": "8e05ed367ad11305be595bd17e48eea6ada9303a6414924563ceb72534342f76"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/fonts/playfair-display-vietnamese-700-normal.woff2",
+      "bytes": 5664,
+      "sha256": "560402596d5f067fab1884bd39cadedbc8da9b01f85e39f134c06fb4d4472f2d"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/fonts/plus-jakarta-sans-vietnamese-400-normal.woff2",
+      "bytes": 4096,
+      "sha256": "89bca04c713c80fb9ec1c757c21b3ea1bcb46fe1612e11c21ca78db121003280"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/fonts/plus-jakarta-sans-vietnamese-700-normal.woff2",
+      "bytes": 4268,
+      "sha256": "4dda300501fe09bb074a0559f9d58d8deede6cb9c34a06190d62d91f4790bc58"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/fonts/quicksand-vietnamese-400-normal.woff2",
+      "bytes": 5244,
+      "sha256": "9c223b5010d6e98e85a47526d2f8883ac749ea00bbdf55a1ad3424f8eabafaa0"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/fonts/quicksand-vietnamese-700-normal.woff2",
+      "bytes": 5068,
+      "sha256": "d47c86e798f2cade8b7d621c34f21c50f6a14346233cd3e56bdddaed14b320e0"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/fonts/raleway-vietnamese-400-normal.woff2",
+      "bytes": 7236,
+      "sha256": "4a5c4ac2798f5c0f19481494607048397fa3e45c2c34d4564842357d0cd98820"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/fonts/raleway-vietnamese-700-normal.woff2",
+      "bytes": 7272,
+      "sha256": "5abab2fa0408991a8861fb4e116dc995257e3fd26adba264572d30fb651f0b32"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/fonts/source-sans-3-vietnamese-400-normal.woff2",
+      "bytes": 6216,
+      "sha256": "06d1ea08ca0f42e1eba33fb67670d3aa24f0a5bc14f5076094f2e4c43790929d"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/fonts/source-sans-3-vietnamese-700-normal.woff2",
+      "bytes": 6136,
+      "sha256": "16b08bc821a9a93bc3c7379c41801edb0a35806e1eac54630467a7439ca8ca6c"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/fonts/source-serif-4-vietnamese-400-normal.woff2",
+      "bytes": 6296,
+      "sha256": "58ec5a4fb3472131b1b6ab1ede668f593381249a05069a79048558aa13ed69f6"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/fonts/source-serif-4-vietnamese-700-normal.woff2",
+      "bytes": 6408,
+      "sha256": "5212c78d7db64576b387facf4eaf33ea977816711302ee57d0743e855ca70482"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/fonts/space-grotesk-vietnamese-400-normal.woff2",
+      "bytes": 4296,
+      "sha256": "4e7fc2191af9ee0b3c0bf285beb6ec2a1fcfb02695f0eb7cb5f75c600df0e4b0"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/fonts/space-grotesk-vietnamese-700-normal.woff2",
+      "bytes": 4204,
+      "sha256": "96a6d0a746a024bfbcc0b09ed15278755070d73b686e6856458dd0ca8f5d772a"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/fonts/space-mono-vietnamese-400-normal.woff2",
+      "bytes": 7272,
+      "sha256": "a748973d5d192a27d69862f5af5f9182d4420d3a924e7b992ae82182e9b12cd8"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/fonts/space-mono-vietnamese-700-normal.woff2",
+      "bytes": 7332,
+      "sha256": "97f6df0559c6393b851812484ae859b7c539815d5fcdab7d17234492480fa16c"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/fonts/spectral-vietnamese-400-normal.woff2",
+      "bytes": 7676,
+      "sha256": "e8c68397acd8950ca955de46c130c6a393ea087d50e677bace1def6460f44883"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/fonts/spectral-vietnamese-700-normal.woff2",
+      "bytes": 7892,
+      "sha256": "baa7d057d6920b29ccfb612946c203e6893180b6f43f0e22def4d0e931a49a7e"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/fonts/work-sans-vietnamese-400-normal.woff2",
+      "bytes": 5020,
+      "sha256": "dd780ff7f679354e436b1e5b52c89e4843500e7ec36bb237e5c1d73fc89ef149"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/fonts/work-sans-vietnamese-700-normal.woff2",
+      "bytes": 5392,
+      "sha256": "4e9c8f3d4c7f0a450e6b6a44267703df393b072cb11f02f3dd141e95c18effda"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/licenses/archivo-OFL.txt",
+      "bytes": 4503,
+      "sha256": "c3c8402eec0e31dc9a76851235b1c02a0bb821488b2db8e35bcc2ab60ca8fc2b"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/licenses/barlow-OFL.txt",
+      "bytes": 6014,
+      "sha256": "4877e0c1b66f0b16cc3ebc4801c4def24c06252f618b9229428b20c7387aa0c0"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/licenses/be-vietnam-pro-OFL.txt",
+      "bytes": 6476,
+      "sha256": "0bd4db1cda123af9d91794b0f98324b7d7d81aef0fcaf78c433160153f2c6f25"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/licenses/bitter-OFL.txt",
+      "bytes": 4491,
+      "sha256": "b91c95cc26646b272255eb5a195f71fa369d96232754afdfe4e8e4f74eef427b"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/licenses/cabin-OFL.txt",
+      "bytes": 4487,
+      "sha256": "a885c972e7a44cdc01d57c569e4b059acc2ad8958dd520555c41971af248b7aa"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/licenses/crimson-pro-OFL.txt",
+      "bytes": 4511,
+      "sha256": "a36998c273ee904e6303921fce9da2fe49c96b42cfb0bc1b70de9c3b58546a41"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/licenses/exo-2-OFL.txt",
+      "bytes": 4489,
+      "sha256": "7644b74e07215f62af4ebbfcf2b0f06a428d70d32c41e751fba93763a683c3f5"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/licenses/fira-sans-OFL.txt",
+      "bytes": 4314,
+      "sha256": "18aabf190848725e2576eefb5c29ba06aac1029d02132252a7f312eac2e50cf3"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/licenses/ibm-plex-mono-OFL.txt",
+      "bytes": 5299,
+      "sha256": "23b0a9d0c6d3f140a0b77e483c5cfa6bba574325ef5cb189ed9f2fec4884533f"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/licenses/ibm-plex-sans-OFL.txt",
+      "bytes": 4429,
+      "sha256": "d0283623ef57e722fd0eb688a8041589670c608ab780cd3612d06ba6f153d3fd"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/licenses/inconsolata-OFL.txt",
+      "bytes": 4393,
+      "sha256": "11527366bb615a5246481b961bcc1f4e51cf5d44294a0bea01f59b61f400e299"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/licenses/inter-OFL.txt",
+      "bytes": 4477,
+      "sha256": "3b0a5fca3d17942cde889069889dedbbbd075e9b599968c82a95f4d944e9b345"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/licenses/jetbrains-mono-OFL.txt",
+      "bytes": 4524,
+      "sha256": "403581b69dac5cff4079205e01c6b467e56af449ecbd7247693ddb1baafa005b"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/licenses/josefin-sans-OFL.txt",
+      "bytes": 4624,
+      "sha256": "56a81de42b758828ed453bf712867221f6d4c05078ed28fba93dc4e06c6fa728"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/licenses/lora-OFL.txt",
+      "bytes": 4563,
+      "sha256": "948aed765160f7b974105606c21994715a171f89fca48e57bf1e0a23aca0bef1"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/licenses/manrope-OFL.txt",
+      "bytes": 4383,
+      "sha256": "d826ab6583b12c26807d8716a545bdbbb672df04f48608a364ba9efdbe501c30"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/licenses/merriweather-OFL.txt",
+      "bytes": 4611,
+      "sha256": "aa677c3f7682d9c4f7aa48fae3f3b9d0f8d70ac6ab47b9bc20a9cc2879e15af0"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/licenses/montserrat-OFL.txt",
+      "bytes": 4509,
+      "sha256": "f429f739351287574c0c3175a9222bb3e49c7cad3f568a04f2c08d74c107724e"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/licenses/noto-sans-OFL.txt",
+      "bytes": 4518,
+      "sha256": "54ec7b5a35310ad66f9f3091426f7028484cbf9ae1ab5da30122ee412a3009e1"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/licenses/noto-serif-OFL.txt",
+      "bytes": 4519,
+      "sha256": "45d545469122348b916bfa4d362f691c3f7f3af7169fd46f920845cae97923df"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/licenses/oswald-OFL.txt",
+      "bytes": 4388,
+      "sha256": "23916cdee678823c3c517c699cb2e043088de0d46c959eeaa168b54bb84534df"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/licenses/playfair-display-OFL.txt",
+      "bytes": 4630,
+      "sha256": "c052aafd2a71e90bcee6e69f475029d430a10d548c08ffcae350171f0e9668b1"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/licenses/plus-jakarta-sans-OFL.txt",
+      "bytes": 4534,
+      "sha256": "e07fd1167c2aaaa6fb965dd66e1e73b13c9c95b76b2d648b6e938780f30b37af"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/licenses/quicksand-OFL.txt",
+      "bytes": 4443,
+      "sha256": "f44e4e5dd4655efc07bc9a843a3d2448e45d2e389960b5c44be83d079bb28ae7"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/licenses/raleway-OFL.txt",
+      "bytes": 4530,
+      "sha256": "7bda8fcb7cfe5a162bb615e16bf4f94c7ef78de6f82ee44d219bf24a013b7ba2"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/licenses/source-sans-3-OFL.txt",
+      "bytes": 4314,
+      "sha256": "18aabf190848725e2576eefb5c29ba06aac1029d02132252a7f312eac2e50cf3"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/licenses/source-serif-4-OFL.txt",
+      "bytes": 4314,
+      "sha256": "18aabf190848725e2576eefb5c29ba06aac1029d02132252a7f312eac2e50cf3"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/licenses/space-grotesk-OFL.txt",
+      "bytes": 4401,
+      "sha256": "18a4de52385f6b988782639d5d0cc1326e5a8c2de9a7f01d7b20d9aedcc60943"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/licenses/space-mono-OFL.txt",
+      "bytes": 4726,
+      "sha256": "761663b7fb7667764f42243f9b1b2bcfccf41b158a7ab508bed4961dcf377eab"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/licenses/spectral-OFL.txt",
+      "bytes": 5866,
+      "sha256": "22ca006c8a0edb513ee188722d72e9f65cbb19f07abb71bd7a898bc926503609"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/licenses/work-sans-OFL.txt",
+      "bytes": 4515,
+      "sha256": "e7c426573d51f3d2e5e92254878c862344ffa0b9272f79a880f9f99010f002c7"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/manifest.json",
+      "bytes": 37821,
+      "sha256": "4c23ee17db7e5f241eae0984cef3ea45e8bc452c337873c2025af2425f0582da"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/NOTICE.md",
+      "bytes": 5334,
+      "sha256": "74303fd34573bae1b3b37b7c8672e0c1c85cc8ea431b8e43efbebf42da0e4015"
+    },
+    {
+      "path": "packs/canvio-hr-starter/icons/analytics.svg",
+      "bytes": 872,
+      "sha256": "77dbdc7a4a0c05d9cf82f93aec4b96aaf3ae8dc3e097d18ff27733acf3058200"
+    },
+    {
+      "path": "packs/canvio-hr-starter/icons/policy.svg",
+      "bytes": 612,
+      "sha256": "9f7e5093d6caf59f2b155b173a236ad20699511f211ba2f5d4e8d014aa837aaa"
+    },
+    {
+      "path": "packs/canvio-hr-starter/icons/recruitment.svg",
+      "bytes": 862,
+      "sha256": "c3e6d458f80cbe213131473189a9ea9b58047471b33fa6510fc6265d54163419"
+    },
+    {
+      "path": "packs/canvio-hr-starter/icons/team.svg",
+      "bytes": 862,
+      "sha256": "be3a3fbb31911053f907701d5819166e4dee35e17ee9b897d7f1f43bc3e4f3a1"
+    },
+    {
+      "path": "packs/canvio-hr-starter/icons/training.svg",
+      "bytes": 724,
+      "sha256": "36f5c74f117b8ef879af4f74ecad4c535a20a25fce1016a2be144425a4d6a174"
+    },
+    {
+      "path": "packs/canvio-hr-starter/manifest.json",
+      "bytes": 2216,
+      "sha256": "561e2f15fb926ce165ec986d7a09988858f5976fd7499f5b6917daed6ccee81c"
+    },
+    {
+      "path": "packs/catalog.json",
+      "bytes": 856,
+      "sha256": "669f02ac56d82e790ae27ea562601c95ee33bd06ba6b7db7053b6fd2548e5630"
     },
     {
       "path": "patches/canvio-p42-r6.patch",
@@ -2188,7 +2723,7 @@
     {
       "path": "tests/hosted/hosted-runtime-report.json",
       "bytes": 18296,
-      "sha256": "3e511daf22031c30fb564124c0c8e13c7aa59863a2ecc7545287ef7ffb7cde71"
+      "sha256": "d538475720be5b989e58849b3bfb1322f9668cd922b4c48b5b7955b8c5bef389"
     },
     {
       "path": "tests/hosted/integrated-source-contracts.cjs",
@@ -2537,8 +3072,8 @@
     },
     {
       "path": "tests/p143/inline-source-inventory.json",
-      "bytes": 497298,
-      "sha256": "a0f8b92df00b9a211765a68a597e4493b5368dbd7b8ba83cba8e25e9f62126f3"
+      "bytes": 502342,
+      "sha256": "0ef6a8fefdc03425da757cbf5aaa41882ca1f6fe81d934be55854f4c39b882fe"
     },
     {
       "path": "tests/p143/js-global-scanner.cjs",
@@ -2557,13 +3092,13 @@
     },
     {
       "path": "tests/p143/source-module-map.json",
-      "bytes": 7977,
-      "sha256": "55ec7133e63339778f143dcffd748a2e0e015c63c391c4af78474b62405f2b1c"
+      "bytes": 8484,
+      "sha256": "8a4e62965cc374cd8a7c328d07b3fb937aa8479fa489b8a4fddf6614c6455623"
     },
     {
       "path": "tests/p143/style-template-loader-inventory.json",
-      "bytes": 927407,
-      "sha256": "8483ee4ce4943459c9e810e1049abfb34fd7b790be0d67d2615c0367f35d6847"
+      "bytes": 937278,
+      "sha256": "9fe574088bca572cc07224dbe836c47baabd50c2c534d48853da7cb12c71adba"
     },
     {
       "path": "tests/p143/verify-style-template-inventory.cjs",
@@ -2747,8 +3282,8 @@
     },
     {
       "path": "tests/p145/run-p1455-browser.py",
-      "bytes": 3995,
-      "sha256": "005bdfd6aea32edf15c4341f14781829f6798a263b85dab85a917f53e8609768"
+      "bytes": 4185,
+      "sha256": "8a2355795e888291e0c67a7231dda078fdc584c79fe7e4d173dd155779ede2af"
     },
     {
       "path": "tests/p145/run-p1455-tests.cjs",
@@ -2972,13 +3507,63 @@
     },
     {
       "path": "tests/p250/run-p250-browser.py",
-      "bytes": 14136,
-      "sha256": "fd10f70e4102d7a060dad46dd6e595c160e8163d0adb91ba92cd8323baee1b3e"
+      "bytes": 14480,
+      "sha256": "fc10ad7656a92eb46129161d607da9ba1f27454e2e7928437dccfd0ff9e5cb49"
     },
     {
       "path": "tests/p252/run-p252-voice-browser.py",
       "bytes": 15503,
       "sha256": "b5a370be00383461d1238faefee951d5f3035f246600bdf88bc6a731f61aaa13"
+    },
+    {
+      "path": "tests/p257/run-p257-browser.py",
+      "bytes": 8223,
+      "sha256": "6ff7c345d29eb6ad87f862ed334b59470705c003a7c2784c6198e32996e7cf22"
+    },
+    {
+      "path": "tests/p257/run-p257-tests.cjs",
+      "bytes": 7776,
+      "sha256": "1bf317416358871f31e542bab6bd331537309cac7674b6e265f8dfe3c10e99ec"
+    },
+    {
+      "path": "tests/p258/run-p258-browser.py",
+      "bytes": 2897,
+      "sha256": "fdfb7552dc37b7b72d8d07ffc254d57b704363ef61be6e1f1e28710a8d41d83f"
+    },
+    {
+      "path": "tests/p258/run-p258-tests.cjs",
+      "bytes": 3432,
+      "sha256": "a242054d0e89d9de8f643a009153790eb3e5e2f47ea98b3678ed3929c2641c52"
+    },
+    {
+      "path": "tests/p259/run-p259-browser.py",
+      "bytes": 4855,
+      "sha256": "3c238e6f61f86bd9941f44d689419b8a25a0add447647966d7eae98b2a96e114"
+    },
+    {
+      "path": "tests/p259/run-p259-tests.cjs",
+      "bytes": 4960,
+      "sha256": "6309ab30556dc7f8b97a53b7a1f69fcd7f577ebe24d1a5dd98caf04c3889c000"
+    },
+    {
+      "path": "tests/p260/run-p260-browser.py",
+      "bytes": 5101,
+      "sha256": "cc864bb5903516553854fdc036df755383e3e3211fdeb8fd627acf8f5d6fedd9"
+    },
+    {
+      "path": "tests/p260/run-p260-tests.cjs",
+      "bytes": 1958,
+      "sha256": "4a56d3bad46a6cfdd54e72450338e6235dd9f276dab8154bc2b96d9d654c242b"
+    },
+    {
+      "path": "tests/p261/run-p261-browser.py",
+      "bytes": 4828,
+      "sha256": "1ce162544b39a52062f8f7850df0427bb016800fd76b3acc639c07676efaf1d8"
+    },
+    {
+      "path": "tests/p261/run-p261-tests.cjs",
+      "bytes": 2873,
+      "sha256": "d2471c48addfe66ae7672e4c230d611af30960c62d92950fc192de7195a0ed28"
     },
     {
       "path": "tests/p47/fixtures/restore-fixture-corrupt.zip",
