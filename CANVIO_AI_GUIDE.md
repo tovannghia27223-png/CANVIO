@@ -4734,3 +4734,12 @@ Module `canvio-p250-studio-complete.js` (`CVStudioCompleteP250`, lot `canvio-lot
 - Trước đó P253 tạo video dọc nhưng hình bị ép về 16:9 và không xuất được 720×1280.
 - Sửa bước CI «Integrate P257» (biểu thức chính quy thiếu dấu thoát làm main fail).
 - Kiểm thử: tests/video-frame/run-video-frame-browser.py và tests/p252. Chưa kiểm trên máy thật.
+
+
+## P262 — Premium Design Language (2026-11-30 · candidate)
+- Adds a single visual refinement layer for the existing CANVIO workspace: consistent spacing/radius/shadow tokens; clearer heading and helper-text hierarchy; calmer cards, fields, tabs, navigation, dialogs and empty states.
+- Active navigation uses a restrained accent-tinted surface and a clear accent rail; primary actions continue to inherit the selected P230 accent. Secondary actions use a neutral surface rather than introducing competing colors.
+- Adds visible keyboard focus, mobile sizing adjustments and reduced-motion handling.
+- Reuses the existing P230 theme variables and P231–P236 editor shell. No second theme store, data store, project state, remote dependency or new provider.
+- Candidate source: \`canvio-p262-premium-design-system.js\`, embedded as \`canvio-lot262\`. Node contract: \`tests/p262/run-p262-tests.cjs\` (15 assertions).
+- Status: candidate until exact-head hosted workflow, P143 source parity, retained regressions, full inline syntax/ID audit and same-origin browser checks pass. Visual review across all theme modes and narrow/mobile viewports is still required.
