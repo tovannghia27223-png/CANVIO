@@ -900,3 +900,8 @@ Chạy CI thật trên GitHub cho PR #107; thử trên Chrome thật, bàn phím
 ## P135 browser regression stabilization — 2026-11-29
 - Ported the P135 browser test fix from PR #117 into the P257 integration candidate. The test now waits 9 seconds for Project Vault startup restore before applying the test snapshot, then waits 5 seconds before checking the same original value assertion.
 - This is test-only timing stabilization. It has not yet passed the exact-head hosted workflow; no PASS is claimed.
+
+
+## P250 full-bundle restore regression — candidate fix
+- The full runtime CI failed one P250 browser assertion: the timeline comparison returned `same:false` while media restored and tamper detection passed.
+- Fixed stale-state handling by reacquiring the Video Engine state after the core bundle import creates the destination project. Updated the test to compare stable clip fields. This fix is not yet verified by a passing hosted run.
