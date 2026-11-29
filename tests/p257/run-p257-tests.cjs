@@ -26,7 +26,7 @@ const bytes=Buffer.from(svg),sha=webcrypto.subtle.digest('SHA-256',bytes).then(b
   localStorage:{getItem:k=>Object.prototype.hasOwnProperty.call(localStore,k)?localStore[k]:null,setItem:(k,v)=>{localStore[k]=String(v);}},
   confirm:()=>true,
   fetch:async (url,opts={})=>{
-   redirectModes.push(opts.redirect||'default');
+   if(!String(url).startsWith('data:'))redirectModes.push(opts.redirect||'default');
    const value=String(url);requestCount++;
    if(value.startsWith('data:'))return fetch(value);
    if(value==='https://canvio.test/packs/test/manifest.json')return{ok:true,status:200,headers:{get:()=>String(manifestDeclaredLength||Buffer.byteLength(JSON.stringify(manifest)))},text:async()=>JSON.stringify(manifest),json:async()=>manifest};
