@@ -957,3 +957,9 @@ Chạy CI thật trên GitHub cho PR #107; thử trên Chrome thật, bàn phím
 ## P258 inline script parser regression — candidate fix
 - Root cause of P143 failure: the P258 malicious-input regression embedded a literal `</script>` within a JavaScript string, so the HTML parser truncated the inline lot. The standalone module remained syntactically valid.
 - The test now reconstructs the same hostile value from concatenated string fragments; the raw closing-script token is absent from the module. Await exact-head P143 parity CI.
+
+
+## P145.5 browser hit-target regression — candidate fix
+- Prior hosted Chromium failure was an overlay interception, not a JavaScript exception: `#cv1455-card.card.hot` intercepted clicks on `#cv1455-save`.
+- Removed the global tilt/hot state from this dynamic card and placed native controls in an explicit higher interaction layer. This preserves the actual UI action and is not a forced-click test bypass.
+- Pending exact-head rerun of the full browser suite; no PASS is claimed yet.
