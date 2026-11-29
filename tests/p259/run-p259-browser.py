@@ -18,7 +18,7 @@ with sync_playwright() as p:
  page.on('request',lambda r:requests.append(r.url))
  page.on('dialog',lambda d:d.accept())
  page.goto(origin+'/index.html',wait_until='commit',timeout=60000)
- page.wait_for_function("!!(window.CV&&window.CV.go&&window.CVPackManagerP257&&window.CVFontLibraryP259)",timeout=90000,polling=500)
+ page.wait_for_function("!!(window.CV&&window.CV.go&&window.CVPackP257&&window.CVFontLibraryP259)",timeout=90000,polling=500)
  page.evaluate("CV.go('assets')");page.wait_for_timeout(500)
  card=page.locator('#cv259-card')
  checks['P259 mounts inside existing Asset Library']=card.is_visible()
@@ -28,12 +28,12 @@ with sync_playwright() as p:
  checks['monospace filter shows four font families']=page.locator('#cv259-grid article').count()==4
  page.locator('#cv259-category').select_option('all')
  page.locator('#cv259-install').click()
- page.wait_for_function("CVPackManagerP257.installed().some(x=>x.id==='canvio-font-vietnamese'&&x.version==='1.1.0'&&x.count===62)",timeout=60000,polling=250)
+ page.wait_for_function("(async()=> (await CVPackP257.listInstalled()).some(x=>x.id==='canvio-font-vietnamese'&&x.version==='1.1.0'&&x.files===62))()",timeout=60000,polling=250)
  checks['62 WOFF2 variants install through canonical CV.assets']=page.evaluate("CVFontLibraryP259.installed().length===62")
  checks['OFL metadata is recorded by P145.1']=page.evaluate("""()=>{
   const meta=JSON.parse(localStorage.getItem('canvio145:meta')||'{}'),all=CV.assets.list();
   const rows=all.filter(a=>meta[a.id]?.packId==='canvio-font-vietnamese');
-  return rows.length===62&&rows.every(a=>meta[a.id].license==='ofl'&&meta[a.id].kind==='font'&&meta[a.id].tags.includes('subset:vietnamese'));
+  return rows.length===62&&rows.every(a=>meta[a.id].license==='ofl'&&meta[a.id].kind==='font'&&meta[a.id].tags.includes('subset:vietnamese')&&meta[a.id].packVersion==='1.1.0');
  }""")
  checks['font requests are same-origin only']=all(u.startswith(origin+'/') for u in requests if '/packs/' in u)
  checks['each font file is downloaded exactly once']=sum('/packs/canvio-font-vietnamese/fonts/' in u for u in requests)==62
