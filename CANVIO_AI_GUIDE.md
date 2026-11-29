@@ -4741,3 +4741,8 @@ Module `canvio-p250-studio-complete.js` (`CVStudioCompleteP250`, lot `canvio-lot
 - Rechecked all 62 WOFF2 files against their actual repository bytes using SHA-256, WOFF2 `wOF2` signatures and declared byte counts. All 62 files have matching size/signature after correction.
 - Corrected 11 erroneous SHA-256 values in `packs/canvio-font-vietnamese/manifest.json` (Merriweather ×2, Playfair Display ×2, IBM Plex Sans ×2, Fira Sans ×2, Manrope ×2, Plus Jakarta Sans 700). The font binaries were not modified.
 - P259 remains a candidate until the hosted exact-head Node + Chromium suites pass. The prior CI failure is specifically attributable to the incorrect manifest digests; no PASS is claimed for the rerun yet.
+
+
+## P258 inline-script parser hardening — 2026-11-29
+- P143 found the security regression assertion contained a literal `</script>` sequence inside the P258 JavaScript source. Browsers terminate a classic HTML script element on that sequence even when it appears inside a JavaScript string.
+- Rewrote the hostile test input using concatenated string fragments, preserving the injection test while removing the raw closing-tag token from the standalone module. P257/P258/P259 canonical embedding remains subject to the next P143 parity run.
