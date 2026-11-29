@@ -4718,3 +4718,15 @@ Module `canvio-p250-studio-complete.js` (`CVStudioCompleteP250`, lot `canvio-lot
 - Added a Node regression with 200 existing assets and an assertion that `addBlob` is never called.
 
 - Added an in-flight reservation around manual icon writes so two rapid add actions cannot both pass the final free slot and exceed the 200-item limit.
+
+## P259 — Vietnamese Font Library (candidate 2026-11-29)
+
+- Source module: `canvio-p259-font-library.js`, embedded lot `canvio-lot259fonts`, public API `CVFontLibraryP259`.
+- Starter pack: `packs/canvio-font-vietnamese/manifest.json`; 31 families × normal 400/700 = 62 WOFF2 Vietnamese subsets, 377,588 bytes total. Families: Inter, Be Vietnam Pro, Montserrat, Source Sans 3, Noto Sans, Merriweather, Playfair Display, IBM Plex Sans, Fira Sans, Manrope, Lora, Crimson Pro, Spectral, Space Grotesk, Space Mono, Archivo, Quicksand, Noto Serif, Source Serif 4, Bitter, Exo 2, Inconsolata, JetBrains Mono, Plus Jakarta Sans, Work Sans, Oswald, Raleway, Cabin, Barlow, Josefin Sans and IBM Plex Mono.
+- Upstream is pinned to Fontsource font-files commit `5a72889057f592bb0659629e38337359f94d53b2`. Each family license was inspected as SIL OFL-1.1; original license texts are retained under `packs/canvio-font-vietnamese/licenses/`, with source and per-file SHA-256 in the pack metadata.
+- User flow: explicit P259 install button → P257 same-origin catalog/manifest and SHA-256 verification → existing `CV.assets.addBlob` → P145.1 license/source metadata → local `FontFace` from the stored data URL. No Google Fonts/CDN requests or boot-time downloads.
+- P259 includes Vietnamese search, Sans/Serif filters, 5 heading/body pairings, local preview and self-contained CSS export with embedded WOFF2 data URLs.
+- Limits: starter pack is 31 of the planned 60–100 families; only normal 400/700 weights are bundled. Italic/variable axes, 60–100 family coverage, cross-app font picker integration and native PPTX font embedding are not claimed complete. P249 PPTX font embedding remains separate work.
+- Integration tests are wired into the hosted workflow and P143 source map. This branch is stacked on P257/P258; wait for exact-head hosted acceptance before merging or marking P259 complete.
+
+- The manifest now records the exact upstream source path for every WOFF2 file and a 31-entry `licenseNotices` map; Node acceptance checks both before install.
