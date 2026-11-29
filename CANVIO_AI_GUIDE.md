@@ -4695,3 +4695,8 @@ Module `canvio-p250-studio-complete.js` (`CVStudioCompleteP250`, lot `canvio-lot
 ## P258 security hardening — 2026-11-29
 - Public SVG export/insertion now resolves icon IDs against the fixed 16-item catalogue. Caller-supplied `label` or `d` path data is never trusted; unknown IDs are rejected.
 - Added Node contracts for object-path injection and unknown-object rejection. The PR remains a candidate until the hosted exact-head Node, P143 parity and same-origin Chromium acceptance complete.
+
+
+## P258 asset-capacity protection — 2026-11-29
+- The manual icon-add API now checks the canonical 200-item `CV.assets` limit before calling `addBlob`. When full, it rejects the operation without mutating or evicting existing assets.
+- Added a Node regression with 200 existing assets and an assertion that `addBlob` is never called.
