@@ -10,7 +10,8 @@ const bytes=Buffer.from(svg),sha=webcrypto.subtle.digest('SHA-256',bytes).then(b
   format:'CANVIO_ASSET_PACK',schemaVersion:1,id:'test-pack',name:'Test Pack',version,source:'CANVIO test fixture',
   files:[{path:pathName,name:'one',mime:'image/svg+xml',bytes:Buffer.byteLength(content),sha256:hash,spdx:license,source:'CANVIO test fixture',author:'CANVIO'}]
  });
- let manifest=makeManifest('1.0.0',svg),payload=svg,requestCount=0;
+ let manifest=makeManifest('1.0.0',svg),payload=svg,requestCount=0,manifestDeclaredLength=0,redirectModes=[];
+ const localStore=Object.create(null);
  const rows=[];let nextId=0;
  const assets={
   list:()=>rows.slice(),
@@ -22,11 +23,13 @@ const bytes=Buffer.from(svg),sha=webcrypto.subtle.digest('SHA-256',bytes).then(b
   location:{origin:'https://canvio.test',href:'https://canvio.test/index.html'},
   navigator:{storage:{estimate:async()=>({quota:100*1024*1024,usage:0})}},
   crypto:webcrypto,CV:{assets},
+  localStorage:{getItem:k=>Object.prototype.hasOwnProperty.call(localStore,k)?localStore[k]:null,setItem:(k,v)=>{localStore[k]=String(v);}},
   confirm:()=>true,
-  fetch:async url=>{
+  fetch:async (url,opts={})=>{
+   redirectModes.push(opts.redirect||'default');
    const value=String(url);requestCount++;
    if(value.startsWith('data:'))return fetch(value);
-   if(value==='https://canvio.test/packs/test/manifest.json')return{ok:true,status:200,json:async()=>manifest};
+   if(value==='https://canvio.test/packs/test/manifest.json')return{ok:true,status:200,headers:{get:()=>String(manifestDeclaredLength||Buffer.byteLength(JSON.stringify(manifest)))},text:async()=>JSON.stringify(manifest),json:async()=>manifest};
    if(value==='https://canvio.test/packs/test/one.svg')return{ok:true,status:200,blob:async()=>new Blob([payload],{type:'image/svg+xml'})};
    return{ok:false,status:404};
   }
@@ -46,6 +49,9 @@ const bytes=Buffer.from(svg),sha=webcrypto.subtle.digest('SHA-256',bytes).then(b
  pass('oversized package rejected',!api.validateManifest({...manifest,files:[{...manifest.files[0],bytes:33*1024*1024}]}).ok);
  const installed=await api.installFromUrl('packs/test/manifest.json');
  pass('same-origin package installed through Asset Library',installed.ok&&installed.files===1&&rows.length===2);
+ const firstAsset=rows.find(x=>x.name.includes('CANVIO-PACK-FILE--test-pack--'));
+ const firstMeta=JSON.parse(localStore['canvio145:meta']||'{}');
+ pass('SPDX metadata is registered in the shared P145 license ledger',!!(firstAsset&&firstMeta[firstAsset.id]&&firstMeta[firstAsset.id].license==='cc0'&&firstMeta[firstAsset.id].source));
  const verified=await api.verifyInstalled('test-pack');
  pass('installed SHA-256 and metadata verified',verified.ok&&verified.checked===1);
  const idempotent=await api.installFromUrl('packs/test/manifest.json');
@@ -57,6 +63,9 @@ const bytes=Buffer.from(svg),sha=webcrypto.subtle.digest('SHA-256',bytes).then(b
  const beforeBad=rows.length;manifest=makeManifest('1.0.2',svg);manifest.files[0].sha256='0'.repeat(64);
  let hashRejected=false;try{await api.installFromUrl('packs/test/manifest.json');}catch(e){hashRejected=/SHA-256/.test(e.message);}
  pass('corrupt package hash is rejected without partial writes',hashRejected&&rows.length===beforeBad);
+ manifestDeclaredLength=2*1024*1024;let manifestLimitRejected=false;try{await api.installFromUrl('packs/test/manifest.json');}catch(e){manifestLimitRejected=/1 MiB/.test(e.message);}manifestDeclaredLength=0;
+ pass('oversized manifest is rejected before JSON parsing',manifestLimitRejected);
+ pass('manifest and file requests block redirects',redirectModes.length>0&&redirectModes.every(x=>x==='error'));
  let externalRejected=false;try{await api.installFromUrl('https://evil.test/manifest.json');}catch(e){externalRejected=/same origin|cùng origin/i.test(e.message);}
  pass('cross-origin package URL is rejected',externalRejected);
  manifest=makeManifest('1.0.2','<svg xmlns="http://www.w3.org/2000/svg"><script>alert(1)</script></svg>');
@@ -67,6 +76,7 @@ const bytes=Buffer.from(svg),sha=webcrypto.subtle.digest('SHA-256',bytes).then(b
  pass('script-bearing SVG is rejected',svgRejected&&rows.length===beforeBad);
  const removed=await api.uninstall('test-pack'),none=await api.listInstalled();
  pass('uninstall removes pack files and registry',removed.ok&&removed.removed===2&&none.length===0&&rows.length===0);
+ pass('uninstall also clears P145 license metadata',Object.keys(JSON.parse(localStore['canvio145:meta']||'{}')).length===0);
  const failures=Object.entries(checks).filter(x=>!x[1]);
  console.log('P257 '+(failures.length?'FAIL '+failures.length+'/'+Object.keys(checks).length:'PASS '+Object.keys(checks).length+'/'+Object.keys(checks).length));
  if(failures.length)process.exit(1);
