@@ -939,3 +939,11 @@ Chạy CI thật trên GitHub cho PR #107; thử trên Chrome thật, bàn phím
 - Starter pack has five original CC0 SVG files with per-file byte counts and SHA-256. Manager enforces same-origin user-triggered fetch, SPDX allowlist, SHA integrity, SVG safety checks, quota reserve, bounded pack size, rollback and uninstall through the existing `CV.assets` owner.
 - Added Node contract coverage and hosted Chromium test for install → verify → preview → uninstall. These are candidate tests until the exact-head workflow completes. Do not mark P257 as PASS based on source creation alone.
 - Hash integrity is not publisher authentication. No stock archive, background download, CDN or second local database is introduced.
+
+## P268 — Local folder library candidate (2026-11-30)
+- Added standalone candidate source canvio-p268-local-library.js and worker assets/canvio-p268-index-worker.js. It uses the existing Asset Library and P145 metadata ledger; does not create a new IndexedDB database or upload files.
+- Folder selection is user-triggered. It indexes local image/SVG/font/GLB/glTF/video/audio metadata, optional bounded SHA-256, Vietnamese search and per-page listing. Small image/SVG thumbnails are local object URLs revoked after image load.
+- Insert is an explicit per-item action with a 25 MiB cap. P131 sanitizes SVG; P145 records license/source sidecar metadata; failed metadata write attempts to roll back the newly inserted asset. Directory index is written to the selected folder only after an explicit click.
+- ZIP fallback is stored-only and validates CRC32 and local/central path/header agreement; deflate/encryption/data descriptors are rejected.
+- Added Node and Chromium candidate harnesses. No hosted exact-head result is claimed yet. The Chromium test uses a mock 2,000-file directory; actual user permissions, a physical directory and low-memory device performance remain manual.
+- Known limits: no video-frame/3D thumbnails, no P268.1 encrypted lock, no cloud or cross-device sync, no general-purpose ZIP decompressor. P70 stays fail-closed with 14 manual release gates open.
