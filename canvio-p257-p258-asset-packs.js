@@ -48,9 +48,10 @@ function digest(bytes){
  return w.crypto.subtle.digest('SHA-256',bytes).then(function(hash){return Array.from(new Uint8Array(hash)).map(function(x){return x.toString(16).padStart(2,'0');}).join('');});
 }
 function list(){return PACKS.map(function(p){return Object.assign({},p);});}
+function fold(s){return String(s||'').toLowerCase().replace(/đ/g,'d').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();}
 function search(q,cat){
- q=String(q||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
- return ICONS.filter(function(x){var hay=(x.id+' '+x.label+' '+x.cat).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();return(!cat||cat==='all'||x.cat===cat)&&(!q||hay.indexOf(q)>=0);}).map(function(x){return Object.assign({},x);});
+ q=fold(q);
+ return ICONS.filter(function(x){var hay=fold(x.id+' '+x.label+' '+x.cat);return(!cat||cat==='all'||x.cat===cat)&&(!q||hay.indexOf(q)>=0);}).map(function(x){return Object.assign({},x);});
 }
 function iconSvg(id){
  var x=ICONS.find(function(v){return v.id===id;});if(!x)throw new Error('Không tìm thấy icon.');
