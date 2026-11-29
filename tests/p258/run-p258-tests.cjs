@@ -1,0 +1,14 @@
+'use strict';
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const source=fs.readFileSync(require('node:path').join(__dirname,'../../canvio-p258-business-hr-icons.js'),'utf8');
+const document={readyState:'loading',addEventListener(){},getElementById(){return null;}};
+const window={document,location:{href:'https://canvio.test/index.html',origin:'https://canvio.test'},addEventListener(){},MutationObserver:null,console};
+vm.runInNewContext(source,{window,document,console,Set,Map,Array,Object,String,Number,RegExp,Math,JSON,Promise,Error,TypeError,Uint8Array,URL,Blob});
+const api=window.CVBusinessHrIconsP258,tests=api.tests();
+for(const [k,v] of Object.entries(tests))assert.equal(v,true,'P258 '+k);
+assert.equal(api.list().length,16);
+assert.equal(api.search('so do','hr')[0].id,'org-chart');
+assert.equal(api.search('ngan sach','finance')[0].id,'budget');
+assert.throws(()=>api.svg('not-found'));
+assert.equal(api.license,'CC0-1.0');
+console.log('P258 PASS: '+Object.keys(tests).length+' contracts, 16 original SVG icons, Vietnamese search and category filters.');
