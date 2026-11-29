@@ -1767,3 +1767,8 @@ Module `canvio-p250-studio-complete.js` (`CVStudioCompleteP250`, lot `canvio-lot
 ## P135 test stabilization — candidate update (2026-11-29)
 - Ported the P135 browser test timing fix into the P257 integration branch: wait for Project Vault startup restore, apply the test snapshot, then verify the value remains after asynchronous restore settles.
 - The assertion is unchanged; only timing is stabilized. Await exact-head hosted workflow evidence before marking this regression green.
+
+
+## P250 full-bundle restore fix — candidate
+- Reacquire `CV.engines.video._state()` after `CVProjectBundleP242.importBundle()` creates the destination project. This prevents writing media references into a stale pre-import state object.
+- Browser acceptance now compares stable clip fields (ID, media ID, type, track, start, duration and text), not volatile object serialization. Await exact-head CI before closing the regression.
