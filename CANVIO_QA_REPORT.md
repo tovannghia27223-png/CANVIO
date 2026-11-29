@@ -901,3 +901,9 @@ Chạy CI thật trên GitHub cho PR #107; thử trên Chrome thật, bàn phím
 - Adds 16 original editable SVGs, Vietnamese diacritic-insensitive search and category filters.
 - Explicit user action inserts SVG through CV.assets.addBlob and records CC0 provenance in P145.1 metadata; no separate store or network fetch.
 - Exact-head Node and same-origin Chromium suites are wired into PR #119. Acceptance remains pending until hosted workflow passes.
+
+
+## P258 security review — candidate update (2026-11-29)
+- Found and fixed an unsafe public API boundary: `svg()`/`add()` previously accepted arbitrary icon objects, allowing caller-provided path data to enter exported SVG.
+- Both APIs now resolve IDs only against the fixed catalogue; unknown IDs are rejected. Added regression assertions for malicious path injection and unknown IDs.
+- Hosted exact-head CI has not yet completed for this change. No PASS is claimed here.
