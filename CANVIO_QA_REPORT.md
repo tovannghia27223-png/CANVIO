@@ -952,3 +952,8 @@ Chạy CI thật trên GitHub cho PR #107; thử trên Chrome thật, bàn phím
 - Prior hosted CI failure: SHA-256 mismatch at `merriweather-vietnamese-400-normal.woff2`.
 - Audited all 62 binary files, confirmed `wOF2` signatures and byte lengths, corrected the 11 mismatching manifest digests. Font binaries and declared sizes are unchanged.
 - The corrected exact-head workflow is the acceptance gate; this entry does not claim a passing run.
+
+
+## P258 inline script parser regression — candidate fix
+- Root cause of P143 failure: the P258 malicious-input regression embedded a literal `</script>` within a JavaScript string, so the HTML parser truncated the inline lot. The standalone module remained syntactically valid.
+- The test now reconstructs the same hostile value from concatenated string fragments; the raw closing-script token is absent from the module. Await exact-head P143 parity CI.
