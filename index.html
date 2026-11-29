@@ -5455,7 +5455,7 @@ var Engines = (function(){
     if(!c.captureStream){toast('Canvas captureStream không được hỗ trợ');return null}
     var allowedFps=[24,25,30,50,60],requestedFps=Number(options.fps),outputFps=allowedFps.indexOf(requestedFps)>=0?requestedFps:30;
     var oldCanvasWidth=c.width||960,oldCanvasHeight=c.height||540,outputWidth=Number(options.width)||oldCanvasWidth,outputHeight=Number(options.height)||oldCanvasHeight;
-    var tall=vPortrait();if(tall&&outputWidth>outputHeight){var turned=outputWidth;outputWidth=outputHeight;outputHeight=turned}var longSide=tall?outputHeight:outputWidth,shortSide=tall?outputWidth:outputHeight;
+    var tall=videoState.ratio==='9:16';if(tall&&outputWidth>outputHeight){var turned=outputWidth;outputWidth=outputHeight;outputHeight=turned}var longSide=tall?outputHeight:outputWidth,shortSide=tall?outputWidth:outputHeight;
     if(!Number.isInteger(outputWidth)||!Number.isInteger(outputHeight)||longSide<640||shortSide<360||longSide>3840||shortSide>2160||outputWidth*outputHeight>8294400||Math.abs(longSide/shortSide-16/9)>.003){toast('Độ phân giải không hợp lệ. Khung '+(tall?'9:16 xuất từ 360×640 đến 2160×3840.':'16:9 xuất từ 640×360 đến 3840×2160.'));return null}
     var requestedBitrate=Number(options.videoBitsPerSecond),videoBitrate=Number.isFinite(requestedBitrate)?Math.max(1000000,Math.min(20000000,requestedBitrate)):null;
     if(outputWidth!==oldCanvasWidth||outputHeight!==oldCanvasHeight){c.width=outputWidth;c.height=outputHeight;vDraw()}
