@@ -31,7 +31,7 @@ function svg(x){var item=canonical(x);if(!item)throw new Error('Không tìm th�
 function add(x){
  x=canonical(x);if(!x)return Promise.reject(new Error('Biểu tượng không thuộc thư viện CANVIO.'));
  if(!w.CV||!w.CV.assets||typeof w.CV.assets.addBlob!=='function'||typeof w.CV.assets.list!=='function')return Promise.reject(new Error('Thư viện tài nguyên hiện tại chưa sẵn sàng.'));
- var filename='canvio-'+x.id+'.svg',file=new w.File([svg(x)],filename,{type:'image/svg+xml'}),before=w.CV.assets.list().map(function(a){return String(a.id);});
+ var current=w.CV.assets.list();if(current.length>=200)return Promise.reject(new Error('Thư viện tài nguyên đã đạt giới hạn 200 mục; hãy dọn bớt trước khi thêm biểu tượng.'));var filename='canvio-'+x.id+'.svg',file=new w.File([svg(x)],filename,{type:'image/svg+xml'}),before=current.map(function(a){return String(a.id);});
  return Promise.resolve(w.CV.assets.addBlob(file)).then(function(result){
   var id=result&&(result.id||result.asset&&result.asset.id);
   if(!id){var after=w.CV.assets.list();for(var i=after.length-1;i>=0;i--){if(before.indexOf(String(after[i].id))<0&&(after[i].name===filename||after[i].filename===filename)){id=after[i].id;break;}}}
