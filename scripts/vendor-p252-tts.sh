@@ -20,9 +20,11 @@ done
 for name in ort.wasm.min.js ort-wasm-simd-threaded.wasm ort-wasm-simd-threaded.mjs; do
   test -s "$NM/onnxruntime-web/dist/$name"; cp "$NM/onnxruntime-web/dist/$name" "$STAGE/ort/$name"
 done
-get(){ curl --fail --location --silent --show-error --retry 3 --output "$2" "$1"; test -s "$2"; }
+get(){ echo "GET $1"; curl --fail --location --silent --show-error --retry 3 --output "$2" "$1"; test -s "$2"; }
+first(){ out="$1"; shift; for u in "$@"; do if get "$u" "$out"; then return 0; fi; done; return 1; }
 get https://raw.githubusercontent.com/espeak-ng/espeak-ng/master/COPYING "$STAGE/licenses/ESPEAK-NG-GPL-3.0.txt"
-get https://raw.githubusercontent.com/rhasspy/piper-phonemize/master/LICENSE.md "$STAGE/licenses/PIPER-PHONEMIZE-MIT.md"
+P=https://raw.githubusercontent.com/rhasspy/piper-phonemize
+first "$STAGE/licenses/PIPER-PHONEMIZE-MIT.txt" "$P/master/LICENSE.md" "$P/master/LICENSE" https://raw.githubusercontent.com/diffusion-studio/piper-wasm/main/LICENSE
 get https://raw.githubusercontent.com/microsoft/onnxruntime/v$ORT_VERSION/LICENSE "$STAGE/licenses/ONNXRUNTIME-MIT.txt"
 # Pin the model revision: reuse the committed pin, otherwise resolve it once.
 REV="${P252_MODEL_REVISION:-}"
