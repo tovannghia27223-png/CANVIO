@@ -4758,3 +4758,10 @@ Module `canvio-p250-studio-complete.js` (`CVStudioCompleteP250`, lot `canvio-lot
 - The first overlay fix was insufficient because the global tilt MutationObserver re-added `data-tilt`/`hot` to any element retaining the generic `.card` class after mount.
 - Final fix: P145.5 now uses a dedicated `.cv1455-card` class with equivalent explicit surface, border, radius, shadow and padding. The global `.card` decoration no longer attaches to this panel. Native controls keep explicit pointer-event/z-index handling.
 - Browser acceptance adds an assertion that the card stays outside the global tilt decoration; the actual save-button click remains in the test and must pass on the next exact-head run.
+
+
+## 2026-11-29 acceptance hardening — P257/P258/P259 candidates
+- P257 and P258 panels use dedicated shell classes instead of the global `.card` class, preventing the global tilt observer from applying transforms to install controls. P257 browser test asserts no tilt/animation and waits for catalog reflow before pointer-clicking the real install button.
+- P258 manual icon insertion preflights the 200-item canonical asset ceiling and reserves the last available slot while an async `CV.assets.addBlob` is in flight; concurrent adds cannot overrun the limit. SVG IDs resolve through the fixed catalogue only.
+- P259 pack is currently 31 SIL OFL-1.1 families × regular 400/700 Vietnamese WOFF2 subsets (62 files, 377,588 bytes), self-hosted and SHA-256 pinned. This is a starter, not the roadmap target 60–100 families. Italics, variable axes and export-to-PPTX font embedding remain open.
+- Full CI is not green yet; these changes require exact-head hosted re-run. Do not mark P257–P259 accepted or merge before it passes.
