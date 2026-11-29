@@ -4692,3 +4692,8 @@ Module `canvio-p250-studio-complete.js` (`CVStudioCompleteP250`, lot `canvio-lot
 ## P250 full-bundle restore regression — 2026-11-29
 - Fixed the import order in `CVStudioCompleteP250.importFull`: `CVProjectBundleP242.importBundle` creates/switches to a new project, so the active Video Engine state is reacquired after project creation before restored media references are attached.
 - Updated the browser regression to compare stable clip identity/timeline fields rather than raw JSON serialization order. The hosted full runtime workflow must pass this regression before PR #118 can merge.
+
+
+## P257 asset-capacity protection — 2026-11-29
+- Added a preflight against the canonical `CV.assets` 200-item limit. A pack is rejected before any binary download if `currentAssets + packFiles > 200`; older assets and immutable pack versions are not evicted.
+- P257 Node regression now fills the test asset library to 200 and verifies install rejection, unchanged asset count and zero binary downloads.
