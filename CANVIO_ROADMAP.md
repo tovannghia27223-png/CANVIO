@@ -1754,3 +1754,11 @@ Module `canvio-p250-studio-complete.js` (`CVStudioCompleteP250`, lot `canvio-lot
 - P253 partial: a local rules-first five-scene planner creates hook/three points/CTA, captions, shot IDs, narration text and transfers user-approved scenes into existing P155 Video Studio Storyboard with saved HR metadata. No TTS audio file, no automatic media acquisition, no canonical Video Engine timeline insertion and no video render are claimed.
 - P254 partial: uses existing P241 CSV parser and P251 Onboarding template to batch-create individual editable PPTX welcome decks. Limits are 500 data rows, first 50 preview rows, 5 MiB CSV and 120 MiB nested deck data; required name/department/start_date are validated per row and failures exported. The 15-second personalized video is still OPEN.
 - P252 remains OPEN beyond existing P244 SpeechSynthesis preview: no durable captured speech audio inserted into Video Engine. P256 remains PARTIAL and is not a release gate pass.
+
+## P252.HR1 narrated lesson with an on-device Vietnamese voice — 2026-11-29 (candidate, awaiting review)
+- Owner `canvio-p252-narrated-deck.js` / lot `canvio-lot252hr` / `window.CVNarratedDeckP252`; worker `assets/canvio-vi-tts-worker.js`; runtime `assets/tts/` provisioned by `scripts/vendor-p252-tts.sh` with SHA-256 manifest.
+- The model (about 60 MB) is downloaded from a pinned Hugging Face revision only after the user presses the download button; progress, cancel, hash check and delete are provided. Runtime files (about 29 MB, same origin) load only when speech is generated.
+- Each scene becomes a slide image, a WAV voice clip and timed subtitles on the existing Video Engine timeline, appended after existing clips; one Video Engine undo removes the lesson. Limit 20 scenes, 900 characters per narration, 16:9 slides.
+- Automated acceptance: `tests/p252/run-p252-voice-browser.py` (real synthesis, 8 scenes, undo/redo, reload, WebM export with sound, 1440/1280/390).
+- Still open: listening review of pronunciation by the user, measurement on the target laptop and a physical phone, 9:16 slides, narrated P254 welcome videos, user music/asset matching for P253.
+- Licence review needed before commercial use: eSpeak NG inside the phonemizer is GPL-3.0-or-later; the CC BY 4.0 voice was fine-tuned from a base voice whose data is published for research use (see AI-MODEL-NOTICES.md).
