@@ -22,5 +22,13 @@ console.log('P258 PASS: '+Object.keys(tests).length+' contracts, 16 original SVG
  await assert.rejects(fullWindow.CVBusinessHrIconsP258.add('org-chart'),/giới hạn 200 mục/);
  assert.equal(addCalls,0,'capacity guard prevents CV.assets.addBlob call');
  console.log('P258 capacity guard PASS: full 200-item library rejects before mutation.');
+ let finishAdd,concurrentCalls=0;
+ const concurrentWindow={document,location:{href:'https://canvio.test/index.html',origin:'https://canvio.test'},CV:{assets:{list(){return Array.from({length:199},(_,i)=>({id:'keep-'+i}));},addBlob(){concurrentCalls++;return new Promise(resolve=>{finishAdd=()=>resolve({id:'one-new'});});}}},localStorage:{getItem(){return '{}';},setItem(){}},File:function(){}};
+ vm.runInNewContext(source,{window:concurrentWindow,document,console,Set,Map,Array,Object,String,Number,RegExp,Math,JSON,Promise,Error,TypeError,Uint8Array,URL,Blob});
+ const pending=concurrentWindow.CVBusinessHrIconsP258.add('org-chart');
+ await assert.rejects(concurrentWindow.CVBusinessHrIconsP258.add('budget'),/giới hạn 200 mục/);
+ assert.equal(concurrentCalls,1,'concurrent add is reserved before asynchronous write');
+ finishAdd();await pending;
+ console.log('P258 concurrency guard PASS: concurrent adds cannot overrun asset capacity.');
 })().catch(e=>{console.error(e);process.exitCode=1;});
 
