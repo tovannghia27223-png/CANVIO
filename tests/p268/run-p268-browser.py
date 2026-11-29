@@ -94,6 +94,8 @@ with sync_playwright() as p:
     page.wait_for_function("window.__p268MockIndex.has('.canvio-library-index.json')",timeout=10000,polling=100)
     check('index is saved into user-selected folder only',page.evaluate("JSON.parse(window.__p268MockIndex.get('.canvio-library-index.json')).items.length===2000"))
     # Exercise the strict stored-only ZIP fallback with one asset and its sidecar.
+    page.fill('#cv268-search','')
+    page.wait_for_timeout(100)
     archive=make_zip([
       ('Marketing/brand.svg','<svg xmlns="http://www.w3.org/2000/svg"><circle cx="8" cy="8" r="5"/></svg>'),
       ('Marketing/brand.svg.license.json',json.dumps({'spdx':'CC0-1.0','source':'ZIP fixture','author':'CANVIO'}))
