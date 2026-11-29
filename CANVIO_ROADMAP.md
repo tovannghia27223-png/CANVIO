@@ -1806,5 +1806,6 @@ Module `canvio-p250-studio-complete.js` (`CVStudioCompleteP250`, lot `canvio-lot
 - `CVPackP257` (nguồn `canvio-p257-pack-manager.js`, inline lot `canvio-lot257`) cài/gỡ/xác minh gói dùng chung Asset Library `CV.assets`; không tạo database hoặc sync layer khác.
 - Manifest bắt buộc có pack ID, semver, đường dẫn tương đối an toàn, MIME, byte count, SHA-256, SPDX, source và author. Allowlist giấy phép hiện tại: CC0-1.0, MIT, ISC, Apache-2.0, OFL-1.1, CC-BY-4.0.
 - Chỉ tải theo thao tác bấm của người dùng, cùng origin CANVIO; không CDN, API key hoặc request nền. Gói thử 5 SVG tự vẽ CC0 ở `packs/canvio-icons-starter/`.
+- P115 Service Worker đã có nhánh `/packs/` network-first cho lần cài/cập nhật do người dùng gọi; chỉ khi offline mới dùng cache same-origin đã lưu. API và model vẫn giữ loại trừ.
 - Giới hạn 200 file, 25 MiB/file, 32 MiB/gói; quota reserve; cài lỗi thì rollback; gỡ xóa các asset do pack sở hữu. SHA chứng minh tính toàn vẹn so với manifest, không xác thực danh tính người phát hành.
 - Chờ `tests/p257/run-p257-tests.cjs`, Chromium `tests/p257/run-p257-browser.py`, P143 standalone/inline parity và workflow hosted exact-head PASS. Chưa nâng P257 lên DONE trước khi CI xanh.
