@@ -1823,3 +1823,9 @@ Module `canvio-p250-studio-complete.js` (`CVStudioCompleteP250`, lot `canvio-lot
 ## P258 sửa lỗi parser khi nhúng script — candidate
 - P143 phát hiện assertion chống SVG injection trong P258 chứa chuỗi `</script>` nguyên văn bên trong chuỗi JavaScript. HTML parser vẫn coi đây là thẻ đóng script, dù nội dung nằm trong string.
 - Đã ghép chuỗi kiểm thử từ nhiều phần để giữ nguyên tình huống dữ liệu độc hại nhưng không còn token đóng script nguyên văn. Cần CI P143 tiếp theo xác nhận parity source/inline.
+
+
+## P145.5 sửa lỗi overlay chặn nút — candidate update
+- Sửa Template Factory P145.5: lớp trang trí toàn cục `.card.hot`/`data-tilt` che vùng bấm của nút Lưu mẫu và các điều khiển trên card động.
+- Thẻ P145.5 bỏ marker tilt/lớp hot, tạo stacking context riêng và đặt button/input/select/label lên lớp tương tác. Không bỏ chức năng lưu/xuất/nhập mẫu.
+- Cần chạy lại Chromium acceptance trên exact head để xác nhận thao tác Lưu mẫu và các nút khác.
