@@ -27,7 +27,7 @@ const assets={
  render:()=>{}
 };
 const fakeDoc={readyState:'loading',addEventListener(){},querySelector(){return null;},getElementById(){return null;},createElement(){return{};},head:{appendChild(){}}};
-const w={CV:{assets},localStorage:{getItem:k=>localStore[k]??null,setItem:(k,v)=>{localStore[k]=String(v);}},Worker:null,showDirectoryPicker:null,crypto:webcrypto,TextEncoder,TextDecoder,Blob,File,URL,console,setTimeout,clearTimeout,MutationObserver:null};
+const w={CV:{assets},CANVIOSecurity:{sanitizeSvg:raw=>({svg:String(raw)})},localStorage:{getItem:k=>localStore[k]??null,setItem:(k,v)=>{localStore[k]=String(v);}},Worker:null,showDirectoryPicker:null,crypto:webcrypto,TextEncoder,TextDecoder,Blob,File,URL,console,setTimeout,clearTimeout,MutationObserver:null};
 w.window=w;
 const sb={window:w,document:fakeDoc,navigator:{},console,Promise,Math,Number,String,Object,Array,Set,Map,WeakMap,JSON,RegExp,Date,Error,Blob,File,TextEncoder,TextDecoder,Uint8Array,ArrayBuffer,DataView,URL,crypto:webcrypto,setTimeout,clearTimeout,parseInt,isFinite};
 vm.createContext(sb);vm.runInContext(source,sb,{filename:'canvio-p268-local-library.js'});
