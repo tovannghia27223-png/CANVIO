@@ -4682,3 +4682,11 @@ Module `canvio-p250-studio-complete.js` (`CVStudioCompleteP250`, lot `canvio-lot
 - First pack: five original HR SVG icons under CC0-1.0, with checked-in manifest/catalog and per-file hashes.
 - The dynamically inserted card opts out of pointer hit-testing itself while restoring pointer events on its controls, avoiding the global card-tilt overlay blocking buttons.
 - **Acceptance status:** candidate branch only. Require exact-head GitHub workflow, P143 parity, Node lifecycle/hash/rollback tests and same-origin Chromium install/uninstall round-trip before merge. No claim of full P258–P283 catalogue or production release.
+
+
+## P258 — Business / HR / Finance SVG icon library (2026-11-29 · candidate)
+- Module owner: `canvio-p258-business-hr-icons.js`, global `CVBusinessHrIconsP258`, canonical lot `canvio-lot258icons`; registered in P143 source map (83 standalone modules).
+- Provides 16 original editable SVG icons across HR, Business and Finance. Search folds Vietnamese diacritics (e.g. “so do” finds “Sơ đồ tổ chức”) and category filters do not call any remote service.
+- “Thêm vào thư viện” inserts a user-selected SVG through existing `CV.assets.addBlob`; license/provenance is written to existing P145.1 `canvio145:meta` as CC0. No second store, API key, stock download or boot-time network request.
+- Mobile layout is tested at 390×844; controls opt out of global card-tilt pointer interception. Automated Node contracts and same-origin Chromium insertion test are wired into the hosted workflow.
+- **Acceptance status:** candidate branch only; require exact-head workflow pass and post-merge canonical-main verification. The icon set is a small original starter library, not a 10,000-item stock/photo catalogue.
