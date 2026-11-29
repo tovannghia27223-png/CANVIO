@@ -291,7 +291,7 @@
       var license = ['unverified', 'user-created', 'commercial', 'restricted'].indexOf(String(options.license || 'unverified')) >= 0 ? String(options.license || 'unverified') : 'unverified';
       asset.license = license;
       asset.provenance = { source: String(options.source || 'user-imported-ai-output').slice(0, 240), importedAt: new Date().toISOString(), licenseStatus: license, userAsserted: true };
-      if (!window.LS || typeof LS.set !== 'function' || !LS.set('assets', list.slice(0, 40))) throw new Error('Asset đã nhập, nhưng không lưu được metadata provenance vào Asset Library. Hãy kiểm tra dung lượng lưu trữ.');
+      if (!window.LS || typeof LS.set !== 'function' || !LS.set('assets', list)) throw new Error('Asset đã nhập, nhưng không lưu được metadata provenance vào Asset Library. Hãy kiểm tra dung lượng lưu trữ.');
       if (CV.assets.render) CV.assets.render();
       if (window.CVCreativeCore && typeof CVCreativeCore.linkAsset === 'function') safeCall(function () { CVCreativeCore.linkAsset(asset.id); });
       return { ok: true, asset: { id: asset.id, name: asset.name, mime: asset.mime || prepared.type, size: asset.size || prepared.size }, license: license, source: asset.provenance.source, provenancePersisted: true, owner: 'CV.assets / existing LS assets record', noNewStore: true, uploaded: false };
