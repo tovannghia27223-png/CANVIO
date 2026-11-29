@@ -56,8 +56,23 @@ function passed(name,checks){const vals=Object.entries(checks);const failures=va
  passed('P254 strictly rejects more than 500 CSV rows',{rejects501Rows:tooManyRejected});
  const out=await batch.buildBatch('fixture',{company:'CANVIO',palette:'blue'});
  passed('P254 creates one editable-deck archive per CSV row',{twoDecks:out.count===2,zip:out.blob.type==='application/zip',filename:out.name.endsWith('.zip'),local:batch.limits.rows===500&&batch.limits.preview===50});
- const w6=load('canvio-p253-topic-video.js',{CVScenePackP155:{SHOTS:[{id:'establishing'},{id:'close-follow'},{id:'over-shoulder'},{id:'top-down'},{id:'dolly-in'}]}});
- passed('P253 HR topic-to-storyboard planning (partial)',w6.CVTopicVideoP253.tests());
- const report={suite:'CANVIO P249/P250/P251/P255 HR Content Pack',status:'PASS',features:['editable Open XML PPTX package','local TXT/DOCX/PDF extraction contracts and rules outline','six HR slide templates x three palettes','local HR sensitive-data scanning and redaction'],networkRequests:0,aiRequests:0};
+ let bridged=null;
+ const w6=load('canvio-p253-topic-video.js',{
+  CVScenePackP155:{SHOTS:[{id:'establishing'},{id:'close-follow'},{id:'over-shoulder'},{id:'top-down'},{id:'dolly-in'}]},
+  CVNarratedDeckP252:{build:async(scenes,opts)=>{bridged={scenes:scenes,opts:opts};return{ok:true,scenes:scenes.length,ratio:opts.ratio};}}
+ });
+ passed('P253 HR topic-to-storyboard and timeline bridge contracts',w6.CVTopicVideoP253.tests());
+ const approved=w6.CVTopicVideoP253.build('Hội nhập nhân viên',{ratio:'9:16'});
+ const image={name:'scene.png'},music={name:'music.wav'},progress=()=>{};
+ const timeline=await w6.CVTopicVideoP253.buildVideo(approved,{mediaFiles:[image],musicFile:music,speed:1.1,onProgress:progress});
+ passed('P253 forwards approved script and selected local media to P252',{
+  result:timeline.ok&&timeline.scenes===5&&timeline.ratio==='9:16',
+  narration:bridged.scenes.length===5&&bridged.scenes.every(x=>x.narration&&x.body),
+  captions:bridged.scenes.every((x,i)=>x.body===approved.scenes[i].caption),
+  portrait:bridged.opts.ratio==='9:16',
+  selectedMedia:bridged.opts.mediaFiles[0]===image&&bridged.opts.musicFile===music,
+  progress:bridged.opts.onProgress===progress
+ });
+ const report={suite:'CANVIO P249/P250/P251/P253/P255 HR Content Pack',status:'PASS',features:['editable Open XML PPTX package','local TXT/DOCX/PDF extraction contracts and rules outline','six HR slide templates x three palettes','local HR sensitive-data scanning and redaction','P253 reviewed outline bridge into P252 narrated Video Engine timeline'],networkRequests:0,aiRequests:0};
  console.log(JSON.stringify(report,null,2));
 })().catch(e=>{console.error(e.stack||e);process.exit(1);});

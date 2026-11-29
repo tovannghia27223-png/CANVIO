@@ -1,10 +1,10 @@
 {
   "format": "CANVIO_P143_STYLE_TEMPLATE_LOADER_INVENTORY",
   "version": 1,
-  "generatedAt": "2026-11-29T14:56:16.955Z",
+  "generatedAt": "2026-11-29T15:59:56.486Z",
   "source": "restored canonical index.html after all workflow-managed module integration steps",
   "purpose": "Inventory inline styles, template elements, dynamic resource-loader call sites and lexical global-reference ordering candidates. Global references are not a human-reviewed semantic boot-order or runtime data-flow graph.",
-  "htmlBytes": 6648485,
+  "htmlBytes": 6657154,
   "styles": {
     "blockCount": 125,
     "inlineStyleAttributeCount": 1734,
@@ -15381,14 +15381,14 @@
         "kind": "dynamic-fetch",
         "scriptOrder": 215,
         "scriptId": "canvio-lot252hr",
-        "offset": 4707,
+        "offset": 4730,
         "excerpt": "------ */ function manifest(){ if(!manifestPromise)manifestPromise=w.fetch(asset('tts/P252-TTS-MANIFEST.json'),{cache:'no-cache'}).then(function(r){ if(!r.ok)throw new Error('Không đọc được thông tin giọng đ"
       },
       {
         "kind": "dynamic-fetch",
         "scriptOrder": 215,
         "scriptId": "canvio-lot252hr",
-        "offset": 6569,
+        "offset": 6592,
         "excerpt": "(cần khoảng '+mb(m.model.bytes*1.5)+' MB).');} var response=await w.fetch(m.model.url,{signal:ctl.signal,credentials:'omit',referrerPolicy:'no-referrer'}); if(!response.ok||!response.body)throw new Error('T"
       }
     ]
@@ -24608,7 +24608,7 @@
         "providerKind": "window-or-globalThis-assignment",
         "toOrder": 215,
         "toId": "canvio-lot252hr",
-        "toSha256": "45b7689c0505df52117eb8a5b803726f6822a6fd388c8439fb3538dc447e3fb6",
+        "toSha256": "780ab37e07795d697df3d71445deb29323ec64b46133b80937ac0747b104b776",
         "priorProviderCount": 2,
         "priorProviderOrders": [
           1,

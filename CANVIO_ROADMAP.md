@@ -1762,3 +1762,12 @@ Module `canvio-p250-studio-complete.js` (`CVStudioCompleteP250`, lot `canvio-lot
 - Automated acceptance: `tests/p252/run-p252-voice-browser.py` (real synthesis, 8 scenes, undo/redo, reload, WebM export with sound, 1440/1280/390).
 - Still open: listening review of pronunciation by the user, measurement on the target laptop and a physical phone, 9:16 slides, narrated P254 welcome videos, user music/asset matching for P253.
 - Licence review needed before commercial use: eSpeak NG inside the phonemizer is GPL-3.0-or-later; the CC BY 4.0 voice was fine-tuned from a base voice whose data is published for research use (see AI-MODEL-NOTICES.md).
+
+
+## P253.2 — Nối kịch bản HR vào narrated Video Engine (2026-11-29 · candidate)
+- Nối P253 planner đã duyệt vào P252 TTS thật: mỗi cảnh có slide/media, WAV lời đọc và phụ đề theo cue; đưa vào đúng timeline `CV.engines.video`, một lần Undo gỡ toàn bộ.
+- Hỗ trợ slide tạo tại máy 16:9 (1280×720) và 9:16 (720×1280). Người dùng có thể chọn tối đa 8 ảnh/video local theo thứ tự cảnh: PNG/JPEG/WebP ≤15 MiB, MP4/WebM ≤40 MiB; cảnh không có tệp sẽ dùng slide tự tạo. Video được đọc metadata tại máy trước khi sửa timeline; video ngắn hơn lời đọc bị từ chối và tiếng gốc của video được tắt.
+- Nhạc nền tùy chọn WAV/MP3/M4A/OGG/WebM ≤30 MiB, tổng tệp đã chọn ≤100 MiB; nhạc được đặt trên track audio hiện có ở mức 14%, phải đủ thời lượng cho toàn bộ lời đọc. Không tự tìm/tải nhạc, ảnh, video hoặc gọi dịch vụ AI bên ngoài.
+- P253 chỉ tạo/kiểm định kịch bản và gọi P252; P252 sở hữu giọng đọc/timing; Video Engine sở hữu clip, media persistence, undo và export. Không tạo database/timeline/media store mới. Export file cuối cùng vẫn do người dùng gọi từ Video Engine.
+- **Kiểm thử candidate:** bổ sung Node bridge contract và P252 Chromium coverage cho 5 cảnh HR, canvas dọc, ảnh được chọn, soundtrack local, clip/volume và một bước Undo. Chỉ ghi PASS sau khi exact-head hosted CI hoàn tất.
+- **Còn mở:** nghe duyệt phát âm; kiểm thử phát video nguồn MP4/WebM với media thật; hiệu năng/RAM trên laptop mục tiêu và điện thoại thật; quyền/licence nhạc/voice. P254 vẫn chưa có video chào mừng cá nhân 15 giây; P256 vẫn PARTIAL. P70 giữ nguyên 14 manual gates OPEN.

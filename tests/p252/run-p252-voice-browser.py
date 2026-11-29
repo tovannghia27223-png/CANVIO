@@ -210,6 +210,55 @@ with sync_playwright() as p:
     topic = page.evaluate("() => CVNarratedDeckP252.fromTopic('Quy trình nghỉ phép')")
     check('an HR topic yields a reviewable script', len(topic) == 5 and all(s['narration'] for s in topic))
 
+    portrait = page.evaluate('''async () => {
+        const blob = await CVNarratedDeckP252.slideImage({title:'Hội nhập nhân viên',body:'Nội dung hướng dẫn và quy trình nội bộ.'},0,1,'9:16');
+        const image = await createImageBitmap(blob), size = [image.width, image.height]; image.close(); return size;
+    }''')
+    check('generated P253 slide uses a true portrait 9:16 canvas', portrait == [720, 1280], str(portrait))
+
+    p253_result = page.evaluate('''async () => {
+        const V = CV.engines.video, before = V._state().clips.map(c => c.id);
+        const outline = CVTopicVideoP253.build('Quy trình hội nhập nhân viên', {ratio:'9:16'});
+        const rate = 16000, seconds = 120, payload = rate * seconds * 2, bytes = new Uint8Array(44 + payload);
+        const view = new DataView(bytes.buffer);
+        const ascii = (at, s) => { for (let i = 0; i < s.length; i++) view.setUint8(at + i, s.charCodeAt(i)); };
+        ascii(0,'RIFF'); view.setUint32(4,36+payload,true); ascii(8,'WAVE'); ascii(12,'fmt ');
+        view.setUint32(16,16,true); view.setUint16(20,1,true); view.setUint16(22,1,true);
+        view.setUint32(24,rate,true); view.setUint32(28,rate*2,true); view.setUint16(32,2,true); view.setUint16(34,16,true);
+        ascii(36,'data'); view.setUint32(40,payload,true);
+        const music = new File([bytes],'P253-test-music.wav',{type:'audio/wav'});
+        const canvas = document.createElement('canvas'); canvas.width=320; canvas.height=180;
+        const ctx=canvas.getContext('2d'); ctx.fillStyle='#23324b'; ctx.fillRect(0,0,320,180);
+        const stillBlob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
+        const still=new File([stillBlob],'P253-local-scene.png',{type:'image/png'});
+        const result = await CVTopicVideoP253.buildVideo(outline,{mediaFiles:[still],musicFile:music});
+        const added = V._state().clips.filter(c => !before.includes(c.id));
+        const pictures = added.filter(c => c.type === 'image');
+        const audio = added.filter(c => c.type === 'audio');
+        const soundtrack = audio.find(c => c.id === result.soundtrackId);
+        const voice = audio.filter(c => c.id !== result.soundtrackId);
+        const captions = added.filter(c => c.type === 'text');
+        return {before:before,after:V._state().clips.map(c=>c.id),result:result,
+            pictures:pictures.length,voice:voice.length,captions:captions.length,
+            portraitVisuals:pictures.every(c=>c.track===1),
+            voiceVolumes:voice.every(c=>Math.abs((Number(c.volume)||0)-1)<0.001),
+            soundtrack:!!soundtrack, soundtrackVolume:soundtrack&&soundtrack.volume,
+            soundtrackDuration:soundtrack&&soundtrack.duration,
+            voiceDuration:voice.reduce((n,c)=>n+c.duration,0)};
+    }''')
+    check('P253 connects its approved five-scene script to the canonical Video Engine', 
+          p253_result['result']['ok'] and p253_result['result']['scenes']==5 and p253_result['pictures']==5
+          and p253_result['voice']==5 and p253_result['captions']>=5 and p253_result['portraitVisuals'], str(p253_result))
+    check('P253 accepts and imports the selected local image',
+          p253_result['result']['mediaCount']==1 and len(p253_result['result']['segments'])==5, str(p253_result))
+    check('P253 adds optional local soundtrack below full-volume narration',
+          p253_result['soundtrack'] and abs(p253_result['soundtrackVolume']-0.14)<0.001
+          and p253_result['soundtrackDuration']>=p253_result['voiceDuration']-0.05, str(p253_result))
+    page.evaluate('CV.engines.video.undo()')
+    page.wait_for_timeout(900)
+    check('one undo removes the complete P253 lesson and soundtrack',
+          page.evaluate('() => CV.engines.video._state().clips.map(c=>c.id)')==p253_result['before'])
+
     for width, height in ((1440, 900), (1280, 800), (390, 844)):
         page.set_viewport_size({'width': width, 'height': height})
         page.evaluate("() => { const d = document.querySelector('#cv252'); if (d) { d.close(); d.remove() } CVNarratedDeckP252.open() }")
