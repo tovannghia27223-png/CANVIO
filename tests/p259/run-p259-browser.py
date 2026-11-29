@@ -35,13 +35,13 @@ with sync_playwright() as p:
  checks['font requests are same-origin only']=all(u.startswith(origin+'/') for u in requests if '/packs/' in u)
  checks['each font file is downloaded exactly once']=sum('/packs/canvio-font-vietnamese/fonts/' in u for u in requests)==20
  page.locator('#cv259-grid button').nth(1).click()
- page.wait_for_function("document.fonts.check('16px \\"Be Vietnam Pro\\"','Xin chào Việt Nam ă â ê ô ơ ư đ')",timeout=20000,polling=250)
- checks['Be Vietnam Pro renders Vietnamese diacritics']=page.evaluate("document.fonts.check('16px \\"Be Vietnam Pro\\"','Xin chào Việt Nam ă â ê ô ơ ư đ')")
+ page.wait_for_function("""document.fonts.check('16px "Be Vietnam Pro"','Xin chào Việt Nam ă â ê ô ơ ư đ')""",timeout=20000,polling=250)
+ checks['Be Vietnam Pro renders Vietnamese diacritics']=page.evaluate("""document.fonts.check('16px "Be Vietnam Pro"','Xin chào Việt Nam ă â ê ô ơ ư đ')""")
  css=page.evaluate("CVFontLibraryP259.exportCss()")
  checks['CSS export embeds all 20 local WOFF2 variants']=css.count('@font-face')==20 and 'data:font/woff2;base64,' in css
  checks['CSS export contains no external font URL']=not any(x in css for x in ['fonts.googleapis.com','fonts.gstatic.com','cdn.jsdelivr.net'])
  page.locator('#cv259-pairings button').first.click()
- page.wait_for_function("document.fonts.check('700 16px \\"Montserrat\\"')&&document.fonts.check('400 16px \\"Inter\\"')",timeout=20000,polling=250)
+ page.wait_for_function("""document.fonts.check('700 16px "Montserrat"')&&document.fonts.check('400 16px "Inter"')""",timeout=20000,polling=250)
  checks['business heading/body pairing loads both faces']=True
  page.set_viewport_size({'width':390,'height':844})
  checks['P259 panel fits 390px mobile viewport']=page.evaluate("""()=>{
@@ -50,7 +50,7 @@ with sync_playwright() as p:
  }""")
  ctx.set_offline(True)
  page.evaluate("CVFontLibraryP259.load('playfair-display',400)")
- page.wait_for_function("document.fonts.check('16px \\"Playfair Display\\"')",timeout=20000,polling=250)
+ page.wait_for_function("""document.fonts.check('16px "Playfair Display"')""",timeout=20000,polling=250)
  checks['another installed font loads with network disabled']=True
  checks['no page errors']=len(errors)==0
  checks['no external font CDN requests']=not any('fonts.googleapis.com' in u or 'fonts.gstatic.com' in u for u in requests)
