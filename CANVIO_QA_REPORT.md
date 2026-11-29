@@ -946,3 +946,9 @@ Chạy CI thật trên GitHub cho PR #107; thử trên Chrome thật, bàn phím
 ## P259 font manifest hash correction — 2026-11-29
 - Initial hosted Node acceptance exposed a SHA-256 mismatch in the bundled font manifest. Recomputed digest from the checked-in bytes for all 62 WOFF2 files and corrected 47 manifest values. The underlying WOFF2 bytes and license texts were not modified.
 - P257 and P258 Node suites passed in the same run; P259 remains pending until the full 62-file integrity test and hosted Chromium acceptance pass on the corrected exact head.
+
+
+## P259 manifest correction — candidate QA update (2026-11-29)
+- Prior hosted CI failure: SHA-256 mismatch at `merriweather-vietnamese-400-normal.woff2`.
+- Audited all 62 binary files, confirmed `wOF2` signatures and byte lengths, corrected the 11 mismatching manifest digests. Font binaries and declared sizes are unchanged.
+- The corrected exact-head workflow is the acceptance gate; this entry does not claim a passing run.
