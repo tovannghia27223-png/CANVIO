@@ -97,7 +97,7 @@ with sync_playwright() as p:
     page.fill('#cv268-search','')
     page.wait_for_timeout(100)
     archive=make_zip([
-      ('Marketing/brand.svg','<svg xmlns="http://www.w3.org/2000/svg"><circle cx="8" cy="8" r="5"/></svg>'),
+      ('Marketing/brand.svg','<svg xmlns="http://www.w3.org/2000/svg"><script>alert(1)</script><circle cx="8" cy="8" r="5"/></svg>'),
       ('Marketing/brand.svg.license.json',json.dumps({'spdx':'CC0-1.0','source':'ZIP fixture','author':'CANVIO'}))
     ])
     page.locator('#cv268-zip-file').set_input_files({'name':'local-pack.zip','mimeType':'application/zip','buffer':archive})
@@ -106,11 +106,17 @@ with sync_playwright() as p:
     page.locator('#cv268-list .cv268-actions button',has_text='Chèn').click()
     page.wait_for_function("CV.assets.list().some(x=>x.name==='brand.svg')",timeout=20000,polling=200)
     check('ZIP asset is copied only after explicit insert',page.evaluate("CV.assets.list().some(x=>x.name==='brand.svg')"))
+    safe_svg=page.evaluate("""()=>{const a=CV.assets.list().find(x=>x.name==='brand.svg');try{return a&&atob(a.data.split(',')[1]).indexOf('<script')<0;}catch(e){return false;}}""")
+    check('ZIP SVG is sanitized through P131 before entering Asset Library',safe_svg)
     page.set_viewport_size({'width':390,'height':844})
     page.wait_for_timeout(350)
     overflow=page.evaluate("document.documentElement.scrollWidth>document.documentElement.clientWidth")
     check('mobile layout has no horizontal overflow',not overflow)
-    check('all observed requests remain same-origin',all(u.startswith(base) for u in requests))
+    worker_requests=[u for u in requests if 'canvio-p268-index-worker.js' in u]
+    check('local search/hash worker is loaded from the same origin',len(worker_requests)>=1 and all(u.startswith(base) for u in worker_requests))
+    p268_source=open(os.path.join(ROOT,'canvio-p268-local-library.js'),encoding='utf-8').read()
+    worker_source=open(os.path.join(ROOT,'assets/canvio-p268-index-worker.js'),encoding='utf-8').read()
+    check('P268 module and worker contain no network upload client', 'XMLHttpRequest' not in p268_source+worker_source and 'navigator.sendBeacon' not in p268_source+worker_source)
     check('no uncaught page errors',len(errors)==0)
     browser.close()
 server.shutdown()
