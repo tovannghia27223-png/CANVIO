@@ -31,7 +31,7 @@ SNAPSHOT = """() => {
     probe.style.backgroundColor = expression;
     return normalize(getComputedStyle(probe).backgroundColor);
   };
-  const active = document.querySelector('#side .nav :is(a,button).active');
+  const active = document.querySelector('.side :is(a,button).active');
   const primary = document.getElementById('p262-primary');
   const secondary = document.getElementById('p262-secondary');
   const activeStyle = active && getComputedStyle(active);
@@ -43,9 +43,9 @@ SNAPSHOT = """() => {
     activeColor: activeStyle && normalize(activeStyle.color),
     activeBorder: activeStyle && normalize(activeStyle.borderColor),
     activeShadow: activeStyle && activeStyle.boxShadow,
-    expectedActiveBackground: resolve('var(--cv-accent-soft, var(--brand-soft, #eef0ff))'),
-    expectedActiveColor: resolve('var(--cv-accent-ink, var(--brand-ink, #3f37c9))'),
-    expectedActiveBorder: resolve('var(--cv-accent-line, var(--brand-line, #dfe2ff))'),
+    expectedActiveBackground: resolve('var(--cv-accent, var(--brand, #4f46e5))'),
+    expectedActiveColor: normalize('#fff'),
+    expectedActiveBorder: resolve('var(--cv-accent, var(--brand, #4f46e5))'),
     primaryBackground: normalize(primaryStyle.backgroundColor),
     expectedPrimaryBackground: resolve('var(--cv-accent, var(--brand, #4f46e5))'),
     secondaryBackground: normalize(secondaryStyle.backgroundColor),
