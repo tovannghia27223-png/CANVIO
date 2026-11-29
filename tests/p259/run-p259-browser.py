@@ -24,9 +24,12 @@ with sync_playwright() as p:
  checks['P259 mounts inside existing Asset Library']=card.is_visible()
  checks['no font pack request on boot']=not any('/packs/' in u for u in requests)
  checks['starter metadata lists 31 families and 62 variants']=page.evaluate("CVFontLibraryP259.list().length===31&&CVFontLibraryP259.tests().curatedVietnameseFamilies")
+ page.locator('#cv259-category').select_option('monospace')
+ checks['monospace filter shows four font families']=page.locator('#cv259-grid article').count()==4
+ page.locator('#cv259-category').select_option('all')
  page.locator('#cv259-install').click()
  page.wait_for_function("CVPackManagerP257.installed().some(x=>x.id==='canvio-font-vietnamese'&&x.version==='1.1.0'&&x.count===62)",timeout=60000,polling=250)
- checks['20 WOFF2 variants install through canonical CV.assets']=page.evaluate("CVFontLibraryP259.installed().length===62")
+ checks['62 WOFF2 variants install through canonical CV.assets']=page.evaluate("CVFontLibraryP259.installed().length===62")
  checks['OFL metadata is recorded by P145.1']=page.evaluate("""()=>{
   const meta=JSON.parse(localStorage.getItem('canvio145:meta')||'{}'),all=CV.assets.list();
   const rows=all.filter(a=>meta[a.id]?.packId==='canvio-font-vietnamese');
@@ -38,7 +41,7 @@ with sync_playwright() as p:
  page.wait_for_function("""document.fonts.check('16px "Be Vietnam Pro"','Xin chào Việt Nam ă â ê ô ơ ư đ')""",timeout=20000,polling=250)
  checks['Be Vietnam Pro renders Vietnamese diacritics']=page.evaluate("""document.fonts.check('16px "Be Vietnam Pro"','Xin chào Việt Nam ă â ê ô ơ ư đ')""")
  css=page.evaluate("CVFontLibraryP259.exportCss()")
- checks['CSS export embeds all 20 local WOFF2 variants']=css.count('@font-face')==62 and 'data:font/woff2;base64,' in css
+ checks['CSS export embeds all 62 local WOFF2 variants']=css.count('@font-face')==62 and 'data:font/woff2;base64,' in css
  checks['CSS export contains no external font URL']=not any(x in css for x in ['fonts.googleapis.com','fonts.gstatic.com','cdn.jsdelivr.net'])
  page.locator('#cv259-pairings button').first.click()
  page.wait_for_function("""document.fonts.check('700 16px "Montserrat"')&&document.fonts.check('400 16px "Inter"')""",timeout=20000,polling=250)
