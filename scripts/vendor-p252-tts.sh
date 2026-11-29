@@ -25,8 +25,30 @@ first(){ out="$1"; shift; for u in "$@"; do if get "$u" "$out"; then return 0; f
 get https://raw.githubusercontent.com/espeak-ng/espeak-ng/master/COPYING "$STAGE/licenses/ESPEAK-NG-GPL-3.0.txt"
 P=https://raw.githubusercontent.com/rhasspy/piper-phonemize
 first "$STAGE/licenses/PIPER-PHONEMIZE-MIT.txt" "$P/master/LICENSE.md" "$P/master/LICENSE" https://raw.githubusercontent.com/diffusion-studio/piper-wasm/main/LICENSE
-O=https://raw.githubusercontent.com/microsoft/onnxruntime
-first "$STAGE/licenses/ONNXRUNTIME-MIT.txt" "$O/v$ORT_VERSION/LICENSE" "$O/rel-$ORT_VERSION/LICENSE" "$O/main/LICENSE"
+node -e 'const p=require(process.argv[1]);if(p.license!=="MIT")throw new Error("Unexpected ONNX Runtime license: "+p.license)' "$NM/onnxruntime-web/package.json"
+cat > "$STAGE/licenses/ONNXRUNTIME-MIT.txt" <<'ORT_MIT'
+MIT License
+
+Copyright (c) Microsoft Corporation
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+ORT_MIT
 # Pin the model revision: reuse the committed pin, otherwise resolve it once.
 REV="${P252_MODEL_REVISION:-}"
 if test -z "$REV" && test -s "$DEST/P252-TTS-MANIFEST.json"; then
