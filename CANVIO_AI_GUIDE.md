@@ -4687,3 +4687,8 @@ Module `canvio-p250-studio-complete.js` (`CVStudioCompleteP250`, lot `canvio-lot
 ## P135 browser restore-race test stabilization — 2026-11-29
 - The P135 browser acceptance now waits for the asynchronous Project Vault startup restore to finish before applying its session snapshot, then waits again before asserting persistence. This addresses the observed startup race without weakening the original value assertion.
 - The same test fix is included in the P257 candidate regression branch. It is test stabilization only; no claim of a P135 product-code change is made.
+
+
+## P250 full-bundle restore regression — 2026-11-29
+- Fixed the import order in `CVStudioCompleteP250.importFull`: `CVProjectBundleP242.importBundle` creates/switches to a new project, so the active Video Engine state is reacquired after project creation before restored media references are attached.
+- Updated the browser regression to compare stable clip identity/timeline fields rather than raw JSON serialization order. The hosted full runtime workflow must pass this regression before PR #118 can merge.
