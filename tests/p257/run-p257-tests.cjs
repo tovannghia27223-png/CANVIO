@@ -8,7 +8,7 @@ const bytes=Buffer.from(svg),sha=webcrypto.subtle.digest('SHA-256',bytes).then(b
  const hash=await sha;
  const makeManifest=(version,content,license='CC0-1.0',pathName='one.svg')=>({
   format:'CANVIO_ASSET_PACK',schemaVersion:1,id:'test-pack',name:'Test Pack',version,source:'CANVIO test fixture',
-  files:[{path:pathName,name:'one',mime:'image/svg+xml',bytes:Buffer.byteLength(content),sha256:hash,spdx:license,source:'CANVIO test fixture',author:'CANVIO'}]
+  files:[{path:pathName,name:'one',mime:'image/svg+xml',bytes:Buffer.byteLength(content),sha256:hash,spdx:license,source:'CANVIO test fixture',author:'CANVIO',kind:'icon',tags:['test','svg']}]
  });
  let manifest=makeManifest('1.0.0',svg),payload=svg,requestCount=0,manifestDeclaredLength=0,redirectModes=[];
  const localStore=Object.create(null);
@@ -52,6 +52,7 @@ const bytes=Buffer.from(svg),sha=webcrypto.subtle.digest('SHA-256',bytes).then(b
  const firstAsset=rows.find(x=>x.name.includes('CANVIO-PACK-FILE--test-pack--'));
  const firstMeta=JSON.parse(localStore['canvio145:meta']||'{}');
  pass('SPDX metadata is registered in the shared P145 license ledger',!!(firstAsset&&firstMeta[firstAsset.id]&&firstMeta[firstAsset.id].license==='cc0'&&firstMeta[firstAsset.id].source));
+ pass('pack identity, kind and search tags survive install',!!(firstAsset&&firstMeta[firstAsset.id]&&firstMeta[firstAsset.id].packId==='test-pack'&&firstMeta[firstAsset.id].packVersion==='1.0.0'&&firstMeta[firstAsset.id].kind==='icon'&&firstMeta[firstAsset.id].tags.join(',')==='test,svg'));
  const verified=await api.verifyInstalled('test-pack');
  pass('installed SHA-256 and metadata verified',verified.ok&&verified.checked===1);
  const idempotent=await api.installFromUrl('packs/test/manifest.json');
