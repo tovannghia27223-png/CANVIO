@@ -963,3 +963,9 @@ Chạy CI thật trên GitHub cho PR #107; thử trên Chrome thật, bàn phím
 - Prior hosted Chromium failure was an overlay interception, not a JavaScript exception: `#cv1455-card.card.hot` intercepted clicks on `#cv1455-save`.
 - Removed the global tilt/hot state from this dynamic card and placed native controls in an explicit higher interaction layer. This preserves the actual UI action and is not a forced-click test bypass.
 - Pending exact-head rerun of the full browser suite; no PASS is claimed yet.
+
+
+## P145.5 final overlay fix — candidate follow-up
+- Root cause refinement: the global card-tilt MutationObserver re-added `data-tilt` and `hot` whenever the panel retained generic class `.card`, so removing those flags once during mount was transient.
+- Final fix removes the generic `.card` class and replaces it with `.cv1455-card`, preserving visual treatment through explicit styles. Added a browser contract proving no global tilt marker/class is attached; test still performs the real save click.
+- Await exact-head Chromium run; no PASS is claimed at this point.
