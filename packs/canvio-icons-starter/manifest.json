@@ -1,0 +1,16 @@
+{
+  "format": "CANVIO_ASSET_PACK",
+  "schemaVersion": 1,
+  "id": "canvio-icons-starter",
+  "name": "CANVIO Icon Starter",
+  "version": "1.0.0",
+  "description": "Năm biểu tượng SVG do CANVIO tự vẽ cho quy trình nhân sự và văn phòng.",
+  "source": "CANVIO original artwork",
+  "files": [
+    {"path":"briefcase.svg","name":"briefcase","mime":"image/svg+xml","bytes":309,"sha256":"b5faab3d21d1854cee496f2e483b181c597d20a94f38c06f9226a84cae3a1a6d","spdx":"CC0-1.0","source":"CANVIO original artwork","author":"CANVIO"},
+    {"path":"users.svg","name":"users","mime":"image/svg+xml","bytes":293,"sha256":"1a5444b14361aa51b223f6f15918fa107e8e6aac6ce560a83e1fd013068881a2","spdx":"CC0-1.0","source":"CANVIO original artwork","author":"CANVIO"},
+    {"path":"calendar.svg","name":"calendar","mime":"image/svg+xml","bytes":293,"sha256":"c349c688f1f828475d3a8b10d15495945079b3084b2f6ab1a74e734872e2848b","spdx":"CC0-1.0","source":"CANVIO original artwork","author":"CANVIO"},
+    {"path":"chart.svg","name":"chart","mime":"image/svg+xml","bytes":234,"sha256":"9166e085bf6b094a941cf06f573baa030e02b54ec6f8649c29fbb8100c5fcbf4","spdx":"CC0-1.0","source":"CANVIO original artwork","author":"CANVIO"},
+    {"path":"graduation-cap.svg","name":"graduation-cap","mime":"image/svg+xml","bytes":267,"sha256":"5c0e40b8c2ba8e6fdb8d6d7b2e2ccc0741e03db4b25f3d145e8d3c59b0d8fc1f","spdx":"CC0-1.0","source":"CANVIO original artwork","author":"CANVIO"}
+  ]
+}
