@@ -895,3 +895,8 @@ Chạy CI thật trên GitHub cho PR #107; thử trên Chrome thật, bàn phím
 - Exact acceptance required: Node schema/hash/quota/install/update/rollback/uninstall suite; P143 standalone-to-inline parity; same-origin Chromium explicit catalog→install→metadata→uninstall flow with a user-owned asset preserved; no page errors.
 - Previous PR #114 browser failure was traced to the global card-tilt decoration intercepting the install button. Candidate disables pointer hit-testing on the card shell and re-enables it on its child controls. This fix is not accepted until the new exact-head browser run passes.
 - Scope is only the package-manager foundation and five HR SVG starter assets. P258 icon-family breadth, image/photo catalogue, P259–P283 and manual P70 gates remain open.
+
+
+## P135 browser regression stabilization — 2026-11-29
+- Ported the P135 browser test fix from PR #117 into the P257 integration candidate. The test now waits 9 seconds for Project Vault startup restore before applying the test snapshot, then waits 5 seconds before checking the same original value assertion.
+- This is test-only timing stabilization. It has not yet passed the exact-head hosted workflow; no PASS is claimed.
