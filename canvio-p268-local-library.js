@@ -243,6 +243,12 @@ function renderRows(){
  subset.forEach(function(id){
   var item=items.find(function(x){return x.id===id;});if(!item)return;
   var row=d.createElement('div');row.className='cv268-row';
+  var preview=d.createElement('div');preview.className='cv268-preview';
+  if(item.kind==='image'||item.kind==='svg'){
+   var image=d.createElement('img');image.alt='Xem trước '+item.name;image.loading='lazy';preview.appendChild(image);
+   var source=zipBlobMap[id]||(handleMap[id]&&handleMap[id].getFile?handleMap[id].getFile():null);
+   if(source)Promise.resolve(source).then(function(file){var url=URL.createObjectURL(file);image.onload=function(){URL.revokeObjectURL(url);};image.onerror=function(){URL.revokeObjectURL(url);};image.src=url;}).catch(function(){});
+  }else{var token=d.createElement('span');token.textContent=item.kind==='3d'?'3D':item.kind.toUpperCase();preview.appendChild(token);}
   var details=d.createElement('div');details.className='cv268-details';
   var title=d.createElement('strong');title.textContent=item.name;
   var meta=d.createElement('small');meta.textContent=item.kind.toUpperCase()+' · '+sizeLabel(item.size)+' · '+(item.license==='unknown'?'Chưa rõ license':item.spdx||item.license);
@@ -254,7 +260,7 @@ function renderRows(){
   hash.addEventListener('click',async function(){hash.disabled=true;try{hash.textContent=(await hashItem(id)).slice(0,8)+'…';setStatus('Đã tính SHA-256 cho '+item.name);}catch(e){setStatus(e.message,true);}finally{hash.disabled=false;}});
   var insert=d.createElement('button');insert.type='button';insert.className='btn btn-primary sm';insert.textContent=item.inserted?'Chèn lại':'Chèn';
   insert.addEventListener('click',async function(){insert.disabled=true;try{var r=await insertItem(id);setStatus('Đã chèn '+r.name+' vào Asset Library. License: '+r.license+'.');item.inserted=true;renderRows();}catch(e){setStatus(e.message,true);}finally{insert.disabled=false;}});
-  actions.appendChild(hash);actions.appendChild(insert);row.appendChild(details);row.appendChild(actions);list.appendChild(row);
+  actions.appendChild(hash);actions.appendChild(insert);row.appendChild(preview);row.appendChild(details);row.appendChild(actions);list.appendChild(row);
  });
  var status=d.getElementById('cv268-page');if(status)status.textContent='Hiển thị '+(subset.length?start+1:0)+'–'+(start+subset.length)+' / '+activeFilter.length;
  var more=d.getElementById('cv268-more');if(more)more.disabled=(start+PAGE_SIZE)>=activeFilter.length;
@@ -286,7 +292,7 @@ function mount(){
  '<div id="cv268-status" class="tiny" role="status" aria-live="polite">Chưa có quyền thư mục. Nhấn Chọn thư mục; dữ liệu không rời máy.</div>'+
  '<div class="cv268-filter"><input id="cv268-search" class="input" placeholder="Tìm tên, đường dẫn, license…" aria-label="Tìm trong thư viện"><select id="cv268-kind" class="input" aria-label="Lọc loại"><option value="all">Tất cả loại</option><option value="image">Ảnh</option><option value="svg">SVG</option><option value="font">Phông chữ</option><option value="3d">3D</option><option value="video">Video</option><option value="audio">Âm thanh</option></select><span class="tiny" id="cv268-page">0 / 0</span><button type="button" class="btn btn-ghost sm" id="cv268-more" disabled>Xem thêm</button></div>'+
  '<div id="cv268-list" class="cv268-list"></div>';
- var css=d.createElement('style');css.id='cv268-css';css.textContent='#cv268-card .cv268-toolbar,#cv268-card .cv268-filter{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0}#cv268-card .cv268-filter input{flex:1;min-width:180px}#cv268-card .cv268-list{display:grid;gap:6px;max-height:520px;overflow:auto;margin-top:10px}#cv268-card .cv268-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px;border:1px solid var(--line,rgba(148,163,184,.25));border-radius:10px;min-width:0}#cv268-card .cv268-details{display:grid;gap:3px;min-width:0}#cv268-card .cv268-details strong,#cv268-card .cv268-details small{overflow-wrap:anywhere}#cv268-card .cv268-details small{font-size:11px;color:var(--muted,#64748b)}#cv268-card .cv268-actions{display:flex;gap:6px;flex-wrap:wrap;flex-shrink:0}#cv268-card button,#cv268-card input,#cv268-card select{pointer-events:auto;position:relative;z-index:2}';
+ var css=d.createElement('style');css.id='cv268-css';css.textContent='#cv268-card .cv268-toolbar,#cv268-card .cv268-filter{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0}#cv268-card .cv268-filter input{flex:1;min-width:180px}#cv268-card .cv268-list{display:grid;gap:6px;max-height:520px;overflow:auto;margin-top:10px}#cv268-card .cv268-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px;border:1px solid var(--line,rgba(148,163,184,.25));border-radius:10px;min-width:0}#cv268-card .cv268-preview{width:56px;height:48px;flex:0 0 56px;display:grid;place-items:center;overflow:hidden;border:1px solid var(--line,rgba(148,163,184,.25));border-radius:8px;background:var(--surface-soft,rgba(148,163,184,.08));font-size:10px;color:var(--muted,#64748b)}#cv268-card .cv268-preview img{width:100%;height:100%;object-fit:contain;padding:3px}#cv268-card .cv268-details{display:grid;gap:3px;min-width:0}#cv268-card .cv268-details strong,#cv268-card .cv268-details small{overflow-wrap:anywhere}#cv268-card .cv268-details small{font-size:11px;color:var(--muted,#64748b)}#cv268-card .cv268-actions{display:flex;gap:6px;flex-wrap:wrap;flex-shrink:0}#cv268-card button,#cv268-card input,#cv268-card select{pointer-events:auto;position:relative;z-index:2}';
  d.head.appendChild(css);page.appendChild(card);
  card.querySelectorAll('button,input,select,textarea,a,label').forEach(function(el){el.style.pointerEvents='auto';el.style.position='relative';el.style.zIndex='2';});
  var folder=d.getElementById('cv268-folder'),zip=d.getElementById('cv268-zip'),zipInput=d.getElementById('cv268-zip-file');
