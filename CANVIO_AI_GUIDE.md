@@ -4746,3 +4746,9 @@ Module `canvio-p250-studio-complete.js` (`CVStudioCompleteP250`, lot `canvio-lot
 ## P258 inline-script parser hardening — 2026-11-29
 - P143 found the security regression assertion contained a literal `</script>` sequence inside the P258 JavaScript source. Browsers terminate a classic HTML script element on that sequence even when it appears inside a JavaScript string.
 - Rewrote the hostile test input using concatenated string fragments, preserving the injection test while removing the raw closing-tag token from the standalone module. P257/P258/P259 canonical embedding remains subject to the next P143 parity run.
+
+
+## P145.5 browser overlay hardening — 2026-11-29
+- Fixed a hosted Chromium interaction failure in the existing Template Factory card: global `.card.hot` / `data-tilt` decoration intercepted pointer events intended for `#cv1455-save` and other controls.
+- P145.5 now removes the tilt marker/hot class from its dynamic card, isolates the card stacking context, and raises native buttons/inputs/selects/labels above decoration with explicit pointer events. No feature or save behavior was removed.
+- This is a browser-test-stability and actual control-hit-target correction; rerun the full hosted Chromium acceptance before merge.
