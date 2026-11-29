@@ -52,7 +52,7 @@ with sync_playwright() as p:
   return r.width<=innerWidth+1&&document.querySelector('#cv259-card').scrollWidth<=r.width+1;
  }""")
  ctx.set_offline(True)
- page.evaluate("CVFontLibraryP259.load('playfair-display',400)")
+ page.evaluate("CVFontLibraryP259.load('playfair-display',400).then(()=>true)")
  page.wait_for_function("""document.fonts.check('16px "Playfair Display"')""",timeout=20000,polling=250)
  checks['another installed font loads with network disabled']=True
  checks['no page errors']=len(errors)==0
