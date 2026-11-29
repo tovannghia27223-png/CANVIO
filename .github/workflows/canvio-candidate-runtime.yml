@@ -1005,14 +1005,14 @@ jobs:
         run: |
           set -euo pipefail
           node <<'NODE'
-          const fs=require('node:fs'),crypto=require('node:crypto');
+          const fs=require('node:fs');
           const file='tests/p143/source-module-map.json',map=JSON.parse(fs.readFileSync(file,'utf8'));
           const source='canvio-p268-local-library.js',scriptId='canvio-lot268';
           const found=map.modules.filter(x=>x.source===source||x.scriptId===scriptId);
           if(found.length>1)throw new Error('P268 duplicate P143 mapping');
           if(!found.length)map.modules.push({source,scriptId});
           map.totalModules=map.modules.length;
-          map.description=String(map.description||'').replace(/for \\d+ standalone/, 'for '+map.totalModules+' standalone');
+          map.description=String(map.description||'').replace(/for \d+ standalone/, 'for '+map.totalModules+' standalone');
           fs.writeFileSync(file,JSON.stringify(map,null,2)+'\n');
           console.log('P143 P268 source/inline pair registered:',map.totalModules);
           NODE
