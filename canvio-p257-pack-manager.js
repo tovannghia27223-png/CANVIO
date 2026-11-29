@@ -279,8 +279,21 @@ function mount(){
  $('#cv257-rescan').addEventListener('click',function(){renderInstalled();status('Đã đọc lại Thư viện cục bộ.');});
  renderInstalled();return true;
 }
+// The library tools sit far down a long page, so the top of the page links straight to each one.
+var JUMPS=[['cv257-card','Gói tài nguyên'],['cv258-card','Biểu tượng'],['cv259-card','Phông chữ'],['cv260-card','Biểu đồ'],['cv261-card','Brand Kit'],['cv1455-card','Mẫu thiết kế']];
+function jumpBar(){
+ var doc=w.document,page=doc&&doc.querySelector('#page-assets');if(!page)return false;
+ var found=JUMPS.filter(function(j){return page.querySelector('#'+j[0]);}),sign=found.map(function(j){return j[0];}).join(),nav=page.querySelector('#cv257-jump');
+ if(!found.length||(nav&&nav.getAttribute('data-sign')===sign))return false;
+ if(!nav){nav=doc.createElement('nav');nav.id='cv257-jump';nav.setAttribute('aria-label','Đi tới công cụ trong Thư viện');nav.style.cssText='display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:0 0 12px;min-width:0;';page.insertBefore(nav,page.firstChild);}
+ nav.setAttribute('data-sign',sign);nav.textContent='';
+ var label=doc.createElement('b');label.className='tiny';label.textContent='Kho tài nguyên';nav.appendChild(label);
+ found.forEach(function(j){var b=doc.createElement('button');b.type='button';b.className='btn btn-soft sm';b.setAttribute('data-target',j[0]);b.textContent=j[1];
+  b.addEventListener('click',function(){var t=page.querySelector('#'+j[0]);if(t)t.scrollIntoView({block:'start',behavior:w.matchMedia&&w.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});});nav.appendChild(b);});
+ return true;
+}
 function ready(){
- try{mount();if(w.document&&w.MutationObserver&&!w.document.__cv257Observer){var obs=new w.MutationObserver(function(){mount();});obs.observe(w.document.documentElement,{childList:true,subtree:true});w.document.__cv257Observer=obs;}}catch(e){}
+ try{mount();jumpBar();if(w.document&&w.MutationObserver&&!w.document.__cv257Observer){var obs=new w.MutationObserver(function(){mount();jumpBar();});obs.observe(w.document.documentElement,{childList:true,subtree:true});w.document.__cv257Observer=obs;}}catch(e){}
 }
 function tests(){
  var good={format:MANIFEST_FORMAT,schemaVersion:1,id:'canvio-test',version:'1.0.0',title:'Test pack',license:'CC0-1.0',source:{name:'CANVIO',repository:w.location.origin+'/CANVIO',commit:'a'.repeat(40)},files:[{path:'icons/a.svg',name:'A',kind:'svg',mime:'image/svg+xml',bytes:30,sha256:'b'.repeat(64)}]};

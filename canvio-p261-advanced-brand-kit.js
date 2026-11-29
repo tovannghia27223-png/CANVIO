@@ -47,6 +47,14 @@ function makePalette(base){
  var h=o.h,C=Math.max(.09,Math.min(.2,o.C||.14));
  return{primary:oklchToHex(.53,C,h),secondary:oklchToHex(.32,Math.min(.14,C*.78),(h+18)%360),accent:oklchToHex(.72,Math.min(.16,C*.9),(h+148)%360),surface:oklchToHex(.985,.012,(h+260)%360),ink:oklchToHex(.22,.025,(h+250)%360),muted:oklchToHex(.52,.035,(h+245)%360)};
 }
+// Cut where the two halves are most uniform. A count median would average distinct brand colours together.
+function splitIndex(box,channel){
+ var n=box.length,sum=0,sq=0,best=1,score=Infinity,ls=0,lq=0;
+ box.forEach(function(p){sum+=p[channel];sq+=p[channel]*p[channel];});
+ for(var i=1;i<n;i++){var v=box[i-1][channel];ls+=v;lq+=v*v;if(v===box[i][channel])continue;
+  var e=(lq-ls*ls/i)+((sq-lq)-(sum-ls)*(sum-ls)/(n-i));if(e<score){score=e;best=i;}}
+ return best;
+}
 function medianCut(colors,count){
  var pixels=(colors||[]).filter(function(p){return Array.isArray(p)&&p.length>=3&&p.slice(0,3).every(Number.isFinite);}).map(function(p){return p.slice(0,3).map(function(v){return Math.max(0,Math.min(255,Number(v)));});});
  if(!pixels.length)return[];
@@ -57,9 +65,20 @@ function medianCut(colors,count){
   if(idx<0||range<1)break;
   var box=boxes.splice(idx,1)[0],spans=[0,1,2].map(function(k){var a=box.map(function(p){return p[k];});return Math.max.apply(null,a)-Math.min.apply(null,a);}),channel=spans.indexOf(Math.max.apply(null,spans));
   box.sort(function(a,b){return a[channel]-b[channel];});
-  var mid=Math.floor(box.length/2);boxes.push(box.slice(0,mid),box.slice(mid));
+  var cut=splitIndex(box,channel);boxes.push(box.slice(0,cut),box.slice(cut));
  }
  return boxes.map(function(box){var sum=[0,0,0];box.forEach(function(p){sum[0]+=p[0];sum[1]+=p[1];sum[2]+=p[2];});return toHex(sum.map(function(x){return x/box.length;}));}).sort(function(a,b){return luminance(b)-luminance(a);});
+}
+// A logo often has only one or two colours: keep the real ones in their roles and derive the rest from the main colour.
+function brandRoles(found,samples){
+ var weight=found.map(function(){return 0;}),list=found.map(function(c){return rgb(c);});
+ function gap(a,b){return Math.abs(a[0]-b[0])+Math.abs(a[1]-b[1])+Math.abs(a[2]-b[2]);}
+ (samples||[]).forEach(function(px){var at=0,near=Infinity;list.forEach(function(c,i){var g=gap(px,c);if(g<near){near=g;at=i;}});weight[at]++;});
+ var order=found.map(function(c,i){return{hex:c,rgb:list[i],weight:weight[i]};}).sort(function(a,b){return b.weight-a.weight;}),vivid=[];
+ order.forEach(function(x){if(Math.max.apply(null,x.rgb)-Math.min.apply(null,x.rgb)>40&&vivid.every(function(v){return gap(v.rgb,x.rgb)>60;}))vivid.push(x);});
+ var dark=found.slice().sort(function(a,b){return luminance(a)-luminance(b);}),light=dark[dark.length-1];
+ var primary=vivid.length?vivid[0].hex:dark[0],base=makePalette(primary);
+ return{primary:primary,secondary:vivid[1]?vivid[1].hex:base.secondary,accent:vivid[2]?vivid[2].hex:base.accent,surface:luminance(light)>.85?light:base.surface,ink:base.ink,muted:base.muted};
 }
 async function extractLogoPalette(file){
  if(!file||!/^image\//.test(file.type||'')||file.size>MAX_LOGO)throw new Error('Logo/ảnh phải là tệp ảnh cục bộ ≤ 8 MiB.');
@@ -68,7 +87,7 @@ async function extractLogoPalette(file){
  var ctx=canvas.getContext('2d',{willReadFrequently:true});ctx.drawImage(image,0,0,canvas.width,canvas.height);image.close&&image.close();
  var pixels=ctx.getImageData(0,0,canvas.width,canvas.height).data,samples=[];
  for(var i=0;i<pixels.length;i+=16){if(pixels[i+3]<100)continue;samples.push([pixels[i],pixels[i+1],pixels[i+2]]);}
- return medianCut(samples,8);
+ var found=medianCut(samples,8);if(found.length)found.roles=brandRoles(found,samples);return found;
 }
 function project(){
  var core=w.CVCreativeCore,p=core&&core.active;
@@ -188,7 +207,7 @@ function mount(){
  if(currentFonts().length)$('cv261-font').value=currentFonts()[0].id;
  PRESETS.forEach(function(p){var b=d.createElement('button');b.type='button';b.className='btn btn-ghost sm';b.textContent=p.name;b.addEventListener('click',function(){colors=copy(p.colors);activeId=null;$('cv261-name').value=p.name;paintColors();auditNow();say('Đã nạp palette '+p.name+'. Bấm Lưu để thêm vào dự án.');});$('cv261-presets').appendChild(b);});
  $('cv261-kit').addEventListener('change',function(){var k=get(this.value);if(!k)return;activeId=k.id;colors=copy(k.colors);$('cv261-name').value=k.name;$('cv261-font').value=k.fontPairingId;$('cv261-safe').value=k.rules.safeAreaPct;$('cv261-forbidden').value=k.rules.forbiddenColors.join(', ');logo=k.logo&&k.logo.dataUrl||null;logoName=k.logo&&k.logo.name||'';paintColors();auditNow();say('Đã nạp '+k.name+'.');});
- $('cv261-extract').addEventListener('click',async function(){var f=$('cv261-file').files[0];if(!f){say('Chọn logo/ảnh cục bộ trước.');return;}var b=this;b.disabled=true;try{var p=await extractLogoPalette(f);if(p.length<3)throw new Error('Ảnh không đủ màu để trích palette.');colors={primary:p[0],secondary:p[1],accent:p[2],surface:p[p.length-1],ink:'#172033',muted:'#65758B'};if(f.size<=MAX_LOGO&&/^image\/(png|jpeg|webp)$/i.test(f.type)){logo='data:'+f.type+';base64,'+base64(new Uint8Array(await f.arrayBuffer()));logoName=f.name;}paintColors();auditNow();say('Đã trích '+p.length+' màu từ ảnh cục bộ; ảnh chưa được tải lên mạng.');}catch(e){say(e.message);}finally{b.disabled=false;}});
+ $('cv261-extract').addEventListener('click',async function(){var f=$('cv261-file').files[0];if(!f){say('Chọn logo/ảnh cục bộ trước.');return;}var b=this;b.disabled=true;try{var p=await extractLogoPalette(f);if(!p.length)throw new Error('Không đọc được màu từ ảnh này (ảnh trong suốt hoàn toàn).');colors=copy(p.roles);if(f.size<=MAX_LOGO&&/^image\/(png|jpeg|webp)$/i.test(f.type)){logo='data:'+f.type+';base64,'+base64(new Uint8Array(await f.arrayBuffer()));logoName=f.name;}paintColors();auditNow();say('Đã trích '+p.length+' màu từ ảnh cục bộ; ảnh chưa được tải lên mạng.');}catch(e){say(e.message);}finally{b.disabled=false;}});
  $('cv261-generate').addEventListener('click',function(){try{var p=makePalette(colors.primary);colors=Object.assign({},colors,p);paintColors();auditNow();say('Đã sinh palette hài hòa trong không gian OKLCH.');}catch(e){say(e.message);}});
  $('cv261-save').addEventListener('click',function(){try{var k=makeCurrent();if(!k.id||k.id==='brand-null')k.id='brand-'+Date.now();var saved=save(k);activeId=saved.id;refreshSelect(activeId);auditNow();say('Đã lưu '+saved.name+' trong tài liệu dự án hiện tại.');}catch(e){say(e.message);}});
  $('cv261-apply').addEventListener('click',function(){try{var k=makeCurrent();var r=apply(k);activeId=k.id;refreshSelect(activeId);say('Đã áp dụng '+k.name+' cho Brand Kit và biến CSS của dự án. '+(r.audit.pass?'Đạt độ tương phản mục tiêu.':'Một số cặp màu cần chỉnh.'));}catch(e){say(e.message);}});
@@ -202,6 +221,6 @@ function mount(){
 }
 function download(raw,name,mime){var blob=new Blob([raw],{type:mime||'application/json'});if(!w.URL||!w.URL.createObjectURL)return false;var u=w.URL.createObjectURL(blob),a=d.createElement('a');a.href=u;a.download=name;d.body.appendChild(a);a.click();a.remove();w.setTimeout(function(){w.URL.revokeObjectURL(u);},10000);return true;}
 function ready(){try{mount();}catch(e){}}
-w.CVBrandKitP261={version:VERSION,presets:function(){return copy(PRESETS);},medianCut:medianCut,extractLogoPalette:extractLogoPalette,contrast:contrast,makePalette:makePalette,audit:audit,brandSvg:brandSvg,apply:apply,save:save,list:list,get:get,exportKit:exportKit,importKit:importKit,mount:mount,tests:tests,license:'CC0-1.0'};
+w.CVBrandKitP261={version:VERSION,presets:function(){return copy(PRESETS);},medianCut:medianCut,brandRoles:brandRoles,extractLogoPalette:extractLogoPalette,contrast:contrast,makePalette:makePalette,audit:audit,brandSvg:brandSvg,apply:apply,save:save,list:list,get:get,exportKit:exportKit,importKit:importKit,mount:mount,tests:tests,license:'CC0-1.0'};
 if(d){if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',ready,{once:true});else ready();}
 })(window,document);

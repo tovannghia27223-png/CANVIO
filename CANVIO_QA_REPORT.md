@@ -989,3 +989,8 @@ Chạy CI thật trên GitHub cho PR #107; thử trên Chrome thật, bàn phím
 - Added local image color extraction, OKLCH palette generation, WCAG contrast auditing, P259 font pairings, multi-kit project storage and SHA-256 Brand Kit JSON import/export.
 - Browser acceptance uses a local PNG fixture and verifies logo extraction, project document persistence, brand application, logo variants and 390px layout. Test asserts no network requests from P261 interactions.
 - Hosted exact-head run is pending; no PASS is claimed. Raster logo tinting is a preview/filter treatment, not true vectorization.
+
+## P257–P261 · kiểm tra khi gộp vào main (2026-11-29)
+- Sửa trước khi merge: P260 có 2 lỗi cú pháp (module chưa từng chạy); P261 trộn màu khi trích logo và từ chối logo 1–2 màu; khung P259 bị hiệu ứng nghiêng 3D làm không bấm được; thêm thanh "Kho tài nguyên" đi thẳng tới từng công cụ; lưới phông giới hạn chiều cao.
+- Đã chạy: kiểm thử Node + Chromium của P257–P261 và toàn bộ hợp đồng mã nguồn.
+- Chưa đạt so với roadmap: P258 mới có 16 biểu tượng gốc (mục tiêu ≥ 5.000 từ Lucide/Tabler/Phosphor); P259 có 31 họ phông (mục tiêu 60–100), chưa nhúng phông vào PDF/PPTX; chưa kiểm trên máy thật.

@@ -121,7 +121,7 @@ function maxPositive(data){var m=0;data.series.forEach(function(s){s.values.forE
 function renderBars(data,type,uid,colors,out,pattern){
  var all=data.series,labels=data.labels,box=gridAxes(out,uid,labels,maxPositive(data),'#778196'),n=labels.length,slot=box.w/n;
  if(type==='bar-stacked'){
-  for(var i=0;i<n;i++){var base=0;all.forEach(function(s,j){var v=Math.max(0,s.values[i]),h=v/maxPositive(data)*box.h;out.push(rect(uid+'-bar-'+i+'-'+j,'Cột '+labels[i]+' · '+s.name,box.x+i*slot+slot*.2,box.y+box.h-base-h,slot*.6,h,pattern&&((i+j)%2)?'url(#'+uid+'-pattern-'+(j%colors.length)+')':colors[j%colors.length],s.name+': '+v,4));base+=h;}}
+  for(var i=0;i<n;i++){var base=0;all.forEach(function(s,j){var v=Math.max(0,s.values[i]),h=v/maxPositive(data)*box.h;out.push(rect(uid+'-bar-'+i+'-'+j,'Cột '+labels[i]+' · '+s.name,box.x+i*slot+slot*.2,box.y+box.h-base-h,slot*.6,h,pattern&&((i+j)%2)?'url(#'+uid+'-pattern-'+(j%colors.length)+')':colors[j%colors.length],s.name+': '+v,4));base+=h;});}
  }else{
   var g=type==='bar-grouped'?all.length:1;
   for(var i=0;i<n;i++)for(var j=0;j<all.length;j++){var v=Math.max(0,all[j].values[i]),h=v/maxPositive(data)*box.h,barw=slot*.78/g,x=box.x+i*slot+(slot-slot*.78)/2+j*barw;
@@ -276,7 +276,7 @@ function mount(){
  function setPreset(id){
   var p=getPreset(id);if(!p)return;
   $('cv260-type').value=p.type;$('cv260-title').value=p.title;$('cv260-desc').value=p.description;
-  $('cv260-csv').value=p.type==='org-chart'?'':([['Danh mục'].concat(p.data.series.map(function(s){return s.name;}))].concat(p.data.labels.map(function(l,i){return[l].concat(p.data.series.map(function(s){return s.values[i];}));}))).map(function(r){return r.map(function(x){var z=String(x);return /[",;]/.test(z)?'"'+z.replace(/"/g,'""')+'"':z;}).join(',');}).join('\n'));
+  $('cv260-csv').value=p.type==='org-chart'?'':([['Danh mục'].concat(p.data.series.map(function(s){return s.name;}))].concat(p.data.labels.map(function(l,i){return[l].concat(p.data.series.map(function(s){return s.values[i];}));}))).map(function(r){return r.map(function(x){var z=String(x);return /[",;]/.test(z)?'"'+z.replace(/"/g,'""')+'"':z;}).join(',');}).join('\n');
   lastData=p.data;lastOpts={type:p.type,title:p.title,description:p.description};
   if(p.type==='org-chart'){lastSvg=render(p.data,{type:p.type,title:p.title,description:p.description,patterns:$('cv260-patterns').checked});$('cv260-preview').innerHTML=lastSvg;status('Đã nạp sơ đồ tổ chức mẫu.');}
  }

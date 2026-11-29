@@ -54,6 +54,10 @@ with sync_playwright() as p:
  checks['all package requests stay same-origin']=all(u.startswith(origin+'/') for u in requests if '/packs/' in u)
  checks['exactly one catalog, one manifest and five file requests']=sum(u.endswith('/packs/catalog.json') for u in requests)==1 and sum(u.endswith('/packs/canvio-hr-starter/manifest.json') for u in requests)==1 and sum('/packs/canvio-hr-starter/icons/' in u for u in requests)==5
  page.set_viewport_size({'width':390,'height':844})
+ page.evaluate("window.scrollTo(0,0)")
+ page.locator('#cv257-jump button[data-target="cv261-card"]').click();page.wait_for_timeout(1500)
+ checks['jump bar reaches a library tool in one tap at 390px']=page.evaluate("(()=>{const r=document.querySelector('#cv261-card').getBoundingClientRect();return r.top<innerHeight*.6&&r.bottom>0})()")
+ checks['jump bar lists every library tool once']=page.evaluate("document.querySelectorAll('#cv257-jump').length===1&&document.querySelectorAll('#cv257-jump button').length===6")
  checks['P257 panel fits a 390px viewport']=page.evaluate("""()=>{
   const p=document.querySelector('#cv257-card'),r=p.getBoundingClientRect();
   return r.width<=window.innerWidth+1&&p.scrollWidth<=r.width+1;
@@ -71,6 +75,7 @@ with sync_playwright() as p:
   const pack=all.filter(a=>m[a.id]?.packId==='canvio-hr-starter'&&m[a.id]?.packVersion==='1.0.0');
   return navigator.onLine===false&&pack.length===5&&pack.every(a=>typeof a.data==='string'&&a.data.indexOf('data:image/svg+xml')===0);
  }""")
+ page.evaluate("CV.go('assets')")  # start-up restore may have switched pages since the reload
  page.locator('#cv257-installed button').first.click()
  page.wait_for_function("window.CVPackManagerP257.installed().every(x=>x.id!=='canvio-hr-starter')",timeout=20000,polling=250)
  checks['offline uninstall removes only pack and preserves user asset']=page.evaluate("""()=>{

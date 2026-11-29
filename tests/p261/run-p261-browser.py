@@ -32,6 +32,7 @@ with sync_playwright() as p:
  page.locator('#cv261-extract').click()
  page.wait_for_function("document.querySelector('#cv261-status').textContent.includes('Đã trích')",timeout=15000)
  checks['logo colors are extracted locally']=page.locator('#cv261-colors input[type=color]').count()==6
+ checks['dominant logo colours keep their roles']=page.evaluate("(()=>{const v=[...document.querySelectorAll('#cv261-colors input[type=color]')].map(i=>i.value.toUpperCase());return v.includes('#2456A6')&&v.includes('#E58A22')})()")
  checks['WCAG contrast pairs are audited']=page.locator('#cv261-audit').inner_text().count(':1')>=3
  checks['P259 font pairing choices are listed']=page.locator('#cv261-font option').count()>=5
  page.locator('#cv261-presets button').nth(1).click()

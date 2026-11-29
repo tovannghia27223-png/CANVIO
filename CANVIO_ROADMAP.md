@@ -1856,3 +1856,8 @@ Module `canvio-p250-studio-complete.js` (`CVStudioCompleteP250`, lot `canvio-lot
 - Hỗ trợ nhiều Brand Kit theo từng dự án, gợi ý cặp phông từ P259, áp vào Brand Kit và biến CSS hiện có; không tạo kho dữ liệu riêng.
 - Tạo xem trước logo màu/đơn sắc/đảo màu; xuất/nhập gói JSON có kiểm SHA-256. Ảnh logo chỉ đọc ở máy, không tải lên mạng. Ảnh raster chưa được vector hóa; biến thể đơn sắc/đảo màu dùng bộ lọc hiển thị.
 - Đã thêm Node/Chromium acceptance; chưa nghiệm thu cho đến khi CI chạy xanh trên exact head.
+
+## P257–P261 · kiểm tra khi gộp vào main (2026-11-29)
+- Sửa trước khi merge: P260 có 2 lỗi cú pháp (module chưa từng chạy); P261 trộn màu khi trích logo và từ chối logo 1–2 màu; khung P259 bị hiệu ứng nghiêng 3D làm không bấm được; thêm thanh "Kho tài nguyên" đi thẳng tới từng công cụ; lưới phông giới hạn chiều cao.
+- Đã chạy: kiểm thử Node + Chromium của P257–P261 và toàn bộ hợp đồng mã nguồn.
+- Chưa đạt so với roadmap: P258 mới có 16 biểu tượng gốc (mục tiêu ≥ 5.000 từ Lucide/Tabler/Phosphor); P259 có 31 họ phông (mục tiêu 60–100), chưa nhúng phông vào PDF/PPTX; chưa kiểm trên máy thật.

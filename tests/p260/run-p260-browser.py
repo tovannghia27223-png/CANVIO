@@ -26,7 +26,7 @@ with sync_playwright() as p:
  page.locator('#cv260-render').click()
  page.wait_for_selector('#cv260-preview svg')
  checks['HR department headcount renders']=page.locator('#cv260-preview svg').count()==1
- checks['SVG uses named editable groups and alt description']=page.locator('#cv260-preview [data-cv-shape="true"]').count()>15 and page.locator('#cv260-preview svg desc').inner_text()!=''
+ checks['SVG uses named editable groups and alt description']=page.locator('#cv260-preview [data-cv-shape="true"]').count()>15 and page.locator('#cv260-preview svg > desc').text_content()!=''
  types=page.evaluate("""()=>{
   const out={};for(const t of CVChartLibraryP260.types()){
    const p=CVChartLibraryP260.getPreset(t.id==='org-chart'?'org-chart':'department-headcount');
@@ -42,7 +42,7 @@ with sync_playwright() as p:
  page.locator('#cv260-title').fill('Nhân sự theo phòng ban')
  page.locator('#cv260-desc').fill('Hiện trạng và định biên')
  page.locator('#cv260-render').click()
- checks['quoted Vietnamese CSV renders without label corruption']=page.locator('#cv260-preview svg title').inner_text()=='Nhân sự theo phòng ban' and 'Kinh doanh, Miền Bắc' in page.locator('#cv260-preview svg').inner_html()
+ checks['quoted Vietnamese CSV renders without label corruption']=page.locator('#cv260-preview svg > title').text_content()=='Nhân sự theo phòng ban' and 'Kinh doanh, Miền Bắc' in page.locator('#cv260-preview svg').inner_html()
  before=page.evaluate('CV.assets.list().length')
  page.locator('#cv260-save').click()
  page.wait_for_function('CV.assets.list().length===%d'%(before+1),timeout=20000,polling=250)
