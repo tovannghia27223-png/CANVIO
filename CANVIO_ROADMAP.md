@@ -1829,3 +1829,9 @@ Module `canvio-p250-studio-complete.js` (`CVStudioCompleteP250`, lot `canvio-lot
 - Sửa Template Factory P145.5: lớp trang trí toàn cục `.card.hot`/`data-tilt` che vùng bấm của nút Lưu mẫu và các điều khiển trên card động.
 - Thẻ P145.5 bỏ marker tilt/lớp hot, tạo stacking context riêng và đặt button/input/select/label lên lớp tương tác. Không bỏ chức năng lưu/xuất/nhập mẫu.
 - Cần chạy lại Chromium acceptance trên exact head để xác nhận thao tác Lưu mẫu và các nút khác.
+
+
+## P145.5 cô lập card khỏi global tilt — follow-up
+- Lần sửa trước chưa đủ vì MutationObserver trang trí toàn cục gắn lại `data-tilt`/`hot` cho mọi phần tử còn class chung `.card` sau khi mount.
+- Đã đổi P145.5 sang class riêng `.cv1455-card`, giữ lại nền/border/radius/shadow/padding bằng style trực tiếp; card không còn bị global tilt nhận diện. Các nút/ô nhập vẫn ở lớp tương tác cao hơn.
+- Browser test bổ sung assertion card không có class `.card`/`data-tilt`; thao tác click nút Lưu mẫu vẫn được chạy thật và phải xanh ở exact-head CI tiếp theo.
