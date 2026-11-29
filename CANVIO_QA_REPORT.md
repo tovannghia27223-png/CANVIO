@@ -888,3 +888,10 @@ Chạy CI thật trên GitHub cho PR #107; thử trên Chrome thật, bàn phím
 - P252 remains OPEN for durable captured speech audio and canonical Video Engine timeline integration. P253 remains PARTIAL (no real media acquisition, durable TTS audio, canonical timeline insertion or rendered video). P254 remains PARTIAL (individual PPTX only; no personalized video). P256 remains PARTIAL because the complete voiced-video workflow and physical-device time/RAM measurement were not completed.
 - P257–P283 Asset Library work remains OPEN. P70 remains fail-closed: 14/14 real-world acceptance gates are still pending. This report does not declare CANVIO 1.0 Stable or production-certified.
 - A bot-triggered follow-up run #1025 on the generated candidate head returned `action_required` without starting a job. It is not counted as a test pass or test failure; the completed evidence in this section comes from successful run #1023 that generated and committed that exact candidate after its acceptance steps.
+
+
+## P257 Asset Pack Manager — mainline candidate (2026-11-29)
+- Candidate adds `canvio-p257-pack-manager.js`, a same-origin catalog and a five-icon CC0 HR starter pack. It reuses CV.assets/P145.1 metadata and does not create another store.
+- Exact acceptance required: Node schema/hash/quota/install/update/rollback/uninstall suite; P143 standalone-to-inline parity; same-origin Chromium explicit catalog→install→metadata→uninstall flow with a user-owned asset preserved; no page errors.
+- Previous PR #114 browser failure was traced to the global card-tilt decoration intercepting the install button. Candidate disables pointer hit-testing on the card shell and re-enables it on its child controls. This fix is not accepted until the new exact-head browser run passes.
+- Scope is only the package-manager foundation and five HR SVG starter assets. P258 icon-family breadth, image/photo catalogue, P259–P283 and manual P70 gates remain open.
