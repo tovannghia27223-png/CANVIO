@@ -939,3 +939,9 @@ Chạy CI thật trên GitHub cho PR #107; thử trên Chrome thật, bàn phím
 - Starter pack has five original CC0 SVG files with per-file byte counts and SHA-256. Manager enforces same-origin user-triggered fetch, SPDX allowlist, SHA integrity, SVG safety checks, quota reserve, bounded pack size, rollback and uninstall through the existing `CV.assets` owner.
 - Added Node contract coverage and hosted Chromium test for install → verify → preview → uninstall. These are candidate tests until the exact-head workflow completes. Do not mark P257 as PASS based on source creation alone.
 - Hash integrity is not publisher authentication. No stock archive, background download, CDN or second local database is introduced.
+
+## Video dọc 9:16 · 2026-11-30
+- Video Engine có khung 16:9 hoặc 9:16 (ô «Khung hình» cạnh xem trước): ảnh/video được cắt vừa khung, không kéo méo; xuất WebM/MP4 đúng chiều; hoàn tác và tải lại giữ khung. Timeline cũ không có trường `ratio` vẫn là 16:9.
+- Trước đó P253 tạo video dọc nhưng hình bị ép về 16:9 và không xuất được 720×1280.
+- Sửa bước CI «Integrate P257» (biểu thức chính quy thiếu dấu thoát làm main fail).
+- Kiểm thử: tests/video-frame/run-video-frame-browser.py và tests/p252. Chưa kiểm trên máy thật.

@@ -4728,3 +4728,9 @@ Module `canvio-p250-studio-complete.js` (`CVStudioCompleteP250`, lot `canvio-lot
 - Bounds: 200 files/package, 25 MiB/file, 32 MiB/package, with storage quota reserve check and user confirmation. Failure rolls back newly added assets; uninstall removes pack files and registry from the existing Asset Library.
 - SHA-256 detects corruption; it is not a digital signature and does not prove publisher identity. The manifest source/SPDX data remains metadata that must be reviewed; it is not legal advice.
 - Candidate tests: `tests/p257/run-p257-tests.cjs` and `tests/p257/run-p257-browser.py`; exact-head hosted CI and P143 source parity are the merge gate. Do not mark P257 PASS before that run succeeds.
+
+## Video dọc 9:16 · 2026-11-30
+- Video Engine có khung 16:9 hoặc 9:16 (ô «Khung hình» cạnh xem trước): ảnh/video được cắt vừa khung, không kéo méo; xuất WebM/MP4 đúng chiều; hoàn tác và tải lại giữ khung. Timeline cũ không có trường `ratio` vẫn là 16:9.
+- Trước đó P253 tạo video dọc nhưng hình bị ép về 16:9 và không xuất được 720×1280.
+- Sửa bước CI «Integrate P257» (biểu thức chính quy thiếu dấu thoát làm main fail).
+- Kiểm thử: tests/video-frame/run-video-frame-browser.py và tests/p252. Chưa kiểm trên máy thật.
