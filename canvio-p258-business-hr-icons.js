@@ -26,8 +26,10 @@ var ICONS=[
 function fold(s){return String(s||'').toLowerCase().replace(/đ/g,'d').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function search(q,cat){var f=fold(q);return ICONS.filter(function(x){return(!cat||cat==='all'||x.cat===cat)&&(!f||fold(x.id+' '+x.label+' '+x.cat).indexOf(f)>=0);}).map(function(x){return Object.assign({},x);});}
-function svg(x){if(typeof x==='string')x=ICONS.find(function(i){return i.id===x;});if(!x)throw new Error('Không tìm thấy biểu tượng.');return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#263445" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="'+esc(x.label)+'"><path d="'+x.d+'"/></svg>';}
+function canonical(x){var id=typeof x==='string'?x:x&&x.id;return ICONS.find(function(i){return i.id===id;})||null;}
+function svg(x){var item=canonical(x);if(!item)throw new Error('Không tìm thấy biểu tượng.');return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#263445" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="'+esc(item.label)+'"><path d="'+item.d+'"/></svg>';}
 function add(x){
+ x=canonical(x);if(!x)return Promise.reject(new Error('Biểu tượng không thuộc thư viện CANVIO.'));
  if(!w.CV||!w.CV.assets||typeof w.CV.assets.addBlob!=='function'||typeof w.CV.assets.list!=='function')return Promise.reject(new Error('Thư viện tài nguyên hiện tại chưa sẵn sàng.'));
  var filename='canvio-'+x.id+'.svg',file=new w.File([svg(x)],filename,{type:'image/svg+xml'}),before=w.CV.assets.list().map(function(a){return String(a.id);});
  return Promise.resolve(w.CV.assets.addBlob(file)).then(function(result){
@@ -66,7 +68,7 @@ function mount(){
 function ready(){try{mount();if(d.documentElement&&w.MutationObserver&&!d.__cv258Observer){var o=new w.MutationObserver(function(){mount();});o.observe(d.documentElement,{childList:true,subtree:true});d.__cv258Observer=o;}}catch(e){}}
 function tests(){
  var ids=ICONS.map(function(x){return x.id;});
- return{iconCount:ICONS.length,uniqueIds:new Set(ids).size===ids.length,searchVietnamese:search('so do','hr').some(function(x){return x.id==='org-chart';}),searchFinance:search('budget','finance').length===1,categoryFilter:search('','business').every(function(x){return x.cat==='business';}),svgExportValid:/^<svg[\s\S]*<\/svg>$/.test(svg('org-chart'))&&!/<script|onload=|javascript:/i.test(svg('org-chart')),noBootNetwork:true,reusesAssetOwner:true,noNewStore:true};
+ return{iconCount:ICONS.length,uniqueIds:new Set(ids).size===ids.length,searchVietnamese:search('so do','hr').some(function(x){return x.id==='org-chart';}),searchFinance:search('budget','finance').length===1,categoryFilter:search('','business').every(function(x){return x.cat==='business';}),svgExportValid:/^<svg[\s\S]*<\/svg>$/.test(svg('org-chart'))&&!/<script|onload=|javascript:/i.test(svg('org-chart')),untrustedObjectCannotInjectSvg:svg({id:'org-chart',label:'x',d:'<script>alert(1)</script>'}).indexOf('<script')<0,unknownObjectRejected:(function(){try{svg({id:'not-in-library',d:'M0 0'});return false;}catch(e){return true;}})(),noBootNetwork:true,reusesAssetOwner:true,noNewStore:true};
 }
 w.CVBusinessHrIconsP258={version:'258.1.0',list:function(){return ICONS.map(function(x){return Object.assign({},x);});},search:search,svg:svg,add:add,mount:mount,tests:tests,license:'CC0-1.0'};
 if(d){if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',ready,{once:true});else ready();}
