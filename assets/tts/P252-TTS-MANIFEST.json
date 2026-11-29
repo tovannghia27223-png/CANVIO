@@ -1,0 +1,79 @@
+{
+  "format": "CANVIO_P252_TTS_MANIFEST",
+  "schemaVersion": 1,
+  "packages": {
+    "piperWasm": "1.0.0",
+    "onnxruntimeWeb": "1.22.0"
+  },
+  "model": {
+    "id": "vi_VN-vais1000-medium",
+    "revision": "7d1912925c997866f80a3948d2122926c87a6058",
+    "url": "https://huggingface.co/rhasspy/piper-voices/resolve/7d1912925c997866f80a3948d2122926c87a6058/vi/vi_VN/vais1000/medium/vi_VN-vais1000-medium.onnx",
+    "bytes": 63221984,
+    "sha256": "0567643f67b8329a46b3f0b549befc58e1e7e21ef558677768068d23a41d8471",
+    "license": "CC BY 4.0",
+    "redistributed": false
+  },
+  "files": [
+    {
+      "path": "licenses/ESPEAK-NG-GPL-3.0.txt",
+      "bytes": 35147,
+      "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+    },
+    {
+      "path": "licenses/ONNXRUNTIME-MIT.txt",
+      "bytes": 1073,
+      "sha256": "2f07c72751aed99790b8a4869cf2311df85a860b22ded05fa22803587a48922c"
+    },
+    {
+      "path": "licenses/PIPER-PHONEMIZE-MIT.txt",
+      "bytes": 1071,
+      "sha256": "13746d509d74e55ea2265fbef204bb7cdbf84a8315b0207e988326cb54387028"
+    },
+    {
+      "path": "licenses/VOICE-VAIS1000-MODEL_CARD.txt",
+      "bytes": 538,
+      "sha256": "30ddb0c918c28fea1af865c7b2e0b23b77a938734e5db8e667dc50b3b80e9993"
+    },
+    {
+      "path": "ort/ort-wasm-simd-threaded.mjs",
+      "bytes": 20856,
+      "sha256": "30dd851d9c00622940500f71ddd2ff8820c5cb65270816080175b958705385a8"
+    },
+    {
+      "path": "ort/ort-wasm-simd-threaded.wasm",
+      "bytes": 11210254,
+      "sha256": "71aef04959c5c1b6de461b6538e2058e306610034a85aad2742d0c7fd4533fe4"
+    },
+    {
+      "path": "ort/ort.wasm.min.js",
+      "bytes": 48327,
+      "sha256": "65e09376df69107e881b5c34d2d37aed333a366b6d941073ec518168e269b87d"
+    },
+    {
+      "path": "P252-TTS-NOTICE.md",
+      "bytes": 1228,
+      "sha256": "04cc57dbdce35f90ef3e7543876ca3643856f5857a57383084fe4d7242cc7169"
+    },
+    {
+      "path": "piper/piper_phonemize.data",
+      "bytes": 18077249,
+      "sha256": "29f1025eb23a5b5c192cd14a6efbce4509402ff265405072ee6f7d1a09b78f8c"
+    },
+    {
+      "path": "piper/piper_phonemize.js",
+      "bytes": 120714,
+      "sha256": "fef0c2fc442d24fdef5c7c7cc37d5da2314407640fe11ab1bfe347c723dff19b"
+    },
+    {
+      "path": "piper/piper_phonemize.wasm",
+      "bytes": 635212,
+      "sha256": "b777cd107a91d2bcc6a1ea46f2c26a662a7407394fe84589198aeaa83dd7a9d6"
+    },
+    {
+      "path": "voice-vi-vais1000.json",
+      "bytes": 6197,
+      "sha256": "19240ab1eb13e5eb9c7dd00f9d1de5db08ff88d591c5008cbd24f1a25f51e13a"
+    }
+  ]
+}
