@@ -227,7 +227,11 @@ with sync_playwright() as p:
         view.setUint32(24,rate,true); view.setUint32(28,rate*2,true); view.setUint16(32,2,true); view.setUint16(34,16,true);
         ascii(36,'data'); view.setUint32(40,payload,true);
         const music = new File([bytes],'P253-test-music.wav',{type:'audio/wav'});
-        const result = await CVTopicVideoP253.buildVideo(outline,{musicFile:music});
+        const canvas = document.createElement('canvas'); canvas.width=320; canvas.height=180;
+        const ctx=canvas.getContext('2d'); ctx.fillStyle='#23324b'; ctx.fillRect(0,0,320,180);
+        const stillBlob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
+        const still=new File([stillBlob],'P253-local-scene.png',{type:'image/png'});
+        const result = await CVTopicVideoP253.buildVideo(outline,{mediaFiles:[still],musicFile:music});
         const added = V._state().clips.filter(c => !before.includes(c.id));
         const pictures = added.filter(c => c.type === 'image');
         const audio = added.filter(c => c.type === 'audio');
@@ -240,17 +244,21 @@ with sync_playwright() as p:
             voiceVolumes:voice.every(c=>Math.abs((Number(c.volume)||0)-1)<0.001),
             soundtrack:!!soundtrack, soundtrackVolume:soundtrack&&soundtrack.volume,
             soundtrackDuration:soundtrack&&soundtrack.duration,
+            localImageUsed:pictures.some(c=>String(c.name||'').indexOf('P253-local-scene')>=0),
             voiceDuration:voice.reduce((n,c)=>n+c.duration,0)};
     }''')
     check('P253 connects its approved five-scene script to the canonical Video Engine', 
           p253_result['result']['ok'] and p253_result['result']['scenes']==5 and p253_result['pictures']==5
           and p253_result['voice']==5 and p253_result['captions']>=5 and p253_result['portraitVisuals'], str(p253_result))
+    check('P253 uses the user-selected local image for the first scene',
+          p253_result['result']['mediaCount']==1 and p253_result['localImageUsed'], str(p253_result))
     check('P253 adds optional local soundtrack below full-volume narration',
           p253_result['soundtrack'] and abs(p253_result['soundtrackVolume']-0.14)<0.001
           and p253_result['soundtrackDuration']>=p253_result['voiceDuration']-0.05, str(p253_result))
     page.evaluate('CV.engines.video.undo()')
     page.wait_for_timeout(900)
-    check('one undo removes the complete P253 lesson and soundtrack', snap()==p253_result['before'])
+    check('one undo removes the complete P253 lesson and soundtrack',
+          page.evaluate('() => CV.engines.video._state().clips.map(c=>c.id)')==p253_result['before'])
 
     for width, height in ((1440, 900), (1280, 800), (390, 844)):
         page.set_viewport_size({'width': width, 'height': height})
