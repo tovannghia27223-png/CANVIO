@@ -46,6 +46,12 @@ function sandbox(routes){
  routes.set(base+'packs/catalog.json',{json:cat});
  routes.set(base+'packs/test-pack/manifest.json',{json:first});
  routes.set(base+'packs/test-pack/'+f1.path,{content:f1.content});
+ const fullEnv=sandbox(routes);
+ for(let i=0;i<200;i++)fullEnv.assets.push({id:'existing-'+i,name:'existing-'+i+'.svg',type:'image/svg+xml',size:1});
+ await fullEnv.api.refreshCatalog();
+ await assert.rejects(fullEnv.api.install(cat.packs[0]),/Không đủ chỗ trong Thư viện tài nguyên/);
+ assert.equal(fullEnv.assets.length,200,'capacity rejection preserves all existing assets');
+ assert.equal(fullEnv.calls.some(c=>c.url.includes('/icons/a.svg')),false,'capacity rejection occurs before any asset download');
  const env=sandbox(routes),api=env.api;
  const contract=api.tests();Object.keys(contract).forEach(k=>assert.equal(contract[k],true,'contract '+k));
  assert.equal(api._contracts.capacityCheck(199,1),true,'one free slot can be used');
