@@ -33,7 +33,14 @@ with sync_playwright() as p:
     check('all installed SVG hashes verify',verify.get('ok') and verify.get('checked')==5)
     list_count=page.evaluate("CV.assets.list().filter(x=>String(x.name||'').startsWith('CANVIO-PACK-FILE--canvio-icons-starter--')).length")
     check('package uses existing CV.assets as its only asset owner',list_count==5)
-    page.locator('#cv257-installed .cv257-pack button',has_text='Gỡ gói').click()
+    remove_button=page.locator('#cv257-installed .cv257-pack button',has_text='Gỡ gói')
+    hit_test=remove_button.evaluate("""el=>{
+      const r=el.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,hit=document.elementFromPoint(x,y);
+      const style=getComputedStyle(el),parent=el.closest('.cv257-pack'),ps=parent&&getComputedStyle(parent);
+      return{buttonRect:{x:r.x,y:r.y,width:r.width,height:r.height},hitTag:hit&&hit.tagName,hitId:hit&&hit.id,hitClass:hit&&hit.className,buttonPointer:style.pointerEvents,buttonPosition:style.position,buttonZ:style.zIndex,parentRect:(()=>{const q=parent&&parent.getBoundingClientRect();return q&&{x:q.x,y:q.y,width:q.width,height:q.height}})(),parentTransform:ps&&ps.transform,parentOverflow:ps&&ps.overflow,parentZ:ps&&ps.zIndex};
+    }""")
+    print('P257 uninstall hit-test',json.dumps(hit_test,ensure_ascii=False))
+    remove_button.click()
     page.wait_for_function("document.querySelectorAll('#cv257-installed .cv257-pack').length===0",timeout=20000,polling=300)
     remaining=page.evaluate("CV.assets.list().filter(x=>String(x.name||'').includes('canvio-icons-starter')).length")
     check('uninstall removes pack assets and registry',remaining==0)
