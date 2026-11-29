@@ -53,6 +53,8 @@ function validateManifest(m){
   if(f.spdx==='CC-BY-4.0'&&!clean(f.author,120))errors.push('CC-BY cần tên tác giả: '+f.path);
   if(['MIT','ISC','Apache-2.0','OFL-1.1'].indexOf(f.spdx)>=0&&!clean(f.notice||(m&&m.notice),600))errors.push('Thiếu NOTICE/điều khoản phân phối cho '+f.spdx+': '+f.path);
   if(f.spdx==='OFL-1.1'&&f.mime!=='font/woff2')errors.push('OFL-1.1 chỉ dùng cho gói phông: '+f.path);
+  if(f.kind!=null&&['font','icon','image','asset','json'].indexOf(f.kind)<0)errors.push('Loại tài nguyên không hợp lệ: '+f.path);
+  if(f.tags!=null&&(!Array.isArray(f.tags)||f.tags.length>24||f.tags.some(function(tag){return typeof tag!=='string'||!clean(tag,64)||String(tag).length>64;})))errors.push('Metadata tags không hợp lệ: '+f.path);
  });
  if(total>MAX_PACK_BYTES)errors.push('Tổng dung lượng gói vượt 32 MiB.');
  return{ok:errors.length===0,errors:errors,totalBytes:total,fileCount:Array.isArray(m&&m.files)?m.files.length:0};
@@ -150,14 +152,14 @@ async function installFromUrl(value){
    if(String(entry.mime||'').toLowerCase()==='image/svg+xml')await safeSvg(blob);
    var storedName=filePrefix(manifest.id)+manifest.version+'--'+entry.path.replace(/\//g,'_');
    var file=new File([blob],storedName,{type:entry.mime}),saved=await addOwned(file);
-   addedIds.push(saved.id);stored.push({path:entry.path,name:entry.name,mime:entry.mime,bytes:entry.bytes,sha256:entry.sha256,spdx:entry.spdx,source:entry.source,author:entry.author||'',storedName:storedName,assetId:String(saved.id)});
+   addedIds.push(saved.id);stored.push({path:entry.path,name:entry.name,mime:entry.mime,bytes:entry.bytes,sha256:entry.sha256,spdx:entry.spdx,source:entry.source,author:entry.author||'',kind:entry.kind||(entry.mime==='font/woff2'?'font':'asset'),tags:Array.isArray(entry.tags)?entry.tags.slice(0,24).map(function(tag){return clean(tag,64);}):[],storedName:storedName,assetId:String(saved.id)});
   }
   var registry={format:'CANVIO_INSTALLED_ASSET_PACK',schemaVersion:1,installedAt:new Date().toISOString(),manifest:manifest,files:stored};
   var regName=registryPrefix(manifest.id)+manifest.version+'.json';
   var regFile=new File([JSON.stringify(registry)],regName,{type:'application/json'}),regAsset=await addOwned(regFile);
   registryId=regAsset.id;addedIds.push(registryId);
   var nextMeta=Object.assign({},licenseMetaBefore);
-  stored.forEach(function(f){nextMeta[f.assetId]={license:P145_LICENSE[f.spdx],source:clean(f.source||manifest.source,240),author:clean(f.author||'',120)};});
+  stored.forEach(function(f){nextMeta[f.assetId]={license:P145_LICENSE[f.spdx],source:clean(f.source||manifest.source,240),author:clean(f.author||'',120),packId:manifest.id,packVersion:manifest.version,kind:f.kind,tags:f.tags.slice()};});
   writeLicenseMeta(nextMeta);
  }catch(e){
   try{await removeIds(addedIds);writeLicenseMeta(licenseMetaBefore);}catch(cleanError){throw new Error('Cài gói thất bại và rollback chưa hoàn tất: '+clean(e.message,150)+'; '+clean(cleanError.message,200));}
