@@ -14,3 +14,13 @@ assert.equal(api.svg({id:'org-chart',label:'untrusted',d:'<script>alert(1)</scri
 assert.throws(()=>api.svg({id:'not-in-library',d:'<script>'}));
 assert.equal(api.license,'CC0-1.0');
 console.log('P258 PASS: '+Object.keys(tests).length+' contracts, 16 original SVG icons, Vietnamese search and category filters.');
+
+(async()=>{
+ let addCalls=0;
+ const fullWindow={document,location:{href:'https://canvio.test/index.html',origin:'https://canvio.test'},CV:{assets:{list(){return Array.from({length:200},(_,i)=>({id:'old-'+i}));},addBlob(){addCalls++;return Promise.resolve({id:'new-asset'});}}},localStorage:{getItem(){return '{}';},setItem(){}},File:function(){}};
+ vm.runInNewContext(source,{window:fullWindow,document,console,Set,Map,Array,Object,String,Number,RegExp,Math,JSON,Promise,Error,TypeError,Uint8Array,URL,Blob});
+ await assert.rejects(fullWindow.CVBusinessHrIconsP258.add('org-chart'),/giới hạn 200 mục/);
+ assert.equal(addCalls,0,'capacity guard prevents CV.assets.addBlob call');
+ console.log('P258 capacity guard PASS: full 200-item library rejects before mutation.');
+})().catch(e=>{console.error(e);process.exitCode=1;});
+
