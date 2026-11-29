@@ -18,6 +18,7 @@ with sync_playwright() as p:
  page.wait_for_function('!!(window.CV&&CV.go&&window.CVTemplateFactoryP1455)',timeout=90000,polling=500)
  page.evaluate("CV.go('assets')");page.wait_for_timeout(1200)
  checks['factory panel mounts in Asset Library']=page.locator('#cv1455-card').is_visible()
+ checks['template card avoids global tilt decoration']=page.locator('#cv1455-card').get_attribute('class')=='cv1455-card' and page.locator('#cv1455-card').get_attribute('data-tilt') is None
  checks['five built-in templates available']=page.locator('#cv1455-key option').count()==5
  checks['unit API suite passes']=page.evaluate("Object.values(CVTemplateFactoryP1455.tests()).every(Boolean)")
  page.select_option('#cv1455-key','hr')

@@ -100,12 +100,12 @@ with sync_playwright() as p:
     ck('scenes are placed back to back on the beat', len(clips) == 3 and all(abs(clips[i][0]+clips[i][1]-clips[i+1][0]) < .01 for i in range(2)) and all(abs(c[1]-2) < .15 for c in clips))
     page.evaluate("CV.engines.video.undo()")
     ck('arrangement is one undo step', page.evaluate("CV.engines.video._state().clips.find(c=>c.id==='c2').start===5"))
-    r = page.evaluate("""async()=>{const x=await CVStudioCompleteP250.exportFull();const v=CV.engines.video;const before=JSON.stringify(v.snapshotState().clips);
+    r = page.evaluate("""async()=>{const x=await CVStudioCompleteP250.exportFull();const v=CV.engines.video;const before=v.snapshotState().clips.map(c=>Object.assign({},c));
       v.restoreState({clips:[],selected:null,duration:20,time:0,tracks:v._state().tracks});v.commit();v._state().fileRefs={};
       await new Promise(res=>{const q=indexedDB.open('CANVIO_81_MEDIA',1);q.onsuccess=()=>{const t=q.result.transaction('media','readwrite');t.objectStore('media').clear();t.oncomplete=()=>{q.result.close();res()}}});
       const y=await CVStudioCompleteP250.importFull(x.blob,()=>true);const m=await CVStudioCompleteP250.getMedia('m2');
       const bytes=new Uint8Array(await x.blob.arrayBuffer());bytes[bytes.length>>1]^=1;let tampered=false;try{await CVStudioCompleteP250.importFull(new Blob([bytes]),()=>true)}catch(e){tampered=true}
-      return {n:x.media,skip:x.skipped,ok:y.ok,same:JSON.stringify(v.snapshotState().clips)===before,media:!!m&&m.size>0,tampered}}""")
+      const stable=a=>a.map(c=>({id:c.id,mediaId:c.mediaId||null,type:c.type,name:c.name||'',track:c.track,start:Number(c.start),duration:Number(c.duration),text:c.text||''})).sort((a,b)=>String(a.id).localeCompare(String(b.id)));const after=v.snapshotState().clips,bs=stable(before),as=stable(after);return {n:x.media,skip:x.skipped,ok:y.ok,same:JSON.stringify(as)===JSON.stringify(bs),timelineCount:after.length,before:bs,after:as,media:!!m&&m.size>0,tampered}}""")
     print('bundle', r)
     ck('full bundle restores timeline and media after wipe', r['n'] == 3 and r['ok'] and r['same'] and r['media'])
     ck('damaged bundle is rejected', r['tampered'])

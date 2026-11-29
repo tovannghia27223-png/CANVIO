@@ -1,0 +1,94 @@
+{
+  "format": "CANVIO_ASSET_PACK",
+  "schemaVersion": 1,
+  "id": "canvio-hr-starter",
+  "version": "1.0.0",
+  "title": "HR Starter SVG · CANVIO",
+  "description": "Năm biểu tượng SVG vector nguyên bản cho tuyển dụng, đội ngũ, đào tạo, phân tích nhân sự và chính sách.",
+  "license": "CC0-1.0",
+  "source": "CANVIO original artwork · https://github.com/tovannghia27223-png/CANVIO · 5938789c424e7e7f54f2ff1e949243e114ff949f",
+  "files": [
+    {
+      "path": "icons/recruitment.svg",
+      "name": "Tuyển dụng",
+      "kind": "svg",
+      "mime": "image/svg+xml",
+      "bytes": 862,
+      "sha256": "c3e6d458f80cbe213131473189a9ea9b58047471b33fa6510fc6265d54163419",
+      "tags": [
+        "hr",
+        "tuyen-dung",
+        "recruitment",
+        "briefcase"
+      ],
+      "spdx": "CC0-1.0",
+      "source": "CANVIO original artwork · https://github.com/tovannghia27223-png/CANVIO · 5938789c424e7e7f54f2ff1e949243e114ff949f"
+    },
+    {
+      "path": "icons/team.svg",
+      "name": "Đội ngũ",
+      "kind": "svg",
+      "mime": "image/svg+xml",
+      "bytes": 862,
+      "sha256": "be3a3fbb31911053f907701d5819166e4dee35e17ee9b897d7f1f43bc3e4f3a1",
+      "tags": [
+        "hr",
+        "doi-ngu",
+        "team",
+        "people"
+      ],
+      "spdx": "CC0-1.0",
+      "source": "CANVIO original artwork · https://github.com/tovannghia27223-png/CANVIO · 5938789c424e7e7f54f2ff1e949243e114ff949f"
+    },
+    {
+      "path": "icons/training.svg",
+      "name": "Đào tạo",
+      "kind": "svg",
+      "mime": "image/svg+xml",
+      "bytes": 724,
+      "sha256": "36f5c74f117b8ef879af4f74ecad4c535a20a25fce1016a2be144425a4d6a174",
+      "tags": [
+        "hr",
+        "dao-tao",
+        "training",
+        "learning"
+      ],
+      "spdx": "CC0-1.0",
+      "source": "CANVIO original artwork · https://github.com/tovannghia27223-png/CANVIO · 5938789c424e7e7f54f2ff1e949243e114ff949f"
+    },
+    {
+      "path": "icons/analytics.svg",
+      "name": "Phân tích nhân sự",
+      "kind": "svg",
+      "mime": "image/svg+xml",
+      "bytes": 872,
+      "sha256": "77dbdc7a4a0c05d9cf82f93aec4b96aaf3ae8dc3e097d18ff27733acf3058200",
+      "tags": [
+        "hr",
+        "phan-tich",
+        "analytics",
+        "report"
+      ],
+      "spdx": "CC0-1.0",
+      "source": "CANVIO original artwork · https://github.com/tovannghia27223-png/CANVIO · 5938789c424e7e7f54f2ff1e949243e114ff949f"
+    },
+    {
+      "path": "icons/policy.svg",
+      "name": "Chính sách",
+      "kind": "svg",
+      "mime": "image/svg+xml",
+      "bytes": 612,
+      "sha256": "9f7e5093d6caf59f2b155b173a236ad20699511f211ba2f5d4e8d014aa837aaa",
+      "tags": [
+        "hr",
+        "chinh-sach",
+        "policy",
+        "compliance"
+      ],
+      "spdx": "CC0-1.0",
+      "source": "CANVIO original artwork · https://github.com/tovannghia27223-png/CANVIO · 5938789c424e7e7f54f2ff1e949243e114ff949f"
+    }
+  ],
+  "name": "HR Starter SVG · CANVIO",
+  "notice": "Biểu tượng gốc của CANVIO, phát hành CC0-1.0."
+}

@@ -4734,3 +4734,11 @@ Module `canvio-p250-studio-complete.js` (`CVStudioCompleteP250`, lot `canvio-lot
 - Trước đó P253 tạo video dọc nhưng hình bị ép về 16:9 và không xuất được 720×1280.
 - Sửa bước CI «Integrate P257» (biểu thức chính quy thiếu dấu thoát làm main fail).
 - Kiểm thử: tests/video-frame/run-video-frame-browser.py và tests/p252. Chưa kiểm trên máy thật.
+
+## P258–P261 · ghép vào main (2026-11-30)
+- P258: 16 biểu tượng SVG gốc có tìm kiếm tiếng Việt. Chưa đạt mục tiêu ≥ 5.000 (chưa đóng gói Lucide/Tabler/Phosphor).
+- P259: 31 họ phông Việt (OFL-1.1) cài qua trình quản lý gói P257, nạp và xuất CSS offline. Mục tiêu 60–100 họ; chưa nhúng phông vào PDF/PPTX.
+- P260: 17 dạng biểu đồ, 6+ mẫu dữ liệu HR, xuất SVG/shape PPTX (đã sửa 2 lỗi cú pháp khiến module không chạy).
+- P261: Brand Kit nhiều thương hiệu, trích màu logo (đã sửa trộn màu và lỗi với logo 1–2 màu), kiểm tương phản WCAG.
+- Thêm thanh «Kho tài nguyên» ở đầu trang Thư viện.
+- Chưa kiểm trên máy thật.
