@@ -935,7 +935,7 @@ Chạy CI thật trên GitHub cho PR #107; thử trên Chrome thật, bàn phím
 - Manual/open: Vietnamese pronunciation, physical target laptop/phone performance and RAM, cross-browser codec playback, commercial TTS licensing. P256 PARTIAL; P70 14/14 manual gates OPEN.
 
 ### P257.1 — CANDIDATE, not yet PASS
-- Added `canvio-p257-pack-manager.js` and canonical embed step planned as `canvio-lot257`; registered in P143 map as module 83.
+- Added `canvio-p257-pack-manager.js` and canonical embed step `canvio-lot257`; registered in P143 map as module 83. P115 Service Worker now refreshes same-origin `/packs/` on explicit install/update before using its offline cache fallback.
 - Starter pack has five original CC0 SVG files with per-file byte counts and SHA-256. Manager enforces same-origin user-triggered fetch, SPDX allowlist, SHA integrity, SVG safety checks, quota reserve, bounded pack size, rollback and uninstall through the existing `CV.assets` owner.
 - Added Node contract coverage and hosted Chromium test for install → verify → preview → uninstall. These are candidate tests until the exact-head workflow completes. Do not mark P257 as PASS based on source creation alone.
 - Hash integrity is not publisher authentication. No stock archive, background download, CDN or second local database is introduced.
