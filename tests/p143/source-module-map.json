@@ -345,7 +345,11 @@
     {
       "source": "canvio-p260-chart-library.js",
       "scriptId": "canvio-lot260charts"
+    },
+    {
+      "source": "canvio-p261-advanced-brand-kit.js",
+      "scriptId": "canvio-lot261brand"
     }
   ],
-  "totalModules": 86
+  "totalModules": 87
 }
