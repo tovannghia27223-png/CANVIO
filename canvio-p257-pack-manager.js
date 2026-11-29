@@ -6,7 +6,7 @@
 (function(w){
 'use strict';
 if(w.CVPackManagerP257)return;
-var MAX_FILES=5000,MAX_FILE_BYTES=25*1048576,MAX_PACK_BYTES=300*1048576,RESERVE_BYTES=8*1048576;
+var MAX_FILES=5000,MAX_FILE_BYTES=25*1048576,MAX_PACK_BYTES=300*1048576,RESERVE_BYTES=8*1048576,MAX_ASSET_LIBRARY_ITEMS=200;
 var CATALOG_FORMAT='CANVIO_PACK_CATALOG',MANIFEST_FORMAT='CANVIO_ASSET_PACK',META_KEY='canvio145:meta';
 var SPDX={'CC0-1.0':'cc0','MIT':'mit','ISC':'mit','Apache-2.0':'apache-2.0','OFL-1.1':'ofl','CC-BY-4.0':'cc-by','CC-BY-SA-4.0':'cc-by-sa'};
 var state={catalog:null,catalogUrl:'',busy:false,lastError:'',lastMessage:'',lastChecked:0};
@@ -89,6 +89,7 @@ function assets(){
  if(!w.CV||!w.CV.assets||typeof w.CV.assets.list!=='function'||typeof w.CV.assets.addBlob!=='function'||typeof w.CV.assets.remove!=='function')throw new Error('CV.assets hiện tại chưa sẵn sàng hoặc thiếu addBlob/remove; không dùng kho phụ.');
  var a=w.CV.assets.list();return Array.isArray(a)?a:[];
 }
+function capacityCheck(current,incoming){current=Number(current);incoming=Number(incoming);return Number.isFinite(current)&&Number.isFinite(incoming)&&current>=0&&incoming>=0&&current+incoming<=MAX_ASSET_LIBRARY_ITEMS;}
 function groupsInstalled(){
  var a=assets(),m=readMeta(),map=Object.create(null);
  a.forEach(function(x){
@@ -182,6 +183,7 @@ function install(entry,opts){
  var created=[],started=Date.now(),m=null,manifestUrl=null;
  return getManifest(entry).then(function(x){
   m=x.manifest;manifestUrl=x.url;
+  var currentAssetCount=assets().length;if(!capacityCheck(currentAssetCount,m.files.length))throw new Error('Không đủ chỗ trong Thư viện tài nguyên: hiện có '+currentAssetCount+' mục, gói cần thêm '+m.files.length+', giới hạn là '+MAX_ASSET_LIBRARY_ITEMS+'. Hãy dọn bớt tài nguyên trước khi cài; CANVIO đã giữ nguyên dữ liệu hiện có.');
   var existing=groupsInstalled().filter(function(g){return g.id===m.id&&g.version===m.version;})[0];
   if(existing&&existing.count===m.files.length)throw new Error('Phiên bản '+m.version+' đã được cài ('+existing.count+' tệp).');
   return quotaCheck(x.validation.totalBytes,opts.confirm);
@@ -299,6 +301,6 @@ function tests(){
   boundedVersions:compareVersion('1.2.0','1.1.9')>0&&compareVersion('1.0.0','1.0.0')===0
  };
 }
-w.CVPackManagerP257={version:'257.1.0',refreshCatalog:refreshCatalog,validateManifest:validateManifest,install:install,uninstall:uninstall,installed:groupsInstalled,status:apiStatus,mount:mount,tests:tests,_contracts:{safePath:safePath,safeSvg:safeSvg,sameOriginUrl:sameOriginUrl,compareVersion:compareVersion}};
+w.CVPackManagerP257={version:'257.1.0',refreshCatalog:refreshCatalog,validateManifest:validateManifest,install:install,uninstall:uninstall,installed:groupsInstalled,status:apiStatus,mount:mount,tests:tests,_contracts:{safePath:safePath,safeSvg:safeSvg,sameOriginUrl:sameOriginUrl,compareVersion:compareVersion,capacityCheck:capacityCheck}};
 if(w.document){if(w.document.readyState==='loading')w.document.addEventListener('DOMContentLoaded',ready,{once:true});else ready();}
 })(window);
