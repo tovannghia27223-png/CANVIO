@@ -295,7 +295,7 @@ function mount(){
 }
 function ready(){try{mount();}catch(e){}}
 function tests(){
- var p=presets(),sample=p[0].data,typesOk=TYPES.length===17&&TYPES.every(function(t){try{return render(sample,{type:t[0],title:'Kiểm thử'}).indexOf('data-cv-shape')>=0;}catch(e){return false;}});
+ var p=presets(),sample=p[0].data,typesOk=TYPES.length===17&&TYPES.every(function(t){try{var d0=t[0]==='org-chart'?getPreset('org-chart').data:sample;return render(d0,{type:t[0],title:'Kiểm thử'}).indexOf('data-cv-shape')>=0;}catch(e){return false;}});
  var csv=parseCsv('Phòng ban,Ngân sách,Thực chi\n"Kinh doanh, Miền Bắc",1.234,5.123\n"Tài chính",1.500,1.200');
  var svg=render(sample,{type:'bar-grouped',title:'Nhân sự <HR>',description:'Tỷ lệ & headcount',patterns:true});
  var ppt=toPptxElements(sample,{title:'HR test'});
