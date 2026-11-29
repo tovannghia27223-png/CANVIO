@@ -4765,3 +4765,11 @@ Module `canvio-p250-studio-complete.js` (`CVStudioCompleteP250`, lot `canvio-lot
 - P258 manual icon insertion preflights the 200-item canonical asset ceiling and reserves the last available slot while an async `CV.assets.addBlob` is in flight; concurrent adds cannot overrun the limit. SVG IDs resolve through the fixed catalogue only.
 - P259 pack is currently 31 SIL OFL-1.1 families × regular 400/700 Vietnamese WOFF2 subsets (62 files, 377,588 bytes), self-hosted and SHA-256 pinned. This is a starter, not the roadmap target 60–100 families. Italics, variable axes and export-to-PPTX font embedding remain open.
 - Full CI is not green yet; these changes require exact-head hosted re-run. Do not mark P257–P259 accepted or merge before it passes.
+
+
+## P260 — Chart Library candidate (2026-11-29)
+- Module `canvio-p260-chart-library.js`, global `CVChartLibraryP260`, lot `canvio-lot260charts`; registered in `tests/p143/source-module-map.json` and the candidate-runtime embed/Node/Chromium/syntax steps.
+- 17 renderers: bar, grouped/stacked bar, line, area, pie, donut, scatter, bubble, radar, funnel, gauge, heatmap, treemap, waterfall, Gantt/timeline and org chart. Eight included HR/analytics datasets cover department headcount, attrition, recruitment funnel, 9-box, salary bands, org structure, source-of-hire and workforce composition.
+- CSV import supports quoted commas, tabs/semicolons and Vietnamese number forms. SVG output uses accessible title/description and named `data-cv-shape` groups; optional pattern fills support color-blind differentiation. No chart data or requests leave the browser.
+- Saved SVGs use existing `CV.assets` and P145.1 metadata. P249 export converts each data point/label/legend to editable DrawingML shapes. This is **shape-based editing**, not a native PowerPoint chart object with an attached Excel data workbook.
+- Automated acceptance added: `tests/p260/run-p260-tests.cjs` and `tests/p260/run-p260-browser.py`. Pending exact-head hosted run; P260 is a candidate, not yet accepted/merged.
