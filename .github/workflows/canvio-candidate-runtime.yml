@@ -1203,6 +1203,7 @@ jobs:
           /tmp/canvio-playwright/bin/python tests/p239/run-p239-248-browser.py
           /tmp/canvio-playwright/bin/python tests/p238/run-p238-browser.py
           /tmp/canvio-playwright/bin/python tests/p249/run-p249-browser.py
+          echo 'P250 full-bundle diagnostic: print before/after clip fields on mismatch'
           /tmp/canvio-playwright/bin/python tests/p250/run-p250-browser.py
           /tmp/canvio-playwright/bin/python tests/hr-content/run-hr-content-browser.py
           /tmp/canvio-playwright/bin/python tests/p257/run-p257-browser.py
