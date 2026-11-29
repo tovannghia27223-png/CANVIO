@@ -203,8 +203,8 @@ async function addMedia(v,file){
 }
 function mediaKind(file){
  var type=String(file&&file.type||'').toLowerCase(),name=String(file&&file.name||'').toLowerCase();
- if(['image/png','image/jpeg','image/webp'].indexOf(type)>=0||/\\.(png|jpe?g|webp)$/.test(name))return'image';
- if(['video/mp4','video/webm'].indexOf(type)>=0||/\\.(mp4|webm)$/.test(name))return'video';
+ if(['image/png','image/jpeg','image/webp'].indexOf(type)>=0||/\.(png|jpe?g|webp)$/.test(name))return'image';
+ if(['video/mp4','video/webm'].indexOf(type)>=0||/\.(mp4|webm)$/.test(name))return'video';
  throw new Error('Ảnh/video cảnh chỉ hỗ trợ PNG, JPEG, WebP, MP4 hoặc WebM.');
 }
 function validateLocalInputs(mediaFiles,musicFile,sceneCount){
@@ -219,7 +219,7 @@ function validateLocalInputs(mediaFiles,musicFile,sceneCount){
  });
  if(musicFile){
   var type=String(musicFile.type||'').toLowerCase(),name=String(musicFile.name||'').toLowerCase();
-  if(!(['audio/wav','audio/x-wav','audio/mpeg','audio/mp3','audio/mp4','audio/ogg','audio/webm'].indexOf(type)>=0||/\\.(wav|mp3|m4a|ogg|webm)$/.test(name)))throw new Error('Nhạc nền chỉ hỗ trợ WAV, MP3, M4A, OGG hoặc WebM.');
+  if(!(['audio/wav','audio/x-wav','audio/mpeg','audio/mp3','audio/mp4','audio/ogg','audio/webm'].indexOf(type)>=0||/\.(wav|mp3|m4a|ogg|webm)$/.test(name)))throw new Error('Nhạc nền chỉ hỗ trợ WAV, MP3, M4A, OGG hoặc WebM.');
   if(!Number.isFinite(Number(musicFile.size))||musicFile.size<=0||musicFile.size>30*1024*1024)throw new Error('Nhạc nền phải lớn hơn 0 và không vượt 30 MiB.');
   total+=musicFile.size;
  }
@@ -231,10 +231,10 @@ function localDuration(file,kind){
   var node=d.createElement(kind==='video'?'video':'audio'),url='';
   var finished=false,timer=w.setTimeout(function(){finish(new Error('Không đọc được thời lượng tệp '+String(file.name||'media')+'.'));},20000);
   function finish(err){
-   if(finished)return;finished=true;w.clearTimeout(timer);node.onloadedmetadata=node.onerror=null;
+   if(finished)return;finished=true;var duration=Number(node.duration);w.clearTimeout(timer);node.onloadedmetadata=node.onerror=null;
    try{node.pause();node.removeAttribute('src');if(node.load)node.load();}catch(e){}
    if(url)w.URL.revokeObjectURL(url);
-   if(err)reject(err);else if(Number.isFinite(node.duration)&&node.duration>0)resolve(node.duration);else reject(new Error('Tệp '+String(file.name||'media')+' không có thời lượng hợp lệ.'));
+   if(err)reject(err);else if(Number.isFinite(duration)&&duration>0)resolve(duration);else reject(new Error('Tệp '+String(file.name||'media')+' không có thời lượng hợp lệ.'));
   }
   node.preload='metadata';node.onloadedmetadata=function(){finish();};node.onerror=function(){finish(new Error('Trình duyệt không đọc được tệp '+String(file.name||'media')+'.'));};
   try{url=w.URL.createObjectURL(file);node.src=url;}catch(e){finish(e);}
@@ -268,7 +268,7 @@ async function build(input,opts){
     var visual=await addMedia(v,visualFile);
     visual.start=at;visual.duration=length;
     if(item.mediaKind==='video'){visual.volume=0;visual.trimIn=0;visual.trimOut=null;}
-    var sound=await addMedia(v,new File([item.voice.blob],'Bai-giang-'+n+'-giong-doc.wav',{type:'audio/wav}));
+    var sound=await addMedia(v,new File([item.voice.blob],'Bai-giang-'+n+'-giong-doc.wav',{type:'audio/wav'}));
     sound.start=at;sound.duration=length;sound.volume=1;
     item.voice.cues.forEach(function(cue,k){v._state().clips.push({id:'p252-'+stamp+'-'+j+'-'+k,name:'Caption',type:'text',text:cue.text,start:at+cue.start,duration:cue.duration,track:3,captionStyle:{fontSize:30,position:'bottom'}});});
     segments.push({start:at,duration:length,visualId:visual.id,visualType:item.mediaKind==='generated'?'image':item.mediaKind,audioId:sound.id,captions:item.voice.cues.length});
@@ -373,6 +373,6 @@ function mount(){
 }
 function start(){var tries=0;(function tick(){if(!mount()&&++tries<40)setTimeout(tick,500);})();}
 
-w.CVNarratedDeckP252={version:'252.1.0',normalize:normalize,chunks:chunks,validate:validate,fromDeck:fromDeck,fromTopic:fromTopic,mediaKind:mediaKind,localDuration:localDuration,status:status,download:download,cancelDownload:cancelDownload,remove:remove,synthesizeScene:synthesizeScene,slideImage:slideImage,build:build,cancel:cancel,open:open,mount:mount};
+w.CVNarratedDeckP252={version:'252.2.0',normalize:normalize,chunks:chunks,validate:validate,fromDeck:fromDeck,fromTopic:fromTopic,mediaKind:mediaKind,localDuration:localDuration,status:status,download:download,cancelDownload:cancelDownload,remove:remove,synthesizeScene:synthesizeScene,slideImage:slideImage,build:build,cancel:cancel,open:open,mount:mount};
 if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',start,{once:true});else start();
 })(window,document);
