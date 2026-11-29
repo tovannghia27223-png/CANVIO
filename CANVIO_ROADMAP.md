@@ -1771,3 +1771,12 @@ Module `canvio-p250-studio-complete.js` (`CVStudioCompleteP250`, lot `canvio-lot
 - P253 chỉ tạo/kiểm định kịch bản và gọi P252; P252 sở hữu giọng đọc/timing; Video Engine sở hữu clip, media persistence, undo và export. Không tạo database/timeline/media store mới. Export file cuối cùng vẫn do người dùng gọi từ Video Engine.
 - **Kiểm thử candidate:** bổ sung Node bridge contract và P252 Chromium coverage cho 5 cảnh HR, canvas dọc, ảnh được chọn, soundtrack local, clip/volume và một bước Undo. Chỉ ghi PASS sau khi exact-head hosted CI hoàn tất.
 - **Còn mở:** nghe duyệt phát âm; kiểm thử phát video nguồn MP4/WebM với media thật; hiệu năng/RAM trên laptop mục tiêu và điện thoại thật; quyền/licence nhạc/voice. P254 vẫn chưa có video chào mừng cá nhân 15 giây; P256 vẫn PARTIAL. P70 giữ nguyên 14 manual gates OPEN.
+
+
+## P254.2 — Batch video chào mừng cá nhân 15 giây (2026-11-29 · candidate)
+- Mở rộng P254 hiện tại (vẫn giữ PPTX batch) bằng đầu ra WebM cá nhân hóa cho từng dòng CSV: ba cảnh, TTS tiếng Việt P252, export trên Video Engine hiện hữu và đóng ZIP.
+- Giới hạn mỗi lượt 10 nhân viên hợp lệ; 15 giây mục tiêu (chấp nhận metadata 14–16,5 giây), tối đa 20 MiB/video và 120 MiB/ZIP. Các dòng CSV còn lại báo số lượng để người dùng tách lô; lỗi từng dòng nằm trong errors.json.
+- Bảo toàn dự án đang mở: chụp snapshot + Undo/Redo; dùng cùng timeline để render, reset timeline tạm giữa nhân viên và khôi phục trong finally/pagehide/beforeunload. Không tạo timeline, database, media store hoặc dịch vụ trả phí khác.
+- WebM mặc định; không ép MP4 nếu native H.264 không được xác nhận. Mô hình TTS phải do người dùng chủ động tải trong P252; nội dung HR được xử lý tại máy.
+- Kiểm thử Node mô phỏng batch/khôi phục và Chromium thật (được bổ sung vào P252 browser suite) đang chờ hosted CI trên nhánh kế thừa P253. Chưa tuyên bố P254 hoàn tất trước khi exact-head run đạt.
+- P256 vẫn PARTIAL cho đến khi toàn bộ P252→P253→P254 được nghiệm thu và đo hiệu năng thiết bị thật; P70 vẫn giữ 14 manual gates mở.

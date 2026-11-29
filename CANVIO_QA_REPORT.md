@@ -907,3 +907,11 @@ Chạy CI thật trên GitHub cho PR #107; thử trên Chrome thật, bàn phím
 - **Scope boundary:** P254 still generates PPTX per person, not individualized 15-second MP4/WebM. P256 remains PARTIAL pending that full path and time/RAM verification on the target laptop/phone.
 - **History correction:** earlier lines in this report describe P252 as OPEN before PR #120. P252's narrated lesson module was subsequently merged to main in PR #120; the new P253.2 work extends that existing path but does not erase the older acceptance history. Voice/phonemizer licence and user pronunciation review remain open.
 - P70 remains fail-closed with 14/14 manual real-world acceptance gates pending; no CANVIO 1.0 Stable or production certification is implied.
+
+
+## P254.2 — Kiểm thử candidate video cá nhân (2026-11-29)
+- Đã thêm đường triển khai CVHrWelcomeBatchP254.buildVideoBatch: CSV HR → ba cảnh cá nhân hóa → TTS cục bộ P252 → timeline CV.engines.video → WebM → ZIP.
+- Có giới hạn 10 video/lượt, 15 giây mục tiêu, ≤20 MiB/video, ≤120 MiB/ZIP; lưu manifest và lỗi từng dòng. Module snapshot và phục hồi clip/timeline cùng Undo/Redo gốc trong finally.
+- Node contract mới kiểm tra 10 video mô phỏng, giới hạn lô, yêu cầu mô hình giọng đọc và khôi phục timeline. P252 Chromium suite được thêm một phép dựng WebM thật và kiểm tra duration/zip/restoration.
+- Trạng thái: CANDIDATE — CHƯA PASS. Chưa có kết quả exact-head hosted CI cho commit P254.2; không coi kiểm thử mô phỏng là bằng chứng video thật.
+- Còn mở: kiểm tra codec/độ phân giải trên Chrome thực tế, đọc duyệt phát âm, đo RAM và thời gian trên laptop/điện thoại mục tiêu, review licence TTS. P256 vẫn PARTIAL; P70 giữ 14/14 manual gates OPEN.
