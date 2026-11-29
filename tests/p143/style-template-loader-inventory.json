@@ -1,10 +1,10 @@
 {
   "format": "CANVIO_P143_STYLE_TEMPLATE_LOADER_INVENTORY",
   "version": 1,
-  "generatedAt": "2026-11-29T16:21:47.476Z",
+  "generatedAt": "2026-11-29T17:08:01.512Z",
   "source": "restored canonical index.html after all workflow-managed module integration steps",
   "purpose": "Inventory inline styles, template elements, dynamic resource-loader call sites and lexical global-reference ordering candidates. Global references are not a human-reviewed semantic boot-order or runtime data-flow graph.",
-  "htmlBytes": 6657154,
+  "htmlBytes": 6675290,
   "styles": {
     "blockCount": 125,
     "inlineStyleAttributeCount": 1734,
@@ -15394,14 +15394,14 @@
     ]
   },
   "dependencyCandidates": {
-    "count": 536,
+    "count": 537,
     "confidence": "lexical-static-order-candidate-not-semantic",
     "summary": {
-      "staticReadReferenceCount": 812,
-      "resolvedEdgeCount": 536,
+      "staticReadReferenceCount": 813,
+      "resolvedEdgeCount": 537,
       "unresolvedReferenceCount": 40,
       "sameScriptReferenceCount": 236,
-      "ambiguousMultiWriterEdges": 95,
+      "ambiguousMultiWriterEdges": 96,
       "providerGlobals": 314
     },
     "edges": [
@@ -24606,9 +24606,29 @@
         "fromId": null,
         "fromSha256": "343fefe667308dc1567c010a54018d9a0f6f4c8d90dd008f0714a4bb0ccc46a8",
         "providerKind": "window-or-globalThis-assignment",
+        "toOrder": 214,
+        "toId": "canvio-lot254hr",
+        "toSha256": "80a75f539ce8f0989adda74e0df8cc345cc33ac8444a788a3260dc11bb65f5ef",
+        "priorProviderCount": 2,
+        "priorProviderOrders": [
+          1,
+          78
+        ],
+        "executionOrder": "provider-before-consumer",
+        "confidence": "lexical-multiple-prior-writers-last-in-order",
+        "evidenceKinds": [
+          "known-global-identifier-read"
+        ]
+      },
+      {
+        "global": "CV",
+        "fromOrder": 78,
+        "fromId": null,
+        "fromSha256": "343fefe667308dc1567c010a54018d9a0f6f4c8d90dd008f0714a4bb0ccc46a8",
+        "providerKind": "window-or-globalThis-assignment",
         "toOrder": 215,
         "toId": "canvio-lot252hr",
-        "toSha256": "780ab37e07795d697df3d71445deb29323ec64b46133b80937ac0747b104b776",
+        "toSha256": "c4bc66d841bd20f441dc84a1253e166238f1fa4b34fb17c6a3199f66f046e37e",
         "priorProviderCount": 2,
         "priorProviderOrders": [
           1,

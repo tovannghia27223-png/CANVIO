@@ -273,6 +273,34 @@ with sync_playwright() as p:
         if shot:
             page.screenshot(path=os.path.join(shot, 'p252-%d.png' % width))
 
+    video_batch = page.evaluate('''async () => {
+        const V = CV.engines.video, before = JSON.stringify(V.snapshotState());
+        const readKeys = () => new Promise((resolve, reject) => {
+            const req = V._state().db.transaction('media','readonly').objectStore('media').getAllKeys();
+            req.onsuccess = () => resolve(req.result.map(String)); req.onerror = () => reject(req.error);
+        });
+        const keysBefore = await readKeys();
+        const pending = CVHrWelcomeBatchP254.buildVideoBatch('name,department,start_date,company\\nNguyễn An,Nhân sự,01/12/2026,CANVIO', {company:'CANVIO', speed:1.25});
+        await new Promise(resolve => setTimeout(resolve, 250));
+        const overlayShown = !!document.getElementById('cv254-video-batch-lock');
+        const out = await pending;
+        const keysAfter = await readKeys();
+        return {count:out.count,failed:out.failed,bytes:out.totalBytes,zip:out.blob.type,
+                seconds:out.durations[0] && out.durations[0].durationSeconds,
+                restored:JSON.stringify(V.snapshotState())===before,
+                tempMediaClean:keysAfter.length===keysBefore.length && keysBefore.every(k=>keysAfter.includes(k)),
+                cleanup:out.manifest.temporaryMediaCleaned,
+                overlayShown:overlayShown,overlayRemoved:!document.getElementById('cv254-video-batch-lock'),
+                filename:out.durations[0] && out.durations[0].name};
+    }''')
+    check('P254 renders a real 15-second personalized WebM and restores the canonical timeline',
+          video_batch['count'] == 1 and video_batch['failed'] == 0 and video_batch['zip'] == 'application/zip'
+          and 14.0 <= video_batch['seconds'] <= 16.5 and video_batch['restored']
+          and video_batch['filename'].endswith('.webm'), str(video_batch))
+    check('P254 shows its edit lock and removes all temporary IndexedDB media',
+          video_batch['overlayShown'] and video_batch['overlayRemoved'] and video_batch['tempMediaClean']
+          and video_batch['cleanup'] >= 6, str(video_batch))
+
     page.click('#cv252-remove')
     page.wait_for_selector('#cv252-download', state='visible')
     check('the voice can be deleted from the machine', not page.evaluate('CVNarratedDeckP252.status().then(s => s.installed)'))
