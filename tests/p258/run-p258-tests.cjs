@@ -10,5 +10,7 @@ assert.equal(api.list().length,16);
 assert.equal(api.search('so do','hr')[0].id,'org-chart');
 assert.equal(api.search('ngan sach','finance')[0].id,'budget');
 assert.throws(()=>api.svg('not-found'));
+assert.equal(api.svg({id:'org-chart',label:'untrusted',d:'<script>alert(1)</script>'}).includes('<script'),false);
+assert.throws(()=>api.svg({id:'not-in-library',d:'<script>'}));
 assert.equal(api.license,'CC0-1.0');
 console.log('P258 PASS: '+Object.keys(tests).length+' contracts, 16 original SVG icons, Vietnamese search and category filters.');
