@@ -5,7 +5,8 @@ const document={readyState:'loading',addEventListener(){},getElementById(){retur
 const window={document,location:{href:'https://canvio.test/index.html',origin:'https://canvio.test'},addEventListener(){},MutationObserver:null,console};
 vm.runInNewContext(source,{window,document,console,Set,Map,Array,Object,String,Number,RegExp,Math,JSON,Promise,Error,TypeError,Uint8Array,URL,Blob});
 const api=window.CVBusinessHrIconsP258,tests=api.tests();
-for(const [k,v] of Object.entries(tests))assert.equal(v,true,'P258 '+k);
+for(const [k,v] of Object.entries(tests))if(typeof v==='boolean')assert.equal(v,true,'P258 '+k);
+assert.equal(tests.iconCount,16,'P258 reports its 16-icon catalogue size');
 assert.equal(api.list().length,16);
 assert.equal(api.search('so do','hr')[0].id,'org-chart');
 assert.equal(api.search('ngan sach','finance')[0].id,'budget');
