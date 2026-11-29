@@ -5,10 +5,20 @@ if(w.CVPackP257)return;
 var VERSION='257.1.0',FILE_PREFIX='CANVIO-PACK-FILE--',REG_PREFIX='CANVIO-PACK-REGISTRY--';
 var MAX_FILES=200,MAX_FILE_BYTES=25*1048576,MAX_PACK_BYTES=32*1048576;
 var ALLOWED_LICENSES={'CC0-1.0':1,'MIT':1,'ISC':1,'Apache-2.0':1,'OFL-1.1':1,'CC-BY-4.0':1};
+var P145_LICENSE={'CC0-1.0':'cc0','MIT':'mit','ISC':'mit','Apache-2.0':'apache-2.0','OFL-1.1':'ofl','CC-BY-4.0':'cc-by'};
+var MAX_MANIFEST_BYTES=1024*1024;
 var ALLOWED_MIME={'image/svg+xml':1,'image/png':1,'image/jpeg':1,'image/webp':1,'font/woff2':1,'application/json':1};
 function clean(v,n){return String(v==null?'':v).replace(/[\u0000-\u001f\u007f]/g,'').trim().slice(0,n||240);}
 function owner(){var a=w.CV&&w.CV.assets;return a&&typeof a.list==='function'&&typeof a.addBlob==='function'&&typeof a.remove==='function'?a:null;}
 function assets(){var a=owner();if(!a)throw new Error('Asset Library hiện hữu chưa sẵn sàng.');var rows=a.list();if(!Array.isArray(rows))throw new Error('Không đọc được Asset Library.');return rows;}
+function readLicenseMeta(){
+ try{var raw=w.localStorage&&w.localStorage.getItem('canvio145:meta'),value=raw?JSON.parse(raw):{};if(!value||typeof value!=='object'||Array.isArray(value))throw new Error('Metadata giấy phép không hợp lệ.');return value;}
+ catch(e){throw new Error('Không đọc được metadata giấy phép P145: '+clean(e.message,120));}
+}
+function writeLicenseMeta(value){
+ if(!w.localStorage||typeof w.localStorage.setItem!=='function')throw new Error('localStorage không khả dụng để lưu giấy phép P145.');
+ try{w.localStorage.setItem('canvio145:meta',JSON.stringify(value));return true;}catch(e){throw new Error('Không lưu được giấy phép P145: '+clean(e.message,120));}
+}
 function sameOriginUrl(value,base){
  var u;try{u=new URL(String(value||''),base||w.location.href);}catch(e){throw new Error('Đường dẫn gói không hợp lệ.');}
  if((u.protocol!=='https:'&&u.protocol!=='http:')||u.origin!==w.location.origin)throw new Error('P257 chỉ cho phép tải gói từ cùng origin của CANVIO.');
@@ -41,6 +51,7 @@ function validateManifest(m){
   if(!ALLOWED_LICENSES[String(f.spdx||'')])errors.push('Giấy phép không nằm trong danh sách miễn phí được duyệt: '+f.path);
   if(!clean(f.source,240))errors.push('Thiếu nguồn cho: '+f.path);
   if(f.spdx==='CC-BY-4.0'&&!clean(f.author,120))errors.push('CC-BY cần tên tác giả: '+f.path);
+  if(['MIT','ISC','Apache-2.0','OFL-1.1'].indexOf(f.spdx)>=0&&!clean(f.notice||(m&&m.notice),600))errors.push('Thiếu NOTICE/điều khoản phân phối cho '+f.spdx+': '+f.path);
   if(f.spdx==='OFL-1.1'&&f.mime!=='font/woff2')errors.push('OFL-1.1 chỉ dùng cho gói phông: '+f.path);
  });
  if(total>MAX_PACK_BYTES)errors.push('Tổng dung lượng gói vượt 32 MiB.');
@@ -99,18 +110,23 @@ async function addOwned(file){
  if(!found||!found.id)throw new Error('Asset Library không xác nhận đã lưu: '+file.name);
  return found;
 }
-function removeIds(ids){
+async function removeIds(ids){
  var a=owner(),errors=[];
- ids.forEach(function(id){try{a.remove(id);}catch(e){errors.push(String(e&&e.message||e));}});
+ for(var i=0;i<ids.length;i++){try{await Promise.resolve(a.remove(ids[i]));}catch(e){errors.push(String(e&&e.message||e));}}
  var left=new Set(assets().map(function(x){return String(x.id);}));
  ids.forEach(function(id){if(left.has(String(id)))errors.push('Không dọn được asset '+id);});
  if(errors.length)throw new Error(errors.join('; '));
 }
+function pruneLicenseMeta(ids){var meta=readLicenseMeta();ids.forEach(function(id){delete meta[String(id)];});writeLicenseMeta(meta);}
 async function installFromUrl(value){
  var a=owner();if(!a)throw new Error('Asset Library hiện hữu chưa sẵn sàng.');
- var manifestUrl=sameOriginUrl(value),response=await w.fetch(manifestUrl.href,{credentials:'same-origin',cache:'no-store'});
+ var manifestUrl=sameOriginUrl(value),response=await w.fetch(manifestUrl.href,{credentials:'same-origin',cache:'no-store',redirect:'error'});
  if(!response.ok)throw new Error('Không tải được manifest ('+response.status+').');
- var manifest=await response.json(),check=assertManifest(manifest);
+ var declared=Number(response.headers&&response.headers.get&&response.headers.get('content-length'))||0;
+ if(declared>MAX_MANIFEST_BYTES)throw new Error('Manifest vượt giới hạn 1 MiB.');
+ var manifestText=await response.text();if(new TextEncoder().encode(manifestText).byteLength>MAX_MANIFEST_BYTES)throw new Error('Manifest vượt giới hạn 1 MiB.');
+ var manifest;try{manifest=JSON.parse(manifestText);}catch(e){throw new Error('Manifest không phải JSON hợp lệ.');}
+ var check=assertManifest(manifest);
  var old=(await installedRecords()).find(function(x){return x.registry&&x.registry.manifest.id===manifest.id;});
  if(old&&old.registry.manifest.version===manifest.version){
   var verified=await verifyRecord(old);if(verified.ok)return{ok:true,alreadyInstalled:true,manifest:manifest,files:old.registry.files.length};
@@ -124,11 +140,11 @@ async function installFromUrl(value){
   if(free<check.totalBytes+reserve*2&&typeof w.confirm==='function'&&!w.confirm('Gói dùng '+check.totalBytes+' byte; dung lượng trống hiện tại gần giới hạn. Tiếp tục cài?'))throw new Error('Bạn đã hủy cài gói.');
  }else if(typeof w.confirm==='function'&&!w.confirm('Không đọc được quota của trình duyệt. Gói dùng '+check.totalBytes+' byte. Bạn vẫn muốn thử cài và chấp nhận khả năng trình duyệt từ chối lưu?'))throw new Error('Bạn đã hủy cài gói.');
  if(typeof w.confirm==='function'&&!w.confirm('Cài "'+manifest.name+'" · '+manifest.files.length+' tệp · '+manifest.version+'? Chỉ tải từ cùng origin, kiểm SHA-256 và lưu trong Asset Library hiện tại.'))throw new Error('Bạn đã hủy cài gói.');
- var addedIds=[],stored=[],registryId=null;
+ var addedIds=[],stored=[],registryId=null,licenseMetaBefore=readLicenseMeta();
  try{
   for(var i=0;i<manifest.files.length;i++){
    var entry=manifest.files[i],url=sameOriginUrl(entry.path,manifestUrl.href);
-   var res=await w.fetch(url.href,{credentials:'same-origin',cache:'no-store'});if(!res.ok)throw new Error('Không tải được '+entry.path+' ('+res.status+').');
+   var res=await w.fetch(url.href,{credentials:'same-origin',cache:'no-store',redirect:'error'});if(!res.ok)throw new Error('Không tải được '+entry.path+' ('+res.status+').');
    var blob=await res.blob();if(blob.size!==entry.bytes)throw new Error('Kích thước không khớp: '+entry.path);
    if((await sha256(blob)).toLowerCase()!==entry.sha256.toLowerCase())throw new Error('SHA-256 không khớp: '+entry.path);
    if(String(entry.mime||'').toLowerCase()==='image/svg+xml')await safeSvg(blob);
@@ -140,13 +156,16 @@ async function installFromUrl(value){
   var regName=registryPrefix(manifest.id)+manifest.version+'.json';
   var regFile=new File([JSON.stringify(registry)],regName,{type:'application/json'}),regAsset=await addOwned(regFile);
   registryId=regAsset.id;addedIds.push(registryId);
+  var nextMeta=Object.assign({},licenseMetaBefore);
+  stored.forEach(function(f){nextMeta[f.assetId]={license:P145_LICENSE[f.spdx],source:clean(f.source||manifest.source,240),author:clean(f.author||'',120)};});
+  writeLicenseMeta(nextMeta);
  }catch(e){
-  try{removeIds(addedIds);}catch(cleanError){throw new Error('Cài gói thất bại và rollback chưa hoàn tất: '+clean(e.message,150)+'; '+clean(cleanError.message,200));}
+  try{await removeIds(addedIds);writeLicenseMeta(licenseMetaBefore);}catch(cleanError){throw new Error('Cài gói thất bại và rollback chưa hoàn tất: '+clean(e.message,150)+'; '+clean(cleanError.message,200));}
   throw e;
  }
  var all=assets(),oldIds=all.filter(function(x){return x&&String(x.name||'').indexOf(filePrefix(manifest.id))===0||x&&String(x.name||'').indexOf(registryPrefix(manifest.id))===0;}).map(function(x){return String(x.id);}).filter(function(id){return addedIds.indexOf(id)<0;});
  var cleanupWarning='';
- try{if(oldIds.length)removeIds(oldIds);}catch(e){cleanupWarning=clean(e.message,200);}
+ try{if(oldIds.length){await removeIds(oldIds);pruneLicenseMeta(oldIds);}}catch(e){cleanupWarning=clean(e.message,200);}
  var result={ok:true,alreadyInstalled:false,manifest:manifest,files:stored.length,registryId:String(registryId),cleanupWarning:cleanupWarning};
  try{if(a.render)a.render();}catch(e){}
  return result;
@@ -159,7 +178,7 @@ async function uninstall(id){
  if(!validId(id))throw new Error('Pack id không hợp lệ.');
  var prefixA=filePrefix(id),prefixR=REG_PREFIX+id+'--',ids=assets().filter(function(x){return x&&(String(x.name||'').indexOf(prefixA)===0||String(x.name||'').indexOf(prefixR)===0);}).map(function(x){return String(x.id);});
  if(!ids.length)return{ok:true,removed:0};
- removeIds(ids);try{if(owner().render)owner().render();}catch(e){}
+ await removeIds(ids);pruneLicenseMeta(ids);try{if(owner().render)owner().render();}catch(e){}
  return{ok:true,removed:ids.length};
 }
 async function listInstalled(){
@@ -197,7 +216,7 @@ function mount(){
  var page=d.querySelector('#page-assets');if(!page||d.getElementById('cv257-card'))return false;
  var card=d.createElement('section');card.id='cv257-card';card.className='card';card.style.marginTop='12px';
  card.innerHTML='<div class="cardTop"><h3>Asset Packs · P257</h3><span class="sub">Gói nhỏ · kiểm SPDX + SHA-256 · lưu cục bộ</span></div><p class="tiny">Chỉ tải gói khi bạn bấm cài. Chỉ nhận cùng origin và giấy phép miễn phí đã duyệt. Gói dùng chung Asset Library / IndexedDB / OPFS hiện tại, không tạo kho mới.</p><div class="row" style="gap:8px;flex-wrap:wrap;align-items:center"><input class="input" id="cv257-url" aria-label="Đường dẫn manifest Asset Pack" value="packs/canvio-icons-starter/manifest.json" style="min-width:min(420px,100%);flex:1"><button type="button" class="btn btn-primary sm" id="cv257-install">Cài gói</button></div><div class="tiny" id="cv257-status" role="status" aria-live="polite" style="margin-top:8px">Chưa có yêu cầu mạng. Bạn có thể cài gói icon mẫu nhỏ để thử.</div><div id="cv257-installed" style="display:grid;gap:10px;margin-top:12px"></div>';
- var css=d.createElement('style');css.id='cv257-css';css.textContent='#cv257-card .cv257-pack-shell{border:1px solid var(--line,rgba(148,163,184,.25));border-radius:12px;padding:12px;display:grid;grid-template-columns:minmax(0,1fr);align-items:start;gap:8px;pointer-events:none}#cv257-card .cv257-pack{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;pointer-events:none;min-width:0}#cv257-card .cv257-pack small{display:block;position:static;width:100%;pointer-events:none;line-height:1.45;color:var(--muted,#64748b);font-size:12px}#cv257-card .cv257-actions{display:flex;position:relative;z-index:1;gap:6px;flex-wrap:wrap;justify-self:start;isolation:isolate;pointer-events:auto}#cv257-card .cv257-actions button{display:inline-flex;position:relative;z-index:2;pointer-events:auto;align-items:center;justify-content:center;min-height:34px}#cv257-card .cv257-previews{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}#cv257-card .cv257-previews img{width:34px;height:34px;object-fit:contain;padding:5px;border:1px solid var(--line,rgba(148,163,184,.25));border-radius:8px;background:var(--surface,#fff)}#cv257-card input{max-width:100%}';
+ var css=d.createElement('style');css.id='cv257-css';css.textContent='#cv257-installed{position:relative;z-index:2;pointer-events:none}#cv257-card .cv257-pack-shell{border:1px solid var(--line,rgba(148,163,184,.25));border-radius:12px;padding:12px;display:grid;grid-template-columns:minmax(0,1fr);align-items:start;gap:8px;pointer-events:none}#cv257-card .cv257-pack{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;pointer-events:none;min-width:0}#cv257-card .cv257-pack small{display:block;position:static;width:100%;pointer-events:none;line-height:1.45;color:var(--muted,#64748b);font-size:12px}#cv257-card .cv257-actions{display:flex;position:relative;z-index:12;gap:6px;flex-wrap:wrap;justify-self:start;isolation:isolate;pointer-events:auto!important}#cv257-card .cv257-actions *{pointer-events:auto!important;position:relative;z-index:13}#cv257-card .cv257-previews{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}#cv257-card .cv257-previews img{width:34px;height:34px;object-fit:contain;padding:5px;border:1px solid var(--line,rgba(148,163,184,.25));border-radius:8px;background:var(--surface,#fff)}#cv257-card input{max-width:100%}';
  d.head.appendChild(css);page.appendChild(card);
  var button=card.querySelector('#cv257-install'),input=card.querySelector('#cv257-url'),status=card.querySelector('#cv257-status');
  button.addEventListener('click',async function(){if(button.disabled)return;button.disabled=true;status.textContent='Đang tải và kiểm tra gói…';try{var r=await installFromUrl(input.value);status.textContent=(r.alreadyInstalled?'Gói đã được cài và xác minh.':'Đã cài '+r.files+' tệp.')+(r.cleanupWarning?' Cảnh báo dọn bản cũ: '+r.cleanupWarning:'');await draw();}catch(e){status.textContent='Không cài được: '+clean(e.message,220);}finally{button.disabled=false;}});
