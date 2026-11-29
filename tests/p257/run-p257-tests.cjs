@@ -62,7 +62,7 @@ const bytes=Buffer.from(svg),sha=webcrypto.subtle.digest('SHA-256',bytes).then(b
  manifest=makeManifest('1.0.2','<svg xmlns="http://www.w3.org/2000/svg"><script>alert(1)</script></svg>');
  payload='<svg xmlns="http://www.w3.org/2000/svg"><script>alert(1)</script></svg>';
  const dangerousBytes=Buffer.from(payload),digest=await webcrypto.subtle.digest('SHA-256',dangerousBytes);
- manifest.files[0].bytes=dangerousBytes.length;manifest.files[0].sha256=Buffer.from(digest).toString('hex');
+ manifest.files[0].bytes=dangerousBytes.length;manifest.files[0].sha256=Buffer.from(digest).toString('hex');manifest.files[0].mime='IMAGE/SVG+XML';
  let svgRejected=false;try{await api.installFromUrl('packs/test/manifest.json');}catch(e){svgRejected=/SVG contains|SVG chứa/.test(e.message);}
  pass('script-bearing SVG is rejected',svgRejected&&rows.length===beforeBad);
  const removed=await api.uninstall('test-pack'),none=await api.listInstalled();
