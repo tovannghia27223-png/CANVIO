@@ -989,12 +989,12 @@ jobs:
           node <<'NODE'
           const fs=require('node:fs');
           const file='index.html',id='canvio-lot268',source=fs.readFileSync('canvio-p268-local-library.js','utf8').trim();
-          if(!/w\\.CVLocalLibraryP268\\s*=/.test(source))throw new Error('P268 public API contract missing');
+          if(!/w\.CVLocalLibraryP268\s*=/.test(source))throw new Error('P268 public API contract missing');
           let html=fs.readFileSync(file,'utf8');
-          const open='<script id="'+id+'">',close='</script>',tag=open+'\\n'+source+'\\n'+close;
+          const open='<script id="'+id+'">',close='</script>',tag=open+'\n'+source+'\n'+close;
           const re=new RegExp('(<script\\b(?=[^>]*\\bid="'+id+'"[^>]*)[^>]*>)[\\s\\S]*?(<\\/script\\s*>)','i');
           if(re.test(html))html=html.replace(re,()=>tag);
-          else{const at=html.lastIndexOf('</body>');if(at<0)throw new Error('index.html has no closing body tag');html=html.slice(0,at)+tag+'\\n'+html.slice(at);}
+          else{const at=html.lastIndexOf('</body>');if(at<0)throw new Error('index.html has no closing body tag');html=html.slice(0,at)+tag+'\n'+html.slice(at);}
           if((html.match(/id="canvio-lot268"/g)||[]).length!==1)throw new Error('P268 canonical lot duplicate/missing');
           fs.writeFileSync(file,html,'utf8');
           console.log('P268 local Asset Library embedded into canonical index.html');
@@ -1012,7 +1012,8 @@ jobs:
           if(found.length>1)throw new Error('P268 duplicate P143 mapping');
           if(!found.length)map.modules.push({source,scriptId});
           map.totalModules=map.modules.length;
-          fs.writeFileSync(file,JSON.stringify(map,null,2)+'\\n');
+          map.description=String(map.description||'').replace(/for \\d+ standalone/, 'for '+map.totalModules+' standalone');
+          fs.writeFileSync(file,JSON.stringify(map,null,2)+'\n');
           console.log('P143 P268 source/inline pair registered:',map.totalModules);
           NODE
 
