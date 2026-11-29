@@ -65,7 +65,7 @@ function saveItem(item){
 }
 function mount(){
  var page=document.querySelector('#page-assets');if(!page||page.querySelector('#cv1455-card'))return false;
- var card=document.createElement('section');card.className='card';card.id='cv1455-card';card.style.marginTop='12px';
+ var card=document.createElement('section');card.className='card';card.id='cv1455-card';card.removeAttribute('data-tilt');card.classList.remove('hot');card.style.cssText='margin-top:12px;position:relative;z-index:6;isolation:isolate;pointer-events:auto;';
  card.innerHTML='<div class="cardTop"><h3>Template Factory · xưởng mẫu cá nhân (P145.5)</h3><span class="sub">Mẫu gốc CANVIO · làm việc offline · không dùng stock ngoài</span></div>'+
  '<div class="row" style="gap:8px;flex-wrap:wrap;align-items:end"><label class="tiny">Loại mẫu<select class="input" id="cv1455-key">'+Object.keys(TPL).map(function(k){return'<option value="'+k+'">'+TPL[k].label+'</option>';}).join('')+'</select></label><label class="tiny">Bảng màu<select class="input" id="cv1455-palette">'+Object.keys(PALETTES).map(function(k){return'<option value="'+k+'">'+PALETTES[k].label+'</option>';}).join('')+'</select></label><label class="tiny">Tên lưu<input class="input" id="cv1455-name" maxlength="100" value="Mẫu của tôi"></label><label class="tiny">Mẫu đã lưu<select class="input" id="cv1455-saved"><option value="">— Chưa chọn —</option></select></label><button type="button" class="btn btn-soft sm" id="cv1455-load">Nạp mẫu</button></div>'+
  '<div class="row" style="gap:8px;flex-wrap:wrap;align-items:flex-start;margin-top:10px"><label class="tiny" style="flex:1;min-width:180px">Tiêu đề<input class="input" id="cv1455-title" maxlength="500" value="Tổng quan kinh doanh quý II"></label><label class="tiny" style="flex:1;min-width:180px">Dòng mô tả<input class="input" id="cv1455-subtitle" maxlength="500" value="Từ dữ liệu đến quyết định"></label></div>'+
@@ -76,6 +76,7 @@ function mount(){
  '<div id="cv1455-preview-wrap" style="margin-top:12px"><iframe id="cv1455-frame" title="Xem trước mẫu" sandbox="" style="width:100%;height:560px;border:1px solid var(--line,rgba(128,140,160,.2));border-radius:12px;background:#eef2f8"></iframe></div>'+
  '<div class="tiny" id="cv1455-out" role="status" aria-live="polite" style="margin-top:8px">Dữ liệu mẫu được lưu trên trình duyệt này; không tự đồng bộ qua thiết bị khác.</div>';
  var existing=page.querySelector('#cv145-card');if(existing&&existing.parentNode)existing.parentNode.insertBefore(card,existing.nextSibling);else page.appendChild(card);
+ card.querySelectorAll('button,input,select,textarea,a,label').forEach(function(el){el.style.pointerEvents='auto';el.style.position='relative';el.style.zIndex='2';});
  var $=function(sel){return card.querySelector(sel);},out=function(m){$('#cv1455-out').textContent=m;};
  function current(){
   var fields={};['title','subtitle','body','footer','stat1','stat2','stat3','label1','label2','label3'].forEach(function(k){fields[k]=$('#cv1455-'+k).value;});
