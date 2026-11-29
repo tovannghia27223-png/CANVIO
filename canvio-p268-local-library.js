@@ -107,7 +107,9 @@ async function readStoredZip(file){
   if(at+46+nameLen+extraLen+commentLen>bytes.length)throw new Error('ZIP entry bị cắt ngắn.');
   var rawName=decoder.decode(bytes.subarray(at+46,at+46+nameLen)),isDirectory=/\/$/.test(rawName),name=rawName.replace(/\/$/,'');
   at+=46+nameLen+extraLen+commentLen;
-  if(isDirectory||!name||!safePath(name))continue;
+  if(isDirectory)continue;
+  if(!name)continue;
+  if(!safePath(name))throw new Error('ZIP có đường dẫn không an toàn: '+name);
   if(seen[name])throw new Error('ZIP có đường dẫn trùng: '+name);seen[name]=1;
   if(local+30>bytes.length||view.getUint32(local,true)!==0x04034b50)throw new Error('ZIP Local Header không hợp lệ.');
   var localFlags=view.getUint16(local+6,true),localMethod=view.getUint16(local+8,true),localCrc=view.getUint32(local+14,true),localComp=view.getUint32(local+18,true),localPlain=view.getUint32(local+22,true),localName=view.getUint16(local+26,true),localExtra=view.getUint16(local+28,true);
