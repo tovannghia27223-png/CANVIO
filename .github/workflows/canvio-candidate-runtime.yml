@@ -971,12 +971,12 @@ jobs:
           node <<'NODE'
           const fs=require('node:fs');
           const file='index.html',id='canvio-lot257',source=fs.readFileSync('canvio-p257-pack-manager.js','utf8').trim();
-          if(!/window\\.CVPackP257\\s*=/.test(source))throw new Error('P257 public API contract missing');
+          if(!/window\.CVPackP257\s*=/.test(source))throw new Error('P257 public API contract missing');
           let html=fs.readFileSync(file,'utf8');
-          const re=new RegExp('(<script\\\\b(?=[^>]*\\\\bid="'+id+'"[^>]*)[^>]*>)[\\\\s\\\\S]*?(<\\\\/script\\\\s*>)','i');
+          const re=new RegExp('(<script\\b(?=[^>]*\\bid="'+id+'"[^>]*)[^>]*>)[\\s\\S]*?(<\\/script\\s*>)','i');
           const tag='<script id="'+id+'">\\n'+source+'\\n</script>';
           if(re.test(html))html=html.replace(re,()=>tag);
-          else{const at=html.lastIndexOf('</body>');if(at<0)throw new Error('index.html has no closing body tag');html=html.slice(0,at)+tag+'\\n'+html.slice(at);}
+          else{const at=html.lastIndexOf('</body>');if(at<0)throw new Error('index.html has no closing body tag');html=html.slice(0,at)+tag+'\n'+html.slice(at);}
           if((html.match(/id="canvio-lot257"/g)||[]).length!==1)throw new Error('P257 canonical lot duplicate/missing');
           fs.writeFileSync(file,html,'utf8');
           console.log('P257 Asset Pack Manager embedded into canonical index.html');
