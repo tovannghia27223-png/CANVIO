@@ -4710,3 +4710,20 @@ Module `canvio-p250-studio-complete.js` (`CVStudioCompleteP250`, lot `canvio-lot
 - Enumeration kho media trước và sau mỗi nhân viên là bắt buộc; nếu IndexedDB không mở được hoặc không xác định được key mới, batch dừng thay vì tiếp tục tạo thêm tài nguyên.
 - Xóa media qua CVMediaOPFSP133.remove() khi sidecar có mặt; không fallback xóa riêng metadata nếu thao tác sidecar thất bại, tránh bỏ lại blob trên OPFS. Nếu không có sidecar module thì dùng IDB delete trên đúng store hiện hữu.
 - Lỗi cleanup làm batch dừng và phục hồi snapshot dự án; manifest phiên thành công chỉ ghi khi cleanup không lỗi.
+
+## Mainline update — P254.2 merged and P257.1 candidate (2026-11-29)
+
+### P254.2 — mainline verified
+- PR #123 is merged at `b095d7c35c62875b2fa4064bef9486df3945eae2`. The exact merged-tree input commit `26cc9554dbdbc919f9a926059f00ebf7a7286c3a` passed hosted workflow #1118, run `46287755517`, **70/70 steps** before the workflow-generated canonical commit was promoted.
+- The workflow generated the final `index.html`, P143 inventories, manifest and QA evidence. The follow-up bot run #1120 was `action_required` and is not counted as a test failure or a second pass.
+- P254 provides the personalized 15-second local WebM welcome batch (maximum 10 employees per run; 20 MiB/video; 120 MiB ZIP), uses the user's installed P252 local voice model and the canonical Video Engine, restores the active project/Undo/Redo state and removes only temporary media created by the batch.
+- Remaining manual acceptance: Vietnamese pronunciation review, actual target laptop/phone time and RAM, codec/playback across the user's browsers, and TTS commercial-license review. P256 remains PARTIAL; P70 remains fail-closed with 14 manual gates OPEN.
+
+### P257.1 — Asset Pack Manager (candidate)
+- Source: `canvio-p257-pack-manager.js`; canonical inline lot: `canvio-lot257`; public API: `window.CVPackP257`.
+- Storage owner remains the existing `CV.assets` / Asset Library. Installed package files and their registry records are normal Asset Library items with reserved `CANVIO-PACK-...` names; no new IndexedDB database, localStorage namespace, media store or cloud sync is added.
+- Package manifest: `CANVIO_ASSET_PACK`, schema 1, stable pack ID, semver, per-file relative path/MIME/byte count/SHA-256/SPDX/source/author. The initial `packs/canvio-icons-starter/manifest.json` contains five original CC0 SVG icons.
+- Installation is user-triggered only and is restricted to same-origin HTTP(S). Every file is SHA-256 checked before saving. Only CC0-1.0, MIT, ISC, Apache-2.0, OFL-1.1 and CC-BY-4.0 are accepted; CC-BY requires author attribution. SVG rejects script, event handlers, external resources, SMIL and unsafe embedded references.
+- Bounds: 200 files/package, 25 MiB/file, 32 MiB/package, with storage quota reserve check and user confirmation. Failure rolls back newly added assets; uninstall removes pack files and registry from the existing Asset Library.
+- SHA-256 detects corruption; it is not a digital signature and does not prove publisher identity. The manifest source/SPDX data remains metadata that must be reviewed; it is not legal advice.
+- Candidate tests: `tests/p257/run-p257-tests.cjs` and `tests/p257/run-p257-browser.py`; exact-head hosted CI and P143 source parity are the merge gate. Do not mark P257 PASS before that run succeeds.
