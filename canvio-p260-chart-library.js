@@ -200,7 +200,9 @@ function renderOrg(data,uid,colors,out){
  nodes.forEach(function(n,i){var p=positions[n.id]||{x:400,y:95},x=p.x-65,y=p.y-27;out.push(rect(uid+'-node-'+n.id,'Nút '+n.name,x,y,130,58,colors[i%colors.length],n.name+' · '+(n.role||''),8));out.push(text(uid+'-node-label-'+n.id,'Tên '+n.name,p.x,p.y-1,String(n.name).slice(0,18),12,'#FFFFFF','middle',700));out.push(text(uid+'-node-role-'+n.id,'Vai trò '+n.role,p.x,p.y+17,String(n.role||'').slice(0,20),9,'#FFFFFF','middle'));});
 }
 function render(data,options){
- options=options||{};data=normalize(data);var type=TYPES.some(function(t){return t[0]===options.type;})?options.type:'bar',colors=palette(options),title=String(options.title||'Biểu đồ CANVIO').slice(0,100),desc=String(options.description||title).slice(0,500),o=svgOpen(title,desc,options),uid=o.uid,out=[];
+ options=options||{};var type=TYPES.some(function(t){return t[0]===options.type;})?options.type:'bar';
+ if(type==='org-chart'&&data&&data.meta&&Array.isArray(data.meta.nodes))data={labels:['Sơ đồ'],series:[{name:'Nút',values:[data.meta.nodes.length||1]}],meta:data.meta};else data=normalize(data);
+ var colors=palette(options),title=String(options.title||'Biểu đồ CANVIO').slice(0,100),desc=String(options.description||title).slice(0,500),o=svgOpen(title,desc,options),uid=o.uid,out=[];
  if(options.patterns){o.defs=colors.map(function(c,i){return'<pattern id="'+uid+'-pattern-'+i+'" patternUnits="userSpaceOnUse" width="8" height="8"><rect width="8" height="8" fill="'+c+'"/><path d="M0 8L8 0" stroke="#FFFFFF" stroke-width="1" opacity=".55"/></pattern>';}).join('');}
  out.push(text(uid+'-title','Tiêu đề',400,42,title,24,'#1D2939','middle',700));
  if(type==='bar'||type==='bar-grouped'||type==='bar-stacked')renderBars(data,type,uid,colors,out,!!options.patterns);
@@ -221,7 +223,7 @@ function render(data,options){
  return svg;
 }
 function toPptxElements(data,options){
- options=options||{};data=normalize(data);var colors=palette(options),els=[],title=String(options.title||'Biểu đồ CANVIO').slice(0,100),max=maxPositive(data);
+ options=options||{};if(data&&data.meta&&Array.isArray(data.meta.nodes)&&(!Array.isArray(data.labels)||!data.labels.length))data={labels:data.meta.nodes.map(function(n){return n.name;}),series:[{name:'Cấp bậc',values:data.meta.nodes.map(function(_,i){return i+1;})}],meta:data.meta};data=normalize(data);var colors=palette(options),els=[],title=String(options.title||'Biểu đồ CANVIO').slice(0,100),max=maxPositive(data);
  els.push({type:'text',x:50,y:22,w:860,h:60,text:title,fontSize:26,color:'#1D2939',bold:true,fontFamily:'Arial'});
  var labels=data.labels.slice(0,12),series=data.series.slice(0,4),left=115,top=130,plotW=740,plotH=300,slot=plotW/labels.length;
  for(var i=0;i<labels.length;i++){
@@ -294,7 +296,7 @@ function mount(){
 function ready(){try{mount();}catch(e){}}
 function tests(){
  var p=presets(),sample=p[0].data,typesOk=TYPES.length===17&&TYPES.every(function(t){try{return render(sample,{type:t[0],title:'Kiểm thử'}).indexOf('data-cv-shape')>=0;}catch(e){return false;}});
- var csv=parseCsv('Phòng ban,Ngân sách,Thực chi\n"Kinh doanh, Miền Bắc",1.234,5; "Tài chính",1.500,1');
+ var csv=parseCsv('Phòng ban,Ngân sách,Thực chi\n"Kinh doanh, Miền Bắc",1.234,5.123\n"Tài chính",1.500,1.200');
  var svg=render(sample,{type:'bar-grouped',title:'Nhân sự <HR>',description:'Tỷ lệ & headcount',patterns:true});
  var ppt=toPptxElements(sample,{title:'HR test'});
  return{sixHRPresets:p.length===8,allChartTypesRender:typesOk,barGroupedPptxShapes:ppt.length>8&&ppt.every(function(x){return['text','rect','ellipse'].indexOf(x.type)>=0;}),csvSupportsQuotedVietnamese:csv.labels.length===2&&csv.labels[0]==='Kinh doanh, Miền Bắc',svgNamedGroups:/data-cv-shape="true"/.test(svg)&&/aria-labelledby/.test(svg),textIsEscaped:svg.indexOf('<HR>')<0&&svg.indexOf('&lt;HR&gt;')>0,svgHasNoScriptsOrExternalRefs:!/<script|href=|http:\/\/(?!www\.w3\.org)|javascript:/i.test(svg),altTextIsIncluded:svg.indexOf('Tỷ lệ &amp; headcount')>=0,brandColorFilterRejectsCssPayload:palette({colors:['red','url(javascript:1)','#112233']})[0]==='#112233',boundedInputs:normalize(sample).labels.length<=MAX_ROWS&&MAX_CSV===1048576};
