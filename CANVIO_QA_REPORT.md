@@ -921,3 +921,8 @@ Chạy CI thật trên GitHub cho PR #107; thử trên Chrome thật, bàn phím
 - Thêm dọn media tạm theo chênh lệch danh sách key của CANVIO_81_MEDIA; ưu tiên CVMediaOPFSP133.remove() để xóa cả OPFS sidecar, fallback IDB nếu cần. Giữ lại media có trước batch.
 - Node coverage mô phỏng 10 nhân viên/60 media mới và yêu cầu giữ media gốc. Chromium coverage đo key-set trước/sau và xác nhận overlay/snapshot.
 - Trạng thái: CANDIDATE — chưa PASS cho đến khi hosted browser job chạy trên đúng head P254.2.1. P256 vẫn PARTIAL và P70 vẫn giữ 14 manual gates OPEN.
+
+### P254.2.2 — Fail-closed kho media
+- Bắt buộc đọc được key media trước/sau từng nhân viên; không tiếp tục nếu DB không khả dụng hoặc không xác định được media mới.
+- Khi có CVMediaOPFSP133, chỉ dùng remove() để xóa đúng record và OPFS sidecar. Không xóa riêng metadata nếu sidecar remove lỗi; chỉ fallback IDB khi module sidecar không tồn tại.
+- Bất kỳ lỗi cleanup nào đều dừng batch và phục hồi snapshot; không trả ZIP thành công một cách âm thầm.

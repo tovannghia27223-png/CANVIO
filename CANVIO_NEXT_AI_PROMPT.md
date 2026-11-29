@@ -608,3 +608,7 @@ Nối tiếp P231–P236 (editor vừa khít màn hình). Người dùng muốn 
 - P254 displays an edit-lock/progress/cancel overlay and returns to the previous Studio page after restoring the active project.
 - It snapshots the canonical CANVIO_81_MEDIA key set, removes only per-batch records through CVMediaOPFSP133.remove() (including OPFS sidecars) after each render, and records cleanup counts/failures in the ZIP manifest.
 - Unit coverage simulates 10 employees/60 new media keys and ensures original media remains; P252 Chromium acceptance now checks real IDB key-set equality and overlay lifecycle. Exact-head hosted browser CI is still required.
+
+## P254.2.2 continuation
+- Media key enumeration is a required precondition for batch generation. Cleanup uses the P133 sidecar owner if present, and never deletes only an IDB pointer after a sidecar failure.
+- Cleanup failure aborts the batch and restores the original timeline; do not bypass this gate.

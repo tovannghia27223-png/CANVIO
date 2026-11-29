@@ -1786,3 +1786,8 @@ Module `canvio-p250-studio-complete.js` (`CVStudioCompleteP250`, lot `canvio-lot
 - Compare CANVIO_81_MEDIA keys before/after each employee render. After clearing temporary timeline clips, remove only newly created records via CVMediaOPFSP133.remove() (therefore also cleaning OPFS sidecar), with IDB delete fallback. Pre-existing media IDs must remain untouched.
 - Record temporary-media-cleanup counts/failures in the ZIP manifest. Node test simulates 10 employees and verifies 60 generated media records are removed while the original record remains. Chromium test checks real IDB key-set equality, overlay visibility/removal and canonical snapshot restoration.
 - Exact-head hosted browser acceptance remains pending. If media DB enumeration, cleanup or snapshot restoration fails, mark the batch unsuccessful rather than claiming a clean completion. Keep the tab open while rendering.
+
+### P254.2.2 — Fail-closed media cleanup
+- Media-key enumeration before and after each employee is mandatory. Stop the batch if IndexedDB cannot be read or if newly-created keys cannot be identified.
+- Prefer CVMediaOPFSP133.remove() when the sidecar is present; do not delete only the IndexedDB pointer when sidecar removal fails, as that could orphan OPFS bytes. Use direct deletion only when no sidecar module is available.
+- Any cleanup failure aborts the batch and restores the original project; a successful ZIP manifest is emitted only after cleanup succeeds.

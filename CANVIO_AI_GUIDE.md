@@ -4706,3 +4706,8 @@ Module `canvio-p250-studio-complete.js` (`CVStudioCompleteP250`, lot `canvio-lot
 - Với từng nhân viên, P254 so sánh key của store media hiện có trước/sau khi dựng; sau khi clear timeline tạm, xóa chỉ các media key mới qua CVMediaOPFSP133.remove() để dọn cả IDB pointer và OPFS sidecar. Fallback xóa key trong store CANVIO_81_MEDIA khi cần; không chạm tài nguyên có trước batch.
 - Manifest ghi số media tạm đã dọn và lỗi dọn. Kiểm thử Node mô phỏng xác nhận 60 media được dọn sau batch 10 nhân viên mà vẫn giữ nguyên media gốc; Chromium acceptance kiểm tra kho media trước/sau, overlay xuất hiện/biến mất, snapshot timeline được phục hồi.
 - Trạng thái vẫn CANDIDATE cho tới exact-head hosted Chromium CI; việc dọn media được đánh giá FAIL-CLOSED nếu không đọc được kho media hoặc không khôi phục được dự án. Giữ tab mở đến khi batch kết thúc.
+
+### P254.2.2 — Fail-closed khi không dọn được media
+- Enumeration kho media trước và sau mỗi nhân viên là bắt buộc; nếu IndexedDB không mở được hoặc không xác định được key mới, batch dừng thay vì tiếp tục tạo thêm tài nguyên.
+- Xóa media qua CVMediaOPFSP133.remove() khi sidecar có mặt; không fallback xóa riêng metadata nếu thao tác sidecar thất bại, tránh bỏ lại blob trên OPFS. Nếu không có sidecar module thì dùng IDB delete trên đúng store hiện hữu.
+- Lỗi cleanup làm batch dừng và phục hồi snapshot dự án; manifest phiên thành công chỉ ghi khi cleanup không lỗi.
