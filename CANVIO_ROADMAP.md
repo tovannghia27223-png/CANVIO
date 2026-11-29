@@ -1790,3 +1790,22 @@ Module `canvio-p250-studio-complete.js` (`CVStudioCompleteP250`, lot `canvio-lot
 - Media-key enumeration before and after each employee is mandatory. Stop the batch if IndexedDB cannot be read or if newly-created keys cannot be identified.
 - Prefer CVMediaOPFSP133.remove() when the sidecar is present; do not delete only the IndexedDB pointer when sidecar removal fails, as that could orphan OPFS bytes. Use direct deletion only when no sidecar module is available.
 - Any cleanup failure aborts the batch and restores the original project; a successful ZIP manifest is emitted only after cleanup succeeds.
+
+## Mainline update — P254 merged; P257 implementation candidate (2026-11-29)
+
+| Mục | Trạng thái mới nhất | Bằng chứng / giới hạn |
+|---|---|---|
+| P252/P253 | Đã merge và hosted CI | Các module dùng cùng Video Engine; review phát âm và media thật vẫn là nghiệm thu thủ công. |
+| P254 | **Đã merge PR #123** tại `b095d7c`; workflow #1118 run `46287755517` đạt 70/70 trên commit input hợp nhất | WebM 15 giây, tối đa 10 người/lô; dùng giọng P252 tại máy, restore timeline/Undo/Redo và dọn media tạm. Duyệt phát âm, đo máy thật, codec và licence còn mở. |
+| P256 | PARTIAL | Chưa hoàn tất nghiệm thu HR end-to-end và số đo thiết bị thật. |
+| P257 | CANDIDATE trên nhánh `feat/p257-asset-pack-manager` | Manager local-first, package starter 5 SVG CC0, install cùng origin, SPDX/SHA/quota/rollback/uninstall; chờ exact-head Node + Chromium + P143 CI. |
+| P258–P283 | OPEN | Chưa được coi là đã triển khai; bắt đầu từ P258 sau khi P257 được merge và xác minh. |
+| P70 | BLOCKED | 14/14 manual release gates vẫn OPEN; CI hosted không thay thế kiểm thử thiết bị/người dùng thật. |
+
+### P257.1 — phạm vi đang triển khai
+- `CVPackP257` (nguồn `canvio-p257-pack-manager.js`, inline lot `canvio-lot257`) cài/gỡ/xác minh gói dùng chung Asset Library `CV.assets`; không tạo database hoặc sync layer khác.
+- Manifest bắt buộc có pack ID, semver, đường dẫn tương đối an toàn, MIME, byte count, SHA-256, SPDX, source và author. Allowlist giấy phép hiện tại: CC0-1.0, MIT, ISC, Apache-2.0, OFL-1.1, CC-BY-4.0.
+- Chỉ tải theo thao tác bấm của người dùng, cùng origin CANVIO; không CDN, API key hoặc request nền. Gói thử 5 SVG tự vẽ CC0 ở `packs/canvio-icons-starter/`.
+- P115 Service Worker đã có nhánh `/packs/` network-first cho lần cài/cập nhật do người dùng gọi; chỉ khi offline mới dùng cache same-origin đã lưu. API và model vẫn giữ loại trừ.
+- Giới hạn 200 file, 25 MiB/file, 32 MiB/gói; quota reserve; cài lỗi thì rollback; gỡ xóa các asset do pack sở hữu. SHA chứng minh tính toàn vẹn so với manifest, không xác thực danh tính người phát hành.
+- Chờ `tests/p257/run-p257-tests.cjs`, Chromium `tests/p257/run-p257-browser.py`, P143 standalone/inline parity và workflow hosted exact-head PASS. Chưa nâng P257 lên DONE trước khi CI xanh.

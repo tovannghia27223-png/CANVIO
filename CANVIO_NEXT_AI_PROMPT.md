@@ -611,3 +611,11 @@ Nối tiếp P231–P236 (editor vừa khít màn hình). Người dùng muốn 
 ## P254.2.2 continuation
 - Media key enumeration is a required precondition for batch generation. Cleanup uses the P133 sidecar owner if present, and never deletes only an IDB pointer after a sidecar failure.
 - Cleanup failure aborts the batch and restores the original timeline; do not bypass this gate.
+
+## Next mainline handoff — P254 merged; P257 candidate
+
+- P254 PR #123 is merged at `b095d7c35c62875b2fa4064bef9486df3945eae2`; hosted run #1118 (`46287755517`) passed 70/70 before the workflow-generated canonical commit was promoted. Keep manual pronunciation, physical-device time/RAM, codec and licence checks open.
+- Current implementation branch: `feat/p257-asset-pack-manager`. P257 source is `canvio-p257-pack-manager.js`, intended canonical lot `canvio-lot257`, public API `CVPackP257`. It reuses `CV.assets`; no new database.
+- Validate exact-head P257 Node tests, hosted Chromium install/verify/uninstall, P143 source parity, canonical `index.html`, generated manifest and docs before merge. If tests fail, fix P257 rather than bypassing checks.
+- After P257 merges, continue P258 icon catalog; then P259 typography, P260 charts, P261 brand kits, P264 unified library, P262 illustrations/backgrounds, P263 image-source rules, P265 license CI, P266 performance, P267 HR acceptance. P268 local folder library follows, then P268.1 and P269–P283.
+- Preserve the free-only policy and the existing `CV.assets` / IndexedDB / OPFS owners. No paid APIs, stock redistribution, fake cloud sync or duplicate timeline/database. P70 remains blocked with 14 manual release gates open.
