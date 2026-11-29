@@ -897,3 +897,21 @@ Chạy CI thật trên GitHub cho PR #107; thử trên Chrome thật, bàn phím
 - Automated acceptance: `tests/p252/run-p252-voice-browser.py` (real synthesis, 8 scenes, undo/redo, reload, WebM export with sound, 1440/1280/390).
 - Still open: listening review of pronunciation by the user, measurement on the target laptop and a physical phone, 9:16 slides, narrated P254 welcome videos, user music/asset matching for P253.
 - Licence review needed before commercial use: eSpeak NG inside the phonemizer is GPL-3.0-or-later; the CC BY 4.0 voice was fine-tuned from a base voice whose data is published for research use (see AI-MODEL-NOTICES.md).
+
+## P257 Asset Pack Manager — mainline candidate (2026-11-29)
+- Candidate adds `canvio-p257-pack-manager.js`, a same-origin catalog and a five-icon CC0 HR starter pack. It reuses CV.assets/P145.1 metadata and does not create another store.
+- Exact acceptance required: Node schema/hash/quota/install/update/rollback/uninstall suite; P143 standalone-to-inline parity; same-origin Chromium explicit catalog→install→metadata→uninstall flow with a user-owned asset preserved; no page errors.
+- Previous PR #114 browser failure was traced to the global card-tilt decoration intercepting the install button. Candidate disables pointer hit-testing on the card shell and re-enables it on its child controls. This fix is not accepted until the new exact-head browser run passes.
+- Scope is only the package-manager foundation and five HR SVG starter assets. P258 icon-family breadth, image/photo catalogue, P259–P283 and manual P70 gates remain open.
+
+## P135 browser regression stabilization — 2026-11-29
+- Ported the P135 browser test fix from PR #117 into the P257 integration candidate. The test now waits 9 seconds for Project Vault startup restore before applying the test snapshot, then waits 5 seconds before checking the same original value assertion.
+- This is test-only timing stabilization. It has not yet passed the exact-head hosted workflow; no PASS is claimed.
+
+## P250 full-bundle restore regression — candidate fix
+- The full runtime CI failed one P250 browser assertion: the timeline comparison returned `same:false` while media restored and tamper detection passed.
+- Fixed stale-state handling by reacquiring the Video Engine state after the core bundle import creates the destination project. Updated the test to compare stable clip fields. This fix is not yet verified by a passing hosted run.
+
+## P257 asset-capacity guard — candidate fix
+- Added a 200-item preflight to prevent the canonical `CV.assets` store from silently truncating existing user assets when installing packs.
+- Regression fills the store to 200, verifies install is rejected before binary download, and confirms all existing assets remain. Await hosted exact-head CI.

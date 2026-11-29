@@ -4680,3 +4680,24 @@ Module `canvio-p250-studio-complete.js` (`CVStudioCompleteP250`, lot `canvio-lot
 - Automated acceptance: `tests/p252/run-p252-voice-browser.py` (real synthesis, 8 scenes, undo/redo, reload, WebM export with sound, 1440/1280/390).
 - Still open: listening review of pronunciation by the user, measurement on the target laptop and a physical phone, 9:16 slides, narrated P254 welcome videos, user music/asset matching for P253.
 - Licence review needed before commercial use: eSpeak NG inside the phonemizer is GPL-3.0-or-later; the CC BY 4.0 voice was fine-tuned from a base voice whose data is published for research use (see AI-MODEL-NOTICES.md).
+
+## P257 — Same-origin Asset Pack Manager (2026-11-29 · mainline candidate)
+- Module owner: `canvio-p257-pack-manager.js`, global `CVPackManagerP257`, canonical lot `canvio-lot257pack`; registered in P143 source map (83 standalone modules).
+- Reuses the existing `CV.assets` asset owner and P145.1 `canvio145:meta` provenance/license metadata. No second asset database or asset-ID namespace is introduced.
+- User-triggered same-origin catalog/manifest/file requests only. Redirects and cross-origin URLs are rejected. Manifest validates format, semver, SPDX allowlist, repository source commit, file count/size/MIME/kind/path and SHA-256. SVG active content, script/event attributes, remote references and CSS URL imports are rejected.
+- Installs are explicit, size/quota bounded, SHA-256 verified before import, best-effort rolled back on failure, versioned and retained side-by-side. Uninstall targets only assets tagged to the exact pack ID/version; it can still affect designs referencing those asset IDs, so confirmation is required.
+- First pack: five original HR SVG icons under CC0-1.0, with checked-in manifest/catalog and per-file hashes.
+- The dynamically inserted card opts out of pointer hit-testing itself while restoring pointer events on its controls, avoiding the global card-tilt overlay blocking buttons.
+- **Acceptance status:** candidate branch only. Require exact-head GitHub workflow, P143 parity, Node lifecycle/hash/rollback tests and same-origin Chromium install/uninstall round-trip before merge. No claim of full P258–P283 catalogue or production release.
+
+## P135 browser restore-race test stabilization — 2026-11-29
+- The P135 browser acceptance now waits for the asynchronous Project Vault startup restore to finish before applying its session snapshot, then waits again before asserting persistence. This addresses the observed startup race without weakening the original value assertion.
+- The same test fix is included in the P257 candidate regression branch. It is test stabilization only; no claim of a P135 product-code change is made.
+
+## P250 full-bundle restore regression — 2026-11-29
+- Fixed the import order in `CVStudioCompleteP250.importFull`: `CVProjectBundleP242.importBundle` creates/switches to a new project, so the active Video Engine state is reacquired after project creation before restored media references are attached.
+- Updated the browser regression to compare stable clip identity/timeline fields rather than raw JSON serialization order. The hosted full runtime workflow must pass this regression before PR #118 can merge.
+
+## P257 asset-capacity protection — 2026-11-29
+- Added a preflight against the canonical `CV.assets` 200-item limit. A pack is rejected before any binary download if `currentAssets + packFiles > 200`; older assets and immutable pack versions are not evicted.
+- P257 Node regression now fills the test asset library to 200 and verifies install rejection, unchanged asset count and zero binary downloads.

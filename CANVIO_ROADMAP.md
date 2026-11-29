@@ -1762,3 +1762,22 @@ Module `canvio-p250-studio-complete.js` (`CVStudioCompleteP250`, lot `canvio-lot
 - Automated acceptance: `tests/p252/run-p252-voice-browser.py` (real synthesis, 8 scenes, undo/redo, reload, WebM export with sound, 1440/1280/390).
 - Still open: listening review of pronunciation by the user, measurement on the target laptop and a physical phone, 9:16 slides, narrated P254 welcome videos, user music/asset matching for P253.
 - Licence review needed before commercial use: eSpeak NG inside the phonemizer is GPL-3.0-or-later; the CC BY 4.0 voice was fine-tuned from a base voice whose data is published for research use (see AI-MODEL-NOTICES.md).
+
+## P257 — Asset Pack Manager foundation (2026-11-29 · candidate)
+- Adopt the existing Asset Library owner and provenance metadata; do not create a second database or shadow asset store.
+- Add a user-triggered, same-origin pack catalog with strict manifest, SPDX, source commit, safe path/SVG, quota, byte-limit and SHA-256 verification. Reject redirects/cross-origin requests and never fetch packs during app boot.
+- Starter pack contains five original HR SVG icons under CC0-1.0. Preserve old versions on update; uninstall only the selected pack ID/version and warn that designs may reference those assets.
+- Browser and Node acceptance must cover catalog/install/uninstall, user asset preservation, rollback on bad hash, exact source parity and zero page errors. Candidate remains unmerged until exact-head hosted CI passes.
+- Next: extend the manager with P258 Business/HR/Finance icon families and search/insertion, then proceed through P259–P283 in dependency order. Keep P252 durable narration capture, P253 real video rendering, P254 MP4/WebM personalized export and P256 end-to-end acceptance separately open.
+
+## P135 test stabilization — candidate update (2026-11-29)
+- Ported the P135 browser test timing fix into the P257 integration branch: wait for Project Vault startup restore, apply the test snapshot, then verify the value remains after asynchronous restore settles.
+- The assertion is unchanged; only timing is stabilized. Await exact-head hosted workflow evidence before marking this regression green.
+
+## P250 full-bundle restore fix — candidate
+- Reacquire `CV.engines.video._state()` after `CVProjectBundleP242.importBundle()` creates the destination project. This prevents writing media references into a stale pre-import state object.
+- Browser acceptance now compares stable clip fields (ID, media ID, type, track, start, duration and text), not volatile object serialization. Await exact-head CI before closing the regression.
+
+## P257 bảo vệ dung lượng thư viện — candidate
+- P257 kiểm tra trước giới hạn 200 mục của kho `CV.assets`. Nếu cài gói sẽ vượt giới hạn, thao tác bị từ chối trước khi tải binary; không tự xóa asset cũ hoặc phiên bản gói đang được tham chiếu.
+- Bổ sung kiểm thử thư viện đủ 200 mục: cài đặt bị chặn, số asset giữ nguyên và không tải tệp nhị phân.
