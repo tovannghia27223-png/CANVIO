@@ -916,3 +916,5 @@ Chạy CI thật trên GitHub cho PR #107; thử trên Chrome thật, bàn phím
 - P259 module, Node contract test and Chromium acceptance were added. The hosted workflow now embeds the module, checks syntax, runs P259 tests and verifies same-origin install, P145.1 license metadata, Vietnamese FontFace rendering, CSS data-URI export, responsive layout and offline use.
 - **No test PASS is claimed yet.** P259 is stacked on P257/P258 and awaits the full hosted exact-head workflow after those dependencies are merged/retargeted to main.
 - Known scope gap: 31 families only (target 60–100), normal 400/700 only; no italics/variable axes or native PPTX font embedding.
+
+- Added explicit upstream `sourcePath` to all 62 font records and 31 per-family OFL notice entries; the Node suite validates these fields along with file signatures and SHA-256.
