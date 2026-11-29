@@ -110,7 +110,12 @@ async function readStoredZip(file){
   if(isDirectory||!name||!safePath(name))continue;
   if(seen[name])throw new Error('ZIP có đường dẫn trùng: '+name);seen[name]=1;
   if(local+30>bytes.length||view.getUint32(local,true)!==0x04034b50)throw new Error('ZIP Local Header không hợp lệ.');
-  var localName=view.getUint16(local+26,true),localExtra=view.getUint16(local+28,true),dataStart=local+30+localName+localExtra;
+  var localFlags=view.getUint16(local+6,true),localMethod=view.getUint16(local+8,true),localCrc=view.getUint32(local+14,true),localComp=view.getUint32(local+18,true),localPlain=view.getUint32(local+22,true),localName=view.getUint16(local+26,true),localExtra=view.getUint16(local+28,true);
+  if(localFlags!==flags||localMethod!==method||localCrc!==crc||localComp!==compressed||localPlain!==plain)throw new Error('ZIP Local Header không khớp Central Directory.');
+  if(local+30+localName+localExtra>bytes.length)throw new Error('ZIP Local Header bị cắt ngắn.');
+  var localPath=decoder.decode(bytes.subarray(local+30,local+30+localName)).replace(/\/$/,'');
+  if(localPath!==name)throw new Error('ZIP Local Header có tên khác Central Directory.');
+  var dataStart=local+30+localName+localExtra;
   if(dataStart+plain>bytes.length)throw new Error('ZIP payload bị cắt ngắn.');
   var content=bytes.slice(dataStart,dataStart+plain);
   if(crc32(content)!==crc)throw new Error('ZIP CRC32 không khớp: '+name);
@@ -141,7 +146,7 @@ function addItem(path,name,file,handle,license){
  if(!kind)return false;
  var id=idFor(path),meta=license||{license:'unknown',source:'',author:'',spdx:''};
  var item={id:id,path:path,name:name,kind:kind,mime:mime,size:Number(file&&file.size)||0,lastModified:Number(file&&file.lastModified)||0,license:meta.license||'unknown',source:meta.source||'',author:meta.author||'',spdx:meta.spdx||'',sha256:'',inserted:false};
- items.push(item);if(handle)handleMap[id]=handle;if(file)zipBlobMap[id]=file;
+ items.push(item);if(handle)handleMap[id]=handle;else if(file)zipBlobMap[id]=file;
  return true;
 }
 var zipBlobMap=Object.create(null);
