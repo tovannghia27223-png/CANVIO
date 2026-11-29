@@ -2,7 +2,7 @@
   "format": "CANVIO_DELIVERY_MANIFEST",
   "schemaVersion": 2,
   "candidate": "23.3.112-p239-p248-studio-pro",
-  "generatedAt": "2026-11-29T09:59:03.869Z",
+  "generatedAt": "2026-11-29T15:15:22.504Z",
   "hashAlgorithm": "SHA-256",
   "indexSha256": "5c2cbe96bc95b5d532758b23f615daca66267e2c6af48d5148c6ec6fa954f007",
   "indexBytes": 6648485,
@@ -1487,8 +1487,8 @@
     },
     {
       "path": "CANVIO_SESSION_SUMMARY_2026-11-21.md",
-      "bytes": 44005,
-      "sha256": "bc3ed656c2f4980fea69ecfac20466386255256fe1f085906b6932b6d65404a1"
+      "bytes": 45424,
+      "sha256": "16dbee0c4c44749d096f7f9a4fc5af9eb2664e4de8e56215fc2d39f8325bf053"
     },
     {
       "path": "canvio-home-creative-flow.js",
@@ -2188,7 +2188,7 @@
     {
       "path": "tests/hosted/hosted-runtime-report.json",
       "bytes": 18296,
-      "sha256": "f8bae33b1e8c14bf8eebebd4d6ed17199e1a094b77760f45105327d73d004c81"
+      "sha256": "3e511daf22031c30fb564124c0c8e13c7aa59863a2ecc7545287ef7ffb7cde71"
     },
     {
       "path": "tests/hosted/integrated-source-contracts.cjs",
@@ -2538,7 +2538,7 @@
     {
       "path": "tests/p143/inline-source-inventory.json",
       "bytes": 497298,
-      "sha256": "c6a401dbfee7d504e39136adb103c9c49c9e29760403fb25cc945f4330eb16d5"
+      "sha256": "a0f8b92df00b9a211765a68a597e4493b5368dbd7b8ba83cba8e25e9f62126f3"
     },
     {
       "path": "tests/p143/js-global-scanner.cjs",
@@ -2563,7 +2563,7 @@
     {
       "path": "tests/p143/style-template-loader-inventory.json",
       "bytes": 927407,
-      "sha256": "f7d966206f0cb0c2f9843cdbd351dd171ef7a34c058395238f4e551d9f6217a8"
+      "sha256": "8483ee4ce4943459c9e810e1049abfb34fd7b790be0d67d2615c0367f35d6847"
     },
     {
       "path": "tests/p143/verify-style-template-inventory.cjs",
@@ -2662,8 +2662,8 @@
     },
     {
       "path": "tests/p145/run-p135-browser.py",
-      "bytes": 7790,
-      "sha256": "7ff2dd2a7b9a1ee8bb1e40d6a531e07ec233567f1744fac3a325f1d701bcd5d0"
+      "bytes": 8014,
+      "sha256": "8cc5b32090c62adb1444d0d3a6cc7603658cad5cff6188dd8a063dc1f18d6ed8"
     },
     {
       "path": "tests/p145/run-p136-browser.py",
