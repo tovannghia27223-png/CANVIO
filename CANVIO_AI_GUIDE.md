@@ -4682,3 +4682,8 @@ Module `canvio-p250-studio-complete.js` (`CVStudioCompleteP250`, lot `canvio-lot
 - First pack: five original HR SVG icons under CC0-1.0, with checked-in manifest/catalog and per-file hashes.
 - The dynamically inserted card opts out of pointer hit-testing itself while restoring pointer events on its controls, avoiding the global card-tilt overlay blocking buttons.
 - **Acceptance status:** candidate branch only. Require exact-head GitHub workflow, P143 parity, Node lifecycle/hash/rollback tests and same-origin Chromium install/uninstall round-trip before merge. No claim of full P258–P283 catalogue or production release.
+
+
+## P135 browser restore-race test stabilization — 2026-11-29
+- The P135 browser acceptance now waits for the asynchronous Project Vault startup restore to finish before applying its session snapshot, then waits again before asserting persistence. This addresses the observed startup race without weakening the original value assertion.
+- The same test fix is included in the P257 candidate regression branch. It is test stabilization only; no claim of a P135 product-code change is made.
