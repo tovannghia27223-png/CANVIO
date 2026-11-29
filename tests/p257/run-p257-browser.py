@@ -33,6 +33,8 @@ with sync_playwright() as p:
     check('all installed SVG hashes verify',verify.get('ok') and verify.get('checked')==5)
     list_count=page.evaluate("CV.assets.list().filter(x=>String(x.name||'').startsWith('CANVIO-PACK-FILE--canvio-icons-starter--')).length")
     check('package uses existing CV.assets as its only asset owner',list_count==5)
+    license_ok=page.evaluate("""()=>{const meta=JSON.parse(localStorage.getItem('canvio145:meta')||'{}');const rows=CV.assets.list().filter(x=>String(x.name||'').startsWith('CANVIO-PACK-FILE--canvio-icons-starter--'));return rows.length===5&&rows.every(x=>meta[x.id]&&meta[x.id].license==='cc0')}""")
+    check('SPDX information reaches the shared P145 license ledger',license_ok)
     remove_button=page.locator('#cv257-installed .cv257-actions button',has_text='Gỡ gói')
     hit_test=remove_button.evaluate("""el=>{
       const r=el.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,hit=document.elementFromPoint(x,y);
@@ -40,10 +42,13 @@ with sync_playwright() as p:
       return{buttonRect:{x:r.x,y:r.y,width:r.width,height:r.height},hitTag:hit&&hit.tagName,hitId:hit&&hit.id,hitClass:hit&&hit.className,buttonPointer:style.pointerEvents,buttonPosition:style.position,buttonZ:style.zIndex,parentRect:(()=>{const q=parent&&parent.getBoundingClientRect();return q&&{x:q.x,y:q.y,width:q.width,height:q.height}})(),parentTransform:ps&&ps.transform,parentOverflow:ps&&ps.overflow,parentZ:ps&&ps.zIndex};
     }""")
     print('P257 uninstall hit-test',json.dumps(hit_test,ensure_ascii=False))
+    check('uninstall control is the actual pointer hit target',hit_test.get('hitTag')=='BUTTON' and hit_test.get('hitClass','').find('btn')>=0)
     remove_button.click()
     page.wait_for_function("document.querySelectorAll('#cv257-installed .cv257-pack').length===0",timeout=20000,polling=300)
     remaining=page.evaluate("CV.assets.list().filter(x=>String(x.name||'').includes('canvio-icons-starter')).length")
     check('uninstall removes pack assets and registry',remaining==0)
+    remaining_meta=page.evaluate("Object.keys(JSON.parse(localStorage.getItem('canvio145:meta')||'{}')).length")
+    check('uninstall clears the related P145 license ledger entries',remaining_meta==0)
     check('no uncaught page errors',len(errors)==0)
     browser.close()
 server.shutdown()
