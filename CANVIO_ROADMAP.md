@@ -1901,3 +1901,9 @@ Còn dở (P240–P248 đã có trên `main` nhưng phần lớn mới một ph�
 - Loại các icon thuộc danh mục Brand và mục có tên brand/logo; không nhập logo chủ thể thứ ba.
 - Màu icon được chuẩn hóa thành currentColor để dùng lại công cụ recolor của P264. Import tiếp tục qua CV.assets và P145, không tạo store mới.
 - Còn chờ exact-head Node/Chromium/P143/canonical index; Safari/Firefox và thiết bị thật vẫn thủ công.
+
+
+## P280.2 — Dự phòng nguồn ảnh Commons (candidate · 2026-11-30)
+- Openverse là nguồn ảnh chính; Wikimedia Commons là nguồn dự phòng khi Openverse lỗi/429 hoặc không có kết quả hợp lệ. Hai API gọi tuần tự, chỉ sau thao tác Tìm.
+- Commons dùng MediaWiki API, chỉ nhận JPG/PNG/WebP và CC0/PDM/CC BY/CC BY-SA có metadata tác giả/giấy phép. Vẫn yêu cầu người dùng kiểm tra trang File gốc.
+- Còn mở: xác minh API live, CORS, rate limits, Safari/Firefox, thiết bị thật. Không biến fallback thành công cụ scrape hoặc tải hàng loạt.
