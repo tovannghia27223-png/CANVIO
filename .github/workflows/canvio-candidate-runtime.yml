@@ -801,6 +801,7 @@ jobs:
           syncLot('canvio-lot168m','canvio-p168-motion.js',false);
           syncLot('canvio-lot169c','canvio-p169-character-studio.js',false);
           syncLot('canvio-lot170h','canvio-p170-storage-hub.js',false);
+          syncLot('canvio-p102-background-removal','canvio-p102-background-removal.js',false);
           syncLot('canvio-lot171n','canvio-p171-nav-drawer.js',false);
           const old="LS.set('assets',arr.slice(0,40));render();resolve()";
           const replacement="LS.set('assets',arr.slice(0,200));render();resolve()";

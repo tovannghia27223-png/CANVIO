@@ -1850,3 +1850,23 @@ Module `canvio-p250-studio-complete.js` (`CVStudioCompleteP250`, lot `canvio-lot
 - Fallback ZIP reader accepts stored/uncompressed ZIP only; checks EOCD, entry bounds, local/central header agreement, traversal/duplicate paths and CRC32. Deflate, encrypted ZIP and data-descriptor ZIP are intentionally rejected.
 - Added tests: tests/p268/run-p268-tests.cjs, tests/p268/run-p268-worker-tests.cjs, tests/p268/run-p268-browser.py (mock 2,000-file folder). P268 is not DONE until hosted exact-head CI confirms all three, canonical index.html embedding and P143 parity.
 - Open/manual: real user folder permissions and revocation, 7 GB RAM/GTX 1650 and mobile timing, Safari/Firefox fallback, video/GLB thumbnail extraction, P268.1 encryption, and multi-device sync (not claimed).
+
+## Chốt đợt 1 và việc còn lại (2026-11-28) — ghi chú lịch sử
+
+Chuyển từ PR #111. Danh sách dưới đây đúng tại ngày 28/11; kiểm lại trước khi dùng.
+PR #110 (P238, P249, hai lỗi nhỏ) đã merge vào `main` (merge `7c67b72`, bot build `eeab9cb`); CI trên `main` đạt. Mục này thay cho các ghi chú "chưa đẩy GitHub" và "candidate chờ CI" cũ của P238/P249.
+
+Còn dở (P240–P248 đã có trên `main` nhưng phần lớn mới một phần):
+- P241: chưa xuất PNG/PDF hàng loạt.
+- P242: chưa khôi phục trọn media.
+- P243: chưa thử xuất bản thật; chưa có biểu mẫu liên hệ.
+- P244: phụ đề tự động chưa trọn.
+- P245: chưa tự sắp cắt video theo nhịp.
+- P246: chưa cộng tác qua Supabase.
+- P247: chưa tách mã.
+- P248: chưa có chạy thử mô hình.
+- Slide, Website, Storyboard trong Brief Pack chưa đổi giao diện; Studio Pro còn khó tìm (Ctrl+K → "Dự án của tôi").
+- Chưa nghiệm thu: thiết bị thật, giọng nói/nhạc/ComfyUI thật, AI thật, trình đọc màn hình.
+- `run-p133w-browser.py` chập chờn (đo độ phản hồi), không hạ ngưỡng tuỳ tiện.
+
+Đề xuất nếu làm tiếp: P241 + P245, sau đó P246 + P247.

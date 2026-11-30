@@ -4772,3 +4772,9 @@ Module `canvio-p250-studio-complete.js` (`CVStudioCompleteP250`, lot `canvio-lot
 - Candidate checks added: tests/p268/run-p268-tests.cjs, tests/p268/run-p268-worker-tests.cjs, tests/p268/run-p268-browser.py. Hosted Chromium uses a mock File System Access folder with 2,000 entries; it is not a physical-device or real permission prompt acceptance.
 - Not implemented: P268.1 encryption/lock, video/3D thumbnail rendering, cross-device sync, cloud upload, general ZIP decompression, and Firefox/Safari native folder API support. On browsers without File System Access, use the ZIP STORE fallback.
 - Status remains CANDIDATE until exact-head hosted Node + Chromium, P143 source/inline parity and generated canonical index.html pass. Real user's folder, physical device memory/time and Chrome/Edge permission-revocation cases remain manual.
+
+## Gộp PR cũ #105 và #104
+
+- P170.1: `listCloudAssets()` / `deleteCloudAsset(sha)`; chỉ xoá khi người dùng chọn và xác nhận, chỉ trong thư mục `<uid>/a-<24 hex>`.
+- P102: thẻ Tách nền nằm ngay dưới tiêu đề Image Studio.
+- Phần bảng màu P229.3 của #104 không đưa vào vì P230/P262 đang giữ giao diện chung.
