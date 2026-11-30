@@ -4,7 +4,51 @@ const {URL}=require('node:url');
 const source=fs.readFileSync(path.join(__dirname,'../../canvio-p280-photo-library.js'),'utf8');
 let calls=[],failOpenverse=false;
 const fakeDoc={readyState:'loading',addEventListener(){},getElementById(){return null;}};
-const w={URL,File:global.File,Blob:global.Blob,fetch:async url=>{calls.push(String(url));if(String(url).includes('commons.wikimedia.org'))return{ok:true,status:200,json:async()=>({query:{pages:[{pageid:456,title:'File:OpenOffice.jpg',imageinfo:[{url:'https://upload.wikimedia.org/office.jpg',thumburl:'https://upload.wikimedia.org/thumb/office.jpg',descriptionurl:'https://commons.wikimedia.org/wiki/File:OpenOffice.jpg',mime:'image/jpeg',width:1200,height:800,extmetadata:{LicenseShortName:{value:'CC BY-SA 4.0'},LicenseUrl:{value:'https://creativecommons.org/licenses/by-sa/4.0/'},Artist:{value:'<a href="https://commons.wikimedia.org/wiki/User:PhotoMaker">Photo Maker</a>'},Credit:{value:'Wikimedia Commons credit'},ObjectName:{value:'Open Office'}}}]}],continue:{gsroffset:20}})};if(failOpenverse)return{ok:false,status:503,json:async()=>({})};return{ok:true,status:200,json:async()=>({page:1,page_count:2,result_count:1,results:[{id:'photo-1',title:'Office Team',creator:'CANVIO Test',url:'https://cdn.example/photo.jpg',thumbnail:'https://cdn.example/thumb.jpg',foreign_landing_url:'https://source.example/photo',license:'cc0',license_url:'https://creativecommons.org/publicdomain/zero/1.0/',provider:'fixture',source:'fixture',width:1600,height:900,filetype:'jpg',category:'photograph'}]})};}};
+const w={
+ URL,File:global.File,Blob:global.Blob,
+ fetch:async url=>{
+  calls.push(String(url));
+  if(String(url).includes('commons.wikimedia.org')){
+   return {
+    ok:true,status:200,
+    json:async()=>({
+     query:{pages:[{
+      pageid:456,
+      title:'File:OpenOffice.jpg',
+      imageinfo:[{
+       url:'https://upload.wikimedia.org/office.jpg',
+       thumburl:'https://upload.wikimedia.org/thumb/office.jpg',
+       descriptionurl:'https://commons.wikimedia.org/wiki/File:OpenOffice.jpg',
+       mime:'image/jpeg',width:1200,height:800,
+       extmetadata:{
+        LicenseShortName:{value:'CC BY-SA 4.0'},
+        LicenseUrl:{value:'https://creativecommons.org/licenses/by-sa/4.0/'},
+        Artist:{value:'<a href="https://commons.wikimedia.org/wiki/User:PhotoMaker">Photo Maker</a>'},
+        Credit:{value:'Wikimedia Commons credit'},
+        ObjectName:{value:'Open Office'}
+       }
+      }]
+     }]},
+     continue:{gsroffset:20}
+    })
+   };
+  }
+  if(failOpenverse)return {ok:false,status:503,json:async()=>({})};
+  return {
+   ok:true,status:200,
+   json:async()=>({
+    page:1,page_count:2,result_count:1,
+    results:[{
+     id:'photo-1',title:'Office Team',creator:'CANVIO Test',
+     url:'https://cdn.example/photo.jpg',thumbnail:'https://cdn.example/thumb.jpg',
+     foreign_landing_url:'https://source.example/photo',license:'cc0',
+     license_url:'https://creativecommons.org/publicdomain/zero/1.0/',
+     provider:'fixture',source:'fixture',width:1600,height:900,filetype:'jpg',category:'photograph'
+    }]
+   })
+  };
+ }
+};
 const sandbox={window:w,document:fakeDoc,URL,Promise,Set,Map,Array,Object,String,Number,Math,Error,RegExp,JSON};
 vm.runInNewContext(source,sandbox,{filename:'canvio-p280-photo-library.js'});
 const P=w.CVPhotoLibraryP280;
