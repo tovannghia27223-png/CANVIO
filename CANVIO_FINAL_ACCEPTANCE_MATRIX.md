@@ -68,3 +68,6 @@
 
 
 | P280.1 curated IconPark pack | P264 Node validates 66 entries, non-brand exclusion, per-icon creator, safe SVG, shard hashes and Apache-2.0 P145 metadata; Chromium checks search/preview/insert and attribution | Exact-head hosted CI still required; visual review on real devices and Safari/Firefox. |
+
+
+| P280.2 Openverse + Wikimedia Commons fallback | Node verifies Commons metadata normalization, license allowlist and Openverse-failure fallback; Chromium simulates Openverse 503 then Commons CC BY search and provenance display | Exact-head hosted CI and live provider/CORS/rate limit checks; Safari/Firefox and physical devices. |
