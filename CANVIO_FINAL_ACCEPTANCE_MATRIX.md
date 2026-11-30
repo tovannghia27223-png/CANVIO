@@ -74,3 +74,6 @@
 
 
 | P280.3 unified image and PDM ledger | Chromium checks photo surface hides duplicate icon grid, own uploads populate same asset shelf; P145 PDM public reuse test, P257 PDM-1.0 pack validation, P268 PDM sidecar mapping | Exact-head full workflow, live photo-provider CORS/rate limit, Safari/Firefox and physical device. |
+
+
+| P280.4 P280 repair | Node verifies source syntax, CC BY/CC BY-SA accepted, NC/ND variants rejected, and provider-aware P145 metadata; exact-head hosted workflow includes P143 and Chromium | Live provider/CORS/rate limits, source-work license review, Safari/Firefox and physical-device acceptance remain open. |

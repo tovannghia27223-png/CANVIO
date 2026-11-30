@@ -658,3 +658,12 @@ Nối tiếp P231–P236 (editor vừa khít màn hình). Người dùng muốn 
 - The Photo tab now hides the P264 icon search/grid and presents stock photo search, personal uploads, source attribution and local similarity in one pane. Personal uploads use P264 importPhoto (1600 px cap) and refresh the same CV.assets shelf; fonts tab likewise hides icon grid/search.
 - P145 adds pdm as a commercial-use Public Domain Mark with no attribution requirement; P257 accepts SPDX PDM-1.0 and maps it to P145 pdm; P268 maps PDM sidecars. P280 keeps CC BY/CC BY-SA author/credit metadata.
 - Verify exact branch head and full hosted workflow including P145/P257/P268/P264/P280 Node and Chromium; do not merge on static syntax alone. Safari, Firefox, physical device, live provider CORS/rate limits remain open.
+
+
+## P280.4 — Current repair verification handoff
+
+- P280 source repaired: photo pane JavaScript string concatenation, strict Commons NC/ND license rejection, source-aware P145 provenance. API version 280.1.1.
+- Regression additions are in `tests/p280/run-p280-tests.cjs`. Required checks: `node tests/p280/run-p280-tests.cjs`, `node --check canvio-p280-photo-library.js`, hosted Chromium P280, P143 source/inline parity and full candidate workflow.
+- Previous exact-head workflow #1246 failed on the P280 syntax error. The source fix is committed; do not mark P280 complete until the newest exact-head run (after this documentation commit) is green and the canonical index is regenerated/verified.
+- Do not merge a head that only passes the P280 Node test while other inherited suites are skipped or failing. Keep provider-live CORS/license review, Safari, Firefox and physical-device testing open.
+- Do not claim semantic Internet reverse-image search or MP4/H.264 export; the existing dHash only matches near-duplicates in the local Asset Library.

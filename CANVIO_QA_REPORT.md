@@ -1033,3 +1033,12 @@ Chạy CI thật trên GitHub cho PR #107; thử trên Chrome thật, bàn phím
 - Fonts tab ẩn grid/search cũ và chỉ hiện Typography trong Asset Hub. P264 import vẫn là owner, không thêm store.
 - P145 đã nhận mã pdm (Public Domain Mark, commercial-use allowed); P257 nhận SPDX PDM-1.0; P268 map sidecar PDM. Node tests bổ sung cho P145/P257/P268. Chromium kiểm ảnh riêng, tab không trùng thanh tìm.
 - Cần exact-head full CI và kiểm thử thủ công Safari/Firefox/máy thật; Openverse/Commons live CORS/rate limits cũng cần nghiệm thu.
+
+
+## P280.4 — P280 source repair and license/provenance guards (candidate · 2026-11-30)
+
+- Fixed the malformed JavaScript string concatenation in the P280 photo-pane HTML so the source parses; no test was disabled or skipped.
+- Hardened Wikimedia Commons license mapping to reject CC BY-NC, CC BY-ND and combined NC/ND labels before recognizing CC BY or CC BY-SA.
+- Added a source-aware P145 provenance builder so Wikimedia Commons imports are no longer recorded as Openverse. Source tags follow the actual provider.
+- Bumped the P280 module API to 280.1.1. Node tests now cover CC BY/SA acceptance, NC/ND rejection and accurate Commons provenance.
+- Previous exact-head run #1246 failed at the P280 syntax check. Source/test commits: 20669e6, 3d5168c, 1169746. Exact-head hosted verification is pending on the documentation-updated head; no Safari, Firefox or physical-device pass is claimed.

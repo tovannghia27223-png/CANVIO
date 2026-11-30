@@ -4834,3 +4834,13 @@ Module `canvio-p250-studio-complete.js` (`CVStudioCompleteP250`, lot `canvio-lot
 - Bổ sung giấy phép Public Domain Mark (pdm) vào bảng giấy phép P145, xem là có thể dùng thương mại, không yêu cầu attribution theo PDM. Đồng bộ P257 PDM-1.0 → P145 pdm; P268 đọc sidecar PDM-1.0 và ghi mã pdm. CC BY / CC BY-SA vẫn cần tác giả/nguồn.
 - Bộ thử mới: P145 kiểm Public Domain Mark không cảnh báo/khóa đăng công khai; P257 kiểm PDM-1.0 được duyệt; P268 kiểm PDM sidecar. P280 Chromium kiểm tab ảnh không hiển thị thanh tìm thứ hai và ảnh riêng nằm trong cùng CV.assets.
 - Trạng thái vẫn candidate cho tới khi full hosted CI exact-head pass. Không tuyên bố đã thử Safari/Firefox hoặc thiết bị vật lý.
+
+
+## P280.4 — Sửa lỗi panel ảnh, bộ lọc giấy phép và provenance (candidate · 2026-11-30)
+
+- Sửa lỗi nối chuỗi HTML trong `canvio-p280-photo-library.js` khiến JavaScript không parse được tại dòng khởi tạo `photoPane.innerHTML`. Không bỏ hoặc tắt các test lỗi; sửa chính nguồn để Node syntax check và Chromium có thể chạy.
+- Siết `commonsLicense()`: từ chối rõ các nhãn CC BY-NC, CC BY-ND và tổ hợp NC/ND trước khi xét CC BY / CC BY-SA. Không cho phép regex rộng hiểu nhầm license hạn chế thành CC BY thương mại.
+- Tách hàm `provenance()` và ghi đúng nhà cung cấp thực tế vào P145 `canvio145:meta`: Openverse hoặc Wikimedia Commons; tag nguồn cũng tương ứng. Giữ nguyên cùng một CV.assets / P264 importPhoto / P145 metadata owner.
+- Nâng API module lên 280.1.1; Node suite kiểm CC BY/SA hợp lệ, NC/ND bị loại và provenance Commons không bị ghi sai là Openverse.
+- Commit sửa nguồn: `20669e63bcfffa9c313e464cc1669509e1cbd1ec`; bổ sung API/test guard: `3d5168cc01024e9ffd01e19bb3c02b934fc452ec`; test license/provenance: `116974682c67b1d99dabd253cffa394b7a6d6e7d`.
+- Trạng thái: candidate. Workflow exact-head cũ #1246 đã fail ở Node syntax của P280 (lỗi đã xác định và sửa). Workflow #1249 trên head `116974682c67b1d99dabd253cffa394b7a6d6e7d` đã khởi chạy; cần lấy kết quả đầy đủ trên exact head mới sau khi cập nhật tài liệu. Không tuyên bố Safari/Firefox hoặc thiết bị thật đã qua nghiệm thu.

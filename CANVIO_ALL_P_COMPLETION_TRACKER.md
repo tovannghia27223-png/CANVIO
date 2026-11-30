@@ -459,3 +459,10 @@ The successful workflow also completed canonical index restoration, P143 parity/
 | P | Status | Implemented | Remaining acceptance |
 |---|---|---|---|
 | P280.3 | Candidate · PR #130 | One photo surface for Openverse/Commons, local uploads and dHash; hide duplicate icon panels in Photo/Fonts tabs; P145/P257/P268 PDM normalization | Full exact-head Node/Chromium CI; live API/CORS; Safari/Firefox/physical devices. |
+
+
+## P280.4 — P280 source repair (candidate · 2026-11-30)
+
+| P | Trạng thái | Đã sửa | Chờ nghiệm thu |
+|---|---|---|---|
+| P280.4 | Candidate · PR #130 | Fixed malformed photo-pane JS concatenation; strict NC/ND license rejection; P145 provider-aware provenance; P280 API 280.1.1; Node coverage for BY/SA, NC/ND and Commons provenance | Full exact-head hosted workflow after docs commit; live API/CORS and original license verification; Safari/Firefox/physical devices. |

@@ -1913,3 +1913,12 @@ Còn dở (P240–P248 đã có trên `main` nhưng phần lớn mới một ph�
 - Gom tìm ảnh mở, ảnh riêng của người dùng và so khớp ảnh tương tự vào một bề mặt; ẩn thanh tìm/lưới icon cũ khi vào tab photo. Tab phông chữ cũng chỉ giữ đúng giao diện typography.
 - P145/P257/P268 hiểu Public Domain Mark: PDM-1.0 → pdm, public-domain asset có thể dùng thương mại; giấy phép CC BY/SA vẫn ghi nguồn/tác giả.
 - Còn chờ exact-head hosted full CI, live source/CORS, Safari/Firefox và máy thật.
+
+
+## P280.4 — Sửa lỗi triển khai P280 và siết kiểm giấy phép (candidate · 2026-11-30)
+
+- Đã sửa lỗi cú pháp nối chuỗi trong panel ảnh và sửa provenance P145 để ghi đúng Openverse/Wikimedia Commons.
+- Commons license parser từ chối NC/ND và chỉ nhận CC0, PDM, CC BY, CC BY-SA; không dùng regex rộng khiến ảnh NC/ND lọt vào kho thương mại.
+- P280 API 280.1.1; Node test mở rộng license/provenance. Không tạo kho ảnh mới; giữ P264 1600px / 200 mục, CV.assets, P145.
+- CI exact-head trước đó #1246 dừng tại syntax check; lỗi đã sửa trong các commit 20669e6 / 3d5168c / 1169746. Chờ full CI trên head sau cập nhật docs.
+- Còn mở: thử API và CORS nguồn ảnh thật, xác minh từng trang ảnh gốc, Safari/Firefox, thiết bị thật. dHash vẫn chỉ gần trùng cục bộ; MP4/H.264, tìm ảnh ngữ nghĩa Internet và 14 cổng P70 không được đánh dấu hoàn tất.
