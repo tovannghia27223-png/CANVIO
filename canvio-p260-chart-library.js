@@ -259,9 +259,9 @@ function exportPptx(data,options){
  return p.exportPptx(slides,{title:'CANVIO P260 · '+slides[0].title,primary:palette(options)[0],secondary:'#344054'});
 }
 function mount(){
- var host=d&&d.getElementById('page-assets');if(!host||d.getElementById('cv260-card'))return false;
- var card=d.createElement('section');card.id='cv260-card';card.className='cv260-shell';card.style.cssText='margin:12px 0;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);';
- card.innerHTML='<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><b style="flex:1">Chart Library · P260</b><span class="tiny">17 dạng biểu đồ · 6 mẫu HR · SVG nhóm có tên</span></div>'+
+ var host=d&&d.getElementById('cv264-chart-tool-host');if(!host||d.getElementById('cv260-card'))return false;
+ var card=d.createElement('section');card.id='cv260-card';card.className='cv260-shell';card.style.cssText='margin:12px 0;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2);color:var(--ink);';
+ card.innerHTML='<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><b style="flex:1">Tạo biểu đồ mới</b><span class="tiny">17 dạng biểu đồ · 6 mẫu HR · SVG nhóm có tên</span></div>'+
  '<div class="cv260-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;margin-top:10px">'+
  '<label class="tiny">Mẫu dữ liệu HR<select id="cv260-preset" class="input" style="display:block;width:100%"><option value="">Tự nhập CSV</option>'+presets().map(function(p){return'<option value="'+p.id+'">'+esc(p.name)+'</option>';}).join('')+'</select></label>'+
  '<label class="tiny">Loại biểu đồ<select id="cv260-type" class="input" style="display:block;width:100%">'+TYPES.map(function(t){return'<option value="'+t[0]+'">'+t[1]+'</option>';}).join('')+'</select></label>'+
@@ -293,7 +293,7 @@ function mount(){
  if(w.MutationObserver&&!d.__cv260AssetsObs){var ob=new MutationObserver(function(){if(!d.getElementById('cv260-card'))mount();});ob.observe(d.body,{childList:true,subtree:true});d.__cv260AssetsObs=ob;}
  return true;
 }
-function ready(){try{mount();}catch(e){}}
+function ready(){try{if(mount())return;if(w.MutationObserver&&d.documentElement&&!d.__cv260HubObserver){var ob=new w.MutationObserver(function(){if(mount()){ob.disconnect();d.__cv260HubObserver=null;}});ob.observe(d.documentElement,{childList:true,subtree:true});d.__cv260HubObserver=ob;}}catch(e){}}
 function tests(){
  var p=presets(),sample=p[0].data,typesOk=TYPES.length===17&&TYPES.every(function(t){try{var d0=t[0]==='org-chart'?getPreset('org-chart').data:sample;return render(d0,{type:t[0],title:'Kiểm thử'}).indexOf('data-cv-shape')>=0;}catch(e){return false;}});
  var csv=parseCsv('Phòng ban,Ngân sách,Thực chi\n"Kinh doanh, Miền Bắc",1.234,5.123\n"Tài chính",1.500,1.200');
