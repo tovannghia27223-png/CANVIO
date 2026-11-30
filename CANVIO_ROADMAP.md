@@ -1907,3 +1907,9 @@ Còn dở (P240–P248 đã có trên `main` nhưng phần lớn mới một ph�
 - Openverse là nguồn ảnh chính; Wikimedia Commons là nguồn dự phòng khi Openverse lỗi/429 hoặc không có kết quả hợp lệ. Hai API gọi tuần tự, chỉ sau thao tác Tìm.
 - Commons dùng MediaWiki API, chỉ nhận JPG/PNG/WebP và CC0/PDM/CC BY/CC BY-SA có metadata tác giả/giấy phép. Vẫn yêu cầu người dùng kiểm tra trang File gốc.
 - Còn mở: xác minh API live, CORS, rate limits, Safari/Firefox, thiết bị thật. Không biến fallback thành công cụ scrape hoặc tải hàng loạt.
+
+
+## P280.3 — Hợp nhất tab ảnh và PDM (candidate · 2026-11-30)
+- Gom tìm ảnh mở, ảnh riêng của người dùng và so khớp ảnh tương tự vào một bề mặt; ẩn thanh tìm/lưới icon cũ khi vào tab photo. Tab phông chữ cũng chỉ giữ đúng giao diện typography.
+- P145/P257/P268 hiểu Public Domain Mark: PDM-1.0 → pdm, public-domain asset có thể dùng thương mại; giấy phép CC BY/SA vẫn ghi nguồn/tác giả.
+- Còn chờ exact-head hosted full CI, live source/CORS, Safari/Firefox và máy thật.
