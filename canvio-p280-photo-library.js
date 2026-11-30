@@ -85,7 +85,7 @@ function graySamples(source){
  });
 }
 function apiFetch(query,page,license){
- var url=buildSearchUrl(query,page,license),openverseError=null;
+ var url=buildSearchUrl(query,page,license);
  return w.fetch(url,{method:'GET',mode:'cors',credentials:'omit',headers:{Accept:'application/json'}}).then(function(r){
   if(r.status===429)throw new Error('Openverse đang giới hạn lượt tìm (429).');
   if(!r.ok)throw new Error('Openverse phản hồi '+r.status+'.');
@@ -94,10 +94,9 @@ function apiFetch(query,page,license){
   var rows=Array.isArray(data.results)?data.results.map(normalize).filter(Boolean):[];
   if(rows.length)return{results:rows,page:Number(data.page)||page,pageCount:Number(data.page_count)||1,total:Number(data.result_count)||rows.length,provider:'Openverse'};
   return commonsSearch(query,page,license);
- }).catch(function(err){
-  openverseError=err;
+ },function(openverseError){
   return commonsSearch(query,page,license).catch(function(commonsError){
-   throw new Error('Openverse: '+(openverseError&&openverseError.message||'không có kết quả')+' · Wikimedia Commons: '+commonsError.message);
+   throw new Error('Openverse: '+(openverseError&&openverseError.message||'không phản hồi')+' · Wikimedia Commons: '+commonsError.message);
   });
  });
 }
