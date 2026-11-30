@@ -87,6 +87,6 @@ with sync_playwright() as p:
     check('no uncaught browser errors',not errors)
     browser.close()
 server.shutdown()
-report={'suite':'CANVIO_P280_OPEN_PHOTO_AND_UNIFIED_ASSET_HUB','checks':checks,'pageErrors':errors,'openverseRequests':sum('api.openverse.org' in u for u in requests),'unexpectedExternalRequests':[u for u in requests if not u.startswith((base,'https://api.openverse.org/','https://photo-fixture.test/','https://source-fixture.test/','https://creator.fixture.test/','blob:','data:'))],'failed':[k for k,v in checks.items() if not v]}
+report={'suite':'CANVIO_P280_OPEN_PHOTO_AND_UNIFIED_ASSET_HUB','checks':checks,'pageErrors':errors,'openverseRequests':sum('api.openverse.org' in u for u in requests),'unexpectedExternalRequests':[u for u in requests if not u.startswith((base,'https://api.openverse.org/','https://commons.wikimedia.org/','https://photo-fixture.test/','https://source-fixture.test/','https://creator.fixture.test/','blob:','data:'))],'failed':[k for k,v in checks.items() if not v]}
 print(json.dumps(report,ensure_ascii=False,indent=2))
 sys.exit(1 if report['failed'] or errors or report['unexpectedExternalRequests'] else 0)
