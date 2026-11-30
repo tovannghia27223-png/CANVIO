@@ -62,3 +62,6 @@
 | P124.4 selected component layouts | Node/Chromium selected Grid/Stack/Row/Split, responsive CSS, whitelisted variants, existing CSS Manager/save path, P143 parity | No structural tree conversion, nested variants, drag/resize, complex user-project or assistive-technology certification. |
 
 | P135.2 editable Pixel adjustment stack | Node PNG metadata/CRC/32-layer round-trip; hosted Chromium snapshot → reload → native restore and unchanged raster check; P143 standalone/embedded parity | Independent two-device/cloud sync, third-party PNG re-encoding, masks/local corrections, smart objects, clone/patch and liquify remain unverified/out of scope. |
+
+
+| P280 real photo search + unified font tab | Node tests for explicit-only Openverse search, commercial-use license allowlist, safe HTTPS URLs, attribution and dHash; Chromium harness for mocked catalog result → P264 import → P145 metadata, local photo similarity, P259 fonts in the same hub and mobile overflow; P143 source/inline parity | Openverse live-source CORS and per-work license verification; anonymous API rate limits; Safari/Firefox and physical devices; semantic Internet reverse-image search and MP4/H.264 remain separate acceptance gates. |
