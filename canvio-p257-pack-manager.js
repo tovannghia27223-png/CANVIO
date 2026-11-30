@@ -4,8 +4,8 @@
 if(w.CVPackP257)return;
 var VERSION='257.1.0',FILE_PREFIX='CANVIO-PACK-FILE--',REG_PREFIX='CANVIO-PACK-REGISTRY--';
 var MAX_FILES=200,MAX_FILE_BYTES=25*1048576,MAX_PACK_BYTES=32*1048576;
-var ALLOWED_LICENSES={'CC0-1.0':1,'MIT':1,'ISC':1,'Apache-2.0':1,'OFL-1.1':1,'CC-BY-4.0':1};
-var P145_LICENSE={'CC0-1.0':'cc0','MIT':'mit','ISC':'mit','Apache-2.0':'apache-2.0','OFL-1.1':'ofl','CC-BY-4.0':'cc-by'};
+var ALLOWED_LICENSES={'CC0-1.0':1,'PDM-1.0':1,'MIT':1,'ISC':1,'Apache-2.0':1,'OFL-1.1':1,'CC-BY-4.0':1};
+var P145_LICENSE={'CC0-1.0':'cc0','PDM-1.0':'pdm','MIT':'mit','ISC':'mit','Apache-2.0':'apache-2.0','OFL-1.1':'ofl','CC-BY-4.0':'cc-by'};
 var MAX_MANIFEST_BYTES=1024*1024;
 var ALLOWED_MIME={'image/svg+xml':1,'image/png':1,'image/jpeg':1,'image/webp':1,'font/woff2':1,'application/json':1};
 function clean(v,n){return String(v==null?'':v).replace(/[\u0000-\u001f\u007f]/g,'').trim().slice(0,n||240);}
