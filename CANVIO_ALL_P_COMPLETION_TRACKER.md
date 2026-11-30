@@ -480,3 +480,10 @@ The successful workflow also completed canonical index restoration, P143 parity/
 | P | Trạng thái | Đã sửa | Chờ nghiệm thu |
 |---|---|---|---|
 | P280.6 | Candidate · PR #130 | Closes the final single-quoted My Photos HTML string; exact previous full workflow identified missing terminator | Exact-head Node VM, canonical syntax, P143, full Chromium and all inherited suites. |
+
+
+## P280.7 — Commons licence URL provenance (candidate · 2026-11-30)
+
+| P | Trạng thái | Đã sửa | Chờ nghiệm thu |
+|---|---|---|---|
+| P280.7 | Candidate · PR #130 | Requires exact HTTPS provider-supplied Commons licence URL; rejects missing/unsafe links; Node regression added | Exact-head full workflow, P143, full index audit, inherited suites and Chromium. |

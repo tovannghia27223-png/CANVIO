@@ -4861,3 +4861,12 @@ Module `canvio-p250-studio-complete.js` (`CVStudioCompleteP250`, lot `canvio-lot
 - Lỗi này độc lập với lỗi nối chuỗi giữa lưới dHash và khối ảnh riêng đã ghi ở P280.4. Không tắt test. Node VM parse và syntax check full-index là cổng bắt buộc.
 - Commit sửa chuỗi cuối: `ad1104f994e233ea630ec6bb1d272a94bb7a1627`.
 - Workflow #1250 trên head cũ `c7936ef` fail vì thiếu dấu nháy cuối. Cần exact-head workflow mới sau commit tài liệu này để xác nhận; không merge khi các bước P143/HTML/Chromium bị bỏ qua.
+
+
+## P280.7 — Không tự đoán URL giấy phép của Wikimedia Commons (candidate · 2026-11-30)
+
+- Rà soát legal provenance cho thấy P280 trước đó tự dựng URL Creative Commons 4.0 khi trường `LicenseUrl` của Commons bị thiếu. Cách này có thể làm sai phiên bản thật của tác phẩm (ví dụ nguồn gắn CC BY 3.0).
+- Đã sửa `normalizeCommons()` để chỉ nhận kết quả khi provider cung cấp URL giấy phép HTTPS hợp lệ cùng URL file và trang File gốc. Thiếu hoặc URL không an toàn → loại ảnh; không tự tạo URL pháp lý.
+- Node P280 bổ sung regression cho cả hai trường hợp thiếu LicenseUrl và URL `javascript:`. Giữ lại whitelist CC0/PDM/CC BY/CC BY-SA và chặn NC/ND.
+- Source fix commit `8e13393e2801df501f778e2b1660984b31f323b0`; regression commit `a2d17398743b2c329b6e0014646d760b906353a7`.
+- Cần exact-head full hosted workflow; run #1254 được khởi chạy trên head cũ và không chứng minh được commit sửa mới. Không merge trước khi P280 Node, P143, full index audit, inherited regressions và Chromium đều PASS.

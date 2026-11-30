@@ -83,3 +83,6 @@
 
 
 | P280.6 photo HTML syntax | Full workflow #1250 identified a missing final quote in P280 photo pane; source now closes string literal | Exact-head workflow must prove no parse errors; P143, complete HTML audit and Chromium still required. |
+
+
+| P280.7 Commons licence URL | Node verifies missing and unsafe provider-supplied licence URLs are rejected rather than synthesized | Exact-head hosted workflow, P143 and full Chromium/inherited regressions remain required. |

@@ -681,3 +681,11 @@ Nối tiếp P231–P236 (editor vừa khít màn hình). Người dùng muốn 
 - The latest previous workflow (#1250) exposed another missing quote at the end of `photoPane.innerHTML`. The string is closed before the semicolon in commit `ad1104f`.
 - This second defect is not resolved by the earlier concatenation-operator fix. Require the newest exact-head workflow to pass: P280 VM parse, integrated module syntax, P143 source/inline parity, complete index audit, all established suites and Chromium.
 - Do not merge while inherited steps are skipped. Manual live provider/CORS, source-license checks, Safari, Firefox and physical-device acceptance remain open.
+
+
+## P280.7 — Commons licence URL hardening
+
+- Do not synthesize a CC 4.0 URL when Wikimedia Commons omits `LicenseUrl`; the original work could use an older licence version.
+- P280 now requires three safe HTTPS values from the provider: original image URL, original File page URL and exact licence URL. Missing or unsafe licence URLs are rejected.
+- Tests: `tests/p280/run-p280-tests.cjs` includes missing and `javascript:` licence URL cases. Source commit `8e13393`, test commit `a2d1739`.
+- Run full hosted workflow on the exact new head before merge. Never mark P280 complete based only on local/module-level test evidence.

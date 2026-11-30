@@ -1056,3 +1056,11 @@ Chạy CI thật trên GitHub cho PR #107; thử trên Chrome thật, bàn phím
 - Workflow #1250 found a second syntax defect at the end of `photoPane.innerHTML`: the “My Photos” segment did not close its final single-quoted string before the semicolon. The final literal is now closed.
 - This is separate from the earlier missing concatenation operator recorded in P280.4. No checks were disabled; the exact-head Node VM and full-index syntax audit must verify it.
 - Fix commit: `ad1104f`. Run #1250 failed on the earlier head because the final quote was missing. A new exact-head run after this documentation update is required before merge.
+
+
+## P280.7 — Never guess Wikimedia Commons licence URLs (candidate · 2026-11-30)
+
+- P280 previously synthesized a Creative Commons 4.0 URL when Commons omitted `LicenseUrl`, which could misstate an older work's actual licence version.
+- `normalizeCommons()` now requires an HTTPS provider-supplied licence URL alongside the original file and File-page URLs. Missing or unsafe licence URLs reject the image; no legal URL is invented.
+- P280 Node tests cover missing `LicenseUrl` and a `javascript:` licence URL. The CC0/PDM/BY/BY-SA allowlist and NC/ND exclusions remain.
+- Source fix: `8e13393`; regression: `a2d1739`. A full exact-head hosted run is required before merge.

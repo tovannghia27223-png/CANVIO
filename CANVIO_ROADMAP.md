@@ -1935,3 +1935,10 @@ Còn dở (P240–P248 đã có trên `main` nhưng phần lớn mới một ph�
 
 - Workflow #1250 bắt lỗi chuỗi HTML thứ hai: đoạn `Ảnh của tôi` thiếu dấu nháy đơn đóng trước dấu chấm phẩy. Đã sửa trong commit `ad1104f`.
 - Giữ nguyên toàn bộ Node/Chromium/HTML checks; cần full CI exact-head mới xác nhận. Không merge khi P143, audit HTML và browser suite bị skipped.
+
+
+## P280.7 — Bắt buộc URL giấy phép gốc từ Commons (candidate · 2026-11-30)
+
+- Bỏ cơ chế tự điền URL CC 4.0 khi Commons không cung cấp `LicenseUrl`, vì có thể làm sai phiên bản license thật của tác phẩm.
+- P280 giờ chỉ nhận ảnh khi URL tác phẩm, trang File và URL giấy phép đều là HTTPS hợp lệ do nguồn cung cấp; thiếu hoặc URL nguy hiểm thì loại. Node test thêm thiếu LicenseUrl và javascript URL.
+- Commit nguồn `8e13393`, test `a2d1739`. Chờ full CI exact-head và P143 trước merge.
