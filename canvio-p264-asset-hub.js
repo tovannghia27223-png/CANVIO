@@ -41,7 +41,7 @@ function concepts(query){
 function prepare(data){
  if(!data||data.format!=='CANVIO_LIBRARY_INDEX'||data.schemaVersion!==1||!Array.isArray(data.sets))throw new Error('Chỉ mục kho không đúng định dạng.');
  var rows=[];
- data.sets.forEach(function(s){(data.items[s.id]||[]).forEach(function(r){var name=r[5]||r[0].replace(/-/g,' ');rows.push({set:s,key:r[0],label:name,n:fold(r[0]),hay:' '+fold(r[0]+' '+r[1])+' ',shard:r[2],sha:r[3],path:r[4],mime:r[6]||s.mime});});});
+ data.sets.forEach(function(s){(data.items[s.id]||[]).forEach(function(r){var name=r[5]||r[0].replace(/-/g,' ');rows.push({set:s,key:r[0],label:name,n:fold(r[0]),hay:' '+fold(r[0]+' '+r[1])+' ',shard:r[2],sha:r[3],path:r[4],mime:r[6]||s.mime,creator:r[7]||s.author});});});
  return{sets:data.sets,rows:rows};
 }
 var ORDER={'vn':0,'3d':1,'line':2,'duo':3,'solid':4};
@@ -115,7 +115,7 @@ function add(row,o){
   return Promise.resolve(assets.addBlob(f)).then(function(){
    var added=assets.list().find(function(a){return!before.has(String(a.id))&&a.name===f.name;});
    if(!added)throw new Error('Thư viện không xác nhận đã lưu.');
-   try{var meta=JSON.parse(w.localStorage.getItem('canvio145:meta')||'{}');meta[added.id]={license:'mit',source:row.set.source,author:row.set.author,packId:'canvio-library-'+row.set.id,tags:[row.set.license,row.key]};w.localStorage.setItem('canvio145:meta',JSON.stringify(meta));}
+   try{var meta=JSON.parse(w.localStorage.getItem('canvio145:meta')||'{}');meta[added.id]={license:String(row.set.license||'unknown').toLowerCase(),source:row.set.source,author:row.creator||row.set.author,packId:'canvio-library-'+row.set.id,tags:[row.set.license,row.key]};w.localStorage.setItem('canvio145:meta',JSON.stringify(meta));}
    catch(e){return Promise.resolve(assets.remove(added.id)).then(function(){throw new Error('Không lưu được thông tin giấy phép; đã hoàn tác.');});}
    return{id:String(added.id),name:f.name};
   });
@@ -221,7 +221,7 @@ function mount(){
   file(selected,opts()).then(function(f){if(my!==editToken)return;if(previewUrl)w.URL.revokeObjectURL(previewUrl);previewUrl=w.URL.createObjectURL(f);var img=d.createElement('img');img.alt=selected.label;img.src=previewUrl;$('preview').replaceChildren(img);},function(e){say('Không xem trước được: '+e.message);});
  }
  function choose(r){
-  selected=r;$('edit').hidden=false;$('name').textContent=r.label;$('lic').textContent=r.set.label+' · '+r.set.license+' · '+r.set.author;
+  selected=r;$('edit').hidden=false;$('name').textContent=r.label;$('lic').textContent=r.set.label+' · '+r.set.license+' · '+(r.creator||r.set.author);
   var vector=!r.local&&r.set.paint!=='image';$('open').hidden=!(r.local==='tpl'||r.local==='chart');$('add').hidden=r.local==='photo';$('insert').textContent=r.local==='photo'?'Chèn vào thiết kế':'Thêm & chèn';card.querySelectorAll('[data-v]').forEach(function(el){var k=el.getAttribute('data-v');el.hidden=k==='vector'?!vector:k==='stroke'?r.set.paint!=='stroke':!(vector&&Object.keys(r.set.variants).length>1);});
   if(r.set.paint==='stroke')$('stroke').value=r.set.stroke;
   var v=$('variant');v.replaceChildren();if(vector)Object.keys(r.set.variants).forEach(function(k){var o=d.createElement('option');o.value=k;o.textContent=VARIANTS[k]||k;v.appendChild(o);});
