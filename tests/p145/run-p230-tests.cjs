@@ -4,7 +4,7 @@ const source=fs.readFileSync('canvio-p230-unified-accent.js','utf8');
 const root={setAttribute:(k,v)=>{root[k]=v},getComputedStyle:()=>({getPropertyValue:()=> '#7b3fe4'}),MutationObserver:function(){this.observe=()=>{}}};
 const doc={readyState:'complete',documentElement:{setAttribute:(k,v)=>{doc.documentElement[k]=v}},head:{appendChild:x=>{doc.style=x}},getElementById:id=>id==='canvio-p230-unified-accent-css'?(doc.style||null):null,createElement:()=>({id:'',textContent:''}),querySelector:()=>null,addEventListener:()=>{}};
 vm.runInNewContext(source,{window:root,document:doc,MutationObserver:root.MutationObserver});
-assert.equal(root.CVUnifiedThemeP230.version,'230.2.0');
+assert.equal(root.CVUnifiedThemeP230.version,'230.3.0');
 assert.equal(doc.style.id,'canvio-p230-unified-accent-css');
 assert.equal(doc.documentElement['data-cv-accent-system'],'p230');
 const css=doc.style.textContent;
@@ -12,4 +12,6 @@ for(const token of ['--cv-accent:var(--brand','--primary:var(--cv-accent)','--ac
 assert.ok(css.includes('.btn-primary')&&css.includes('.btn-soft')&&css.includes('.btn-ghost'));
 assert.ok(!css.includes('#F83E9F') && !css.includes('#FF63B1'), 'P230 must not hard-pin pink accents');
 assert.ok(css.includes('--cv-accent:var(--brand'), 'accent must inherit selected Spatial theme');
+assert.ok(css.includes('#cv-top.cv189-sticky{background:var(--surface)!important'), 'sticky header must inherit Spatial surface');
+assert.ok(!css.includes('#2A1030') && !css.includes('#0B0B10'), 'application chrome must not pin a purple/black brand gradient');
 console.log('P230 theme-aware accent tests passed');
