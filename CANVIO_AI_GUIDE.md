@@ -4878,3 +4878,12 @@ Module `canvio-p250-studio-complete.js` (`CVStudioCompleteP250`, lot `canvio-lot
 - Kiểm tra sidecar `canvio145:meta` được lưu với `source='Wikimedia Commons'`, `provider='Wikimedia Commons'`, `license='cc-by-sa'`, URL trang File gốc và tag `wikimedia-commons`. Không chỉ kiểm tra preview/label nữa.
 - Giữ fixture mạng giả lập, không tuyên bố đây là thử nghiệm live Commons/CORS. Exact-head workflow vẫn phải chạy toàn bộ P280 Chromium/P143 và regressions trước khi merge.
 - Test commit: `35b29ad664f4560731c680113a79f1d11149ed43`.
+
+
+## P280.9 — Bắt buộc author/credit cho ảnh CC BY và CC BY-SA (candidate · 2026-11-30)
+
+- Openverse `normalize()` và Wikimedia Commons `normalizeCommons()` nay loại ảnh CC BY/CC BY-SA nếu không có trường creator/Artist/Credit thực từ nguồn. Không tự gán “Không rõ tác giả” cho giấy phép đòi hỏi ghi công.
+- CC0/PDM vẫn có thể hiện “Không rõ tác giả” khi nguồn thiếu thông tin vì hai loại này không đặt điều kiện attribution như BY/BY-SA; provenance và link gốc vẫn giữ.
+- Mở rộng P280 Node tests và `CVPhotoLibraryP280.tests()` kiểm cả Openverse BY thiếu creator và Commons BY-SA thiếu Artist/Credit.
+- Commits: source `f4ab50052159b6389fcccc2612bba901944cb398`, tests `963ca5c3b722266beaedd5b845a0ef283d4a30ec`.
+- Trạng thái candidate. Cần full exact-head hosted workflow và Chromium; không đánh đồng fixture với provider live.

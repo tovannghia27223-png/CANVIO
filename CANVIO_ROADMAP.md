@@ -1949,3 +1949,10 @@ Còn dở (P240–P248 đã có trên `main` nhưng phần lớn mới một ph�
 - Chromium nay không chỉ xem preview Commons: test còn nhập ảnh vào kho Asset Library hiện tại, rồi kiểm tra P145 lưu đúng nhà cung cấp, license CC BY-SA, URL File gốc và tag Wikimedia Commons.
 - Test dùng fixture giả lập; không được ghi nhận là kiểm thử API live/CORS. Chờ full exact-head CI.
 - Commit: `35b29ad`.
+
+
+## P280.9 — Yêu cầu metadata tác giả cho giấy phép BY/BY-SA (candidate · 2026-11-30)
+
+- Openverse và Commons chỉ cho nhận ảnh CC BY/CC BY-SA khi có creator/Artist/Credit. Thiếu thông tin ghi công thì loại ảnh, không tự điền “Không rõ tác giả”.
+- CC0/PDM vẫn chấp nhận metadata thiếu creator, nhưng luôn giữ URL nguồn và giấy phép.
+- Node suite bổ sung test cho cả hai nguồn. Source `f4ab500`, tests `963ca5c`; chờ exact-head CI và Chromium.

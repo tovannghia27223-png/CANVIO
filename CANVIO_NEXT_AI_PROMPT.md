@@ -696,3 +696,11 @@ Nối tiếp P231–P236 (editor vừa khít màn hình). Người dùng muốn 
 - `tests/p280/run-p280-browser.py` now imports the Commons fallback fixture into the existing `CV.assets` owner and verifies that P145 records provider/source = Wikimedia Commons, `cc-by-sa`, original File-page URL and provider tag.
 - The browser provider is mocked; do not describe this as live Commons/CORS acceptance.
 - Re-run the complete exact-head workflow, including Node contracts, P143, canonical index audit, inherited regressions and Chromium, before merge.
+
+
+## P280.9 — Attribution-required licence guard
+
+- Openverse and Commons CC BY / CC BY-SA results are now rejected when creator/Artist/Credit is absent. Do not synthesize a creator label for licences that require attribution.
+- CC0/PDM can remain eligible without creator metadata, but original work and licence links must still be preserved.
+- Tests: `tests/p280/run-p280-tests.cjs`; public contract flags include `byRequiresCreator` and `commonsByRequiresCredit`. Commits: source `f4ab500`, tests `963ca5c`.
+- Verify the latest exact branch head with Node, P143, canonical index audit and full Chromium before merge. The live API and Safari/Firefox/physical-device gates remain manual.

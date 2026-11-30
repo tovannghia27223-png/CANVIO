@@ -494,3 +494,10 @@ The successful workflow also completed canonical index restoration, P143 parity/
 | P | Trạng thái | Đã sửa | Chờ nghiệm thu |
 |---|---|---|---|
 | P280.8 | Candidate · PR #130 | Chromium fixture imports a Commons CC BY-SA photo into CV.assets and asserts provider-aware P145 metadata | Exact-head full workflow, P143 and live Commons/CORS acceptance. |
+
+
+## P280.9 — Attribution-required photo metadata (candidate · 2026-11-30)
+
+| P | Trạng thái | Đã sửa | Chờ nghiệm thu |
+|---|---|---|---|
+| P280.9 | Candidate · PR #130 | Openverse CC BY/SA and Commons CC BY/SA require provider-supplied creator/Artist/Credit; no fabricated author; Node checks added | Exact-head full workflow, P143, P280 Chromium and live provider review. |

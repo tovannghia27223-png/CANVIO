@@ -89,3 +89,6 @@
 
 
 | P280.8 Commons import provenance | Chromium fixture adds the Commons photo to canonical CV.assets and verifies P145 source, provider, CC BY-SA, original page URL and source tag | Exact-head hosted workflow and live provider/CORS remain required. |
+
+
+| P280.9 attribution-required images | Node tests verify CC BY/CC BY-SA images without real creator/credit are rejected for both Openverse and Commons | Exact-head hosted workflow, Chromium, live provider metadata and manual device acceptance remain open. |

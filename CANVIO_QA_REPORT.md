@@ -1072,3 +1072,11 @@ Chạy CI thật trên GitHub cho PR #107; thử trên Chrome thật, bàn phím
 - The test asserts P145 metadata stores the actual provider/source, normalized `cc-by-sa` licence, original Commons File-page URL and `wikimedia-commons` tag.
 - This is a mocked provider fixture, not live Commons/CORS acceptance. Full exact-head hosted CI is still required.
 - Test commit: `35b29ad`.
+
+
+## P280.9 — Require attribution data for CC BY / CC BY-SA photos (candidate · 2026-11-30)
+
+- Openverse and Wikimedia Commons normalizers now reject CC BY / CC BY-SA results without a real creator, Artist or Credit field. They no longer assign “unknown author” to an attribution-required work.
+- CC0/PDM may still display an unknown creator when source metadata is absent; provenance and original links remain preserved.
+- P280 Node tests cover Openverse BY without creator and Commons BY-SA without Artist/Credit.
+- Source commit `f4ab500`; tests commit `963ca5c`. Exact-head hosted workflow and Chromium remain required; fixtures are not live-provider acceptance.
