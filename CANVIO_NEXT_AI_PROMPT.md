@@ -652,3 +652,9 @@ Nối tiếp P231–P236 (editor vừa khít màn hình). Người dùng muốn 
 - P280 now tries Openverse first and falls back sequentially to Wikimedia Commons on API error/429/empty valid results. Commons uses MediaWiki generator=search + imageinfo extmetadata, 20 assets/page, CORS origin=*; accept only JPEG/PNG/WebP with CC0, PDM, CC BY or CC BY-SA metadata. Do not admit NC/ND/unknown licenses.
 - Do not parallel-scrape or bulk-download. Preserve file page, author/credit and license URL. P264 import and P145 metadata remain the sole owner; local dHash still sends no user photo anywhere.
 - Tests: tests/p280/run-p280-tests.cjs and tests/p280/run-p280-browser.py include a 503-to-Commons fallback fixture. Verify exact current PR head and full hosted CI; then test live API/CORS/rate limits, Safari, Firefox and physical devices.
+
+
+## P280.3 continuation — unified photo surface and PDM ledger
+- The Photo tab now hides the P264 icon search/grid and presents stock photo search, personal uploads, source attribution and local similarity in one pane. Personal uploads use P264 importPhoto (1600 px cap) and refresh the same CV.assets shelf; fonts tab likewise hides icon grid/search.
+- P145 adds pdm as a commercial-use Public Domain Mark with no attribution requirement; P257 accepts SPDX PDM-1.0 and maps it to P145 pdm; P268 maps PDM sidecars. P280 keeps CC BY/CC BY-SA author/credit metadata.
+- Verify exact branch head and full hosted workflow including P145/P257/P268/P264/P280 Node and Chromium; do not merge on static syntax alone. Safari, Firefox, physical device, live provider CORS/rate limits remain open.
