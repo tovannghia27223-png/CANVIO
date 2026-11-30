@@ -1002,3 +1002,13 @@ Chạy CI thật trên GitHub cho PR #107; thử trên Chrome thật, bàn phím
 - Chưa kiểm: máy thật, Safari/Firefox, ghi video khi tab bị ẩn lâu.
 
 - 2026-11-30: Chromium kiểm tab đồ họa/biểu đồ không tải kho, xuất PNG và lưu biểu đồ, mở mẫu để chỉnh, thêm ảnh của người dùng.
+
+
+## P280 — Ảnh chụp thật và Asset Hub thống nhất (candidate · 2026-11-30)
+- Thêm canvio-p280-photo-library.js / canvio-lot280 vào sau P264, P264G và P264K; thêm P143 source/inline registration trong workflow.
+- Openverse search chỉ chạy khi người dùng bấm; mặc định whitelist CC0 / CC BY / CC BY-SA, có tùy chọn CC0. Mỗi result cần HTTPS file URL, HTTPS tác phẩm gốc và HTTPS license URL; bỏ kết quả thiếu giấy phép hoặc không thuộc allowlist.
+- Import ảnh dùng HTTPS/CORS, giới hạn tệp 20 MiB, thử original trước rồi thumbnail catalog, dùng P264 importPhoto (giữ giới hạn 1600 px và 200 assets) và ghi provenance vào P145 canvio145:meta. Không tạo store thứ hai.
+- Thêm tab Phông chữ vào P264 Asset Hub, gọi P259/P257 API và ẩn thẻ P259 cũ. Thêm local image similarity dùng dHash 64-bit, tối đa 300 ảnh raster trong CV.assets; không upload hình mẫu.
+- Test harness mới: Node tests/p280/run-p280-tests.cjs; Chromium tests/p280/run-p280-browser.py. Ở thời điểm ghi mục này, chưa có kết quả exact-head hosted CI; không coi việc tạo test source là bằng chứng PASS.
+- Chưa được xác minh: Openverse và các host ảnh ngoài trong mạng sản xuất, ảnh có CORS lỗi, Safari/Firefox, thiết bị thật, quyền thực tế trên từng ảnh, hiệu năng với thư viện gần giới hạn 200 mục. dHash chỉ tìm ảnh gần giống trong kho cục bộ, không phải AI reverse-search.
+- Không đóng các mục xuất MP4/H.264, logo thương hiệu, hay 14 cổng nghiệm thu P70.
