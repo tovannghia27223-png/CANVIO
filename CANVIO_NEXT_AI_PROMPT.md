@@ -638,3 +638,11 @@ Nối tiếp P231–P236 (editor vừa khít màn hình). Người dùng muốn 
 - Tests added: tests/p280/run-p280-tests.cjs and tests/p280/run-p280-browser.py. Run exact-head hosted CI, fix rather than skip failures, verify P143 source/inline parity, generated canonical index, manifest and docs. Do not merge before green hosted regressions.
 - Remaining manual: test real Openverse endpoints/provider CORS; confirm license details from each original source; Safari, Firefox, physical phone/laptop, offline/failure states and storage near the 200-item cap.
 - Still open: browser-native MP4/H.264 output where supported with a safe fallback; semantic reverse-image search if a truly free/local model is available; a separate icon-pack addition only if it adds a distinct, licensed stroke style not already represented by Tabler/Lucide/Phosphor/Bootstrap; P70's 14 manual release gates remain blocked.
+
+
+## Continuation — P280.1 IconPark curated pack
+- Branch: feat/p280-real-photo-library, PR #130. The P264 pack index now includes 66 curated IconPark SVGs across 9 SHA-256 shards; source pinned to bytedance/IconPark@8dc132da4c85671ba6a5962c87aa2bdafbf158e9, Apache-2.0 full license vendored under packs/library/licenses/.
+- Keep the 66 source author names in row[7]; CVAssetHubP264.prepare() maps that to row.creator, UI displays it and add() writes per-icon creator to canvio145:meta. P145 normalization must stay consistent: ISC => mit, Apache-2.0 => apache-2.0.
+- Brand category and names containing brand/logo are excluded. Do not pull proprietary bank/company logos. No CDN/runtime calls.
+- Verify the exact current branch head: run node tests/p264/run-p264-tests.cjs and tests/p264/run-p264-browser.py, full hosted workflow, P143, generated index, hash shards and license ledger. Repair failures; do not skip or loosen assertions.
+- Safari, Firefox and physical-device acceptance are still open. Openverse live catalog/CORS and each photo's source license also still need verification; MP4/H.264 and Internet reverse-image search are separate open items.
