@@ -111,7 +111,7 @@ function mount(){
  function setActive(name){
   var isFont=name==='fonts',isPhoto=name==='photo';
   fontPane.hidden=!isFont;photoPane.hidden=!isPhoto;
-  before.hidden=isFont;main.hidden=isFont;
+  before.hidden=isFont;main.hidden=isFont;before.style.display=isFont?'none':'';main.style.display=isFont?'none':'';
   tabs.querySelectorAll('[data-tab]').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-tab')===name));});
   if(isFont)refreshFonts();
  }
