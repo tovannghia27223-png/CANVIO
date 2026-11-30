@@ -1,17 +1,17 @@
 {
   "format": "CANVIO_P143_INLINE_SOURCE_INVENTORY",
   "version": 1,
-  "generatedAt": "2026-11-29T18:53:54.760Z",
+  "generatedAt": "2026-11-30T02:07:18.837Z",
   "source": "restored canonical index.html after hosted workflow integration steps",
   "purpose": "Complete script-tag inventory in browser execution order; known global reference detection is heuristic, not a semantic dependency DAG.",
-  "htmlBytes": 6698637,
-  "scriptTagCount": 217,
-  "inlineScriptCount": 217,
+  "htmlBytes": 6710243,
+  "scriptTagCount": 218,
+  "inlineScriptCount": 218,
   "externalScriptCount": 0,
   "moduleScriptCount": 0,
   "asyncScriptCount": 0,
   "deferScriptCount": 0,
-  "uniqueScriptIds": 214,
+  "uniqueScriptIds": 215,
   "duplicateScriptIds": [],
   "modules": [
     {
@@ -82,8 +82,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 400185,
-      "sha256": "7d3850f04218b5cb9f1cebd2e648f50e7ecd2a7c90b56ce27248207d1a295d93",
+      "bytes": 401855,
+      "sha256": "6ffa6d5754afaa1d69e06b5c056b28d0739f32b2bcdeb88814c8e8138d783b68",
       "exportedGlobals": [
         "CV",
         "CV190PosterSamples",
@@ -149,7 +149,7 @@
             "name": "__canvio10Keys",
             "count": 1,
             "lines": [
-              3871
+              3877
             ]
           },
           {
@@ -171,14 +171,14 @@
             "count": 2,
             "lines": [
               1057,
-              3880
+              3886
             ]
           },
           {
             "name": "AudioContext",
             "count": 1,
             "lines": [
-              3581
+              3586
             ]
           },
           {
@@ -206,41 +206,41 @@
             "name": "CVAudioMix",
             "count": 1,
             "lines": [
-              3808
+              3814
             ]
           },
           {
             "name": "CVEasingP119",
             "count": 1,
             "lines": [
-              3472
+              3477
             ]
           },
           {
             "name": "CVHealth",
             "count": 1,
             "lines": [
-              3658
+              3663
             ]
           },
           {
             "name": "CVMediaOPFSP133",
             "count": 3,
             "lines": [
-              3437,
-              3463,
-              3464
+              3442,
+              3468,
+              3469
             ]
           },
           {
             "name": "CVPhotoTools",
             "count": 5,
             "lines": [
-              3501,
-              3505,
-              3507,
-              3514,
-              3519
+              3506,
+              3510,
+              3512,
+              3519,
+              3524
             ]
           },
           {
@@ -261,10 +261,10 @@
             "name": "dispatchEvent",
             "count": 4,
             "lines": [
-              3867,
-              3891,
-              3893,
-              3904
+              3873,
+              3897,
+              3899,
+              3910
             ]
           },
           {
@@ -286,7 +286,7 @@
             "count": 2,
             "lines": [
               3238,
-              3436
+              3441
             ]
           },
           {
@@ -302,7 +302,7 @@
             "lines": [
               3386,
               3389,
-              3893
+              3899
             ]
           },
           {
@@ -310,19 +310,19 @@
             "count": 6,
             "lines": [
               3290,
-              3762,
-              3771,
-              3772,
-              3810,
-              3926
+              3767,
+              3776,
+              3777,
+              3816,
+              3933
             ]
           },
           {
             "name": "OfflineAudioContext",
             "count": 2,
             "lines": [
-              3581,
-              3624
+              3586,
+              3629
             ]
           },
           {
@@ -343,22 +343,22 @@
             "name": "webkitAudioContext",
             "count": 1,
             "lines": [
-              3581
+              3586
             ]
           },
           {
             "name": "webkitOfflineAudioContext",
             "count": 2,
             "lines": [
-              3581,
-              3624
+              3586,
+              3629
             ]
           },
           {
             "name": "Worker",
             "count": 1,
             "lines": [
-              3568
+              3573
             ]
           }
         ],
@@ -372,7 +372,7 @@
               3414,
               3415,
               3418,
-              3634
+              3639
             ]
           },
           {
@@ -401,12 +401,12 @@
           },
           {
             "name": "__canvio10Keys",
-            "line": 3871,
+            "line": 3877,
             "kind": "window.property"
           },
           {
             "name": "CV",
-            "line": 3931,
+            "line": 3938,
             "kind": "window.property"
           }
         ],
@@ -7780,8 +7780,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 11207,
-      "sha256": "c6b11a5d0c7eeba483f2a7b79f13d08579ef3cfbf04fdca4c652bff3bc801c15",
+      "bytes": 11528,
+      "sha256": "27be8457fff0aaaf8d473a9ea75a3f07d5b01d45fc62ec831d8422f221455112",
       "exportedGlobals": [
         "CVVideoScopes"
       ],
@@ -7807,7 +7807,7 @@
             "count": 2,
             "lines": [
               6,
-              95
+              96
             ]
           }
         ],
@@ -7817,18 +7817,18 @@
             "count": 15,
             "lines": [
               6,
-              57,
-              62,
-              66,
-              70,
-              72
+              58,
+              63,
+              67,
+              71,
+              73
             ]
           }
         ],
         "writes": [
           {
             "name": "CVVideoScopes",
-            "line": 94,
+            "line": 95,
             "kind": "window.property"
           }
         ],
@@ -8707,8 +8707,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 514276,
-      "sha256": "343fefe667308dc1567c010a54018d9a0f6f4c8d90dd008f0714a4bb0ccc46a8",
+      "bytes": 514271,
+      "sha256": "27ddef266c7efaaed63e52e734ca54b6ae6ad0ee8071d7e05acd9f1808f8585d",
       "exportedGlobals": [
         "CANVIOPluginRegistryStudio",
         "CANVIO_BUILD",
@@ -11901,8 +11901,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 26423,
-      "sha256": "5900a01fabf613f358b3790b75ab3e6413e727c35f6c879bcfd5f660441b1ca0",
+      "bytes": 26700,
+      "sha256": "9722187310360312bec97601cfaf0a10cec882aade07afa5707491e09626c9fd",
       "exportedGlobals": [
         "CANVIOWebCodecsExport",
         "CANVIO_BUILD"
@@ -11925,15 +11925,15 @@
             "name": "CANVIO_BUILD",
             "count": 1,
             "lines": [
-              268
+              270
             ]
           },
           {
             "name": "CANVIOReleaseGate",
             "count": 4,
             "lines": [
-              211,
-              290
+              213,
+              292
             ]
           },
           {
@@ -11941,7 +11941,7 @@
             "count": 2,
             "lines": [
               9,
-              259
+              261
             ]
           },
           {
@@ -11949,9 +11949,9 @@
             "count": 4,
             "lines": [
               125,
-              254,
-              255,
-              259
+              256,
+              257,
+              261
             ]
           },
           {
@@ -11960,7 +11960,7 @@
             "lines": [
               127,
               140,
-              200
+              202
             ]
           },
           {
@@ -11968,7 +11968,7 @@
             "count": 2,
             "lines": [
               127,
-              219
+              221
             ]
           }
         ],
@@ -11978,21 +11978,21 @@
             "count": 8,
             "lines": [
               125,
-              254,
-              255,
-              259
+              256,
+              257,
+              261
             ]
           }
         ],
         "writes": [
           {
             "name": "CANVIO_BUILD",
-            "line": 269,
+            "line": 271,
             "kind": "window.property"
           },
           {
             "name": "CANVIOWebCodecsExport",
-            "line": 295,
+            "line": 297,
             "kind": "window.property"
           }
         ],
@@ -12852,8 +12852,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 2911,
-      "sha256": "a63ba639d0dc31e832b3db8c1445ea1c77fc5ff1b2d8b7248fbeae54f6d093bf",
+      "bytes": 2912,
+      "sha256": "c6884cc0133e9b30ecadca5ab37bf8905468bc32513b542308f4102e9cd71471",
       "exportedGlobals": [
         "CANVIO_BUILD"
       ],
@@ -19838,8 +19838,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 33497,
-      "sha256": "c4bc66d841bd20f441dc84a1253e166238f1fa4b34fb17c6a3199f66f046e37e",
+      "bytes": 33565,
+      "sha256": "24eef5e61975ad843357e73b57aadfabb7406b0e8b0eb4958d7951c7a73b7414",
       "exportedGlobals": [],
       "globalDeclarations": [],
       "globalPropertyReads": [],
@@ -19855,7 +19855,7 @@
             "lines": [
               185,
               189,
-              354
+              355
             ]
           }
         ],
@@ -19878,6 +19878,32 @@
       "noModule": false,
       "bytes": 23310,
       "sha256": "e7545a70995bb32323bae9f29f97f82c19ff85a3f3dcdd2b2e1fb2ddf1432c41",
+      "exportedGlobals": [],
+      "globalDeclarations": [],
+      "globalPropertyReads": [],
+      "knownGlobalReads": [],
+      "globalReferenceEvidence": {
+        "propertyReads": [],
+        "knownReads": [],
+        "writes": [],
+        "scannerLimitations": [
+          "Template literal bodies and interpolation expressions are skipped as one lexical region.",
+          "Destructured globals, alias flow, computed property names, eval and dynamically assembled identifiers are not resolved.",
+          "Top-level bindings are detected only for simple var/let/const/function/class declarations.",
+          "This scanner is lexical evidence, not a JavaScript AST or proof of runtime data flow."
+        ]
+      }
+    },
+    {
+      "order": 217,
+      "id": "canvio-lot262",
+      "type": "classic",
+      "src": null,
+      "async": false,
+      "defer": false,
+      "noModule": false,
+      "bytes": 9008,
+      "sha256": "fa7b0b3cd7c8dfc5687402bb7d2d16882356dbd2d39aedf166426c9faea62ff1",
       "exportedGlobals": [],
       "globalDeclarations": [],
       "globalPropertyReads": [],

@@ -939,3 +939,25 @@ Chạy CI thật trên GitHub cho PR #107; thử trên Chrome thật, bàn phím
 - Starter pack has five original CC0 SVG files with per-file byte counts and SHA-256. Manager enforces same-origin user-triggered fetch, SPDX allowlist, SHA integrity, SVG safety checks, quota reserve, bounded pack size, rollback and uninstall through the existing `CV.assets` owner.
 - Added Node contract coverage and hosted Chromium test for install → verify → preview → uninstall. These are candidate tests until the exact-head workflow completes. Do not mark P257 as PASS based on source creation alone.
 - Hash integrity is not publisher authentication. No stock archive, background download, CDN or second local database is introduced.
+
+## Video dọc 9:16 · 2026-11-30
+- Video Engine có khung 16:9 hoặc 9:16 (ô «Khung hình» cạnh xem trước): ảnh/video được cắt vừa khung, không kéo méo; xuất WebM/MP4 đúng chiều; hoàn tác và tải lại giữ khung. Timeline cũ không có trường `ratio` vẫn là 16:9.
+- Trước đó P253 tạo video dọc nhưng hình bị ép về 16:9 và không xuất được 720×1280.
+- Sửa bước CI «Integrate P257» (biểu thức chính quy thiếu dấu thoát làm main fail).
+- Kiểm thử: tests/video-frame/run-video-frame-browser.py và tests/p252. Chưa kiểm trên máy thật.
+
+
+## P262 — Premium Design Language (2026-11-30 · candidate QA)
+- Scope: global design-token and component-surface refinement layered over P230 theme variables and P231–P236 editor shells.
+- Static intent: no external dependencies, no new storage namespace, no project/timeline mutations, and no new network calls. Primary controls inherit the current accent; secondary controls remain neutral.
+- Node contract is defined at \`tests/p262/run-p262-tests.cjs\` (18 assertions). It covers mounting/idempotence, theme-token inheritance, focus styling, responsive rules and reduced-motion CSS.
+- Hosted validation has not yet been established for this candidate. Exact-head CI, P143 parity, retained regressions, full inline syntax/ID audit and browser visual review remain OPEN.
+- This visual layer does not close CANVIO's existing P70 real-world acceptance gates.
+
+
+### P262 hosted verification follow-up (2026-11-30)
+- Run #1144 exposed an invalid JavaScript string in the first P262 CSS payload. The P262 source was corrected to serialize its CSS safely; the subsequent run passed P262 index integration, module extraction/syntax, P143 source parity, P143 complete inventories and the complete inline HTML/JavaScript audit.
+- Run #1145 then stopped in the retained P55 regression because its title assertions still expected the prior P239–P248 23.3.112 title. This was a compatibility-test expectation, not a failed P262 contract or source-parity check.
+- Updated P55 assertions now expect 23.3.113-p262-premium-design-system / Premium Design System while retaining the P62 lineage condition. The correction uses properly escaped regular expressions.
+- Latest exact-head verification run #1147 is queued for commit fec063f86f2b4d94042b08ab1fb4c8be194fd089. Do not mark the candidate PASS or merge PR #125 until the hosted regression, integrated contracts and browser acceptance complete successfully.
+- P70's pre-existing manual acceptance gates remain OPEN; this PR does not claim production certification.

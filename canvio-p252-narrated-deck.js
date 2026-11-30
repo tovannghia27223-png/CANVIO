@@ -262,6 +262,7 @@ async function build(input,opts){
   [1,2,3].forEach(function(t){if(v.trackState(t).locked)throw new Error('Track '+t+' đang khoá. Mở khoá rồi thử lại.');});
   var original=JSON.stringify(v.snapshotState()),at=v._state().clips.reduce(function(m,c){return Math.max(m,(+c.start||0)+(+c.duration||0));},0),baseAt=at,segments=[],stamp=Date.now().toString(36),soundtrack=null;
   v._pro.pushUndo();
+  if(typeof v.setRatio==='function')v.setRatio(ratio,{undo:false});
   try{
    for(var j=0;j<rendered.length;j++){
     var item=rendered[j],n=String(j+1).padStart(2,'0'),length=item.voice.duration,visualFile=item.mediaFile||new File([item.image],'Bai-giang-'+n+'-slide.png',{type:'image/png'});

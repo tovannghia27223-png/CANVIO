@@ -210,6 +210,21 @@ with sync_playwright() as p:
     topic = page.evaluate("() => CVNarratedDeckP252.fromTopic('Quy trình nghỉ phép')")
     check('an HR topic yields a reviewable script', len(topic) == 5 and all(s['narration'] for s in topic))
 
+    tall = page.evaluate('''async s => { const V = CV.engines.video, st = V.snapshotState(); st.clips = []; delete st.ratio; V.restoreState(st);
+        await CVNarratedDeckP252.build(s, { ratio: '9:16' }); const c = document.getElementById('vtCanvas'), S = V._state(); V.seek(.5); await new Promise(r => setTimeout(r, 600));
+        const img = S.clips.find(x => x.type === 'image').el, frame = [c.width, c.height], slide = [img.naturalWidth, img.naturalHeight];
+        S.duration = Math.max(...S.clips.map(x => x.start + x.duration)); const blob = await V.exportWebM({ download: false, width: 720, height: 1280 });
+        const v = document.createElement('video'); v.muted = true; v.src = URL.createObjectURL(blob); await new Promise(r => v.onloadeddata = r);
+        return [frame, slide, [v.videoWidth, v.videoHeight]] }''', SCENES[:1])
+    check('a 9:16 lesson fills a 9:16 frame and exports 720x1280', tall == [[540, 960], [720, 1280], [720, 1280]], str(tall))
+    if os.environ.get('CANVIO_SHOTS'):
+        page.evaluate("CV.engines.video.seek(.5)")
+        page.wait_for_timeout(1200)
+        page.screenshot(path=os.path.join(os.environ['CANVIO_SHOTS'], 'portrait-timeline.png'))
+    page.evaluate("CV.engines.video.undo()")
+    page.wait_for_timeout(500)
+    check('one undo returns the frame to 16:9', page.evaluate("document.getElementById('vtCanvas').width") == 960)
+
     portrait = page.evaluate('''async () => {
         const blob = await CVNarratedDeckP252.slideImage({title:'Hội nhập nhân viên',body:'Nội dung hướng dẫn và quy trình nội bộ.'},0,1,'9:16');
         const image = await createImageBitmap(blob), size = [image.width, image.height]; image.close(); return size;

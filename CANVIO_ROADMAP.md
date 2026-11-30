@@ -1809,3 +1809,22 @@ Module `canvio-p250-studio-complete.js` (`CVStudioCompleteP250`, lot `canvio-lot
 - P115 Service Worker đã có nhánh `/packs/` network-first cho lần cài/cập nhật do người dùng gọi; chỉ khi offline mới dùng cache same-origin đã lưu. API và model vẫn giữ loại trừ.
 - Giới hạn 200 file, 25 MiB/file, 32 MiB/gói; quota reserve; cài lỗi thì rollback; gỡ xóa các asset do pack sở hữu. SHA chứng minh tính toàn vẹn so với manifest, không xác thực danh tính người phát hành.
 - Chờ `tests/p257/run-p257-tests.cjs`, Chromium `tests/p257/run-p257-browser.py`, P143 standalone/inline parity và workflow hosted exact-head PASS. Chưa nâng P257 lên DONE trước khi CI xanh.
+
+## Video dọc 9:16 · 2026-11-30
+- Video Engine có khung 16:9 hoặc 9:16 (ô «Khung hình» cạnh xem trước): ảnh/video được cắt vừa khung, không kéo méo; xuất WebM/MP4 đúng chiều; hoàn tác và tải lại giữ khung. Timeline cũ không có trường `ratio` vẫn là 16:9.
+- Trước đó P253 tạo video dọc nhưng hình bị ép về 16:9 và không xuất được 720×1280.
+- Sửa bước CI «Integrate P257» (biểu thức chính quy thiếu dấu thoát làm main fail).
+- Kiểm thử: tests/video-frame/run-video-frame-browser.py và tests/p252. Chưa kiểm trên máy thật.
+
+
+## P262 — Premium Design Language (2026-11-30 · candidate)
+- Goal: make CANVIO feel like a professional creative workspace while keeping its existing tools and workflows easy to discover.
+- Design direction: refined hierarchy, consistent spacing and component geometry, restrained surface treatments, readable typography, theme-aware accent use, visible keyboard focus and motion/accessibility preferences.
+- Implementation: additive visual layer over P230 unified theme tokens and P231–P236 editor shells. No duplicate state owner or data persistence.
+- Candidate validation: P262 Node contract 18 assertions; CI still must verify exact-head canonical embedding, P143 parity, whole-app regressions, static HTML/JS audits and same-origin browser acceptance.
+- Do not declare visual completion until all main workspace pages, theme modes, editor shells and responsive breakpoints have been reviewed in browser.
+
+
+### P262 regression compatibility note (2026-11-30)
+- P55's retained title assertions were updated for the 23.3.113-p262-premium-design-system candidate, while the P62 lineage assertion remains in place.
+- This change only aligns test expectations with the candidate version marker; all inherited P70 release gates remain unchanged.
