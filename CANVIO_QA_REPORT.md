@@ -985,3 +985,7 @@ Chạy CI thật trên GitHub cho PR #107; thử trên Chrome thật, bàn phím
 - ZIP fallback is stored-only and validates CRC32 and local/central path/header agreement; deflate/encryption/data descriptors are rejected.
 - Added Node and Chromium candidate harnesses. No hosted exact-head result is claimed yet. The Chromium test uses a mock 2,000-file directory; actual user permissions, a physical directory and low-memory device performance remain manual.
 - Known limits: no video-frame/3D thumbnails, no P268.1 encrypted lock, no cloud or cross-device sync, no general-purpose ZIP decompressor. P70 stays fail-closed with 14 manual release gates open.
+
+## Gộp PR cũ #105 và #104
+
+- Test P170 dùng Supabase giả lập; chưa thử xoá trên tài khoản Supabase thật.
