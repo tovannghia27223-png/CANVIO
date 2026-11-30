@@ -14,10 +14,12 @@ function safeUrl(v){try{var u=new URL(String(v||''));return u.protocol==='https:
 function licenseKey(v){var k=String(v||'').toLowerCase().replace(/^cc-/,'');return ALLOWED[k]?ALLOWED[k].key:'';}
 function normalize(r){
  if(!r||!licenseKey(r.license))return null;
+ var normalizedLicense=licenseKey(r.license),creator=text(r.creator,160);
+ if((normalizedLicense==='cc-by'||normalizedLicense==='cc-by-sa')&&!creator)return null;
  var url=safeUrl(r.url),thumb=safeUrl(r.thumbnail),landing=safeUrl(r.foreign_landing_url),licenseUrl=safeUrl(r.license_url);
  if(!url||!landing||!licenseUrl)return null;
- return{id:text(r.id,100),title:text(r.title,180)||'Ảnh không có tiêu đề',creator:text(r.creator,160)||'Không rõ tác giả',
- creatorUrl:safeUrl(r.creator_url),url:url,thumbnail:thumb||url,landing:landing,license:licenseKey(r.license),
+ return{id:text(r.id,100),title:text(r.title,180)||'Ảnh không có tiêu đề',creator:creator||'Không rõ tác giả',
+ creatorUrl:safeUrl(r.creator_url),url:url,thumbnail:thumb||url,landing:landing,license:normalizedLicense,
  licenseLabel:ALLOWED[String(r.license).toLowerCase().replace(/^cc-/,'')].label,licenseUrl:licenseUrl,
  provider:text(r.provider,80),source:text(r.source,80),width:Math.max(0,Number(r.width)||0),height:Math.max(0,Number(r.height)||0),
  filetype:text(r.filetype,24),attribution:text(r.attribution,900),category:text(r.category,40)};
@@ -44,7 +46,9 @@ function normalizeCommons(page,licenseFilter){
  var licenseUrl=safeUrl(plain(meta.LicenseUrl&&meta.LicenseUrl.value,500));
  // Require the exact provider-supplied licence URL; never invent a versioned legal link.
  if(!url||!landing||!licenseUrl)return null;
- var artist=meta.Artist&&meta.Artist.value,credit=meta.Credit&&meta.Credit.value,creator=plain(artist||credit,160)||'Không rõ tác giả';
+ var artist=meta.Artist&&meta.Artist.value,credit=meta.Credit&&meta.Credit.value,creator=plain(artist||credit,160);
+ if((license==='by'||license==='by-sa')&&!creator)return null;
+ creator=creator||'Không rõ tác giả';
  var href=artist&&/href=["']([^"']+)["']/.exec(artist);
  return{id:'commons-'+text(page.pageid,30),title:plain((meta.ObjectName&&meta.ObjectName.value)||String(page.title||'').replace(/^File:/,''),180)||'Ảnh Wikimedia Commons',
  creator:creator,creatorUrl:href?safeUrl(href[1]):'',url:url,thumbnail:thumb||url,landing:landing,license:license,
@@ -270,7 +274,7 @@ function mount(){
  setActive('all');return true;
 }
 function ready(){try{if(!mount()&&w.MutationObserver&&d.documentElement){var obs=new w.MutationObserver(function(){if(mount())obs.disconnect();});obs.observe(d.documentElement,{childList:true,subtree:true});}}catch(e){}}
-var api={version:'280.1.1',provider:'Openverse + Wikimedia Commons',licenseTypes:Object.keys(ALLOWED),buildSearchUrl:buildSearchUrl,normalize:normalize,normalizeCommons:normalizeCommons,commonsLicense:commonsLicense,commonsSearch:commonsSearch,licenseKey:licenseKey,attribution:attribution,provenance:provenance,hashBits:hashBits,hamming:hamming,search:apiFetch,fetchPhoto:fetchPhoto,addToLibrary:addToLibrary,mount:mount,tests:function(){return{apiIsExplicitOnly:true,licenseAllowlist:Object.keys(ALLOWED).length===4,commonsFallback:true,commonsRejectsNC:commonsLicense('CC BY-NC 4.0')==='',commonsRejectsND:commonsLicense('CC BY-ND 4.0')==='',metadataUsesActualProvider:provenance({provider:'Wikimedia Commons'}).source==='Wikimedia Commons',searchUsesPhotographCategory:true,searchPageSize:PAGE_SIZE,importReusesP264:true,metadataUsesP145:true,photoHashIsLocalOnly:true,noSecondAssetStore:true};}};
+var api={version:'280.1.1',provider:'Openverse + Wikimedia Commons',licenseTypes:Object.keys(ALLOWED),buildSearchUrl:buildSearchUrl,normalize:normalize,normalizeCommons:normalizeCommons,commonsLicense:commonsLicense,commonsSearch:commonsSearch,licenseKey:licenseKey,attribution:attribution,provenance:provenance,hashBits:hashBits,hamming:hamming,search:apiFetch,fetchPhoto:fetchPhoto,addToLibrary:addToLibrary,mount:mount,tests:function(){return{apiIsExplicitOnly:true,licenseAllowlist:Object.keys(ALLOWED).length===4,commonsFallback:true,commonsRejectsNC:commonsLicense('CC BY-NC 4.0')==='',commonsRejectsND:commonsLicense('CC BY-ND 4.0')==='',metadataUsesActualProvider:provenance({provider:'Wikimedia Commons'}).source==='Wikimedia Commons',byRequiresCreator:normalize({license:'by',url:'https://img.test/a.jpg',foreign_landing_url:'https://source.test/a',license_url:'https://creativecommons.org/licenses/by/4.0/',creator:''})===null,commonsByRequiresCredit:normalizeCommons({pageid:99,imageinfo:[{url:'https://upload.wikimedia.org/a.jpg',descriptionurl:'https://commons.wikimedia.org/wiki/File:A.jpg',mime:'image/jpeg',extmetadata:{LicenseShortName:{value:'CC BY-SA 4.0'},LicenseUrl:{value:'https://creativecommons.org/licenses/by-sa/4.0/'}}}]})===null,searchUsesPhotographCategory:true,searchPageSize:PAGE_SIZE,importReusesP264:true,metadataUsesP145:true,photoHashIsLocalOnly:true,noSecondAssetStore:true};}};
 w.CVPhotoLibraryP280=api;
 if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',ready,{once:true});else ready();
 })(window,document);
