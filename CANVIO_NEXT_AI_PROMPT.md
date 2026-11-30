@@ -646,3 +646,9 @@ Nối tiếp P231–P236 (editor vừa khít màn hình). Người dùng muốn 
 - Brand category and names containing brand/logo are excluded. Do not pull proprietary bank/company logos. No CDN/runtime calls.
 - Verify the exact current branch head: run node tests/p264/run-p264-tests.cjs and tests/p264/run-p264-browser.py, full hosted workflow, P143, generated index, hash shards and license ledger. Repair failures; do not skip or loosen assertions.
 - Safari, Firefox and physical-device acceptance are still open. Openverse live catalog/CORS and each photo's source license also still need verification; MP4/H.264 and Internet reverse-image search are separate open items.
+
+
+## P280.2 continuation — resilient photo providers
+- P280 now tries Openverse first and falls back sequentially to Wikimedia Commons on API error/429/empty valid results. Commons uses MediaWiki generator=search + imageinfo extmetadata, 20 assets/page, CORS origin=*; accept only JPEG/PNG/WebP with CC0, PDM, CC BY or CC BY-SA metadata. Do not admit NC/ND/unknown licenses.
+- Do not parallel-scrape or bulk-download. Preserve file page, author/credit and license URL. P264 import and P145 metadata remain the sole owner; local dHash still sends no user photo anywhere.
+- Tests: tests/p280/run-p280-tests.cjs and tests/p280/run-p280-browser.py include a 503-to-Commons fallback fixture. Verify exact current PR head and full hosted CI; then test live API/CORS/rate limits, Safari, Firefox and physical devices.
