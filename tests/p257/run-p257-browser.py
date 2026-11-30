@@ -38,6 +38,8 @@ with sync_playwright() as p:
     license_ok=page.evaluate("""()=>{const meta=JSON.parse(localStorage.getItem('canvio145:meta')||'{}');const rows=CV.assets.list().filter(x=>String(x.name||'').startsWith('CANVIO-PACK-FILE--canvio-icons-starter--'));return rows.length===5&&rows.every(x=>meta[x.id]&&meta[x.id].license==='cc0')}""")
     check('SPDX information reaches the shared P145 license ledger',license_ok)
     remove_button=page.locator('#cv257-installed .cv257-actions button',has_text='Gỡ gói')
+    # elementFromPoint returns null outside the viewport, so measure the button where a user would tap it.
+    remove_button.scroll_into_view_if_needed();page.wait_for_timeout(300)
     hit_test=remove_button.evaluate("""el=>{
       const r=el.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,hit=document.elementFromPoint(x,y);
       const style=getComputedStyle(el),parent=el.closest('.cv257-pack-shell'),ps=parent&&getComputedStyle(parent);
