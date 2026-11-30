@@ -2,11 +2,8 @@ MIT License
 
 Copyright (c) 2026 Nguyễn Văn Rin
 
-This license covers the source code, build scripts, the data in data/*.json,
-and the original artwork drawn for vnlogos in logos/dishes/ and logos/lines/.
-It does not cover the bank and brand logos in logos/banks/, logos/brands/ and
-extra/logos/, which are trademarks of their owners (see TRADEMARKS.md), nor
-the watermarked Pro previews in extra/pro/ (see extra/pro/NOTICE.md).
+Hình vẽ trong CANVIO của Nguyễn Văn Rin.
+This license covers the original artwork in this CANVIO pack.
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

@@ -1000,3 +1000,5 @@ Chạy CI thật trên GitHub cho PR #107; thử trên Chrome thật, bàn phím
 - Node: mọi mẫu × mọi lựa chọn dựng không lỗi; lựa chọn lạ bị bỏ qua; không trùng mã mẫu.
 - Chromium: chọn vai trò/tư thế; lịch mở đúng tháng hiện tại; 4 hiệu ứng xuất WebM, khung hình thay đổi theo thời gian; clip vào Video Engine.
 - Chưa kiểm: máy thật, Safari/Firefox, ghi video khi tab bị ẩn lâu.
+
+- 2026-11-30: Chromium kiểm tab đồ họa/biểu đồ không tải kho, xuất PNG và lưu biểu đồ, mở mẫu để chỉnh, thêm ảnh của người dùng.

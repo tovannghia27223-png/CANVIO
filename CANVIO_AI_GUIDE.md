@@ -4788,3 +4788,7 @@ Module `canvio-p250-studio-complete.js` (`CVStudioCompleteP250`, lot `canvio-lot
 ## P264K — design kit
 - `canvio-p264-design-kit.js` (`canvio-lot264k`) phải nằm sau `canvio-lot264g`; thêm mẫu qua `CVGraphicMakerP264.register`.
 - Mẫu mới phải escape mọi chữ nhập bằng `kit.text`; lựa chọn khai báo trong `choices` (có thể kèm `def`).
+
+- Hình Việt Nam là hình của chủ dự án, lưu trong `packs/` của CANVIO: 496 icon nét là bộ vector `vietnam-line` (đổi màu, độ dày nét), 72 hình món ăn là bộ ảnh `vietnam`. Giao diện ghi nguồn là CANVIO · © Nguyễn Văn Rin; không gọi sang trang ngoài.
+
+- Kho thành phần (`CVAssetHubP264`) gom thêm mẫu P264G, mẫu biểu đồ P260 và ảnh trong `CV.assets`; không tạo nơi lưu mới.

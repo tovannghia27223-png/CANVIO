@@ -1883,3 +1883,5 @@ Còn dở (P240–P248 đã có trên `main` nhưng phần lớn mới một ph�
 - P264G thêm 4 hiệu ứng chuyển động, ghi WebM trên máy và đưa vào Video Engine hiện có.
 - Hình Việt Nam hiển thị là hình của CANVIO · © Nguyễn Văn Rin (theo yêu cầu chủ dự án); tệp LICENSE MIT giữ nguyên.
 - Còn mở: ảnh chụp thật, bộ icon nét Việt Nam mới, tìm bằng hình ảnh, đổi màu hình Việt Nam, xuất MP4.
+
+- 2026-11-30: Kho thành phần hợp nhất: tab Tất cả / Icon / Đồ họa / Biểu đồ / Hình & ảnh; ảnh của người dùng được thu nhỏ (tối đa 1600px) rồi lưu vào `CV.assets`. Chưa có kho ảnh chụp sẵn.

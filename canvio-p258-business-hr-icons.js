@@ -134,7 +134,7 @@ function vnMount(){
  return true;
 }
 // The library tools sit far down a long page, so the top of the page links straight to each one.
-var JUMPS=[['cv264-card','Kho tổng hợp'],['cv264g-card','Tạo đồ họa'],['cv257-card','Gói tài nguyên'],['cv258-card','Biểu tượng'],['cv258vn-card','Hình Việt Nam'],['cv259-card','Phông chữ'],['cv260-card','Biểu đồ'],['cv261-card','Brand Kit'],['cv1455-card','Mẫu thiết kế']];
+var JUMPS=[['cv264-card','Kho thành phần'],['cv264g-card','Tạo đồ họa'],['cv257-card','Gói tài nguyên'],['cv258-card','Biểu tượng'],['cv258vn-card','Hình Việt Nam'],['cv259-card','Phông chữ'],['cv260-card','Biểu đồ'],['cv261-card','Brand Kit'],['cv1455-card','Mẫu thiết kế']];
 function jumpBar(){
  var doc=w.document,page=doc&&doc.querySelector&&doc.querySelector('#page-assets');if(!page)return false;
  var found=JUMPS.filter(function(j){return page.querySelector('#'+j[0]);}),sign=found.map(function(j){return j[0];}).join(),nav=page.querySelector('#cv-asset-jump');
