@@ -1,0 +1,73 @@
+#!/usr/bin/env python3
+"""P280 Chromium: stock-photo search, attribution, canonical insert, local visual similarity and unified font tab."""
+import base64, functools, http.server, json, os, shutil, socketserver, sys, threading
+from playwright.sync_api import sync_playwright
+ROOT=os.path.abspath(os.path.join(os.path.dirname(__file__),'../..'))
+CHROME=os.environ.get('CHROME_BIN') or shutil.which('google-chrome') or shutil.which('chromium')
+# Valid 2x2 PNG. The same image is served as the mocked Openverse result and used for local similarity.
+PNG=base64.b64decode('iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAIAAAD91JpzAAAAFElEQVR4nGP8z8AARMAgYKSAAwAABQAB/6X4WQAAAABJRU5ErkJggg==')
+class Quiet(http.server.SimpleHTTPRequestHandler):
+    def log_message(self,*args): pass
+server=socketserver.ThreadingTCPServer(('127.0.0.1',0),functools.partial(Quiet,directory=ROOT))
+server.daemon_threads=True
+threading.Thread(target=server.serve_forever,daemon=True).start()
+base='http://127.0.0.1:%d'%server.server_address[1]
+checks={};errors=[];requests=[]
+def check(name,value): checks[name]=bool(value)
+photo={
+ 'id':'fixture-photo-01','title':'Modern Business Team','creator':'CANVIO Fixture Photographer',
+ 'creator_url':'https://creator.fixture.test/','url':'https://photo-fixture.test/original.png',
+ 'thumbnail':'https://photo-fixture.test/thumb.png','foreign_landing_url':'https://source-fixture.test/photo/01',
+ 'license':'cc0','license_version':'1.0','license_url':'https://creativecommons.org/publicdomain/zero/1.0/',
+ 'provider':'fixture','source':'fixture','category':'photograph','width':2,'height':2,'filetype':'png',
+ 'attribution':'Modern Business Team by CANVIO Fixture Photographer is CC0'
+}
+with sync_playwright() as p:
+    browser=p.chromium.launch(executable_path=CHROME,headless=True,args=['--no-sandbox','--disable-dev-shm-usage'])
+    context=browser.new_context(viewport={'width':1280,'height':900},accept_downloads=True)
+    page=context.new_page()
+    page.on('pageerror',lambda e:errors.append(str(e)[:240]))
+    page.on('request',lambda req:requests.append(req.url))
+    page.route('https://api.openverse.org/v1/images/**',lambda route:route.fulfill(status=200,content_type='application/json',body=json.dumps({'page':1,'page_count':1,'result_count':1,'results':[photo]})))
+    page.route('https://photo-fixture.test/**',lambda route:route.fulfill(status=200,content_type='image/png',body=PNG))
+    page.route('**/*',lambda route:route.continue_() if route.request.url.startswith((base,'https://api.openverse.org/','https://photo-fixture.test/','https://source-fixture.test/','blob:','data:')) else route.abort())
+    page.goto(base+'/index.html',wait_until='commit',timeout=60000)
+    page.wait_for_function('!!(window.CV&&CV.go&&window.CVAssetHubP264&&window.CVPhotoLibraryP280&&window.CVFontLibraryP259)',timeout=90000,polling=200)
+    page.evaluate("CV.go('assets')")
+    page.wait_for_selector('#cv264-card',state='visible',timeout=30000)
+    page.wait_for_selector('#cv280-photo-pane',state='attached',timeout=30000)
+    check('P280 is integrated inside the single P264 Asset Hub',page.locator('#cv280-photo-pane').evaluate("e=>e.parentElement.id==='cv264-card'"))
+    check('no photo API call occurs during boot',not any('api.openverse.org' in u for u in requests))
+    # Photo search
+    page.click('#cv264-card [data-tab=photo]')
+    check('photo mode is visible in the existing library',not page.locator('#cv280-photo-pane').is_hidden())
+    before=page.evaluate("CV.assets.list().length")
+    page.fill('#cv280-query','business team')
+    page.click('#cv280-search')
+    page.wait_for_selector('#cv280-grid .cv280-card',timeout=20000)
+    check('real-photo search is explicit and results carry a licence',page.locator('#cv280-grid .cv280-card').count()==1 and 'CC0' in page.locator('#cv280-grid').inner_text())
+    page.click('#cv280-grid .cv280-card')
+    page.wait_for_function("document.querySelector('#cv280-detail').hidden===false")
+    check('selected photo shows attribution and original source',page.locator('#cv280-credit').input_value().includes('CANVIO Fixture Photographer') and page.get_attribute('#cv280-source-link','href')=='https://source-fixture.test/photo/01')
+    page.click('#cv280-add')
+    page.wait_for_function("CV.assets.list().length==="+str(before+1),timeout=20000,polling=150)
+    meta=page.evaluate("""()=>{const a=CV.assets.list()[0],m=JSON.parse(localStorage.getItem('canvio145:meta')||'{}')[a.id];return {name:a.name,license:m&&m.license,source:m&&m.source,author:m&&m.author,url:m&&m.url}}""")
+    check('photo is saved in canonical CV.assets with P145 provenance',meta['license']=='cc0' and meta['source']=='Openverse' and meta['author']=='CANVIO Fixture Photographer' and meta['url']=='https://source-fixture.test/photo/01')
+    # Search by image within local library, without network upload.
+    page.set_input_files('#cv280-sim-file',{'name':'same-image.png','mimeType':'image/png','buffer':PNG})
+    page.wait_for_selector('#cv280-sim-grid .cv280-card',timeout=20000)
+    check('local image similarity finds the matching photo without network', '100%' in page.locator('#cv280-sim-grid').inner_text())
+    # Font tab front-end is in this same hub; old P259 card is hidden.
+    page.click('#cv264-card [data-tab=fonts]')
+    page.wait_for_selector('#cv280-font-grid .cv280-font-item',timeout=15000)
+    check('31 Vietnamese font families are accessible in the same Asset Hub',page.locator('#cv280-font-grid .cv280-font-item').count()==31 and page.locator('#cv259-card').is_hidden())
+    check('photo panel is hidden while font tab is active',page.locator('#cv280-photo-pane').is_hidden())
+    page.set_viewport_size({'width':390,'height':844})
+    page.wait_for_timeout(300)
+    check('responsive library has no horizontal overflow',page.evaluate("document.documentElement.scrollWidth<=document.documentElement.clientWidth"))
+    check('no uncaught browser errors',not errors)
+    browser.close()
+server.shutdown()
+report={'suite':'CANVIO_P280_OPEN_PHOTO_AND_UNIFIED_ASSET_HUB','checks':checks,'pageErrors':errors,'openverseRequests':sum('api.openverse.org' in u for u in requests),'unexpectedExternalRequests':[u for u in requests if not u.startswith((base,'https://api.openverse.org/','https://photo-fixture.test/','https://source-fixture.test/','blob:','data:'))],'failed':[k for k,v in checks.items() if not v]}
+print(json.dumps(report,ensure_ascii=False,indent=2))
+sys.exit(1 if report['failed'] or errors or report['unexpectedExternalRequests'] else 0)
