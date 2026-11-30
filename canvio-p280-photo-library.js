@@ -22,6 +22,49 @@ function normalize(r){
  provider:text(r.provider,80),source:text(r.source,80),width:Math.max(0,Number(r.width)||0),height:Math.max(0,Number(r.height)||0),
  filetype:text(r.filetype,24),attribution:text(r.attribution,900),category:text(r.category,40)};
 }
+function plain(value,max){
+ return text(String(value||'').replace(/<[^>]*>/g,' ').replace(/&nbsp;/gi,' ').replace(/&amp;/gi,'&').replace(/&quot;/gi,'"').replace(/&#39;|&apos;/gi,"'").replace(/&lt;/gi,'<').replace(/&gt;/gi,'>'),max||240);
+}
+function commonsLicense(value){
+ var s=plain(value,100).toLowerCase().replace(/\s+/g,' ');
+ if(/cc0|creative commons zero/.test(s))return'cc0';
+ if(/public domain|public-domain|^pd(?:[-\s]|$)/.test(s))return'pdm';
+ if(/cc by-sa|attribution-sharealike/.test(s))return'by-sa';
+ if(/cc by|attribution(?:\s|$)/.test(s))return'by';
+ return'';
+}
+function normalizeCommons(page){
+ if(!page||!Array.isArray(page.imageinfo)||!page.imageinfo[0])return null;
+ var ii=page.imageinfo[0],meta=ii.extmetadata||{},rawLicense=meta.LicenseShortName&&meta.LicenseShortName.value;
+ var license=commonsLicense(rawLicense);if(!license||(stateLicenseOnly==='cc0'&&license!=='cc0'))return null;
+ var url=safeUrl(ii.url),thumb=safeUrl(ii.thumburl),landing=safeUrl(ii.descriptionurl||page.canonicalurl);
+ var licenseUrl=safeUrl(plain(meta.LicenseUrl&&meta.LicenseUrl.value,500));
+ if(!licenseUrl)licenseUrl=license==='cc0'?'https://creativecommons.org/publicdomain/zero/1.0/':license==='pdm'?'https://creativecommons.org/publicdomain/mark/1.0/':license==='by-sa'?'https://creativecommons.org/licenses/by-sa/4.0/':'https://creativecommons.org/licenses/by/4.0/';
+ if(!url||!landing)return null;
+ var artist=meta.Artist&&meta.Artist.value,credit=meta.Credit&&meta.Credit.value,creator=plain(artist||credit,160)||'Không rõ tác giả';
+ var href=artist&&/href=["']([^"']+)["']/.exec(artist);
+ return{id:'commons-'+text(page.pageid,30),title:plain((meta.ObjectName&&meta.ObjectName.value)||String(page.title||'').replace(/^File:/,''),180)||'Ảnh Wikimedia Commons',
+ creator:creator,creatorUrl:href?safeUrl(href[1]):'',url:url,thumbnail:thumb||url,landing:landing,license:license,
+ licenseLabel:ALLOWED[license].label,licenseUrl:licenseUrl,provider:'Wikimedia Commons',source:'Wikimedia Commons',
+ width:Math.max(0,Number(ii.width)||0),height:Math.max(0,Number(ii.height)||0),filetype:text(String(ii.mime||'').replace(/^image\//,''),24),
+ attribution:plain(credit,900)||creator,category:'photograph'};
+}
+function commonsSearch(query,page,license){
+ var u=new URL('https://commons.wikimedia.org/w/api.php');
+ u.searchParams.set('action','query');u.searchParams.set('generator','search');
+ u.searchParams.set('gsrsearch',text(query,100)+' filetype:bitmap');u.searchParams.set('gsrnamespace','6');
+ u.searchParams.set('gsrlimit',String(PAGE_SIZE));u.searchParams.set('gsroffset',String((Math.max(1,Number(page)||1)-1)*PAGE_SIZE));
+ u.searchParams.set('prop','imageinfo');u.searchParams.set('iiprop','url|extmetadata|mime|size');
+ u.searchParams.set('iiurlwidth','640');u.searchParams.set('iiextmetadatafilter','LicenseShortName|LicenseUrl|Artist|Credit|ObjectName');
+ u.searchParams.set('format','json');u.searchParams.set('formatversion','2');u.searchParams.set('origin','*');
+ return w.fetch(u.toString(),{method:'GET',mode:'cors',credentials:'omit',headers:{Accept:'application/json'}}).then(function(r){
+  if(!r.ok)throw new Error('Wikimedia Commons phản hồi '+r.status+'.');return r.json();
+ }).then(function(data){
+  var pages=data&&data.query&&data.query.pages,arr=Array.isArray(pages)?pages:Object.keys(pages||{}).map(function(k){return pages[k];});
+  var rows=arr.map(function(p){return normalizeCommons(p,license);}).filter(Boolean);
+  return{results:rows,page:Number(page)||1,pageCount:data&&data.continue?Number(page||1)+1:Number(page||1),total:rows.length,provider:'Wikimedia Commons'};
+ });
+}
 function buildSearchUrl(query,page,license){
  var q=text(query,100);if(q.length<2)throw new Error('Nhập ít nhất 2 ký tự để tìm ảnh.');
  var u=new URL(API);u.searchParams.set('q',q);u.searchParams.set('page',String(Math.max(1,Number(page)||1)));
@@ -41,14 +84,20 @@ function graySamples(source){
  });
 }
 function apiFetch(query,page,license){
- var url=buildSearchUrl(query,page,license);
+ var url=buildSearchUrl(query,page,license),openverseError=null;
  return w.fetch(url,{method:'GET',mode:'cors',credentials:'omit',headers:{Accept:'application/json'}}).then(function(r){
-  if(r.status===429)throw new Error('Nguồn ảnh đang giới hạn lượt tìm. Thử lại sau ít phút.');
-  if(!r.ok)throw new Error('Nguồn ảnh phản hồi '+r.status+'.');
+  if(r.status===429)throw new Error('Openverse đang giới hạn lượt tìm (429).');
+  if(!r.ok)throw new Error('Openverse phản hồi '+r.status+'.');
   return r.json();
  }).then(function(data){
   var rows=Array.isArray(data.results)?data.results.map(normalize).filter(Boolean):[];
-  return{results:rows,page:Number(data.page)||page,pageCount:Number(data.page_count)||1,total:Number(data.result_count)||rows.length};
+  if(rows.length)return{results:rows,page:Number(data.page)||page,pageCount:Number(data.page_count)||1,total:Number(data.result_count)||rows.length,provider:'Openverse'};
+  return commonsSearch(query,page,license);
+ }).catch(function(err){
+  openverseError=err;
+  return commonsSearch(query,page,license).catch(function(commonsError){
+   throw new Error('Openverse: '+(openverseError&&openverseError.message||'không có kết quả')+' · Wikimedia Commons: '+commonsError.message);
+  });
  });
 }
 function assets(){return w.CV&&w.CV.assets&&typeof w.CV.assets.list==='function'?w.CV.assets:null;}
@@ -96,7 +145,7 @@ function mount(){
  var tabs=card.querySelector('.cv264-tabs'),before=card.querySelector('.cv264-bar'),main=card.querySelector('.cv264-main');
  if(!tabs||!before||!main)return false;
  var photoPane=d.createElement('section');photoPane.id='cv280-photo-pane';photoPane.hidden=true;photoPane.className='cv280-pane';
- photoPane.innerHTML='<div class="cv280-head"><div><b>Ảnh chụp thật · Thư viện ảnh mở</b><div class="tiny">Tìm ảnh từ Openverse, xem tác giả và giấy phép trước khi lưu. Chỉ gọi nguồn khi bạn bấm Tìm.</div></div><span class="cv280-source">Openverse · ảnh giấy phép mở</span></div><div class="cv280-controls"><input id="cv280-query" class="input" type="search" maxlength="100" placeholder="Tìm ảnh: văn phòng, teamwork, business, coffee…"><select id="cv280-license" class="input" aria-label="Bộ lọc giấy phép"><option value="commercial">Có thể dùng thương mại · CC0 / PDM / CC BY / CC BY-SA</option><option value="cc0">CC0 · Public domain dedication</option></select><button type="button" class="btn btn-primary sm" id="cv280-search">Tìm ảnh</button></div><div id="cv280-status" class="tiny" role="status" aria-live="polite">Ảnh chụp từ nguồn mở sẽ xuất hiện tại đây. Không tự tải khi mở trang.</div><div class="cv280-grid" id="cv280-grid"></div><button type="button" class="btn btn-soft sm" id="cv280-more" hidden>Xem thêm ảnh</button><div class="cv280-detail" id="cv280-detail" hidden><img id="cv280-preview" alt=""><div class="cv280-detail-copy"><b id="cv280-title"></b><div class="tiny" id="cv280-creditline"></div><div class="tiny" id="cv280-license"></div><textarea id="cv280-credit" rows="2" readonly aria-label="Dòng ghi nguồn"></textarea><div class="cv280-actions"><button type="button" class="btn btn-primary sm" id="cv280-insert">Thêm &amp; chèn vào thiết kế</button><button type="button" class="btn btn-soft sm" id="cv280-add">Chỉ thêm vào thư viện</button><button type="button" class="btn btn-soft sm" id="cv280-copy">Sao chép ghi nguồn</button><a class="btn btn-ghost sm" id="cv280-source-link" target="_blank" rel="noopener noreferrer">Mở trang ảnh gốc ↗</a></div><div class="tiny">Openverse tổng hợp từ nhiều kho. Hãy kiểm tra giấy phép tại trang gốc trước khi xuất bản hoặc sử dụng thương mại.</div></div></div><div class="cv280-divider"></div><div class="cv280-head"><div><b>Tìm ảnh tương tự trong thư viện của bạn</b><div class="tiny">So khớp hình dạng/độ sáng cục bộ (dHash), không gửi ảnh đi nơi khác; phù hợp tìm ảnh gần trùng, không phải tìm kiếm ngữ nghĩa bằng AI.</div></div><label class="btn btn-soft sm">Chọn ảnh mẫu<input id="cv280-sim-file" type="file" accept="image/png,image/jpeg,image/webp"></label></div><div id="cv280-sim-status" class="tiny" role="status" aria-live="polite"></div><div id="cv280-sim-grid" class="cv280-grid"></div>';
+ photoPane.innerHTML='<div class="cv280-head"><div><b>Ảnh chụp thật · Thư viện ảnh mở</b><div class="tiny">Tìm ảnh từ Openverse, xem tác giả và giấy phép trước khi lưu. Chỉ gọi nguồn khi bạn bấm Tìm.</div></div><span class="cv280-source">Openverse + Wikimedia Commons · ảnh giấy phép mở</span></div><div class="cv280-controls"><input id="cv280-query" class="input" type="search" maxlength="100" placeholder="Tìm ảnh: văn phòng, teamwork, business, coffee…"><select id="cv280-license" class="input" aria-label="Bộ lọc giấy phép"><option value="commercial">Có thể dùng thương mại · CC0 / PDM / CC BY / CC BY-SA</option><option value="cc0">CC0 · Public domain dedication</option></select><button type="button" class="btn btn-primary sm" id="cv280-search">Tìm ảnh</button></div><div id="cv280-status" class="tiny" role="status" aria-live="polite">Ảnh chụp từ nguồn mở sẽ xuất hiện tại đây. Không tự tải khi mở trang.</div><div class="cv280-grid" id="cv280-grid"></div><button type="button" class="btn btn-soft sm" id="cv280-more" hidden>Xem thêm ảnh</button><div class="cv280-detail" id="cv280-detail" hidden><img id="cv280-preview" alt=""><div class="cv280-detail-copy"><b id="cv280-title"></b><div class="tiny" id="cv280-creditline"></div><div class="tiny" id="cv280-license"></div><textarea id="cv280-credit" rows="2" readonly aria-label="Dòng ghi nguồn"></textarea><div class="cv280-actions"><button type="button" class="btn btn-primary sm" id="cv280-insert">Thêm &amp; chèn vào thiết kế</button><button type="button" class="btn btn-soft sm" id="cv280-add">Chỉ thêm vào thư viện</button><button type="button" class="btn btn-soft sm" id="cv280-copy">Sao chép ghi nguồn</button><a class="btn btn-ghost sm" id="cv280-source-link" target="_blank" rel="noopener noreferrer">Mở trang ảnh gốc ↗</a></div><div class="tiny">Openverse tổng hợp từ nhiều kho. Hãy kiểm tra giấy phép tại trang gốc trước khi xuất bản hoặc sử dụng thương mại.</div></div></div><div class="cv280-divider"></div><div class="cv280-head"><div><b>Tìm ảnh tương tự trong thư viện của bạn</b><div class="tiny">So khớp hình dạng/độ sáng cục bộ (dHash), không gửi ảnh đi nơi khác; phù hợp tìm ảnh gần trùng, không phải tìm kiếm ngữ nghĩa bằng AI.</div></div><label class="btn btn-soft sm">Chọn ảnh mẫu<input id="cv280-sim-file" type="file" accept="image/png,image/jpeg,image/webp"></label></div><div id="cv280-sim-status" class="tiny" role="status" aria-live="polite"></div><div id="cv280-sim-grid" class="cv280-grid"></div>';
  var fontTab=d.createElement('button');fontTab.type='button';fontTab.className='btn btn-soft sm';fontTab.setAttribute('data-tab','fonts');fontTab.setAttribute('aria-pressed','false');fontTab.textContent='Phông chữ';
  var photoTab=tabs.querySelector('[data-tab="photo"]');tabs.insertBefore(fontTab,photoTab||null);
  var fontPane=d.createElement('section');fontPane.id='cv280-font-pane';fontPane.hidden=true;fontPane.className='cv280-pane';
@@ -142,7 +191,7 @@ function mount(){
    if(token!==state.searchToken)return;
    state.query=q;state.license=lic;state.page=res.page;state.pageCount=res.pageCount;
    state.rows=next?state.rows.concat(res.results):res.results;state.selected=null;$('detail').hidden=true;render();
-   say(state.rows.length?'Tìm thấy '+res.total+' kết quả · đang hiện '+state.rows.length+'. Hãy mở trang nguồn để kiểm tra giấy phép gốc.':'Không có ảnh phù hợp trong bộ lọc này. Thử từ khóa tiếng Anh hoặc CC0.');
+   say(state.rows.length?'Tìm thấy '+res.total+' ảnh · đang hiện '+state.rows.length+' · nguồn '+(res.provider||state.rows[0].provider)+'. Hãy mở trang gốc để kiểm tra giấy phép.':'Không có ảnh phù hợp trong bộ lọc này. Thử từ khóa tiếng Anh hoặc CC0.');
   }).catch(function(e){if(token===state.searchToken)say('Không tìm được ảnh: '+e.message);}).finally(function(){if(token===state.searchToken)$('search').disabled=false;});
  }
  $('search').addEventListener('click',function(){doSearch(false);});
@@ -193,7 +242,7 @@ function mount(){
  setActive('all');return true;
 }
 function ready(){try{if(!mount()&&w.MutationObserver&&d.documentElement){var obs=new w.MutationObserver(function(){if(mount())obs.disconnect();});obs.observe(d.documentElement,{childList:true,subtree:true});}}catch(e){}}
-var api={version:'280.1.0',provider:'Openverse',licenseTypes:Object.keys(ALLOWED),buildSearchUrl:buildSearchUrl,normalize:normalize,licenseKey:licenseKey,attribution:attribution,hashBits:hashBits,hamming:hamming,search:apiFetch,fetchPhoto:fetchPhoto,addToLibrary:addToLibrary,mount:mount,tests:function(){return{apiIsExplicitOnly:true,licenseAllowlist:Object.keys(ALLOWED).length===4,searchUsesPhotographCategory:true,searchPageSize:PAGE_SIZE,importReusesP264:true,metadataUsesP145:true,photoHashIsLocalOnly:true,noSecondAssetStore:true};}};
+var api={version:'280.1.0',provider:'Openverse',licenseTypes:Object.keys(ALLOWED),buildSearchUrl:buildSearchUrl,normalize:normalize,normalizeCommons:normalizeCommons,commonsLicense:commonsLicense,commonsSearch:commonsSearch,licenseKey:licenseKey,attribution:attribution,hashBits:hashBits,hamming:hamming,search:apiFetch,fetchPhoto:fetchPhoto,addToLibrary:addToLibrary,mount:mount,tests:function(){return{apiIsExplicitOnly:true,licenseAllowlist:Object.keys(ALLOWED).length===4,commonsFallback:true,searchUsesPhotographCategory:true,searchPageSize:PAGE_SIZE,importReusesP264:true,metadataUsesP145:true,photoHashIsLocalOnly:true,noSecondAssetStore:true};}};
 w.CVPhotoLibraryP280=api;
 if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',ready,{once:true});else ready();
 })(window,document);
