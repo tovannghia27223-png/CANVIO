@@ -82,7 +82,7 @@ function vnLoad(){
   return Promise.all(packs.map(function(p){return vnFetch(p.manifest).then(function(r){return r.json();}).then(function(m){
    return m.files.filter(function(f){return /^art\/[a-z0-9-]+\.(svg|png)$/.test(f.path)&&f.spdx==='MIT';}).map(function(f){return{pack:m.id,version:m.version,path:f.path,name:f.name,mime:f.mime,sha256:f.sha256,source:f.source,tags:f.tags||[],group:f.mime==='image/png'?'mon-an':f.tags[1]};});
   });}));
- }).then(function(lists){vnItems=[].concat.apply([],lists);if(!vnItems.length)throw new Error('Kho hình đang trống.');return vnItems;});
+ }).then(function(lists){vnItems=[].concat.apply([],lists).sort(function(a,b){return(a.group==='mon-an'?0:1)-(b.group==='mon-an'?0:1);});if(!vnItems.length)throw new Error('Kho hình đang trống.');return vnItems;});
 }
 function vnSearch(list,q,group){var f=fold(q);return list.filter(function(x){return(!group||group==='all'||x.group===group)&&(!f||fold(x.name+' '+x.path+' '+x.tags.join(' ')).replace(/-/g,' ').indexOf(f.replace(/-/g,' '))>=0);});}
 function vnAdd(x){
