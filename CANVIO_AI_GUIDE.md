@@ -4816,3 +4816,12 @@ Module `canvio-p250-studio-complete.js` (`CVStudioCompleteP250`, lot `canvio-lot
 - Bộ IconPark được chuẩn hóa về currentColor để đổi màu trong P264; chỉ nhận SVG body thuộc allowlist path/circle/rect/line/polyline/polygon/ellipse/g và thuộc tính an toàn. Không cho phép script, event handler, external image, url() hoặc SVG không qua bộ lọc.
 - Kiểm thử thêm trong tests/p264/run-p264-tests.cjs: đúng 66 mục; mỗi mục có tác giả; loại Brand/logo; tìm icon bank; SVG qua safe-body; khi thêm vào CV.assets lưu Apache-2.0 và tác giả vào P145; ISC Lucide vẫn dùng mã mit. Chromium acceptance có kiểm tra preview, giấy phép, tác giả và import.
 - Trạng thái: candidate cho tới khi exact-head hosted Node/Chromium, P143 và generated canonical index hoàn tất. Không tuyên bố Safari, Firefox hoặc máy thật đã được kiểm thử.
+
+
+## P280.2 — Dự phòng nguồn ảnh Wikimedia Commons (candidate · 2026-11-30)
+
+- Tab ảnh dùng Openverse làm nguồn chính và Wikimedia Commons làm dự phòng ngay trong cùng CVPhotoLibraryP280. Không gọi hai nguồn đồng thời: chỉ fallback khi Openverse lỗi/429/timeout, hoặc trả về 0 ảnh hợp lệ; nếu Openverse có ảnh thì giữ kết quả đó.
+- Commons dùng MediaWiki Action API với CORS origin=*, generator=search trong namespace File, imageinfo URL + extmetadata, giới hạn 20 ảnh/trang. Chỉ nhận JPG/PNG/WebP và giấy phép CC0, Public Domain Mark, CC BY, CC BY-SA. Không nhận CC BY-NC, ND hoặc license không xác định. Mỗi ảnh giữ trang File gốc, URL gốc, thumbnail, tác giả/credit, LicenseShortName và LicenseUrl.
+- Dữ liệu Commons chỉ hiển thị/nhập sau thao tác tìm rõ ràng. Không scrape hàng loạt; tôn trọng rate limit và pagination của từng API. Openverse công khai anonymous access miễn phí nhưng có rate limit và giới hạn phân trang; xem docs: https://api.openverse.org/v1/. Commons imageinfo/extmetadata được mô tả tại https://www.mediawiki.org/wiki/API:Imageinfo và https://commons.wikimedia.org/wiki/Commons:Machine-readable_data.
+- Dữ liệu từ cả hai nguồn đi chung qua P264 importPhoto, 1600px cap và P145. Reference image cho dHash vẫn chỉ chạy tại máy người dùng.
+- Kiểm thử: Node P280 kiểm license mapping Commons và fallback khi Openverse lỗi; Chromium P280 mô phỏng HTTP 503 từ Openverse, trả Commons CC BY, xem preview/tác giả/giấy phép và đảm bảo request chỉ tới hai host cho phép. Exact-head CI và thử endpoints live vẫn cần xác minh.
