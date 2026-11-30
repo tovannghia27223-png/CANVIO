@@ -1019,3 +1019,10 @@ Chạy CI thật trên GitHub cho PR #107; thử trên Chrome thật, bàn phím
 - Index packs/library/index.json tăng từ 14.485 lên 14.551 tài nguyên; 9 shard SVG SHA-256; item rows giữ tác giả gốc. Icon được chuẩn hóa màu currentColor và kiểm tra cùng allowlist SVG của P264.
 - P264 lưu per-icon author và license vào P145. ISC vẫn normalize thành mit; IconPark lưu apache-2.0. Node/browser tests mở rộng cho tìm icon, preview, insert và provenance.
 - Chưa được xác minh: exact-head CI của thay đổi này, máy thật, Safari/Firefox và quyền/điều khoản của từng dự án con ngoài license Apache chung của package.
+
+
+## P280.2 — Dự phòng Wikimedia Commons (candidate · 2026-11-30)
+- P280 nay chạy Openverse trước; nếu lỗi hoặc không trả ảnh hợp lệ thì fallback tuần tự sang MediaWiki Action API của Wikimedia Commons. Không gọi đồng thời và không tự crawl trang hàng loạt.
+- Commons chỉ nhận ảnh JPG/PNG/WebP có extmetadata và whitelist CC0/PDM/CC BY/CC BY-SA; lưu creator, credit, URL trang File, URL giấy phép. Loại NC/ND/unknown.
+- Node test thêm license mapping và Commons normalization/fallback; Chromium mô phỏng Openverse 503 rồi Commons trả CC BY, kiểm provenance.
+- Còn chờ exact-head CI, live provider/network/CORS acceptance, rate limit trên môi trường sản xuất, thiết bị thật/Safari/Firefox và xác minh điều khoản trang File gốc.
