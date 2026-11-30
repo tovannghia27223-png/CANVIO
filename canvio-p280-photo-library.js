@@ -42,8 +42,8 @@ function normalizeCommons(page,licenseFilter){
  var mime=String(ii.mime||'').toLowerCase();if(!/^image\/(jpeg|png|webp)$/.test(mime))return null;
  var url=safeUrl(ii.url),thumb=safeUrl(ii.thumburl),landing=safeUrl(ii.descriptionurl||page.canonicalurl);
  var licenseUrl=safeUrl(plain(meta.LicenseUrl&&meta.LicenseUrl.value,500));
- if(!licenseUrl)licenseUrl=license==='cc0'?'https://creativecommons.org/publicdomain/zero/1.0/':license==='pdm'?'https://creativecommons.org/publicdomain/mark/1.0/':license==='by-sa'?'https://creativecommons.org/licenses/by-sa/4.0/':'https://creativecommons.org/licenses/by/4.0/';
- if(!url||!landing)return null;
+ // Require the exact provider-supplied licence URL; never invent a versioned legal link.
+ if(!url||!landing||!licenseUrl)return null;
  var artist=meta.Artist&&meta.Artist.value,credit=meta.Credit&&meta.Credit.value,creator=plain(artist||credit,160)||'Không rõ tác giả';
  var href=artist&&/href=["']([^"']+)["']/.exec(artist);
  return{id:'commons-'+text(page.pageid,30),title:plain((meta.ObjectName&&meta.ObjectName.value)||String(page.title||'').replace(/^File:/,''),180)||'Ảnh Wikimedia Commons',
