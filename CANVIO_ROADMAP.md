@@ -1894,3 +1894,10 @@ Còn dở (P240–P248 đã có trên `main` nhưng phần lớn mới một ph�
 - Bổ sung tìm ảnh gần giống ở kho cá nhân bằng dHash 64-bit cục bộ; không gửi file mẫu qua mạng.
 - Không tự nhập logo ngân hàng/thương hiệu. Chỉ thêm ảnh CC0/CC BY/CC BY-SA và vẫn yêu cầu kiểm tra giấy phép tại trang tác phẩm gốc.
 - Phạm vi chưa khép: exact-head CI và P143; thử Openverse/host ảnh thật; Safari/Firefox/máy thật; tìm kiếm ngược/ngữ nghĩa trên Internet; MP4/H.264. Không đánh dấu xong các phần này chỉ vì đã có code.
+
+
+## P280.1 — Bộ icon IconPark bổ sung (candidate · 2026-11-30)
+- Thêm 66 biểu tượng chọn lọc từ IconPark vào packs/library hiện có; giữ tên, từ khóa, danh mục, tác giả gốc; 9 shard có SHA-256 và Apache-2.0.
+- Loại các icon thuộc danh mục Brand và mục có tên brand/logo; không nhập logo chủ thể thứ ba.
+- Màu icon được chuẩn hóa thành currentColor để dùng lại công cụ recolor của P264. Import tiếp tục qua CV.assets và P145, không tạo store mới.
+- Còn chờ exact-head Node/Chromium/P143/canonical index; Safari/Firefox và thiết bị thật vẫn thủ công.
