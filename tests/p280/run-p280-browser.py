@@ -66,7 +66,7 @@ with sync_playwright() as p:
     page.wait_for_selector('#cv280-grid .cv280-card',timeout=20000)
     page.click('#cv280-grid .cv280-card')
     page.wait_for_function("document.querySelector('#cv280-detail').hidden===false")
-    check('Wikimedia Commons fallback returns only an allowed license and attribution','Wikimedia Commons' in page.inner_text('#cv280-creditline') and 'Commons Photographer' in page.locator('#cv280-credit').input_value() and 'cc-by' in page.inner_text('#cv280-license').lower())
+    check('Wikimedia Commons fallback returns only an allowed license and attribution','Wikimedia Commons' in page.inner_text('#cv280-creditline') and 'Commons Photographer' in page.locator('#cv280-credit').input_value() and 'cc by' in page.inner_text('#cv280-license').lower())
     # Search by image within local library, without network upload.
     page.set_input_files('#cv280-sim-file',{'name':'same-image.png','mimeType':'image/png','buffer':PNG})
     page.wait_for_selector('#cv280-sim-grid .cv280-card',timeout=20000)
