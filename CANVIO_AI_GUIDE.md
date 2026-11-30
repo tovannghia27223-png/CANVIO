@@ -4894,3 +4894,12 @@ Module `canvio-p250-studio-complete.js` (`CVStudioCompleteP250`, lot `canvio-lot
 - Khi rà lại assertion end-to-end P145, fixture Commons trong `tests/p280/run-p280-browser.py` đang khai báo CC BY 4.0 nhưng assertion kiểm P145 `cc-by-sa`. Đồng bộ fixture sang CC BY-SA 4.0 và URL `https://creativecommons.org/licenses/by-sa/4.0/`.
 - Giữ nguyên kiểm chứng source/provider, tác giả, trang File gốc và tag `wikimedia-commons`; test nay thật sự xác minh đúng metadata share-alike.
 - Commit test: `eaa4b729bf6cf118fd681ca8c04ffeff6ff6b691`. Cần exact-head full workflow trên head sau cùng; chưa có tuyên bố browser PASS.
+
+
+## P280.11 — Duy trì đầy đủ Typography khi gom P259 vào Asset Hub (candidate · 2026-11-30)
+
+- Workflow #1264 dừng ở browser test P259 cũ vì test thao tác `#cv259-category` trong thẻ P259 độc lập đã được ẩn theo thiết kế P280. Runtime P280 không bị lỗi; P280 Node suite và P264/P257/P258 browser suites trước đó đều qua.
+- Không khôi phục thẻ trùng. Cập nhật `tests/p259/run-p259-browser.py` để kiểm thử giao diện Typography duy nhất trong `#cv280-font-pane`: lọc 4 monospace, cài đủ 62 WOFF2 qua P257, xác minh P145 OFL, CSS nhúng, tải Be Vietnam Pro có dấu tiếng Việt, dùng cặp font và tải font ngoại tuyến; xác nhận thẻ legacy vẫn tồn tại nhưng hidden.
+- Khôi phục trong P280 UI nhóm 9 cặp phông định sẵn từ P259 qua `f.pairings()`, có preview heading/body; không mất preset sau khi bỏ card độc lập.
+- Commits source `f5db02bb659cc683c8f1a8df8ae6f987dcd0b577`; browser regression `9631cfec958c8985fb19ff380c52177e4e5349b1`.
+- Trạng thái candidate; cần exact-head full workflow, P259/P280 Chromium và P143. Không đánh dấu PASS chỉ vì đã sửa test; live CORS, Safari/Firefox và thiết bị thật vẫn là cổng riêng.

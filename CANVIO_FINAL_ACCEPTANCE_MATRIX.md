@@ -95,3 +95,6 @@
 
 
 | P280.10 Chromium fixture parity | Commons fixture is now CC BY-SA 4.0 and the P145 provenance assertion expects cc-by-sa with its exact versioned URL | Exact-head browser workflow and live provider/CORS remain pending. |
+
+
+| P280.11 Typography consolidation | P259 browser test now uses P280 unified pane and confirms 62 WOFF2 installation, P145 OFL, CSS, Vietnamese glyphs, 9 pairings and offline loading | Exact-head full workflow must pass; live source/CORS and Safari/Firefox/device remain open. |

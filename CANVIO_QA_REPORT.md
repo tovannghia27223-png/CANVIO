@@ -1087,3 +1087,11 @@ Chạy CI thật trên GitHub cho PR #107; thử trên Chrome thật, bàn phím
 - The P280 browser fixture previously declared CC BY 4.0 while the new P145 end-to-end assertion expected `cc-by-sa`. Updated the fixture to CC BY-SA 4.0 and its exact versioned licence URL.
 - The test still verifies provider, author, original File-page URL and Wikimedia Commons tag. It now exercises the intended share-alike metadata path.
 - Test commit: `eaa4b72`. A full exact-head hosted run is still required.
+
+
+## P280.11 — Preserve full Typography features in the unified Asset Hub (candidate · 2026-11-30)
+
+- Workflow #1264 reached P259 Chromium and failed because the legacy browser test still interacted with `#cv259-category` in the intentionally hidden standalone card. P280 Node and earlier P264/P257/P258 browser suites passed; this was an outdated test path.
+- Kept the duplicate P259 card hidden. Rewrote `tests/p259/run-p259-browser.py` to exercise the single visible P280 Typography pane: four monospace entries, installation of all 62 local WOFF2 variants through P257, P145 OFL metadata, CSS export, Vietnamese glyph rendering, font pairings and offline font loading.
+- Restored all nine P259 preset pairings inside P280 with live heading/body preview, so consolidating the card does not drop existing typography features.
+- Commits: P280 UI `f5db02b`; P259 Chromium harness `9631cfe`. Require exact-head full workflow/P143/Chromium before merge. Live source CORS, Safari, Firefox and physical-device checks remain separate.

@@ -1962,3 +1962,11 @@ Còn dở (P240–P248 đã có trên `main` nhưng phần lớn mới một ph�
 
 - Fixture Commons trước đây khai báo CC BY 4.0 nhưng assertion đợi P145 `cc-by-sa`. Đã đổi sang CC BY-SA 4.0 và URL license đúng phiên bản.
 - Giữ nguyên kiểm tra source, provider, tác giả, URL File gốc và tag; test commit `eaa4b72`. Chờ full CI exact-head.
+
+
+## P280.11 — Đồng bộ kiểm thử Typography theo giao diện mới (candidate · 2026-11-30)
+
+- CI #1264 không qua vì browser test P259 cũ vẫn thao tác thẻ độc lập đã ẩn; đây là test path lỗi thời sau khi P259 được gom vào P280. Không mở lại thẻ trùng.
+- Đã chuyển test Chromium P259 sang tab Phông chữ trong P280: lọc monospace, cài 62 WOFF2, metadata OFL trong P145, CSS nhúng, Be Vietnam Pro, pairing và offline.
+- Bổ sung lại 9 preset ghép font P259 ngay trong tab P280 kèm preview heading/body, tránh mất tính năng khi hợp nhất.
+- Commit UI `f5db02b`, test `9631cfe`. Cần full CI exact-head trước merge.

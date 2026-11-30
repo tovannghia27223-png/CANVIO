@@ -711,3 +711,11 @@ Nối tiếp P231–P236 (editor vừa khít màn hình). Người dùng muốn 
 - The P280 Chromium Commons fixture now consistently declares CC BY-SA 4.0 and `https://creativecommons.org/licenses/by-sa/4.0/`; the P145 provenance assertion already checks `cc-by-sa`.
 - This removes a test-fixture mismatch; it is not runtime acceptance evidence by itself. Require the newest exact-head hosted Node/P143/Chromium workflow.
 - Test commit: `eaa4b72`.
+
+
+## P280.11 — Typography regression after consolidation
+
+- Keep `#cv259-card` hidden; it is a compatibility panel, not the user entry point.
+- P259 browser acceptance now runs through `#cv264-card [data-tab=fonts]` and `#cv280-font-pane`, checks 31 families / 62 WOFF2, OFL provenance in P145, same-origin P257 installation, Vietnamese glyph render, CSS self-contained export, nine P259 pairings and offline FontFace load.
+- P280 restored the nine P259 pairing buttons and a live heading/body preview so no original font feature is lost.
+- Verify newest exact-head workflow and P143/Chromium before merge. Commits: UI `f5db02b`, test `9631cfe`.
