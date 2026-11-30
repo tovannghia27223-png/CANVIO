@@ -68,9 +68,11 @@ with sync_playwright() as p:
     page.goto(base+'/index.html',wait_until='commit',timeout=60000)
     page.wait_for_function('!!(window.CV&&CV.go&&window.CVLocalLibraryP268)',timeout=90000,polling=300)
     page.evaluate("CV.go('assets')")
+    page.wait_for_selector('#cv264-card',state='visible',timeout=30000)
+    page.click('#cv264-card [data-tab=manage]')
     page.wait_for_selector('#cv268-card',state='visible',timeout=30000)
-    check('P268 mounts inside Asset Library and opts out of global card tilt',
-          page.locator('#cv268-card').evaluate("el=>el.isConnected&&!el.classList.contains('card')&&!el.hasAttribute('data-tilt')&&getComputedStyle(el).transform==='none'"))
+    check('P268 mounts inside the single Asset Library and opts out of global card tilt',
+          page.locator('#cv268-card').evaluate("el=>el.isConnected&&!!el.closest('#cv264-card')&&!el.classList.contains('card')&&!el.hasAttribute('data-tilt')&&getComputedStyle(el).transform==='none'"))
     check('P268 public API unit contracts pass',page.evaluate("Object.values(CVLocalLibraryP268.tests()).every(Boolean)"))
     check('no separate P268 database or upload client',page.evaluate("CVLocalLibraryP268.tests().noSecondDatabase && !/fetch\\s*\\(|XMLHttpRequest/.test(CVLocalLibraryP268.scanDirectory.toString())"))
     page.locator('#cv268-folder').click()
