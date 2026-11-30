@@ -48,6 +48,7 @@ with sync_playwright() as p:
     # Photo search
     page.click('#cv264-card [data-tab=photo]')
     check('photo mode is visible in the existing library',not page.locator('#cv280-photo-pane').is_hidden())
+    check('photo tab is a single focused surface',page.locator('#cv264-q').is_hidden() and page.locator('#cv264-main').is_hidden() and page.locator('#cv280-query').is_visible())
     before=page.evaluate("CV.assets.list().length")
     page.fill('#cv280-query','business team')
     page.click('#cv280-search')
@@ -67,6 +68,10 @@ with sync_playwright() as p:
     page.click('#cv280-grid .cv280-card')
     page.wait_for_function("document.querySelector('#cv280-detail').hidden===false")
     check('Wikimedia Commons fallback returns only an allowed license and attribution','Wikimedia Commons' in page.inner_text('#cv280-creditline') and 'Commons Photographer' in page.locator('#cv280-credit').input_value() and 'cc by' in page.inner_text('#cv280-license').lower())
+    # The same panel also manages private photos uploaded from the user's computer.
+    page.set_input_files('#cv280-own-file',{'name':'my-own-photo.png','mimeType':'image/png','buffer':PNG})
+    page.wait_for_selector('#cv280-own-grid .cv280-card',timeout=20000)
+    check('my own photo shelf shares the same Asset Library', 'my-own-photo' in page.locator('#cv280-own-grid').inner_text() and page.evaluate("CV.assets.list().some(x=>String(x.name||'').includes('my-own-photo'))"))
     # Search by image within local library, without network upload.
     page.set_input_files('#cv280-sim-file',{'name':'same-image.png','mimeType':'image/png','buffer':PNG})
     page.wait_for_selector('#cv280-sim-grid .cv280-card',timeout=20000)
