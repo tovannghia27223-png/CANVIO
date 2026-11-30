@@ -1870,3 +1870,10 @@ Còn dở (P240–P248 đã có trên `main` nhưng phần lớn mới một ph�
 - `run-p133w-browser.py` chập chờn (đo độ phản hồi), không hạ ngưỡng tuỳ tiện.
 
 Đề xuất nếu làm tiếp: P241 + P245, sau đó P246 + P247.
+
+
+## P264 / P264G — Kho tổng hợp và Tạo đồ họa gốc (candidate · 2026-11-30)
+- Yêu cầu: thư viện tài nguyên dùng được cho nhiều chủ đề, tìm tiếng Việt/Anh, chỉnh được, quản lý giấy phép, chung một Asset Library `CV.assets`.
+- P264 `CVAssetHubP264` (lot `canvio-lot264`, dữ liệu `packs/library`): 14.485 mục gồm Tabler (MIT), Lucide (ISC), Phosphor 6 kiểu nét (MIT), Bootstrap Icons (MIT), Fluent Emoji 3D (MIT) và 568 hình Việt Nam (MIT, © Nguyễn Văn Rin, dùng lại pack P258). Đổi màu, độ dày nét, kiểu nét, nền, đổ bóng; xuất SVG/PNG. Phủ phần icon lớn của P258 và ngăn kéo hợp nhất P264.
+- P264G `CVGraphicMakerP264` (lot `canvio-lot264g`): 26 mẫu sinh bằng mã của CANVIO (8 nền, 7 hình/nhãn/khung, 11 infographic/sơ đồ), 8 bảng màu, 3 khổ, đổi chữ, biến thể. Biểu đồ số liệu vẫn thuộc P260.
+- Còn mở: ảnh chụp thật, minh hoạ nhân vật, motion/video, tìm bằng hình ảnh, đổi màu cho hình nét Việt Nam, từ điển tiếng Việt chưa phủ mọi chủ đề. Không có cam kết "đủ mọi chủ đề". Logo thương hiệu không được đưa vào.

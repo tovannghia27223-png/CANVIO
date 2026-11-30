@@ -4778,3 +4778,9 @@ Module `canvio-p250-studio-complete.js` (`CVStudioCompleteP250`, lot `canvio-lot
 - P170.1: `listCloudAssets()` / `deleteCloudAsset(sha)`; chỉ xoá khi người dùng chọn và xác nhận, chỉ trong thư mục `<uid>/a-<24 hex>`.
 - P102: thẻ Tách nền nằm ngay dưới tiêu đề Image Studio.
 - Phần bảng màu P229.3 của #104 không đưa vào vì P230/P262 đang giữ giao diện chung.
+
+
+## P264 / P264G — kho tổng hợp và tạo đồ họa
+- Nguồn: `canvio-p264-asset-hub.js` (`canvio-lot264`), `canvio-p264-graphic-maker.js` (`canvio-lot264g`); cả hai nằm ở trang Thư viện, có nút trên thanh nhảy P258.
+- `packs/library/` được dựng sẵn: `index.json` + shard có SHA-256 + `licenses/` + `NOTICE.md`. Sửa shard hay ảnh thì phải dựng lại chỉ mục; không nới bộ lọc `safeBody`.
+- Chỉ tải `packs/library` sau thao tác của người dùng. Không thêm owner lưu trữ: mọi thứ đi qua `CV.assets` (tối đa 200 mục) và `canvio145:meta`.
