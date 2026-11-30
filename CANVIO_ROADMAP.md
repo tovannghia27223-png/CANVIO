@@ -1922,3 +1922,10 @@ Còn dở (P240–P248 đã có trên `main` nhưng phần lớn mới một ph�
 - P280 API 280.1.1; Node test mở rộng license/provenance. Không tạo kho ảnh mới; giữ P264 1600px / 200 mục, CV.assets, P145.
 - CI exact-head trước đó #1246 dừng tại syntax check; lỗi đã sửa trong các commit 20669e6 / 3d5168c / 1169746. Chờ full CI trên head sau cập nhật docs.
 - Còn mở: thử API và CORS nguồn ảnh thật, xác minh từng trang ảnh gốc, Safari/Firefox, thiết bị thật. dHash vẫn chỉ gần trùng cục bộ; MP4/H.264, tìm ảnh ngữ nghĩa Internet và 14 cổng P70 không được đánh dấu hoàn tất.
+
+
+## P280.5 — Đồng bộ sidecar CC BY-SA trong P268 (candidate · 2026-11-30)
+
+- P268 trước đó chưa map `CC-BY-SA-4.0` từ license sidecar sang mã `cc-by-sa` đã có trong P145, làm một số ảnh/đồ họa hợp lệ hiện sai là “unknown”.
+- Đã map `CC-BY-SA-4.0`, `cc-by-sa` và `cc-by-sa-4.0`; regression của P268 đã được mở rộng. Quy tắc share-alike trong P145 vẫn giữ nguyên.
+- Cần full CI exact-head và P143 sau commit docs; Safari/Firefox và thiết bị thật vẫn đang mở.

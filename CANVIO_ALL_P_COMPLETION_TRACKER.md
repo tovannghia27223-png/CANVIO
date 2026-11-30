@@ -466,3 +466,10 @@ The successful workflow also completed canonical index restoration, P143 parity/
 | P | Trạng thái | Đã sửa | Chờ nghiệm thu |
 |---|---|---|---|
 | P280.4 | Candidate · PR #130 | Fixed malformed photo-pane JS concatenation; strict NC/ND license rejection; P145 provider-aware provenance; P280 API 280.1.1; Node coverage for BY/SA, NC/ND and Commons provenance | Full exact-head hosted workflow after docs commit; live API/CORS and original license verification; Safari/Firefox/physical devices. |
+
+
+## P280.5 — P268 CC BY-SA sidecar mapping (candidate · 2026-11-30)
+
+| P | Trạng thái | Đã sửa | Chờ nghiệm thu |
+|---|---|---|---|
+| P280.5 | Candidate · PR #130 | P268 maps SPDX CC-BY-SA-4.0 and normalized aliases to existing P145 cc-by-sa; local library regression includes BY-SA; P145 share-alike warning unchanged | Exact-head hosted workflow/P143; real-folder browser/device acceptance. |

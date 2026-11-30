@@ -4844,3 +4844,12 @@ Module `canvio-p250-studio-complete.js` (`CVStudioCompleteP250`, lot `canvio-lot
 - Nâng API module lên 280.1.1; Node suite kiểm CC BY/SA hợp lệ, NC/ND bị loại và provenance Commons không bị ghi sai là Openverse.
 - Commit sửa nguồn: `20669e63bcfffa9c313e464cc1669509e1cbd1ec`; bổ sung API/test guard: `3d5168cc01024e9ffd01e19bb3c02b934fc452ec`; test license/provenance: `116974682c67b1d99dabd253cffa394b7a6d6e7d`.
 - Trạng thái: candidate. Workflow exact-head cũ #1246 đã fail ở Node syntax của P280 (lỗi đã xác định và sửa). Workflow #1249 trên head `116974682c67b1d99dabd253cffa394b7a6d6e7d` đã khởi chạy; cần lấy kết quả đầy đủ trên exact head mới sau khi cập nhật tài liệu. Không tuyên bố Safari/Firefox hoặc thiết bị thật đã qua nghiệm thu.
+
+
+## P280.5 — Giữ nguyên giấy phép CC BY-SA khi quét thư viện thư mục (candidate · 2026-11-30)
+
+- Khi rà P268 Local Library, phát hiện sidecar SPDX `CC-BY-SA-4.0` chưa được map vào sổ P145 dù P145 đã hỗ trợ `cc-by-sa`. Điều này làm asset từ thư mục người dùng có thể bị báo “unknown” sau khi quét.
+- Sửa `canvio-p268-local-library.js`: map SPDX `CC-BY-SA-4.0` và alias `cc-by-sa` / `cc-by-sa-4.0` sang P145 `cc-by-sa`. Không bỏ điều kiện share-alike của P145; khi đăng công khai, P145 vẫn cảnh báo yêu cầu chia sẻ cùng giấy phép.
+- Thêm điều kiện regression `licenseSPDXMapped` trong `CVLocalLibraryP268.tests()` để kiểm tra CC0, PDM, Apache-2.0 và CC BY-SA.
+- Commit: `c0d0d8272823cbb0a3fd2ae83f640188179a5b8d`.
+- Trạng thái candidate; phải qua exact-head full workflow và P143. Không claim Safari/Firefox/thiết bị thật.

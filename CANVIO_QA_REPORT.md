@@ -1042,3 +1042,10 @@ Chạy CI thật trên GitHub cho PR #107; thử trên Chrome thật, bàn phím
 - Added a source-aware P145 provenance builder so Wikimedia Commons imports are no longer recorded as Openverse. Source tags follow the actual provider.
 - Bumped the P280 module API to 280.1.1. Node tests now cover CC BY/SA acceptance, NC/ND rejection and accurate Commons provenance.
 - Previous exact-head run #1246 failed at the P280 syntax check. Source/test commits: 20669e6, 3d5168c, 1169746. Exact-head hosted verification is pending on the documentation-updated head; no Safari, Firefox or physical-device pass is claimed.
+
+
+## P280.5 — Preserve CC BY-SA when indexing local-folder assets (candidate · 2026-11-30)
+
+- P268 local folder sidecars accepted CC0/PDM/Apache but did not map SPDX `CC-BY-SA-4.0` to the existing P145 `cc-by-sa` license ID, which could mislabel a valid asset as unknown.
+- Added SPDX and normalized aliases for CC BY-SA in P268 and extended `CVLocalLibraryP268.tests().licenseSPDXMapped`. P145's share-alike warning remains intact for public derivatives.
+- Commit: `c0d0d82`. Exact-head full CI/P143 is required; no Safari, Firefox or physical-device pass is claimed.

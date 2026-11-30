@@ -77,3 +77,6 @@
 
 
 | P280.4 P280 repair | Node verifies source syntax, CC BY/CC BY-SA accepted, NC/ND variants rejected, and provider-aware P145 metadata; exact-head hosted workflow includes P143 and Chromium | Live provider/CORS/rate limits, source-work license review, Safari/Firefox and physical-device acceptance remain open. |
+
+
+| P280.5 P268 CC BY-SA metadata | P268 Node tests verify CC-BY-SA-4.0 and normalized aliases map to P145 cc-by-sa; P145 public-mode share-alike warning remains unchanged | Exact-head hosted CI/P143, real folder permission, Safari/Firefox and physical device remain open. |

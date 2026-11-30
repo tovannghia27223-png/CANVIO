@@ -667,3 +667,10 @@ Nối tiếp P231–P236 (editor vừa khít màn hình). Người dùng muốn 
 - Previous exact-head workflow #1246 failed on the P280 syntax error. The source fix is committed; do not mark P280 complete until the newest exact-head run (after this documentation commit) is green and the canonical index is regenerated/verified.
 - Do not merge a head that only passes the P280 Node test while other inherited suites are skipped or failing. Keep provider-live CORS/license review, Safari, Firefox and physical-device testing open.
 - Do not claim semantic Internet reverse-image search or MP4/H.264 export; the existing dHash only matches near-duplicates in the local Asset Library.
+
+
+## P280.5 — P268 sidecar license mapping
+
+- P268 now maps `CC-BY-SA-4.0`, `cc-by-sa` and `cc-by-sa-4.0` to the existing P145 `cc-by-sa` code. This avoids displaying a licensed local image as unknown after a folder scan.
+- `CVLocalLibraryP268.tests().licenseSPDXMapped` now covers CC0, PDM, Apache-2.0 and CC BY-SA.
+- Preserve P145's public derivative/share-alike warning. Re-run P268 Node, full exact-head workflow, P143, Chromium and canonical index. Manual folder permissions/device checks remain open.
