@@ -89,6 +89,8 @@ assert.ok(P.attribution(result).includes('https://source.test/a'));
 const commons=P.normalizeCommons({pageid:456,title:'File:OpenOffice.jpg',imageinfo:[{url:'https://upload.wikimedia.org/office.jpg',thumburl:'https://upload.wikimedia.org/thumb/office.jpg',descriptionurl:'https://commons.wikimedia.org/wiki/File:OpenOffice.jpg',mime:'image/jpeg',width:1200,height:800,extmetadata:{LicenseShortName:{value:'CC BY-SA 4.0'},LicenseUrl:{value:'https://creativecommons.org/licenses/by-sa/4.0/'},Artist:{value:'<a href="https://commons.wikimedia.org/wiki/User:PhotoMaker">Photo Maker</a>'},Credit:{value:'Wikimedia credit'},ObjectName:{value:'Open Office'}}}]});
 assert.ok(commons&&commons.provider==='Wikimedia Commons'&&commons.license==='cc-by-sa'&&commons.creator==='Photo Maker');
 assert.equal(P.normalizeCommons({pageid:7,imageinfo:[{mime:'image/svg+xml',extmetadata:{LicenseShortName:{value:'CC0'}}}]}),null,'unsupported MIME is excluded');
+assert.equal(P.normalizeCommons({pageid:8,imageinfo:[{url:'https://upload.wikimedia.org/photo.jpg',descriptionurl:'https://commons.wikimedia.org/wiki/File:photo.jpg',mime:'image/jpeg',extmetadata:{LicenseShortName:{value:'CC BY 4.0'}}}]}),null,'Commons result without provider-supplied licence URL is excluded');
+assert.equal(P.normalizeCommons({pageid:9,imageinfo:[{url:'https://upload.wikimedia.org/photo.jpg',descriptionurl:'https://commons.wikimedia.org/wiki/File:photo.jpg',mime:'image/jpeg',extmetadata:{LicenseShortName:{value:'CC BY 4.0'},LicenseUrl:{value:'javascript:alert(1)'}}}]}),null,'unsafe Commons licence URL is excluded');
 const bits=P.hashBits(Array.from({length:72},(_,i)=>i%9));
 assert.equal(bits.length,64);
 assert.equal(P.hamming(bits,bits),0);
