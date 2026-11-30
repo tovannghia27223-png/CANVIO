@@ -4742,3 +4742,8 @@ Module `canvio-p250-studio-complete.js` (`CVStudioCompleteP250`, lot `canvio-lot
 - P261: Brand Kit nhiều thương hiệu, trích màu logo (đã sửa trộn màu và lỗi với logo 1–2 màu), kiểm tương phản WCAG.
 - Thêm thanh «Kho tài nguyên» ở đầu trang Thư viện.
 - Chưa kiểm trên máy thật.
+
+## Kho hình Việt Nam (bổ sung P258)
+
+- Giao diện nằm trong module P258 (`CVBusinessHrIconsP258.vietnam`). Hình món ăn được dựng thành PNG vì bộ kiểm SVG của P257 chặn `url(`; không nới bộ kiểm.
+- Tạo lại gói phải giữ `LICENSE.txt` trong từng thư mục. Không thêm logo bên thứ ba khi chủ dự án chưa quyết định.

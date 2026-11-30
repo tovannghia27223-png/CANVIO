@@ -1823,3 +1823,8 @@ Module `canvio-p250-studio-complete.js` (`CVStudioCompleteP250`, lot `canvio-lot
 - P261: Brand Kit nhiều thương hiệu, trích màu logo (đã sửa trộn màu và lỗi với logo 1–2 màu), kiểm tương phản WCAG.
 - Thêm thanh «Kho tài nguyên» ở đầu trang Thư viện.
 - Chưa kiểm trên máy thật.
+
+## Kho hình Việt Nam (bổ sung P258)
+
+- 568 hình vẽ gốc từ vnlogos (commit 5e6cf6b, © Nguyễn Văn Rin, MIT): 496 icon nét địa danh/văn hoá, 72 hình món ăn (PNG 384px). 5 gói `packs/canvio-vn-*`.
+- Không đưa vào logo ngân hàng, thương hiệu và bộ Pro: giấy phép của dự án nguồn không cấp quyền cho các mục đó.

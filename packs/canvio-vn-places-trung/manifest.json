@@ -1,0 +1,2414 @@
+{
+ "format": "CANVIO_ASSET_PACK",
+ "schemaVersion": 1,
+ "id": "canvio-vn-places-trung",
+ "version": "1.0.0",
+ "name": "Địa danh & văn hoá miền Trung",
+ "title": "Địa danh & văn hoá miền Trung",
+ "description": "160 icon nét vector nguyên bản (MIT) từ vnlogos.",
+ "license": "MIT",
+ "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f",
+ "notice": "Copyright (c) 2026 Nguyễn Văn Rin. MIT License; full text in LICENSE.txt next to this manifest. Original artwork from vnlogos (dishes and line icons only).",
+ "files": [
+  {
+   "path": "art/thanh-nha-ho.svg",
+   "name": "Thành nhà Hồ",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 472,
+   "sha256": "aef62d7e4709139f1cc8a3ba72150131e96afa7655c386cccee0c8105227c12e",
+   "tags": [
+    "vietnam",
+    "trung",
+    "thanh-hoa"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/bia-vinh-lang-lam-kinh.svg",
+   "name": "Bia Vĩnh Lăng · Lam Kinh",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 507,
+   "sha256": "dd412d24965d4d004bb076f087da28de6fdbd00006a77f3d479e7abec32311d9",
+   "tags": [
+    "vietnam",
+    "trung",
+    "thanh-hoa"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/lang-ba-trieu-nui-tung.svg",
+   "name": "Lăng Bà Triệu · núi Tùng",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 476,
+   "sha256": "0c33753bc5b5a7bdb85875809fe4aad1c72046c05de4fb4ae3d37636cb3ca7b3",
+   "tags": [
+    "vietnam",
+    "trung",
+    "thanh-hoa"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/cau-ham-rong.svg",
+   "name": "Cầu Hàm Rồng",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 512,
+   "sha256": "77bfb55ee0bc7b320216b2aa74534d62143b40c3a96637c163f63d26d6e4421a",
+   "tags": [
+    "vietnam",
+    "trung",
+    "thanh-hoa"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/hon-trong-mai-sam-son.svg",
+   "name": "Hòn Trống Mái · Sầm Sơn",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 530,
+   "sha256": "0a558994895599111f43995379069e517b13cf6b841900635f850d48701a9a43",
+   "tags": [
+    "vietnam",
+    "trung",
+    "thanh-hoa"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/guong-nuoc-pu-luong.svg",
+   "name": "Guồng nước Pù Luông",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 493,
+   "sha256": "0baab583e499c2857f8f6c2a84b91510f0b8478819e54a643b6849b3acbdaf67",
+   "tags": [
+    "vietnam",
+    "trung",
+    "thanh-hoa"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/suoi-ca-than-cam-luong.svg",
+   "name": "Suối cá thần Cẩm Lương",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 544,
+   "sha256": "a5517949581627c476ac2eb5040e9c74ac360af35a69982fafd8cab1f9491c2f",
+   "tags": [
+    "vietnam",
+    "trung",
+    "thanh-hoa"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/ho-ben-en.svg",
+   "name": "Hồ Bến En",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 498,
+   "sha256": "0847d2a9ec0aa0df3a83b9a57718a61959bc4106a9c555fa764ac5093a060516",
+   "tags": [
+    "vietnam",
+    "trung",
+    "thanh-hoa"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/thap-dong-dong-son.svg",
+   "name": "Thạp đồng Đông Sơn",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 556,
+   "sha256": "ef5f38c9a03e738506082bc8c99976e9b4dd7fea2c7e3fd8b2deae8a4178a15e",
+   "tags": [
+    "vietnam",
+    "trung",
+    "thanh-hoa"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/mat-na-xuan-pha.svg",
+   "name": "Mặt nạ Trò Xuân Phả",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 542,
+   "sha256": "8d5075c386dbf140aa7609ac936962d1b3081972d1787917da7100cfb1795877",
+   "tags": [
+    "vietnam",
+    "trung",
+    "thanh-hoa"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/cay-bong-pon-poong.svg",
+   "name": "Cây bông Pồn Pôông",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 542,
+   "sha256": "31e5e4f621ed553000d707f8be44fc9beb1a75730cac425cd5fa3c04d074cd0f",
+   "tags": [
+    "vietnam",
+    "trung",
+    "thanh-hoa"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/chieng-muong-thanh-hoa.svg",
+   "name": "Chiêng Mường xứ Thanh",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 521,
+   "sha256": "641ca17f399f036b29496efae0952cc6fa0b148f7c033f47d1ec4a0db234a575",
+   "tags": [
+    "vietnam",
+    "trung",
+    "thanh-hoa"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/nha-san-thai-thanh-hoa.svg",
+   "name": "Nhà sàn Thái xứ Thanh",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 508,
+   "sha256": "821861820a885e77ee256a3aabb1836f9ccd8797fa879a289fea1e8ae6dc05e4",
+   "tags": [
+    "vietnam",
+    "trung",
+    "thanh-hoa"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/chieu-coi-nga-son.svg",
+   "name": "Chiếu cói Nga Sơn",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 511,
+   "sha256": "3a5c26795d170dca5b889781a79c395540fbea94efebf5577f8a15cbbd970835",
+   "tags": [
+    "vietnam",
+    "trung",
+    "thanh-hoa"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/nem-chua-thanh-hoa.svg",
+   "name": "Nem chua Thanh Hoá",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 487,
+   "sha256": "9b4992fd35c958817c445573184084b06801402b540f605af27c6897231028fe",
+   "tags": [
+    "vietnam",
+    "trung",
+    "thanh-hoa"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/che-lam-phu-quang.svg",
+   "name": "Chè lam Phủ Quảng",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 460,
+   "sha256": "45c171467582f968d61bea42caabf3b5b0c81246ce3a8fe4a8bd304810f8af75",
+   "tags": [
+    "vietnam",
+    "trung",
+    "thanh-hoa"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/lang-sen-kim-lien.svg",
+   "name": "Nhà tranh làng Sen",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 520,
+   "sha256": "c94bb7424e1fd3183f1b8439593036ce19a9491fd95917b76457c125355aade1",
+   "tags": [
+    "vietnam",
+    "trung",
+    "nghe-an"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/thanh-co-vinh.svg",
+   "name": "Cổng thành cổ Vinh",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 477,
+   "sha256": "c8e9edb1d72bb219bf1f420bf7c185a8a79d3a6b51ce6ef6467a1bea52bcbcf2",
+   "tags": [
+    "vietnam",
+    "trung",
+    "nghe-an"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/den-cuong-dien-chau.svg",
+   "name": "Đền Cuông",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 480,
+   "sha256": "1ad92cd9b9c27145339b6bb9ce0bafef70d5c4219d74ec59066485c28ec8a74f",
+   "tags": [
+    "vietnam",
+    "trung",
+    "nghe-an"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/truong-bon-do-luong.svg",
+   "name": "Khu tưởng niệm Truông Bồn",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 536,
+   "sha256": "59904f8267ef124802668033bb8b6ec692e5c603a7714859205c43cddf7d4470",
+   "tags": [
+    "vietnam",
+    "trung",
+    "nghe-an"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/lan-chau-cua-lo.svg",
+   "name": "Đảo Lan Châu · Cửa Lò",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 579,
+   "sha256": "e8d42c04b7a49ec7110911693ab8aee2eb64a783b7b0565274ea27ad077647a2",
+   "tags": [
+    "vietnam",
+    "trung",
+    "nghe-an"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/dao-che-thanh-chuong.svg",
+   "name": "Đảo chè Thanh Chương",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 555,
+   "sha256": "67c9e3ad37c12010ccdfd2ad0f624ad116fd6c85adb1dcaec81e593b21df3e56",
+   "tags": [
+    "vietnam",
+    "trung",
+    "nghe-an"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/thac-khe-kem-pu-mat.svg",
+   "name": "Thác Khe Kèm · Pù Mát",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 493,
+   "sha256": "8825ba4ecb3c557f9979c74c947784511c92f8ecd1637be9cc12f1211387b139",
+   "tags": [
+    "vietnam",
+    "trung",
+    "nghe-an"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/bia-ma-nhai-con-cuong.svg",
+   "name": "Bia Ma Nhai · sông Lam",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 492,
+   "sha256": "642d8704a00ee0c7b5f7dfbd57d01ac00141395865455cba62753ff154953a2f",
+   "tags": [
+    "vietnam",
+    "trung",
+    "nghe-an"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/le-hoi-den-qua-son.svg",
+   "name": "Rước thuyền đền Quả Sơn",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 569,
+   "sha256": "2bc24d0bac8f716396cb5668b39e6b7806c6ea4fbfb779c672b26b84175b31d2",
+   "tags": [
+    "vietnam",
+    "trung",
+    "nghe-an"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/trong-te-yen-thanh.svg",
+   "name": "Trống tế Yên Thành",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 516,
+   "sha256": "7e4cdd406ef54c15d8efa6928055da4dc68ac36bbad3c35efdf71b74e19277c9",
+   "tags": [
+    "vietnam",
+    "trung",
+    "nghe-an"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/tho-cam-thai-nghe-an.svg",
+   "name": "Thổ cẩm Thái · nà pha",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 662,
+   "sha256": "f2e4e68e82e9287036c5a9bc6a9de95d63bc8e4d3d364bdc8cac469239e1a8d0",
+   "tags": [
+    "vietnam",
+    "trung",
+    "nghe-an"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/tieng-sam-o-du.svg",
+   "name": "Lễ đón tiếng sấm Ơ Đu",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 591,
+   "sha256": "ba0b4525df9999b3e95e2930bbcf2d0288b29f8e504503d84403130fa52f6c2e",
+   "tags": [
+    "vietnam",
+    "trung",
+    "nghe-an"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/sach-la-chu-thai-ky-son.svg",
+   "name": "Sách lá chữ Thái",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 596,
+   "sha256": "af7af678baa03a3ac13eb9e6021eecbb5eb90da5065d1b63a14c8f566556aa42",
+   "tags": [
+    "vietnam",
+    "trung",
+    "nghe-an"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/chao-luon-vinh.svg",
+   "name": "Món lươn xứ Nghệ",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 516,
+   "sha256": "8171e33fcd59eca7b1579a775b3f4e4b28ccc506b7a15b13bff388026ea1085c",
+   "tags": [
+    "vietnam",
+    "trung",
+    "nghe-an"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/nhut-thanh-chuong.svg",
+   "name": "Nhút Thanh Chương",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 571,
+   "sha256": "a949442e55e14f8fd58ce86338aa9603e0c4410da2225e0c4630bb4b121a2d08",
+   "tags": [
+    "vietnam",
+    "trung",
+    "nghe-an"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/banh-muot-dien-chau.svg",
+   "name": "Bánh mướt Diễn Châu",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 662,
+   "sha256": "591a26f2fa32a54f66c68a741d7251c3f4ab6556c1f41df51fb049b0e730c88d",
+   "tags": [
+    "vietnam",
+    "trung",
+    "nghe-an"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/dong-phong-nha.svg",
+   "name": "Động Phong Nha",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 455,
+   "sha256": "b85da458471524df7280f24d350502885e5941c5f326dfb662a62fc3131b6f0b",
+   "tags": [
+    "vietnam",
+    "trung",
+    "quang-tri"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/hang-son-doong.svg",
+   "name": "Hang Sơn Đoòng",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 436,
+   "sha256": "e79b871dee05464ebd4afa65bb4f46f389ebc14f5c5d6ec4ad08deff3bee4a7c",
+   "tags": [
+    "vietnam",
+    "trung",
+    "quang-tri"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/quang-binh-quan.svg",
+   "name": "Quảng Bình Quan",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 547,
+   "sha256": "e41e2f0a8758406b10d230e5cd9e01a5bf7e6705d74bd95f3bf9f3c8495e70d9",
+   "tags": [
+    "vietnam",
+    "trung",
+    "quang-tri"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/ho-khoan-le-thuy.svg",
+   "name": "Hò khoan Lệ Thuỷ",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 448,
+   "sha256": "738a1d520ab7b546efb276aa2edbcf908708f37bfc2129f0bf64d8f659141ea6",
+   "tags": [
+    "vietnam",
+    "trung",
+    "quang-tri"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/dua-thuyen-kien-giang.svg",
+   "name": "Đua thuyền sông Kiến Giang",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 442,
+   "sha256": "48749daf7db073ea0b60bfdc4a44b003820a78ed37267af72df934f3e1b87975",
+   "tags": [
+    "vietnam",
+    "trung",
+    "quang-tri"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/dap-trong-ma-coong.svg",
+   "name": "Lễ hội Đập trống Ma Coong",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 457,
+   "sha256": "821cd3fb83719146f6b6fc325b6e4b3763d1ac2eba21d2fecbfae1ac9d436f4a",
+   "tags": [
+    "vietnam",
+    "trung",
+    "quang-tri"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/banh-loc-quang-binh.svg",
+   "name": "Bánh lọc Quảng Bình",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 439,
+   "sha256": "0743516d06c0be70977b760a18d6b4902d0e9b94bbd3208dc58d76ad87d80bd6",
+   "tags": [
+    "vietnam",
+    "trung",
+    "quang-tri"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/chao-canh-quang-binh.svg",
+   "name": "Cháo canh Quảng Bình",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 443,
+   "sha256": "de2598751002721e0207501296373c33e6129bf2140022cdddf10ea3ae160175",
+   "tags": [
+    "vietnam",
+    "trung",
+    "quang-tri"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/thanh-co-quang-tri.svg",
+   "name": "Thành cổ Quảng Trị",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 421,
+   "sha256": "9f8f686f60e31e3c12fb61a90840d140d4680ea08322edfa7a54fb7c8dce931f",
+   "tags": [
+    "vietnam",
+    "trung",
+    "quang-tri"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/cau-hien-luong.svg",
+   "name": "Cầu Hiền Lương",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 450,
+   "sha256": "d2df2e6a3d0320d32f5f7cd79f21c1c02a9c434c1def8f6dfb02698def52530e",
+   "tags": [
+    "vietnam",
+    "trung",
+    "quang-tri"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/dia-dao-vinh-moc.svg",
+   "name": "Địa đạo Vịnh Mốc",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 417,
+   "sha256": "17f123bdb136917ef7fdc86e12a21f0512afabd5d58454ada4d574bc3b682c2b",
+   "tags": [
+    "vietnam",
+    "trung",
+    "quang-tri"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/cua-tung-quang-tri.svg",
+   "name": "Biển Cửa Tùng",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 412,
+   "sha256": "c29089782a62207c690b5a1fef38da94d1ac2b5c138b79116c0be6cec8c4bd2e",
+   "tags": [
+    "vietnam",
+    "trung",
+    "quang-tri"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/la-vang-quang-tri.svg",
+   "name": "Linh địa La Vang",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 477,
+   "sha256": "315fcc09c362e4ed4f949952e41a4d3e40b66ed0aee3d7ec4496ef7b53562bcf",
+   "tags": [
+    "vietnam",
+    "trung",
+    "quang-tri"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/dan-ta-lu.svg",
+   "name": "Đàn ta lư",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 380,
+   "sha256": "5e8de767dcba199ec9dacdab3034e96f3c85d56ef4f9dda7d8a73bb0f10dd982",
+   "tags": [
+    "vietnam",
+    "trung",
+    "quang-tri"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/ho-tieu-vinh-linh.svg",
+   "name": "Hồ tiêu Vĩnh Linh",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 445,
+   "sha256": "b9b97861733a6869008f9e0d00f868e1edc28e2ede9c38c6e309689d1fd0d1c2",
+   "tags": [
+    "vietnam",
+    "trung",
+    "quang-tri"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/dac-khu-con-co.svg",
+   "name": "Đặc khu Cồn Cỏ",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 425,
+   "sha256": "077d04b3c617db67e3af9b93bdd4902af8a723a04eaf7fad7b53ece710dfb9c4",
+   "tags": [
+    "vietnam",
+    "trung",
+    "quang-tri"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/ngo-mon-hue.svg",
+   "name": "Ngọ Môn",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 584,
+   "sha256": "c161bdcf4ab2d656af17ad62680a7c9b16e4f6bcc890a7fa0cd94f2de9e7116c",
+   "tags": [
+    "vietnam",
+    "trung",
+    "hue"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/cuu-dinh-hue.svg",
+   "name": "Cửu đỉnh",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 443,
+   "sha256": "5fac3267c1ee5fecc322c14c47e76115d7ed20d33a8199f5981ae7c7fc783549",
+   "tags": [
+    "vietnam",
+    "trung",
+    "hue"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/chua-thien-mu.svg",
+   "name": "Chùa Thiên Mụ",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 541,
+   "sha256": "ed1c0b97da838b636209128fbda09c064854af1cd0a4dce1fe6005206c0c6d50",
+   "tags": [
+    "vietnam",
+    "trung",
+    "hue"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/lang-minh-mang.svg",
+   "name": "Lăng Minh Mạng",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 576,
+   "sha256": "77405f6f39d3ccb01f6208d47c909074471699522e074eb7ec26f6d0c3b6e476",
+   "tags": [
+    "vietnam",
+    "trung",
+    "hue"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/lang-khai-dinh.svg",
+   "name": "Lăng Khải Định",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 526,
+   "sha256": "3e9da5b8f706d1c16a178db655924b9d15465218d9920af571f0bed0a61c367b",
+   "tags": [
+    "vietnam",
+    "trung",
+    "hue"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/nha-nhac-hue.svg",
+   "name": "Nhã nhạc cung đình",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 464,
+   "sha256": "eaece9ec6099e6ec00872cbfb5cf526fb4c2e5f135107751cafc30e9c033948c",
+   "tags": [
+    "vietnam",
+    "trung",
+    "hue"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/le-hoi-dien-hue-nam.svg",
+   "name": "Lễ hội điện Huệ Nam",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 591,
+   "sha256": "d6f190ece40793f21b3a2a00081ffa11ee51c31e507b728d908fc8059a00c406",
+   "tags": [
+    "vietnam",
+    "trung",
+    "hue"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/nha-ruong-phuoc-tich.svg",
+   "name": "Nhà rường Phước Tích",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 433,
+   "sha256": "c4218c9566ba255580d1e440b5fc472e7b3b7508063996205fbd5f46a373e3ca",
+   "tags": [
+    "vietnam",
+    "trung",
+    "hue"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/cau-truong-tien.svg",
+   "name": "Cầu Trường Tiền",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 538,
+   "sha256": "9453510ca9c67041c89483c51c716be2b64efc3f2cf1a3faa8e0388acd0ac91e",
+   "tags": [
+    "vietnam",
+    "trung",
+    "hue"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/ca-hue-song-huong.svg",
+   "name": "Ca Huế trên sông Hương",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 504,
+   "sha256": "70fa278c83528000397f9e14e7be59112ab819b9d04e45e85cbec32eec0f3fca",
+   "tags": [
+    "vietnam",
+    "trung",
+    "hue"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/ao-dai-hue.svg",
+   "name": "Áo dài Huế",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 390,
+   "sha256": "07e1cbf65c237c57eb2ab39eba989984c5ba1a8faf4bbc98fb7aa0d7e9075702",
+   "tags": [
+    "vietnam",
+    "trung",
+    "hue"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/hoa-giay-thanh-tien.svg",
+   "name": "Hoa giấy Thanh Tiên",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 500,
+   "sha256": "64d5ced78f9387a45a195866aa9a2b19c698f26a95679dd77c03e2bae04e4a5b",
+   "tags": [
+    "vietnam",
+    "trung",
+    "hue"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/det-zeng-a-luoi.svg",
+   "name": "Dệt Zèng A Lưới",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 425,
+   "sha256": "b08622b5a8ab5c0a7ff5958d1ec10a18c51c55c5d375d221a059edd9f85b3568",
+   "tags": [
+    "vietnam",
+    "trung",
+    "hue"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/pha-tam-giang.svg",
+   "name": "Phá Tam Giang",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 406,
+   "sha256": "a2ba7fb8cee07702e682ea7cba0c249e9ca6b6852b561ae991abbc1fad9b4911",
+   "tags": [
+    "vietnam",
+    "trung",
+    "hue"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/vinh-lang-co.svg",
+   "name": "Vịnh Lăng Cô",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 492,
+   "sha256": "243711034281d87086fbb493d3532cefb21799d47a6cc4795d47ba827e376a2a",
+   "tags": [
+    "vietnam",
+    "trung",
+    "hue"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/bun-bo-hue.svg",
+   "name": "Bún bò Huế",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 425,
+   "sha256": "d704537d4a2a284aae4c1cde6bb51cf0c8f0d9f243858fb99b51e2f53f678efd",
+   "tags": [
+    "vietnam",
+    "trung",
+    "hue"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/cau-rong-da-nang.svg",
+   "name": "Cầu Rồng",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 453,
+   "sha256": "8c5e583236b7f83433d7ac0053de03af3f46a21e9b6daf55e3485633bad20439",
+   "tags": [
+    "vietnam",
+    "trung",
+    "da-nang"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/ngu-hanh-son-da-nang.svg",
+   "name": "Ngũ Hành Sơn",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 443,
+   "sha256": "c0866b4e5729b5f358d02406e9e7bbf0d8d28441363f627a6e97d0fa42e5142c",
+   "tags": [
+    "vietnam",
+    "trung",
+    "da-nang"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/hai-van-quan.svg",
+   "name": "Hải Vân Quan",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 501,
+   "sha256": "42e8f33838b3c1c24c2685955089dfea24e34dda1309f7aafb23e992bf43e582",
+   "tags": [
+    "vietnam",
+    "trung",
+    "da-nang"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/thanh-dien-hai.svg",
+   "name": "Thành Điện Hải",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 540,
+   "sha256": "428605a0e43f09939a2183ccd02b06f86b4547a33c704034b906e5dbc3a2cf0d",
+   "tags": [
+    "vietnam",
+    "trung",
+    "da-nang"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/dai-tho-tra-kieu.svg",
+   "name": "Đài thờ Trà Kiệu",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 495,
+   "sha256": "a15bc75fb1895fcd21de5e4d44e48b708548846fe60c86e3a0a11b01003965ca",
+   "tags": [
+    "vietnam",
+    "trung",
+    "da-nang"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/le-hoi-quan-the-am.svg",
+   "name": "Lễ hội Quán Thế Âm",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 490,
+   "sha256": "9ff242dffeefcab807cf18c7ea8c27a98d64dae1711f021c5a61cd26729e14f8",
+   "tags": [
+    "vietnam",
+    "trung",
+    "da-nang"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/vooc-cha-va-son-tra.svg",
+   "name": "Voọc chà vá chân nâu",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 519,
+   "sha256": "d32636aaef8e11feffc049e10bf3651b908543b42fc636d6edf682c55b2681b1",
+   "tags": [
+    "vietnam",
+    "trung",
+    "da-nang"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/nuoc-mam-nam-o.svg",
+   "name": "Nước mắm Nam Ô",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 395,
+   "sha256": "3fa143d1dea99beb21b9ed4b55f15af69c4d8d6846b8b26c986c2487de9d2656",
+   "tags": [
+    "vietnam",
+    "trung",
+    "da-nang"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/chua-cau-hoi-an.svg",
+   "name": "Chùa Cầu Hội An",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 513,
+   "sha256": "4f6c39fe4a7605210fca394b75ae9c6de3494f885ddc56efe5f3b4e59b13fd39",
+   "tags": [
+    "vietnam",
+    "trung",
+    "da-nang"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/thap-my-son.svg",
+   "name": "Thánh địa Mỹ Sơn",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 511,
+   "sha256": "20c9b141274b3124797f4ac09883af627c501e320205576ddded39201a6e6603",
+   "tags": [
+    "vietnam",
+    "trung",
+    "da-nang"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/cu-lao-cham.svg",
+   "name": "Cù Lao Chàm",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 473,
+   "sha256": "0c52f709d55cf7ddcb7397e0bba0ddd4237a6e1e58b9354fc5a9224c84f9b11f",
+   "tags": [
+    "vietnam",
+    "trung",
+    "da-nang"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/nha-guol-co-tu.svg",
+   "name": "Nhà gươl Cơ Tu",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 437,
+   "sha256": "948397cebed77f62056ed046af3ac9051e06c6b2001979f7289bf3ada67cccb3",
+   "tags": [
+    "vietnam",
+    "trung",
+    "da-nang"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/bai-choi-hoi-an.svg",
+   "name": "Bài chòi Hội An",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 454,
+   "sha256": "38c55e17ca89e048dac1b6b0920b849cba41be8f95af7c5cf1446b0fa996f0b8",
+   "tags": [
+    "vietnam",
+    "trung",
+    "da-nang"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/den-long-hoi-an.svg",
+   "name": "Đèn lồng Hội An",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 511,
+   "sha256": "2883e0d3b7b9b98d86e7a99b047e0732d56e9d74ef08e9820ec1bed3dec15fd3",
+   "tags": [
+    "vietnam",
+    "trung",
+    "da-nang"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/gom-thanh-ha.svg",
+   "name": "Gốm Thanh Hà",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 459,
+   "sha256": "f91492d2adfb601612c0f49fde8947e41c91e23ccbdad661c3142979ff352b52",
+   "tags": [
+    "vietnam",
+    "trung",
+    "da-nang"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/mi-quang.svg",
+   "name": "Mì Quảng",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 426,
+   "sha256": "8f10bc27ef84dec99c22b32e0e842ca1e60f96e435b4ee0575226488cb5b995e",
+   "tags": [
+    "vietnam",
+    "trung",
+    "da-nang"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/cong-to-vo-ly-son.svg",
+   "name": "Cổng Tò Vò",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 403,
+   "sha256": "117cb4f20c9056c1dd9aabc48c51188bd792b1e79c63f9b2e70641cb0c9bd2aa",
+   "tags": [
+    "vietnam",
+    "trung",
+    "quang-ngai"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/toi-ly-son.svg",
+   "name": "Tỏi Lý Sơn",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 455,
+   "sha256": "2ec710f56bff6fa4bef1ae311a816e7c842f49be2d857021ce1366dbfe871ac1",
+   "tags": [
+    "vietnam",
+    "trung",
+    "quang-ngai"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/khao-le-hoang-sa-ly-son.svg",
+   "name": "Lễ khao lề thế lính Hoàng Sa",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 437,
+   "sha256": "351a83a990b29fa00c227ceba4f820c7f7d03b027c88862b481de00b185503d3",
+   "tags": [
+    "vietnam",
+    "trung",
+    "quang-ngai"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/mo-chum-sa-huynh.svg",
+   "name": "Mộ chum Sa Huỳnh",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 466,
+   "sha256": "53460c5bfddfc5b65c282f7fe8f576763e4737522bff31c5ba60e842ad74575a",
+   "tags": [
+    "vietnam",
+    "trung",
+    "quang-ngai"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/lo-nung-chau-sa.svg",
+   "name": "Thành cổ Châu Sa",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 446,
+   "sha256": "ee9d14e87c76269f16e3045120e183b4cfcdb0d0646a38055d561e26b0513759",
+   "tags": [
+    "vietnam",
+    "trung",
+    "quang-ngai"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/truong-luy-quang-ngai.svg",
+   "name": "Trường Lũy Quảng Ngãi",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 410,
+   "sha256": "2e1414596705c48f0e979b879cd7834b1d1973dc821cb262a494b9004a242ec5",
+   "tags": [
+    "vietnam",
+    "trung",
+    "quang-ngai"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/thien-an-song-tra.svg",
+   "name": "Núi Thiên Ấn · sông Trà",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 421,
+   "sha256": "c445629451924e9815a9ed12a8a741aa799dbabfb610b56e94d4503fc6849050",
+   "tags": [
+    "vietnam",
+    "trung",
+    "quang-ngai"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/tho-cam-hre-lang-teng.svg",
+   "name": "Thổ cẩm Hrê Làng Teng",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 409,
+   "sha256": "4b1e3f2cf1979983d872d9bc70e2b4b103f0f67b3abe42be3cee50d861d0cc05",
+   "tags": [
+    "vietnam",
+    "trung",
+    "quang-ngai"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/nha-rong-kon-klor.svg",
+   "name": "Nhà rông Kon Klor",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 399,
+   "sha256": "9d408aaed370db9a8df8a0ac1929190135ba735ba950aea23a9c7fc3666bd6ee",
+   "tags": [
+    "vietnam",
+    "trung",
+    "quang-ngai"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/nha-tho-go-kon-tum.svg",
+   "name": "Nhà thờ gỗ Kon Tum",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 502,
+   "sha256": "7d89b25724897f92216963fbca7dc847f423d656b96f96ee0d737a4a36cf2009",
+   "tags": [
+    "vietnam",
+    "trung",
+    "quang-ngai"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/sam-ngoc-linh.svg",
+   "name": "Sâm Ngọc Linh",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 442,
+   "sha256": "78b73578f10dcf9811ca68e23affa090cb952a4152b13739a1b131c26966d2b9",
+   "tags": [
+    "vietnam",
+    "trung",
+    "quang-ngai"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/goi-la-kon-tum.svg",
+   "name": "Gỏi lá Kon Tum",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 539,
+   "sha256": "1fca42515c42102004263b2d420aacc6274dd2bf3bba1880e0b031ac3b753b3b",
+   "tags": [
+    "vietnam",
+    "trung",
+    "quang-ngai"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/cau-treo-kon-klor.svg",
+   "name": "Cầu treo Kon Klor",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 445,
+   "sha256": "315d7987ea22eb5477c5291e108378f6f0273605016432a0d11dd1955e33f7ed",
+   "tags": [
+    "vietnam",
+    "trung",
+    "quang-ngai"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/mang-den-kon-plong.svg",
+   "name": "Rừng thông Măng Đen",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 424,
+   "sha256": "8dee28c7c148942ec5eb5fc9c94e872a89ed2f97cdd52cbe4ccadca1eefc6519",
+   "tags": [
+    "vietnam",
+    "trung",
+    "quang-ngai"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/det-ba-na-kon-ko-tu.svg",
+   "name": "Nhuộm sợi, dệt vải Ba Na",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 428,
+   "sha256": "67c43219a65996e1756b1e55f13340dc2688d9d15a09a1bca2a99abbdba1e4ae",
+   "tags": [
+    "vietnam",
+    "trung",
+    "quang-ngai"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/kho-gie-trieng-dak-glei.svg",
+   "name": "Khố Gié Triêng",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 372,
+   "sha256": "705f455b3c90095197f7fcb62426be12c9f1287e5b943c69d40d0bd255d06da6",
+   "tags": [
+    "vietnam",
+    "trung",
+    "quang-ngai"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/bien-ho-pleiku.svg",
+   "name": "Biển Hồ",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 387,
+   "sha256": "aa9354ca5a9999ccd0a76b4e0f1349372a39dc2428332d8f966b978de7899c79",
+   "tags": [
+    "vietnam",
+    "trung",
+    "gia-lai"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/nui-lua-chu-dang-ya.svg",
+   "name": "Núi lửa Chư Đăng Ya",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 511,
+   "sha256": "4953cf6e748e5aa92492d9bd22d5b6b434995d6b9e830ac041dfd548823de4b5",
+   "tags": [
+    "vietnam",
+    "trung",
+    "gia-lai"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/thac-phu-cuong.svg",
+   "name": "Thác Phú Cường",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 448,
+   "sha256": "442af9b7bbfe131cffad89b3cdee4f4619621db19e9266002c097f7f995d779b",
+   "tags": [
+    "vietnam",
+    "trung",
+    "gia-lai"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/nha-mo-jrai-gia-lai.svg",
+   "name": "Nhà mồ Jrai",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 556,
+   "sha256": "712782082b2377c39e3e6a0781a718398afd418b09fabcb7634de9b456a35ab1",
+   "tags": [
+    "vietnam",
+    "trung",
+    "gia-lai"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/dan-trung-gia-lai.svg",
+   "name": "Đàn T'rưng",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 401,
+   "sha256": "89bf4d6897208148e4aa41fd8b1e88e9c76f0edd4e508835f508c5ed0f34d2ce",
+   "tags": [
+    "vietnam",
+    "trung",
+    "gia-lai"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/tho-cam-jrai-gia-lai.svg",
+   "name": "Thổ cẩm Jrai",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 520,
+   "sha256": "867b13a2cca50da9f32848e2082fedbde4f6dd1bee10bf35ac22d8670f40fa15",
+   "tags": [
+    "vietnam",
+    "trung",
+    "gia-lai"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/riu-tay-roc-tung.svg",
+   "name": "Rìu tay Rộc Tưng",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 410,
+   "sha256": "aa94f26a8c3d9fbb8f4abae98cdd2279bbc0aaf6dbe8de013a2f19faa4ece8d6",
+   "tags": [
+    "vietnam",
+    "trung",
+    "gia-lai"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/pho-kho-gia-lai.svg",
+   "name": "Phở khô Gia Lai",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 443,
+   "sha256": "ebf373ae32a2f9f8aa84d16db926cffb1ff71f83f471cdb343f32f9e3268b60a",
+   "tags": [
+    "vietnam",
+    "trung",
+    "gia-lai"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/thap-duong-long.svg",
+   "name": "Tháp Dương Long",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 473,
+   "sha256": "697235ed0413ebb923a808369f913afb031b33913496cce1da60d62c3afb6a35",
+   "tags": [
+    "vietnam",
+    "trung",
+    "gia-lai"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/chua-thap-thap-di-da.svg",
+   "name": "Chùa Thập Tháp",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 572,
+   "sha256": "6b38507b7c211f5e83b530ebf77e47c5ca98e7e459265b0a640ac235d3b16b37",
+   "tags": [
+    "vietnam",
+    "trung",
+    "gia-lai"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/eo-gio-quy-nhon.svg",
+   "name": "Eo Gió",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 421,
+   "sha256": "6e14bd1b179002d3ce8622b637c76bfe80bf2704995fd6a136f5d0eae1d8665b",
+   "tags": [
+    "vietnam",
+    "trung",
+    "gia-lai"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/vo-co-truyen-binh-dinh.svg",
+   "name": "Võ cổ truyền Bình Định",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 477,
+   "sha256": "bd2428c845342d3a3b27e8e2df8aad9b21a9e80e0bf92e701daa90153b8c7b40",
+   "tags": [
+    "vietnam",
+    "trung",
+    "gia-lai"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/hat-boi-binh-dinh.svg",
+   "name": "Hát bội Bình Định",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 519,
+   "sha256": "b96389f9c75b61540fb7e8d17c87be2eb95d9f5a85b799e6ba5f3cbcc8edf367",
+   "tags": [
+    "vietnam",
+    "trung",
+    "gia-lai"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/non-ngua-phu-gia.svg",
+   "name": "Nón ngựa Phú Gia",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 492,
+   "sha256": "36146b878e7cef6b36ca68fbbae0c1316a577c497f323eeef2a12b9d843b000a",
+   "tags": [
+    "vietnam",
+    "trung",
+    "gia-lai"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/ruou-bau-da.svg",
+   "name": "Rượu Bàu Đá",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 548,
+   "sha256": "1e83e43366b0512413edd308272653f0257d633883c8e2e819ede6907a293394",
+   "tags": [
+    "vietnam",
+    "trung",
+    "gia-lai"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/banh-it-la-gai.svg",
+   "name": "Bánh ít lá gai",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 446,
+   "sha256": "97367f2203cf039bcc3e69e6b21875fce397f4b33af4895e98aac37bdf6d2349",
+   "tags": [
+    "vietnam",
+    "trung",
+    "gia-lai"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/cong-chieng-dak-lak.svg",
+   "name": "Cồng chiêng Tây Nguyên",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 492,
+   "sha256": "7534bcc04e346ebb4241b0468f6fb4edbd1c103dac6c95f0ab3951e00fac99a7",
+   "tags": [
+    "vietnam",
+    "trung",
+    "dak-lak"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/nha-dai-e-de.svg",
+   "name": "Nhà dài Ê Đê",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 515,
+   "sha256": "5bbc814c287f320c32ddf38ff095702b6d4d1e0caeeb70e898637a917d74d741",
+   "tags": [
+    "vietnam",
+    "trung",
+    "dak-lak"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/ca-phe-buon-ma-thuot.svg",
+   "name": "Cà phê Buôn Ma Thuột",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 499,
+   "sha256": "6c27fe5c2fd2a4eadf00288ff8a4c41f068bc7ad7775b234bb329467fe62b01e",
+   "tags": [
+    "vietnam",
+    "trung",
+    "dak-lak"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/voi-buon-don.svg",
+   "name": "Voi Buôn Đôn",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 536,
+   "sha256": "4a3f2995ecb4ce4a8285ee59c2cbd74048a92bafa7deaaf354b6d66acd33e594",
+   "tags": [
+    "vietnam",
+    "trung",
+    "dak-lak"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/ho-lak.svg",
+   "name": "Hồ Lắk",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 545,
+   "sha256": "dfca348590792734080ecf3b892cfd9e5baee6473ce50606a11753006cd014c4",
+   "tags": [
+    "vietnam",
+    "trung",
+    "dak-lak"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/nha-day-buon-ma-thuot.svg",
+   "name": "Nhà đày Buôn Ma Thuột",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 437,
+   "sha256": "22ca3a58f57c3c427335e1729cec52518898554487bb2277293a7dbf3b8480a1",
+   "tags": [
+    "vietnam",
+    "trung",
+    "dak-lak"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/tho-cam-e-de.svg",
+   "name": "Thổ cẩm Ê Đê",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 429,
+   "sha256": "699110a2473d16ba7384de8b270cf2d3e0060b67ec7c8bb4a308919b3f39166a",
+   "tags": [
+    "vietnam",
+    "trung",
+    "dak-lak"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/thac-dray-nur.svg",
+   "name": "Thác Dray Nur",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 548,
+   "sha256": "e4badc6624a8c359fbb6c8150d46ce66c68fb33737659fea6307f4e3fb4b8e82",
+   "tags": [
+    "vietnam",
+    "trung",
+    "dak-lak"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/ganh-da-dia.svg",
+   "name": "Gành Đá Đĩa",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 565,
+   "sha256": "c5316db1ec15f0c88c3675d953734bb773e092de4505c41360cd2631ce4bb697",
+   "tags": [
+    "vietnam",
+    "trung",
+    "dak-lak"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/thap-nhan.svg",
+   "name": "Tháp Nhạn",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 407,
+   "sha256": "c20f31e3f98ee4cd7b0eaa5c1a76725ea0db16f815cc2cb7bb9a060d41f4e679",
+   "tags": [
+    "vietnam",
+    "trung",
+    "dak-lak"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/hai-dang-mui-dien.svg",
+   "name": "Mũi Điện",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 532,
+   "sha256": "3d12b1c964f6bf4e6e0415a7255306cbfbed57aa7b124f97e07c5ee6160eb2a6",
+   "tags": [
+    "vietnam",
+    "trung",
+    "dak-lak"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/bai-choi-phu-yen.svg",
+   "name": "Bài chòi",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 390,
+   "sha256": "07787a68202ed3ee4c3bf1bcaf6988a0420942c958a6262ac4ef7ada231dc1b9",
+   "tags": [
+    "vietnam",
+    "trung",
+    "dak-lak"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/nha-tho-mang-lang.svg",
+   "name": "Nhà thờ Mằng Lăng",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 511,
+   "sha256": "e0b8bd8977cdb38cca6c57526bf6d5667a6d0ba651c4dc756806f5719445c8e5",
+   "tags": [
+    "vietnam",
+    "trung",
+    "dak-lak"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/ca-ngu-dai-duong-phu-yen.svg",
+   "name": "Cá ngừ đại dương",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 529,
+   "sha256": "e9f4e4a7c058c354e8b7f50b5510eb0f5e27e07578936a4d9bdfcd92afecbbcf",
+   "tags": [
+    "vietnam",
+    "trung",
+    "dak-lak"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/so-huyet-o-loan.svg",
+   "name": "Sò huyết đầm Ô Loan",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 403,
+   "sha256": "871a57e184c71a5ed404ac269848abaecae6e506197f2545addb9c0c67dd401e",
+   "tags": [
+    "vietnam",
+    "trung",
+    "dak-lak"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/banh-trang-hoa-da.svg",
+   "name": "Bánh tráng Hoà Đa",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 490,
+   "sha256": "207958624ce719669f69edca2c76944bb3770a4e23eac19f81c6716d51ea0a3c",
+   "tags": [
+    "vietnam",
+    "trung",
+    "dak-lak"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/thap-ba-po-nagar.svg",
+   "name": "Tháp Bà Pô Nagar",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 481,
+   "sha256": "6724b7815d750f70cb4490d1557db8d972fdfdaafde42925b8dff4cac9c5a0a1",
+   "tags": [
+    "vietnam",
+    "trung",
+    "khanh-hoa"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/hon-chong-nha-trang.svg",
+   "name": "Hòn Chồng",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 592,
+   "sha256": "e8991fe336e8cf0b72a92924cbc550599290c43b092dd9f521522644c3fda98f",
+   "tags": [
+    "vietnam",
+    "trung",
+    "khanh-hoa"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/yen-sao-khanh-hoa.svg",
+   "name": "Yến sào Khánh Hoà",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 505,
+   "sha256": "0043904442469597544d86c8481a0ad93356624e72fa9e8c015f8ccbda6f531f",
+   "tags": [
+    "vietnam",
+    "trung",
+    "khanh-hoa"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/tram-huong-khanh-hoa.svg",
+   "name": "Trầm hương Khánh Hoà",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 490,
+   "sha256": "b7e98d69e5628b2d7fa57df37dd737088851d29a08ca50f121b93d7c4dfdbd2b",
+   "tags": [
+    "vietnam",
+    "trung",
+    "khanh-hoa"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/vien-hai-duong-hoc-nha-trang.svg",
+   "name": "Viện Hải dương học",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 534,
+   "sha256": "0f51b3e3d43f9fdac664377c4414030580e3bc3f5aed86a42ea46c3684059d6d",
+   "tags": [
+    "vietnam",
+    "trung",
+    "khanh-hoa"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/thanh-co-dien-khanh.svg",
+   "name": "Thành cổ Diên Khánh",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 544,
+   "sha256": "bbae5aff260abe02e88c9a632eb52aabd04b2c00bba04e8a93290d0ebd128b70",
+   "tags": [
+    "vietnam",
+    "trung",
+    "khanh-hoa"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/ruong-muoi-hon-khoi.svg",
+   "name": "Ruộng muối Hòn Khói",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 454,
+   "sha256": "dda664b581f36ed75307a1ffdfe81489554dc8974065ad16a1edac0634d9be27",
+   "tags": [
+    "vietnam",
+    "trung",
+    "khanh-hoa"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/nem-nuong-ninh-hoa.svg",
+   "name": "Nem nướng Ninh Hoà",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 417,
+   "sha256": "5fd08ed7e01d91f84658027db88dfdc3ddb7aa476c300b568c3fd31fea8a644b",
+   "tags": [
+    "vietnam",
+    "trung",
+    "khanh-hoa"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/thap-po-klong-garai.svg",
+   "name": "Tháp Pô Klong Garai",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 487,
+   "sha256": "fcf62e8aa8750e252ec8676333ac44cb015d03a21924ca01b6adb30c633e8d9f",
+   "tags": [
+    "vietnam",
+    "trung",
+    "khanh-hoa"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/gom-bau-truc.svg",
+   "name": "Gốm Bàu Trúc",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 467,
+   "sha256": "22c73b77dfc7580c408e23b6492f14abd60d84399b8efc9d0ec944a0fd2901fa",
+   "tags": [
+    "vietnam",
+    "trung",
+    "khanh-hoa"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/le-kate-ninh-thuan.svg",
+   "name": "Lễ hội Katê",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 450,
+   "sha256": "f33fd1bd72f7ce1ed64906bfc303ade94304b913b419d5013487f377134d71d7",
+   "tags": [
+    "vietnam",
+    "trung",
+    "khanh-hoa"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/det-tho-cam-my-nghiep.svg",
+   "name": "Thổ cẩm Mỹ Nghiệp",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 447,
+   "sha256": "d874cf6d1393216e544b6f8a23362cdc9d520682ecfd01f369a15532d4adf0db",
+   "tags": [
+    "vietnam",
+    "trung",
+    "khanh-hoa"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/dan-chapi-raglai.svg",
+   "name": "Đàn chapi",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 507,
+   "sha256": "2cc1da369186742df926b354e031442b766e4a219d94d401be46b0f0f785a8ba",
+   "tags": [
+    "vietnam",
+    "trung",
+    "khanh-hoa"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/nui-chua.svg",
+   "name": "Núi Chúa",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 519,
+   "sha256": "7f6fb71cbb03ea7cd0adcba717926a11518714ab55eebd297f197f7924658dcc",
+   "tags": [
+    "vietnam",
+    "trung",
+    "khanh-hoa"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/nho-ninh-thuan.svg",
+   "name": "Nho Ninh Thuận",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 615,
+   "sha256": "a7991abb750ed5c2b13c433d35161df71c07bb1619634a55490a82b5a2dd8c1f",
+   "tags": [
+    "vietnam",
+    "trung",
+    "khanh-hoa"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/banh-can-phan-rang.svg",
+   "name": "Bánh căn Phan Rang",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 586,
+   "sha256": "ac6302533710af0c5a3198fe558fadfacb035623945f890208edf2b849c06316",
+   "tags": [
+    "vietnam",
+    "trung",
+    "khanh-hoa"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/ga-da-lat.svg",
+   "name": "Ga Đà Lạt",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 404,
+   "sha256": "8a6ff99fc08d164fceef0e1d45ce002ab6e8ee1a695afa65902650e7b39d6b98",
+   "tags": [
+    "vietnam",
+    "trung",
+    "lam-dong"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/langbiang-lam-vien.svg",
+   "name": "Lang Biang",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 421,
+   "sha256": "04f625c39ff163332c71b0c6519b7ccf3ed6b8615edd6683237fea472541850b",
+   "tags": [
+    "vietnam",
+    "trung",
+    "lam-dong"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/mai-anh-dao-da-lat.svg",
+   "name": "Mai anh đào Đà Lạt",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 489,
+   "sha256": "c04b6f8c2942db8af924e1b1d09943a2d5c6137f7d669ac624e01a426153190b",
+   "tags": [
+    "vietnam",
+    "trung",
+    "lam-dong"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/tho-cam-k-ho-lang-biang.svg",
+   "name": "Thổ cẩm K'Ho",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 447,
+   "sha256": "dabfee1d5c42ab61d13fecd7386e3ad13168b243f13cbfe8c1ce0773b5e7f964",
+   "tags": [
+    "vietnam",
+    "trung",
+    "lam-dong"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/gom-chu-ru-don-duong.svg",
+   "name": "Gốm Chu Ru",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 464,
+   "sha256": "6ba89f0d6d56961dc09a4384e7ad224811b84895bc5455f977aa4e1a3ab2f34e",
+   "tags": [
+    "vietnam",
+    "trung",
+    "lam-dong"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/tra-blao-bao-loc.svg",
+   "name": "Trà B'Lao",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 487,
+   "sha256": "b1619d13f71adae769a6b65ee291b644e81249d32bc922d180d971f94089b2b7",
+   "tags": [
+    "vietnam",
+    "trung",
+    "lam-dong"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/ho-ta-dung.svg",
+   "name": "Hồ Tà Đùng",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 476,
+   "sha256": "90096f959901cafe2ea94e34a15cdd9a3d892c2e722c40c2047c3d0cf2950b89",
+   "tags": [
+    "vietnam",
+    "trung",
+    "lam-dong"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/ot-ndrong-mnong.svg",
+   "name": "Sử thi Ot N'drong",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 448,
+   "sha256": "87d60245b37f6861da269636aaa54917c260e9951088e988289681574fc3d71f",
+   "tags": [
+    "vietnam",
+    "trung",
+    "lam-dong"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/dan-da-dak-son.svg",
+   "name": "Đàn đá Đắk Sơn",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 454,
+   "sha256": "4c135c86cdfcf0fced36df4e20efc66a9de693a3407751169173db0f77fe93eb",
+   "tags": [
+    "vietnam",
+    "trung",
+    "lam-dong"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/hang-c7-krong-no.svg",
+   "name": "Hang núi lửa C7",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 462,
+   "sha256": "900b4092cb96395bd6f64de8445570b794a2cacdaff27581010aa1b970ea59e5",
+   "tags": [
+    "vietnam",
+    "trung",
+    "lam-dong"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/nui-lua-nam-blang.svg",
+   "name": "Núi lửa Nâm B'Lang",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 466,
+   "sha256": "4394340efe4a78e8e8236173652b2cdcfbc48e1339f87b8ccc53697696c24eb4",
+   "tags": [
+    "vietnam",
+    "trung",
+    "lam-dong"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/bau-trang-bac-binh.svg",
+   "name": "Bàu Trắng",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 564,
+   "sha256": "d033ed960d4773f972b1e0a2e0ecad3cc18aa72758ae246ab6722d7ef99d1215",
+   "tags": [
+    "vietnam",
+    "trung",
+    "lam-dong"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/thap-po-sah-inu.svg",
+   "name": "Tháp Pô Sah Inư",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 460,
+   "sha256": "58c971862c32a817bf5ec0459979e9e6dc2971ffc3321a46eca46d8fed292f7d",
+   "tags": [
+    "vietnam",
+    "trung",
+    "lam-dong"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/nuoc-mam-phan-thiet.svg",
+   "name": "Nước mắm Phan Thiết",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 455,
+   "sha256": "3c3db9625b0a772bfc17bfe2fcb526d91615ba4c97e9aa510b15f8d8d5582aff",
+   "tags": [
+    "vietnam",
+    "trung",
+    "lam-dong"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/thanh-long-binh-thuan.svg",
+   "name": "Thanh long Bình Thuận",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 521,
+   "sha256": "02319fa179580d813f0cee08dc0aeb60bafc41d3b03c1a190ab5502178136979",
+   "tags": [
+    "vietnam",
+    "trung",
+    "lam-dong"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/hai-dang-ke-ga.svg",
+   "name": "Hải đăng Kê Gà",
+   "kind": "svg",
+   "mime": "image/svg+xml",
+   "bytes": 448,
+   "sha256": "35d1015751016c2b81243e2ce3d3f35d85e9c7b73499e0d0371faf18695596c4",
+   "tags": [
+    "vietnam",
+    "trung",
+    "lam-dong"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  }
+ ]
+}

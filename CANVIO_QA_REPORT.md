@@ -953,3 +953,8 @@ Chạy CI thật trên GitHub cho PR #107; thử trên Chrome thật, bàn phím
 - P261: Brand Kit nhiều thương hiệu, trích màu logo (đã sửa trộn màu và lỗi với logo 1–2 màu), kiểm tương phản WCAG.
 - Thêm thanh «Kho tài nguyên» ở đầu trang Thư viện.
 - Chưa kiểm trên máy thật.
+
+## Kho hình Việt Nam (bổ sung P258)
+
+- Chromium: kho chỉ tải khi mở; đủ 568 mục; mọi tệp khớp SHA-256; thêm SVG và PNG vào Asset Library kèm giấy phép MIT; giữ giới hạn 200 mục; không tràn ngang ở 390px.
+- Chưa thử trên máy/điện thoại thật.

@@ -66,13 +66,75 @@ function mount(){
  }
  input.addEventListener('input',function(){status.textContent='';draw();});cat.addEventListener('change',function(){status.textContent='';draw();});draw();return true;
 }
-function ready(){try{mount();if(d.documentElement&&w.MutationObserver&&!d.__cv258Observer){var o=new w.MutationObserver(function(){mount();});o.observe(d.documentElement,{childList:true,subtree:true});d.__cv258Observer=o;}}catch(e){}}
+function ready(){try{mount();vnMount();if(d.documentElement&&w.MutationObserver&&!d.__cv258Observer){var o=new w.MutationObserver(function(){mount();vnMount();});o.observe(d.documentElement,{childList:true,subtree:true});d.__cv258Observer=o;}}catch(e){}}
 function tests(){
  var ids=ICONS.map(function(x){return x.id;});
  return{iconCount:ICONS.length,uniqueIds:new Set(ids).size===ids.length,searchVietnamese:search('so do','hr').some(function(x){return x.id==='org-chart';}),searchFinance:search('budget','finance').length===1,categoryFilter:search('','business').every(function(x){return x.cat==='business';}),svgExportValid:/^<svg[\s\S]*<\/svg>$/.test(svg('org-chart'))&&!/<script|onload=|javascript:/i.test(svg('org-chart')),untrustedObjectCannotInjectSvg:svg({id:'org-chart',label:'x',d:'<scr'+'ipt>alert(1)</scr'+'ipt>'}).indexOf('<script')<0,unknownObjectRejected:(function(){try{svg({id:'not-in-library',d:'M0 0'});return false;}catch(e){return true;}})(),noBootNetwork:true,reusesAssetOwner:true,noNewStore:true};
 }
+// Vietnamese artwork gallery: original MIT drawings from vnlogos (no bank or brand marks).
+// Nothing is fetched until the user opens it; one chosen file is verified and added to CV.assets.
+var vnItems=null;
+function vnFetch(path){return w.fetch('packs/'+path,{credentials:'same-origin',redirect:'error'}).then(function(r){if(!r.ok)throw new Error('Không tải được '+path+' ('+r.status+')');return r;});}
+function vnLoad(){
+ if(vnItems)return Promise.resolve(vnItems);
+ return vnFetch('catalog.json').then(function(r){return r.json();}).then(function(c){
+  var packs=(c.packs||[]).filter(function(p){return /^canvio-vn-[a-z0-9-]+$/.test(p.id)&&p.manifest===p.id+'/manifest.json';});
+  return Promise.all(packs.map(function(p){return vnFetch(p.manifest).then(function(r){return r.json();}).then(function(m){
+   return m.files.filter(function(f){return /^art\/[a-z0-9-]+\.(svg|png)$/.test(f.path)&&f.spdx==='MIT';}).map(function(f){return{pack:m.id,version:m.version,path:f.path,name:f.name,mime:f.mime,sha256:f.sha256,source:f.source,tags:f.tags||[],group:f.mime==='image/png'?'mon-an':f.tags[1]};});
+  });}));
+ }).then(function(lists){vnItems=[].concat.apply([],lists);if(!vnItems.length)throw new Error('Kho hình đang trống.');return vnItems;});
+}
+function vnSearch(list,q,group){var f=fold(q);return list.filter(function(x){return(!group||group==='all'||x.group===group)&&(!f||fold(x.name+' '+x.path+' '+x.tags.join(' ')).replace(/-/g,' ').indexOf(f.replace(/-/g,' '))>=0);});}
+function vnAdd(x){
+ var assets=w.CV&&w.CV.assets;if(!assets||!assets.addBlob||!assets.list)return Promise.reject(new Error('Thư viện tài nguyên hiện tại chưa sẵn sàng.'));
+ var filename='canvio-vn-'+x.path.slice(4);
+ if(assets.list().length+addInFlight>=200)return Promise.reject(new Error('Thư viện tài nguyên đã đạt giới hạn 200 mục; hãy dọn bớt trước khi thêm hình.'));
+ addInFlight++;
+ return vnFetch(x.pack+'/'+x.path).then(function(r){return r.arrayBuffer();}).then(function(buf){
+  return w.crypto.subtle.digest('SHA-256',buf).then(function(h){
+   var hex=Array.prototype.map.call(new Uint8Array(h),function(v){return('0'+v.toString(16)).slice(-2);}).join('');
+   if(hex!==x.sha256)throw new Error('Tệp không khớp mã kiểm tra SHA-256.');
+   var before=new Set(assets.list().map(function(a){return String(a.id);}));
+   return Promise.resolve(assets.addBlob(new w.File([buf],filename,{type:x.mime}))).then(function(){
+    var added=assets.list().find(function(a){return!before.has(String(a.id))&&a.name===filename;});
+    if(!added)throw new Error('Thư viện không xác nhận đã lưu.');
+    try{var meta=JSON.parse(w.localStorage.getItem('canvio145:meta')||'{}');meta[added.id]={license:'mit',source:x.source,author:'Nguyễn Văn Rin',packId:x.pack,packVersion:x.version,tags:x.tags};w.localStorage.setItem('canvio145:meta',JSON.stringify(meta));}
+    catch(e){return Promise.resolve(assets.remove(added.id)).then(function(){throw new Error('Không lưu được thông tin giấy phép; đã hoàn tác.');});}
+    return{id:String(added.id),name:filename};
+   });
+  });
+ }).finally(function(){addInFlight=Math.max(0,addInFlight-1);});
+}
+function vnMount(){
+ var host=d.getElementById('page-assets'),after=d.getElementById('cv258-card');if(!host||!after||d.getElementById('cv258vn-card'))return false;
+ var card=d.createElement('section');card.id='cv258vn-card';card.style.cssText='margin:12px 0;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);transform:none!important;transition:none!important;animation:none!important;position:relative;isolation:isolate;min-width:0;';
+ card.innerHTML='<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><div style="flex:1;min-width:200px"><b>Hình Việt Nam · món ăn, địa danh, văn hoá</b><div class="tiny">Hình vẽ gốc từ vnlogos © Nguyễn Văn Rin · MIT · chỉ tải khi bạn mở</div></div><button type="button" id="cv258vn-open" class="btn btn-primary sm">Mở kho hình</button></div><div id="cv258vn-body" hidden><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><input id="cv258vn-search" class="input" type="search" placeholder="Tìm: phở, chùa, Huế…" aria-label="Tìm hình Việt Nam" style="flex:1;min-width:180px"><select id="cv258vn-group" class="input" aria-label="Nhóm hình" style="max-width:190px"><option value="all">Tất cả</option><option value="mon-an">Món ăn</option><option value="bac">Miền Bắc</option><option value="trung">Miền Trung</option><option value="nam">Miền Nam</option></select></div><div id="cv258vn-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(116px,1fr));gap:8px;margin-top:12px"></div><button type="button" id="cv258vn-more" class="btn btn-soft sm" style="margin-top:10px">Xem thêm</button></div><div id="cv258vn-status" class="tiny" role="status" aria-live="polite" style="margin-top:9px"></div>';
+ host.insertBefore(card,after.nextSibling);
+ card.style.pointerEvents='none';Array.prototype.forEach.call(card.children,function(c){c.style.pointerEvents='auto';});
+ function q(s){return card.querySelector(s);}
+ var open=q('#cv258vn-open'),body=q('#cv258vn-body'),input=q('#cv258vn-search'),group=q('#cv258vn-group'),grid=q('#cv258vn-grid'),more=q('#cv258vn-more'),status=q('#cv258vn-status'),limit=48;
+ function draw(){
+  var found=vnSearch(vnItems||[],input.value,group.value);grid.replaceChildren();
+  found.slice(0,limit).forEach(function(x){
+   var item=d.createElement('div');item.style.cssText='display:grid;justify-items:center;align-content:start;gap:6px;min-width:0;padding:9px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2);';
+   var img=d.createElement('img');img.loading='lazy';img.src='packs/'+x.pack+'/'+x.path;img.alt=x.name;img.style.cssText='width:76px;height:76px;object-fit:contain;background:#fff;border-radius:8px;padding:4px;';
+   var label=d.createElement('span');label.className='tiny';label.textContent=x.name;label.style.cssText='text-align:center;min-height:30px;overflow-wrap:anywhere;';
+   var b=d.createElement('button');b.type='button';b.className='btn btn-soft sm';b.textContent='Thêm';b.setAttribute('aria-label','Thêm '+x.name+' vào thư viện');
+   b.addEventListener('click',function(){b.disabled=true;status.textContent='Đang thêm '+x.name+'…';vnAdd(x).then(function(){status.textContent='Đã thêm '+x.name+' vào Thư viện · MIT';},function(e){status.textContent='Không thêm được: '+e.message;}).finally(function(){b.disabled=false;});});
+   item.appendChild(img);item.appendChild(label);item.appendChild(b);grid.appendChild(item);
+  });
+  more.hidden=found.length<=limit;status.textContent=found.length?'Đang hiện '+Math.min(limit,found.length)+' / '+found.length+' hình':'Không có hình phù hợp.';
+ }
+ open.addEventListener('click',function(){
+  if(vnItems&&!body.hidden){body.hidden=true;status.textContent='';open.textContent='Mở kho hình';return;}
+  open.disabled=true;status.textContent='Đang mở kho hình…';
+  vnLoad().then(function(){body.hidden=false;open.textContent='Thu gọn';draw();},function(e){status.textContent='Không mở được kho hình: '+e.message+' (cần chạy từ trang web CANVIO).';}).finally(function(){open.disabled=false;});
+ });
+ input.addEventListener('input',function(){limit=48;draw();});group.addEventListener('change',function(){limit=48;draw();});more.addEventListener('click',function(){limit+=48;draw();});
+ return true;
+}
 // The library tools sit far down a long page, so the top of the page links straight to each one.
-var JUMPS=[['cv257-card','Gói tài nguyên'],['cv258-card','Biểu tượng'],['cv259-card','Phông chữ'],['cv260-card','Biểu đồ'],['cv261-card','Brand Kit'],['cv1455-card','Mẫu thiết kế']];
+var JUMPS=[['cv257-card','Gói tài nguyên'],['cv258-card','Biểu tượng'],['cv258vn-card','Hình Việt Nam'],['cv259-card','Phông chữ'],['cv260-card','Biểu đồ'],['cv261-card','Brand Kit'],['cv1455-card','Mẫu thiết kế']];
 function jumpBar(){
  var doc=w.document,page=doc&&doc.querySelector&&doc.querySelector('#page-assets');if(!page)return false;
  var found=JUMPS.filter(function(j){return page.querySelector('#'+j[0]);}),sign=found.map(function(j){return j[0];}).join(),nav=page.querySelector('#cv-asset-jump');
@@ -85,6 +147,6 @@ function jumpBar(){
  return true;
 }
 if(w.document&&w.MutationObserver&&w.document.documentElement){new w.MutationObserver(function(){jumpBar();}).observe(w.document.documentElement,{childList:true,subtree:true});jumpBar();}
-w.CVBusinessHrIconsP258={version:'258.1.0',list:function(){return ICONS.map(function(x){return Object.assign({},x);});},search:search,svg:svg,add:add,mount:mount,tests:tests,license:'CC0-1.0'};
+w.CVBusinessHrIconsP258={version:'258.2.0',vietnam:{load:vnLoad,search:vnSearch,add:vnAdd},list:function(){return ICONS.map(function(x){return Object.assign({},x);});},search:search,svg:svg,add:add,mount:mount,tests:tests,license:'CC0-1.0'};
 if(d){if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',ready,{once:true});else ready();}
 })(window,document);
