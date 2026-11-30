@@ -553,3 +553,10 @@ Pull trước (`git pull --rebase origin main`; CI bot hay push commit build). A
 
 - Added the loopback-only local ComfyUI bridge, Node contract tests and Chromium mock-server acceptance. It registers image/video/upscale/interpolate handlers with P128 and imports result blobs through the existing Asset Library owner.
 - Model/custom-node execution and output quality remain unverified until the user's actual free local ComfyUI environment is available. This is not cloud sync or an AI model bundle.
+
+
+## P280.13 Asset Library hợp nhất — merged 2026-12-01
+
+- PR #130 merged vào main tại `a3fb7879115b7b7491f75e5f013638ebfbaf9550`. Canonical index đã được build/audit trong workflow #1284; P264 gom Graphic Maker, Charts, Photos, Typography, Packs và Local Library vào một entry UI dùng chung `CV.assets`.
+- Hosted Node/Chromium workflow #1284 SUCCESS: P257 19/19; Typography 20/20; P260 đủ 17 loại chart; P264 inventory 14.551 assets; P261/P268/P280 và P143 pass. Run #1286 action_required không có job, không phải kết quả test.
+- Live CORS/license, Safari/Firefox, thiết bị thật và 14 P70 manual gates vẫn pending; không claim MP4/H.264, cloud sync hoặc reverse-image search Internet.

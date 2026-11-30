@@ -1102,3 +1102,12 @@ Chạy CI thật trên GitHub cho PR #107; thử trên Chrome thật, bàn phím
 - Workflow #1267 passed P259 Typography through the unified Asset Hub (20/20 checks): 31 families/62 WOFF2, OFL P145 metadata, SHA verification, Vietnamese glyphs, CSS export, nine pairings, mobile and offline.
 - P280 Chromium reached photo selection and failed on a test-harness typo: Python called JavaScript `.includes()` on a Python string. Replaced it with Python membership syntax; runtime source is unchanged.
 - Test commit: `79e0f27`. Require a new exact-head full workflow, including P280 browser and packaging/evidence steps, before merge.
+
+
+## P280.13 — Hosted acceptance sau khi hợp nhất Asset Library (merged · 2026-12-01)
+
+- PR #130 merged vào `main` tại `a3fb7879115b7b7491f75e5f013638ebfbaf9550`; canonical `index.html` và P143 inventory đã được build/audit trong workflow #1284 trước khi generated commit được merge.
+- Workflow #1284: job `verify` SUCCESS. Node pass: P257 19/19; P259, P264 và P280 contracts; P264 inventory 14.551 assets / 20.444 vector bodies / 1.667 images / 56 generators. Chromium pass: Typography 20/20; P260 đủ 13 assertions / 17 chart types; P261, P268, P264 Graphic Maker nested mount, P280 photo workflow; browser reports không có failed checks/page errors.
+- P280: Openverse → Commons fallback, whitelist CC0/PDM/BY/BY-SA, chặn NC/ND, yêu cầu creator/credit với BY/BY-SA, HTTPS safe URLs, P145 provenance, dHash cục bộ; chỉ fetch sau thao tác người dùng.
+- Run #1286 trên generated head `action_required`, không có job; không tính là pass hay fail. Kết quả test chính ghi theo run #1284, nơi candidate được build và audit trước commit d6f6209.
+- Manual gates vẫn mở: live provider/CORS, xác minh license trên trang tác phẩm, Safari/Firefox, máy thật và 14 cổng P70. Không có chứng nhận MP4/H.264, cloud sync, reverse-image web search hay stable release.

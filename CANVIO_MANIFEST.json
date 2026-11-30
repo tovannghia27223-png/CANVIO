@@ -2,7 +2,7 @@
   "format": "CANVIO_DELIVERY_MANIFEST",
   "schemaVersion": 2,
   "candidate": "23.3.112-p239-p248-studio-pro",
-  "generatedAt": "2026-11-30T17:03:59.431Z",
+  "generatedAt": "2026-12-01T00:00:00+07:00",
   "hashAlgorithm": "SHA-256",
   "indexSha256": "2aac49fe1b2981d1e11f31f3ec39d9ea8b83b4e196bb0ba39c5db2f03efc7f4f",
   "indexBytes": 6980237,
@@ -1412,13 +1412,13 @@
     },
     {
       "path": "CANVIO_AI_GUIDE.md",
-      "bytes": 566154,
-      "sha256": "294aa16e55f16679df66e70d6a2fdee9013a15e0f20108fbdca8a6d9bf322401"
+      "bytes": 570409,
+      "sha256": "2da39004923c151ee6aa69399d076c9ae1f6e75b37f806a02161a3eeb628829a"
     },
     {
       "path": "CANVIO_ALL_P_COMPLETION_TRACKER.md",
-      "bytes": 63582,
-      "sha256": "b34f1e30106981b6395400f5017857704f04af9e60d5014ea9cce2bdf9ba5738"
+      "bytes": 64170,
+      "sha256": "276ae4db0839689679aade9676aa12067122bc6728d3915ecb42e214c825f962"
     },
     {
       "path": "CANVIO_BASELINE_AUDIT.md",
@@ -1427,8 +1427,8 @@
     },
     {
       "path": "CANVIO_FINAL_ACCEPTANCE_MATRIX.md",
-      "bytes": 9890,
-      "sha256": "2529d55c8e77573708731c26c406ef058324c731674efaa344099d5279a434c1"
+      "bytes": 10311,
+      "sha256": "79289159ae0fa3bdccf2c8beda97826260e8ee40b2679483d09f404e3755adc6"
     },
     {
       "path": "CANVIO_GAP_ACCEPTANCE_MATRIX.md",
@@ -1442,8 +1442,8 @@
     },
     {
       "path": "CANVIO_NEXT_AI_PROMPT.md",
-      "bytes": 91177,
-      "sha256": "20fa994839e875199c799c2424d1f61a8f632fd32a7d5330a8e431512f65652c"
+      "bytes": 92072,
+      "sha256": "8e296c85c4cd64e8f37a24baff1687547499af06a276580e67cb986b248eb4db"
     },
     {
       "path": "CANVIO_P116_REPORT.md",
@@ -1482,18 +1482,18 @@
     },
     {
       "path": "CANVIO_QA_REPORT.md",
-      "bytes": 130792,
-      "sha256": "60714bacce17f36be0f0fbfa0d0a3143c9c2c6c77232bc701c7d37da3e4b1d9b"
+      "bytes": 132132,
+      "sha256": "f72bbeb4c2ee8e07cf1addc07568b99f345ab630a33f1057d8abcd244cd8c84b"
     },
     {
       "path": "CANVIO_ROADMAP.md",
-      "bytes": 258823,
-      "sha256": "04738fa7af994526be3524fae61fb0ddd3a9ed601614dedd4c1fd6ff076fb687"
+      "bytes": 263078,
+      "sha256": "3495d057d34715ac7a626a1e369d6bbf618a33123656d5bc017d4db774be0e40"
     },
     {
       "path": "CANVIO_SESSION_SUMMARY_2026-11-21.md",
-      "bytes": 53938,
-      "sha256": "46670922d6acfe6de213c592fab5b4d6a9fbdcc55b124946e9f75147ce60a76e"
+      "bytes": 54671,
+      "sha256": "8e08382d25d2b8cc9f1ad862d6f59271893da15b0cbbf69a679babab0a209d52"
     },
     {
       "path": "canvio-home-creative-flow.js",

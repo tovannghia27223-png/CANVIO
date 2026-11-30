@@ -726,3 +726,11 @@ Nối tiếp P231–P236 (editor vừa khít màn hình). Người dùng muốn 
 - P259 Typography through the unified Asset Hub passed 20/20 checks in workflow #1267.
 - P280 browser test reached attribution assertion and failed because Python code called JavaScript `.includes()`. Replaced with `'CANVIO Fixture Photographer' in value`; no runtime behavior changed.
 - Test commit: `79e0f27`. Re-run exact-head full workflow and P280 Chromium. Do not merge based only on the P259 pass.
+
+
+## Sau khi merge P280.13 — 2026-12-01
+
+- Asset Library P264 đã hợp nhất vào `main` qua PR #130 / commit `a3fb787`. Không tạo lại kho tài nguyên riêng; dùng `CV.assets` và các owner/API hiện hữu.
+- Các tab chính: All, Icons, Graphics (P264G), Charts (P260), Photos (P280), Typography (P259) và Manage (P257/P268). Giữ trạng thái một entry UI; không mở lại card P259 độc lập.
+- CI workflow #1284 SUCCESS; kiểm tra P257 19/19, Typography 20/20, P260 17 chart types, P264/Graphic Maker, P268, P280 và P143/canonical index. Run #1286 `action_required` không có job; không nhầm nó là test failure.
+- Việc tiếp theo chỉ là các cổng đời thực còn lại: live provider/CORS + xác minh license, Safari/Firefox, máy thật và 14 cổng P70. Không nói đã hoàn tất MP4/H.264, cloud sync hay tìm ảnh ngược toàn Internet.

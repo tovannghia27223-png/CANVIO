@@ -62,3 +62,5 @@
 | P124.4 selected component layouts | Node/Chromium selected Grid/Stack/Row/Split, responsive CSS, whitelisted variants, existing CSS Manager/save path, P143 parity | No structural tree conversion, nested variants, drag/resize, complex user-project or assistive-technology certification. |
 
 | P135.2 editable Pixel adjustment stack | Node PNG metadata/CRC/32-layer round-trip; hosted Chromium snapshot → reload → native restore and unchanged raster check; P143 standalone/embedded parity | Independent two-device/cloud sync, third-party PNG re-encoding, masks/local corrections, smart objects, clone/patch and liquify remain unverified/out of scope. |
+
+| P280.13 unified Asset Library | Hosted workflow #1284 SUCCESS; P257 19/19; Typography 20/20; P260 13 assertions / 17 chart types; P261/P268/P264 Graphic Maker/P280 photo Chromium; P143 93 source pairs; canonical index/HTML/inline-JS audits | Live Openverse/Commons CORS and license verification, Safari/Firefox, physical devices and 14 P70 manual gates; no H.264, cloud sync or Internet reverse-image certification. |

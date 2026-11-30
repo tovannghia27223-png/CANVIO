@@ -522,3 +522,10 @@ The successful workflow also completed canonical index restoration, P143 parity/
 | P | Trạng thái | Đã sửa | Chờ nghiệm thu |
 |---|---|---|---|
 | P280.12 | Candidate · PR #130 | Replaced JavaScript-only `.includes()` in Python photo-attribution browser assertion with native Python membership | Exact-head P280 Chromium, complete workflow and evidence packaging. |
+
+
+## P280.13 — Unified Asset Library (merged · 2026-12-01)
+
+| P | Trạng thái | Đã hoàn thành | Còn mở |
+|---|---|---|---|
+| P280.13 | Merged · PR #130 · `a3fb787` | P264 gom Graphics/P260 Charts/P257 Packs/P268 Local Library/P280 Photos/P259 Typography vào một Asset Library; cùng owner `CV.assets`; 66 IconPark SVG; canonical index/P143 build và hosted Node/Chromium workflow #1284 SUCCESS | Live Openverse/Commons CORS và license review; Safari/Firefox/thiết bị thật; 14 manual P70 gates; không claim MP4/H.264, cloud sync hoặc reverse-image web search. |
