@@ -68,6 +68,11 @@ with sync_playwright() as p:
     page.click('#cv280-grid .cv280-card')
     page.wait_for_function("document.querySelector('#cv280-detail').hidden===false")
     check('Wikimedia Commons fallback returns only an allowed license and attribution','Wikimedia Commons' in page.inner_text('#cv280-creditline') and 'Commons Photographer' in page.locator('#cv280-credit').input_value() and 'cc by' in page.inner_text('#cv280-license').lower())
+    commons_before=page.evaluate("CV.assets.list().length")
+    page.click('#cv280-add')
+    page.wait_for_function("CV.assets.list().length==="+str(commons_before+1),timeout=20000,polling=150)
+    commons_meta=page.evaluate("""()=>{const all=JSON.parse(localStorage.getItem('canvio145:meta')||'{}');const m=Object.values(all).find(x=>x&&x.provider==='Wikimedia Commons'&&x.author==='Commons Photographer');return m?{source:m.source,provider:m.provider,url:m.url,license:m.license,tags:m.tags}:null;}""")
+    check('Commons import preserves provider, license and attribution in canonical P145 metadata',commons_meta is not None and commons_meta['source']=='Wikimedia Commons' and commons_meta['license']=='cc-by-sa' and commons_meta['url']=='https://commons.wikimedia.org/wiki/File:Commons_Business_Team.jpg' and 'wikimedia-commons' in commons_meta['tags'])
     # The same panel also manages private photos uploaded from the user's computer.
     page.set_input_files('#cv280-own-file',{'name':'my-own-photo.png','mimeType':'image/png','buffer':PNG})
     page.wait_for_selector('#cv280-own-grid .cv280-card',timeout=20000)
