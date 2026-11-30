@@ -2,11 +2,11 @@
   "format": "CANVIO_DELIVERY_MANIFEST",
   "schemaVersion": 2,
   "candidate": "23.3.112-p239-p248-studio-pro",
-  "generatedAt": "2026-11-30T02:27:26.981Z",
+  "generatedAt": "2026-11-30T03:34:51.766Z",
   "hashAlgorithm": "SHA-256",
-  "indexSha256": "7894ba969e41d325c83295d0dc09844bbfe9ba68911946be6372295e784081a9",
-  "indexBytes": 6710243,
-  "fileCount": 640,
+  "indexSha256": "128c4b44128d7cd2a9ef3995b5ca50cc99c83df7d953b0587a4c119374cf38cf",
+  "indexBytes": 6835465,
+  "fileCount": 1337,
   "releaseCertified": false,
   "releaseStatus": "BLOCKED_PENDING_REAL_WORLD_ACCEPTANCE",
   "p70ManualGates": {
@@ -27,13 +27,13 @@
     },
     {
       "path": ".gitattributes",
-      "bytes": 23,
-      "sha256": "d2775ac9228b191223e9248be95d8522edc0cbfbc6a5a373071ac7fb592654c3"
+      "bytes": 38,
+      "sha256": "c16b992de19a2b21740f5b694132e0d448e63b11a53a293ef31e1dde4c03bdb5"
     },
     {
       "path": ".github/workflows/canvio-candidate-runtime.yml",
-      "bytes": 170946,
-      "sha256": "46b5c09d0618d34adbe9f47c33ca76c20e45aa75d3e770165f83465e62eaff1b"
+      "bytes": 174271,
+      "sha256": "234c697e413e7de25f46e6e6c24824105019329b9a3158005704a17005271c3f"
     },
     {
       "path": ".github/workflows/canvio-lottie-web.yml",
@@ -59,6 +59,11 @@
       "path": "assets/canvio-depth-worker.js",
       "bytes": 4501,
       "sha256": "b6d7bdefca94106247c01e8ea2f0239d1911bbea61fa506cde1a61abc4ea5b90"
+    },
+    {
+      "path": "assets/canvio-p268-index-worker.js",
+      "bytes": 1294,
+      "sha256": "bf4f34f5cbc292323df563a0bfac4f9b6b2e2f8f71f05d181e283e76ab7258c3"
     },
     {
       "path": "assets/canvio-rmbg-worker.js",
@@ -1407,8 +1412,8 @@
     },
     {
       "path": "CANVIO_AI_GUIDE.md",
-      "bytes": 542638,
-      "sha256": "dd66c2c08be5a540cbabf4c5008a480980423ce6ded92eaafa53c460191fd0af"
+      "bytes": 546272,
+      "sha256": "986935639f323b2be173112f884f0f1fce039c4889b6bab9e33e45e3046d532b"
     },
     {
       "path": "CANVIO_ALL_P_COMPLETION_TRACKER.md",
@@ -1437,8 +1442,8 @@
     },
     {
       "path": "CANVIO_NEXT_AI_PROMPT.md",
-      "bytes": 79267,
-      "sha256": "4edc394defdca9b0cac8a0b9a23fd0b9861121fbf0247996ce8636ed3e091170"
+      "bytes": 80714,
+      "sha256": "721d69c371c58522fdf2242fb7ad65a26c4754586b84880ac50f7f8890caaebf"
     },
     {
       "path": "CANVIO_P116_REPORT.md",
@@ -1477,18 +1482,18 @@
     },
     {
       "path": "CANVIO_QA_REPORT.md",
-      "bytes": 116213,
-      "sha256": "442138b05157b2b8eb1eacc3daf5cc2b04dbaddbe5e1da86734b5e6dac8bccec"
+      "bytes": 118788,
+      "sha256": "8989638696bfa5dbfa8447b261b479e3a9f007ae96d6179f5525e46ebe8dcc52"
     },
     {
       "path": "CANVIO_ROADMAP.md",
-      "bytes": 244635,
-      "sha256": "0d00e3cead7b7246ff07c4cda5cea01a861494b8d1943f617a652aac150f534d"
+      "bytes": 247478,
+      "sha256": "34f902644c15f46c99bd435b504db9f193ff67ff6cc0e782b16678fb54d2782a"
     },
     {
       "path": "CANVIO_SESSION_SUMMARY_2026-11-21.md",
-      "bytes": 49208,
-      "sha256": "5f236a0a61f999d14ea74fb4ba35834c57a48b015498c3bb0dc42cf85fdb1590"
+      "bytes": 49681,
+      "sha256": "5401d7b837e1689879493aeffd4b069f309437fbfc870ccd4f9d2f73d990d8d0"
     },
     {
       "path": "canvio-home-creative-flow.js",
@@ -1717,8 +1722,8 @@
     },
     {
       "path": "canvio-p145-templates.js",
-      "bytes": 17947,
-      "sha256": "85998a9c5ea46f2b34b9ccbb1154d22fade901001e97e99e20fda3c1f9df017a"
+      "bytes": 18374,
+      "sha256": "06569c43ec8a1a2e2b003c7ee3ff82e53201ed3726f8f72838531402cbef3109"
     },
     {
       "path": "canvio-p145-typography.js",
@@ -1952,8 +1957,8 @@
     },
     {
       "path": "canvio-p250-studio-complete.js",
-      "bytes": 43505,
-      "sha256": "e6c29e8cb4c71f7b8389b1cff23317637595fba89bb62f755dc67c98c2620c80"
+      "bytes": 43801,
+      "sha256": "76d64e4b84e0268e7a6177cbd3ba8385d68ded01516fff862b55b4776f665b0f"
     },
     {
       "path": "canvio-p251-hr-templates.js",
@@ -1986,9 +1991,34 @@
       "sha256": "b26efabe5eabd3f518722454fe1e2d7010dc5b04537c0580610c3b2b238820be"
     },
     {
+      "path": "canvio-p258-business-hr-icons.js",
+      "bytes": 19158,
+      "sha256": "bf6352b8e8ec63ea9c4090003ea07cf17143e4b111bbf8e079c48a34c5cb2b00"
+    },
+    {
+      "path": "canvio-p259-font-library.js",
+      "bytes": 16163,
+      "sha256": "8cfd86123c1c098c6fe3a35f4c975a97a2d4c50f3698f02c8893d825c1aee840"
+    },
+    {
+      "path": "canvio-p260-chart-library.js",
+      "bytes": 35415,
+      "sha256": "0775ea4328597f51f8cb5b624af7d01735be5a16f3c379a22619ff0e33a856ab"
+    },
+    {
+      "path": "canvio-p261-advanced-brand-kit.js",
+      "bytes": 24729,
+      "sha256": "a10529a2a33d6535021c7223be0edb437fafd27217289ccd767693500eb2e660"
+    },
+    {
       "path": "canvio-p262-premium-design-system.js",
       "bytes": 9007,
       "sha256": "6a657904a62ebe01bb7de0d3f6d31cea37ac98c4890aeb862074823982d52014"
+    },
+    {
+      "path": "canvio-p268-local-library.js",
+      "bytes": 28823,
+      "sha256": "d1ecf7b1277d5407be468aa56142e7e5f83a397d9a30a63d4a861a8d1ca098bb"
     },
     {
       "path": "canvio-p63-p67.js",
@@ -2052,8 +2082,513 @@
     },
     {
       "path": "index.html",
-      "bytes": 6710243,
-      "sha256": "7894ba969e41d325c83295d0dc09844bbfe9ba68911946be6372295e784081a9"
+      "bytes": 6835465,
+      "sha256": "128c4b44128d7cd2a9ef3995b5ca50cc99c83df7d953b0587a4c119374cf38cf"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/fonts/archivo-vietnamese-400-normal.woff2",
+      "bytes": 5676,
+      "sha256": "df8f5bfcc9225e329063d6daba87aa2dfd76e82b09acdc7167e91cdf70669724"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/fonts/archivo-vietnamese-700-normal.woff2",
+      "bytes": 5688,
+      "sha256": "bfa65d40f59e5c2a8b038be3c739ab2715c854d97b4c51312e40b4cb9e27f656"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/fonts/barlow-vietnamese-400-normal.woff2",
+      "bytes": 7588,
+      "sha256": "fef1e3c39d06f701c21120978484610a6848dc357d1ec603421927d709016b10"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/fonts/barlow-vietnamese-700-normal.woff2",
+      "bytes": 7848,
+      "sha256": "73b48c8588dc2bf62ee6c47f6e5d3074dd4098e1cc3f9082752f0d5776097d66"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/fonts/be-vietnam-pro-vietnamese-400-normal.woff2",
+      "bytes": 11532,
+      "sha256": "dc085e2fba3414e5c5bf1e6172f921a9f81c5859946a4ed3d63c1e470d96a9e2"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/fonts/be-vietnam-pro-vietnamese-700-normal.woff2",
+      "bytes": 12468,
+      "sha256": "4f58af2d1c3e28a9ba14c51c82db2751d78344b75bdcb34de24a1031ebe59da6"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/fonts/bitter-vietnamese-400-normal.woff2",
+      "bytes": 5856,
+      "sha256": "88187102d78dbcf3ab7a3494b9ae50cee1b35ebff11313bf30755a2e68d6aa48"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/fonts/bitter-vietnamese-700-normal.woff2",
+      "bytes": 5800,
+      "sha256": "be690a6561d42882630c158a6d8f831422309a20948a78516957279ebaa0b846"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/fonts/cabin-vietnamese-400-normal.woff2",
+      "bytes": 3884,
+      "sha256": "ec5a95f0a1b4e94775b8e3f7e121aa5f15d53559eed7b9a13ddf604e4ef4315c"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/fonts/cabin-vietnamese-700-normal.woff2",
+      "bytes": 3916,
+      "sha256": "ac68763f8193d49f17030f25b84a82312a0a14d324d295ebc3d8968f887eb7ad"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/fonts/crimson-pro-vietnamese-400-normal.woff2",
+      "bytes": 5752,
+      "sha256": "87d6736ff81966d0d1e634add4fc4af20ead113204357388317e2032a4669be2"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/fonts/crimson-pro-vietnamese-700-normal.woff2",
+      "bytes": 5848,
+      "sha256": "7ae9326860880d3eb6519923b94c430ca76f70cadc2aeae4aefd4a091e304f02"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/fonts/exo-2-vietnamese-400-normal.woff2",
+      "bytes": 4528,
+      "sha256": "596b1b5bb8d47815bbec2ec79cbb2957df6a579afac356ae62b0510a882ff076"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/fonts/exo-2-vietnamese-700-normal.woff2",
+      "bytes": 4560,
+      "sha256": "a7207a4c8ac8a374ee8fb51fec727ba9bace38188a0f5f8cdc1367aa62b82cfa"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/fonts/fira-sans-vietnamese-400-normal.woff2",
+      "bytes": 8500,
+      "sha256": "bce982a23325eeb056cae1deafa4d7da8b3cda739658738f3cd23a67662b2178"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/fonts/fira-sans-vietnamese-700-normal.woff2",
+      "bytes": 8848,
+      "sha256": "aa39818a6846679c0c84520b99f7f665a8dadb8436b0817a3048ad5dbbf63454"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/fonts/ibm-plex-mono-vietnamese-400-normal.woff2",
+      "bytes": 5868,
+      "sha256": "62632b6375305e70ddcafdd895218e6ae41a184fcd280a69c739460604ca00a9"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/fonts/ibm-plex-mono-vietnamese-700-normal.woff2",
+      "bytes": 6068,
+      "sha256": "6de519604eba816d624fbe830bff8123d8e8fd4921d60182b442adc8e9d66c19"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/fonts/ibm-plex-sans-vietnamese-400-normal.woff2",
+      "bytes": 8204,
+      "sha256": "771538f7f26551bd13ab97d585de6ce7ebe3b432837999d5b743391b48f4946a"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/fonts/ibm-plex-sans-vietnamese-700-normal.woff2",
+      "bytes": 8220,
+      "sha256": "b79d0c4b68b850071e071d7e496144a30d7f91651efdc1079ca9779079d648ba"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/fonts/inconsolata-vietnamese-400-normal.woff2",
+      "bytes": 8316,
+      "sha256": "a554042f62cd6e6723d2d80826d7d4051f81036014e028c85cf4f57dea25cf41"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/fonts/inconsolata-vietnamese-700-normal.woff2",
+      "bytes": 8476,
+      "sha256": "b3f98ffceeb269f6e2d7d4aefe2c9b1f89220420f799fc886fa4e8da5df04aae"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/fonts/inter-vietnamese-400-normal.woff2",
+      "bytes": 4972,
+      "sha256": "547ad9fdaeb0ae43487f4b8a02e47c36553c0c0cb73c8aa98f93b7b615f6b55d"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/fonts/inter-vietnamese-700-normal.woff2",
+      "bytes": 5104,
+      "sha256": "5fafa3829a16d9ea5ac3a67c51e54186353122790b604a3e361f96cab188da8b"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/fonts/jetbrains-mono-vietnamese-400-normal.woff2",
+      "bytes": 3924,
+      "sha256": "efc9e0df126ca6dd1c37a022bfe1d664d23b3fcaa32979d2028ecb4c074306c8"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/fonts/jetbrains-mono-vietnamese-700-normal.woff2",
+      "bytes": 3992,
+      "sha256": "c95f3997692ba039a5d812313f82b832b3286d5f9de35a1695a2cc695548c44b"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/fonts/josefin-sans-vietnamese-400-normal.woff2",
+      "bytes": 4248,
+      "sha256": "51a50e62db1acf9b20fe0da6a70ef43c66a0fc62e3a50ccfca9181397d65e2a0"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/fonts/josefin-sans-vietnamese-700-normal.woff2",
+      "bytes": 4276,
+      "sha256": "1b91c69b52278a443a89a99a9977f013bd5fe6f4c12cb587fc4c934cd2f33823"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/fonts/lora-vietnamese-400-normal.woff2",
+      "bytes": 5292,
+      "sha256": "b30c3c155e2f2300aad1090dddc1965a6db52b0e48c840eba4a1f72cdb574ba6"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/fonts/lora-vietnamese-700-normal.woff2",
+      "bytes": 5288,
+      "sha256": "c6195d771bdd65f6d08633c6eef7320f1d5136030ed0a94c08b7a77cd8583690"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/fonts/manrope-vietnamese-400-normal.woff2",
+      "bytes": 4464,
+      "sha256": "dcb0ae6367203b04f930051188cbe02e8096c42db99d5ab6b77f16287fb4fa1b"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/fonts/manrope-vietnamese-700-normal.woff2",
+      "bytes": 4552,
+      "sha256": "36c3f8e0a1c59e1bc2fd2a9cabab5b478b488882beebb534e4bd1a8360bf845b"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/fonts/merriweather-vietnamese-400-normal.woff2",
+      "bytes": 6664,
+      "sha256": "5343bf4c31a643c573439ef85c587095b558716fe29d63ec4c53078200d2ea2f"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/fonts/merriweather-vietnamese-700-normal.woff2",
+      "bytes": 6660,
+      "sha256": "ffb524044bbe0844e3751f9df121587a08ecc86f6a7301b5a6c03614b01373b2"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/fonts/montserrat-vietnamese-400-normal.woff2",
+      "bytes": 7896,
+      "sha256": "575aa330708efd0385558f2649d4deedcfdab42059eeffbd5e53dcacddf614b0"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/fonts/montserrat-vietnamese-700-normal.woff2",
+      "bytes": 7904,
+      "sha256": "da6ed50e8a351c07e86d912207c8dd7a336c644ff6dbf2a40555a08f2406519e"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/fonts/noto-sans-vietnamese-400-normal.woff2",
+      "bytes": 5316,
+      "sha256": "0f0c8a4858f1f5b2701331cf0a471ee00824ed92d33ecb21c9248ded975e297f"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/fonts/noto-sans-vietnamese-700-normal.woff2",
+      "bytes": 5700,
+      "sha256": "81e42f41bb61f9d1b2004c243cf15ea4946dffb14be4888e76fb3ca3cb75cdf8"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/fonts/noto-serif-vietnamese-400-normal.woff2",
+      "bytes": 5240,
+      "sha256": "207dac0723db2e3832fb864c23a416dd953df68b27289acaec79ed94cd37b7ee"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/fonts/noto-serif-vietnamese-700-normal.woff2",
+      "bytes": 5820,
+      "sha256": "e2c65dbf3abb07aee564c409257b942d3baedc2f4fe2f585ae88bf3d821503fc"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/fonts/oswald-vietnamese-400-normal.woff2",
+      "bytes": 4068,
+      "sha256": "1356ffbf1775f5277b33d98fe88ac4296fc81940395204b7ba401be54c66ac13"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/fonts/oswald-vietnamese-700-normal.woff2",
+      "bytes": 4192,
+      "sha256": "915d954b1525a17b20d6dd9344f3cca74a4931080de5721958b2f9a049461496"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/fonts/playfair-display-vietnamese-400-normal.woff2",
+      "bytes": 5584,
+      "sha256": "8e05ed367ad11305be595bd17e48eea6ada9303a6414924563ceb72534342f76"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/fonts/playfair-display-vietnamese-700-normal.woff2",
+      "bytes": 5664,
+      "sha256": "560402596d5f067fab1884bd39cadedbc8da9b01f85e39f134c06fb4d4472f2d"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/fonts/plus-jakarta-sans-vietnamese-400-normal.woff2",
+      "bytes": 4096,
+      "sha256": "89bca04c713c80fb9ec1c757c21b3ea1bcb46fe1612e11c21ca78db121003280"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/fonts/plus-jakarta-sans-vietnamese-700-normal.woff2",
+      "bytes": 4268,
+      "sha256": "4dda300501fe09bb074a0559f9d58d8deede6cb9c34a06190d62d91f4790bc58"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/fonts/quicksand-vietnamese-400-normal.woff2",
+      "bytes": 5244,
+      "sha256": "9c223b5010d6e98e85a47526d2f8883ac749ea00bbdf55a1ad3424f8eabafaa0"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/fonts/quicksand-vietnamese-700-normal.woff2",
+      "bytes": 5068,
+      "sha256": "d47c86e798f2cade8b7d621c34f21c50f6a14346233cd3e56bdddaed14b320e0"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/fonts/raleway-vietnamese-400-normal.woff2",
+      "bytes": 7236,
+      "sha256": "4a5c4ac2798f5c0f19481494607048397fa3e45c2c34d4564842357d0cd98820"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/fonts/raleway-vietnamese-700-normal.woff2",
+      "bytes": 7272,
+      "sha256": "5abab2fa0408991a8861fb4e116dc995257e3fd26adba264572d30fb651f0b32"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/fonts/source-sans-3-vietnamese-400-normal.woff2",
+      "bytes": 6216,
+      "sha256": "06d1ea08ca0f42e1eba33fb67670d3aa24f0a5bc14f5076094f2e4c43790929d"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/fonts/source-sans-3-vietnamese-700-normal.woff2",
+      "bytes": 6136,
+      "sha256": "16b08bc821a9a93bc3c7379c41801edb0a35806e1eac54630467a7439ca8ca6c"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/fonts/source-serif-4-vietnamese-400-normal.woff2",
+      "bytes": 6296,
+      "sha256": "58ec5a4fb3472131b1b6ab1ede668f593381249a05069a79048558aa13ed69f6"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/fonts/source-serif-4-vietnamese-700-normal.woff2",
+      "bytes": 6408,
+      "sha256": "5212c78d7db64576b387facf4eaf33ea977816711302ee57d0743e855ca70482"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/fonts/space-grotesk-vietnamese-400-normal.woff2",
+      "bytes": 4296,
+      "sha256": "4e7fc2191af9ee0b3c0bf285beb6ec2a1fcfb02695f0eb7cb5f75c600df0e4b0"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/fonts/space-grotesk-vietnamese-700-normal.woff2",
+      "bytes": 4204,
+      "sha256": "96a6d0a746a024bfbcc0b09ed15278755070d73b686e6856458dd0ca8f5d772a"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/fonts/space-mono-vietnamese-400-normal.woff2",
+      "bytes": 7272,
+      "sha256": "a748973d5d192a27d69862f5af5f9182d4420d3a924e7b992ae82182e9b12cd8"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/fonts/space-mono-vietnamese-700-normal.woff2",
+      "bytes": 7332,
+      "sha256": "97f6df0559c6393b851812484ae859b7c539815d5fcdab7d17234492480fa16c"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/fonts/spectral-vietnamese-400-normal.woff2",
+      "bytes": 7676,
+      "sha256": "e8c68397acd8950ca955de46c130c6a393ea087d50e677bace1def6460f44883"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/fonts/spectral-vietnamese-700-normal.woff2",
+      "bytes": 7892,
+      "sha256": "baa7d057d6920b29ccfb612946c203e6893180b6f43f0e22def4d0e931a49a7e"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/fonts/work-sans-vietnamese-400-normal.woff2",
+      "bytes": 5020,
+      "sha256": "dd780ff7f679354e436b1e5b52c89e4843500e7ec36bb237e5c1d73fc89ef149"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/fonts/work-sans-vietnamese-700-normal.woff2",
+      "bytes": 5392,
+      "sha256": "4e9c8f3d4c7f0a450e6b6a44267703df393b072cb11f02f3dd141e95c18effda"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/licenses/archivo-OFL.txt",
+      "bytes": 4503,
+      "sha256": "c3c8402eec0e31dc9a76851235b1c02a0bb821488b2db8e35bcc2ab60ca8fc2b"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/licenses/barlow-OFL.txt",
+      "bytes": 6014,
+      "sha256": "4877e0c1b66f0b16cc3ebc4801c4def24c06252f618b9229428b20c7387aa0c0"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/licenses/be-vietnam-pro-OFL.txt",
+      "bytes": 6476,
+      "sha256": "0bd4db1cda123af9d91794b0f98324b7d7d81aef0fcaf78c433160153f2c6f25"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/licenses/bitter-OFL.txt",
+      "bytes": 4491,
+      "sha256": "b91c95cc26646b272255eb5a195f71fa369d96232754afdfe4e8e4f74eef427b"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/licenses/cabin-OFL.txt",
+      "bytes": 4487,
+      "sha256": "a885c972e7a44cdc01d57c569e4b059acc2ad8958dd520555c41971af248b7aa"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/licenses/crimson-pro-OFL.txt",
+      "bytes": 4511,
+      "sha256": "a36998c273ee904e6303921fce9da2fe49c96b42cfb0bc1b70de9c3b58546a41"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/licenses/exo-2-OFL.txt",
+      "bytes": 4489,
+      "sha256": "7644b74e07215f62af4ebbfcf2b0f06a428d70d32c41e751fba93763a683c3f5"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/licenses/fira-sans-OFL.txt",
+      "bytes": 4314,
+      "sha256": "18aabf190848725e2576eefb5c29ba06aac1029d02132252a7f312eac2e50cf3"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/licenses/ibm-plex-mono-OFL.txt",
+      "bytes": 5299,
+      "sha256": "23b0a9d0c6d3f140a0b77e483c5cfa6bba574325ef5cb189ed9f2fec4884533f"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/licenses/ibm-plex-sans-OFL.txt",
+      "bytes": 4429,
+      "sha256": "d0283623ef57e722fd0eb688a8041589670c608ab780cd3612d06ba6f153d3fd"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/licenses/inconsolata-OFL.txt",
+      "bytes": 4393,
+      "sha256": "11527366bb615a5246481b961bcc1f4e51cf5d44294a0bea01f59b61f400e299"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/licenses/inter-OFL.txt",
+      "bytes": 4477,
+      "sha256": "3b0a5fca3d17942cde889069889dedbbbd075e9b599968c82a95f4d944e9b345"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/licenses/jetbrains-mono-OFL.txt",
+      "bytes": 4524,
+      "sha256": "403581b69dac5cff4079205e01c6b467e56af449ecbd7247693ddb1baafa005b"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/licenses/josefin-sans-OFL.txt",
+      "bytes": 4624,
+      "sha256": "56a81de42b758828ed453bf712867221f6d4c05078ed28fba93dc4e06c6fa728"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/licenses/lora-OFL.txt",
+      "bytes": 4563,
+      "sha256": "948aed765160f7b974105606c21994715a171f89fca48e57bf1e0a23aca0bef1"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/licenses/manrope-OFL.txt",
+      "bytes": 4383,
+      "sha256": "d826ab6583b12c26807d8716a545bdbbb672df04f48608a364ba9efdbe501c30"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/licenses/merriweather-OFL.txt",
+      "bytes": 4611,
+      "sha256": "aa677c3f7682d9c4f7aa48fae3f3b9d0f8d70ac6ab47b9bc20a9cc2879e15af0"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/licenses/montserrat-OFL.txt",
+      "bytes": 4509,
+      "sha256": "f429f739351287574c0c3175a9222bb3e49c7cad3f568a04f2c08d74c107724e"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/licenses/noto-sans-OFL.txt",
+      "bytes": 4518,
+      "sha256": "54ec7b5a35310ad66f9f3091426f7028484cbf9ae1ab5da30122ee412a3009e1"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/licenses/noto-serif-OFL.txt",
+      "bytes": 4519,
+      "sha256": "45d545469122348b916bfa4d362f691c3f7f3af7169fd46f920845cae97923df"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/licenses/oswald-OFL.txt",
+      "bytes": 4388,
+      "sha256": "23916cdee678823c3c517c699cb2e043088de0d46c959eeaa168b54bb84534df"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/licenses/playfair-display-OFL.txt",
+      "bytes": 4630,
+      "sha256": "c052aafd2a71e90bcee6e69f475029d430a10d548c08ffcae350171f0e9668b1"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/licenses/plus-jakarta-sans-OFL.txt",
+      "bytes": 4534,
+      "sha256": "e07fd1167c2aaaa6fb965dd66e1e73b13c9c95b76b2d648b6e938780f30b37af"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/licenses/quicksand-OFL.txt",
+      "bytes": 4443,
+      "sha256": "f44e4e5dd4655efc07bc9a843a3d2448e45d2e389960b5c44be83d079bb28ae7"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/licenses/raleway-OFL.txt",
+      "bytes": 4530,
+      "sha256": "7bda8fcb7cfe5a162bb615e16bf4f94c7ef78de6f82ee44d219bf24a013b7ba2"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/licenses/source-sans-3-OFL.txt",
+      "bytes": 4314,
+      "sha256": "18aabf190848725e2576eefb5c29ba06aac1029d02132252a7f312eac2e50cf3"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/licenses/source-serif-4-OFL.txt",
+      "bytes": 4314,
+      "sha256": "18aabf190848725e2576eefb5c29ba06aac1029d02132252a7f312eac2e50cf3"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/licenses/space-grotesk-OFL.txt",
+      "bytes": 4401,
+      "sha256": "18a4de52385f6b988782639d5d0cc1326e5a8c2de9a7f01d7b20d9aedcc60943"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/licenses/space-mono-OFL.txt",
+      "bytes": 4726,
+      "sha256": "761663b7fb7667764f42243f9b1b2bcfccf41b158a7ab508bed4961dcf377eab"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/licenses/spectral-OFL.txt",
+      "bytes": 5866,
+      "sha256": "22ca006c8a0edb513ee188722d72e9f65cbb19f07abb71bd7a898bc926503609"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/licenses/work-sans-OFL.txt",
+      "bytes": 4515,
+      "sha256": "e7c426573d51f3d2e5e92254878c862344ffa0b9272f79a880f9f99010f002c7"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/manifest.json",
+      "bytes": 44973,
+      "sha256": "d0cc07056aab2d2a837194b04d27b60f54b04595b32ce3f632688bfd7042fc85"
+    },
+    {
+      "path": "packs/canvio-font-vietnamese/NOTICE.md",
+      "bytes": 5334,
+      "sha256": "74303fd34573bae1b3b37b7c8672e0c1c85cc8ea431b8e43efbebf42da0e4015"
+    },
+    {
+      "path": "packs/canvio-hr-starter/icons/analytics.svg",
+      "bytes": 872,
+      "sha256": "77dbdc7a4a0c05d9cf82f93aec4b96aaf3ae8dc3e097d18ff27733acf3058200"
+    },
+    {
+      "path": "packs/canvio-hr-starter/icons/policy.svg",
+      "bytes": 612,
+      "sha256": "9f7e5093d6caf59f2b155b173a236ad20699511f211ba2f5d4e8d014aa837aaa"
+    },
+    {
+      "path": "packs/canvio-hr-starter/icons/recruitment.svg",
+      "bytes": 862,
+      "sha256": "c3e6d458f80cbe213131473189a9ea9b58047471b33fa6510fc6265d54163419"
+    },
+    {
+      "path": "packs/canvio-hr-starter/icons/team.svg",
+      "bytes": 862,
+      "sha256": "be3a3fbb31911053f907701d5819166e4dee35e17ee9b897d7f1f43bc3e4f3a1"
+    },
+    {
+      "path": "packs/canvio-hr-starter/icons/training.svg",
+      "bytes": 724,
+      "sha256": "36f5c74f117b8ef879af4f74ecad4c535a20a25fce1016a2be144425a4d6a174"
+    },
+    {
+      "path": "packs/canvio-hr-starter/manifest.json",
+      "bytes": 3057,
+      "sha256": "4fcb27bf27d3b7dbb76c41a0fe4a711099bccaaff741697573c99aac83011409"
     },
     {
       "path": "packs/canvio-icons-starter/briefcase.svg",
@@ -2084,6 +2619,2901 @@
       "path": "packs/canvio-icons-starter/users.svg",
       "bytes": 293,
       "sha256": "1a5444b14361aa51b223f6f15918fa107e8e6aac6ce560a83e1fd013068881a2"
+    },
+    {
+      "path": "packs/canvio-vn-dishes/art/banh-beo-seal.png",
+      "bytes": 86539,
+      "sha256": "f2154fd9e94c0a03bb3ecfd280f2c7c844259226815c6043195cb7a933b78fb5"
+    },
+    {
+      "path": "packs/canvio-vn-dishes/art/banh-beo.png",
+      "bytes": 101833,
+      "sha256": "853a0b0d1a5e8b8c945972615a82e2277cab1624baee0b32706b3994dc7722ac"
+    },
+    {
+      "path": "packs/canvio-vn-dishes/art/banh-bot-loc-seal.png",
+      "bytes": 76622,
+      "sha256": "edd0c7054571bdd3e89439ee32ee321099e16dd4990f3d22c79496de77a371ee"
+    },
+    {
+      "path": "packs/canvio-vn-dishes/art/banh-bot-loc.png",
+      "bytes": 84043,
+      "sha256": "1bf26b18720e22e1c60876c3118a697136d2c12b3da3547f4c627dcd2789612a"
+    },
+    {
+      "path": "packs/canvio-vn-dishes/art/banh-can-seal.png",
+      "bytes": 89146,
+      "sha256": "f66e4227ed4d4894f22b5cf1c4e7f1634f46f8f875e56ffda5a31fe30b362d56"
+    },
+    {
+      "path": "packs/canvio-vn-dishes/art/banh-can.png",
+      "bytes": 111448,
+      "sha256": "f508776d5dfa7e920742fdad9fe79381bd6b6a1301fd2718733b72c46417ac72"
+    },
+    {
+      "path": "packs/canvio-vn-dishes/art/banh-canh-cua-seal.png",
+      "bytes": 88530,
+      "sha256": "59739a691fffb3701cbc35cad00aacd4de8994400b8f005c45f4d6bf16584c51"
+    },
+    {
+      "path": "packs/canvio-vn-dishes/art/banh-canh-cua.png",
+      "bytes": 99396,
+      "sha256": "6300195ff69c3f18b9cc010a1b71daa1d05502eda6f8dbc348406536b0592f7c"
+    },
+    {
+      "path": "packs/canvio-vn-dishes/art/banh-chung-seal.png",
+      "bytes": 63738,
+      "sha256": "a214d6a8acd79d834ba8cc86a2dc23afb5270867fe21c4172c9dc60cc16665d8"
+    },
+    {
+      "path": "packs/canvio-vn-dishes/art/banh-chung.png",
+      "bytes": 51914,
+      "sha256": "e680b4a699adc936448a72a861e8f285458b3b98ca6f2f2093eb4cca962726a0"
+    },
+    {
+      "path": "packs/canvio-vn-dishes/art/banh-cuon-seal.png",
+      "bytes": 80875,
+      "sha256": "2c11a986fd47502a1833606fcfd5875034fca0a8d436e5be45f47228ed14e080"
+    },
+    {
+      "path": "packs/canvio-vn-dishes/art/banh-cuon.png",
+      "bytes": 77674,
+      "sha256": "5926cca850291d9f88f5e9d6b4ff99f449ed6243b26337784ba64d07b04afb34"
+    },
+    {
+      "path": "packs/canvio-vn-dishes/art/banh-da-cua-seal.png",
+      "bytes": 86745,
+      "sha256": "fe83b696a3842865e83f995e58fcd6f0923d6f6ec01268a458bfee76d13a669f"
+    },
+    {
+      "path": "packs/canvio-vn-dishes/art/banh-da-cua.png",
+      "bytes": 97323,
+      "sha256": "97fb9b4f31cb1e6e63e4ac7ddb3cf020023e786dfe0449282b67836d78a6f3fe"
+    },
+    {
+      "path": "packs/canvio-vn-dishes/art/banh-khot-seal.png",
+      "bytes": 89032,
+      "sha256": "7fbe97a89cbfcbfa42188af267676b5189bf15778f93959e0b422403b43100a2"
+    },
+    {
+      "path": "packs/canvio-vn-dishes/art/banh-khot.png",
+      "bytes": 93495,
+      "sha256": "84b97b87a1da2d7d94a6387d9e7a594a2341e3e2465801012682c94f1fd29ba1"
+    },
+    {
+      "path": "packs/canvio-vn-dishes/art/banh-mi-hoi-an-seal.png",
+      "bytes": 72908,
+      "sha256": "0adb1ce3baef1931e0db9ca6d6e4edc4969b44f88160195c06159f718d85946d"
+    },
+    {
+      "path": "packs/canvio-vn-dishes/art/banh-mi-hoi-an.png",
+      "bytes": 79325,
+      "sha256": "58e93808f19e714f702bf0dd3b528964c73c9ce83169420368e14310ab7be140"
+    },
+    {
+      "path": "packs/canvio-vn-dishes/art/banh-tet-seal.png",
+      "bytes": 81943,
+      "sha256": "2ea12965660a65b352dadfbae25943135b8b84456f70645d7fb2d2677f3017a8"
+    },
+    {
+      "path": "packs/canvio-vn-dishes/art/banh-tet.png",
+      "bytes": 92943,
+      "sha256": "ac775ee3c290bf4d1eb5257ac69fcdb1d51ec670bfed1ce18086a63109208f3f"
+    },
+    {
+      "path": "packs/canvio-vn-dishes/art/banh-trang-cuon-thit-heo-seal.png",
+      "bytes": 81663,
+      "sha256": "4a08a36650c31879c9ea6e2d974971d8a21fe9c27584d0d31e10940e438f73b1"
+    },
+    {
+      "path": "packs/canvio-vn-dishes/art/banh-trang-cuon-thit-heo.png",
+      "bytes": 83281,
+      "sha256": "131e756a2199dee0849a9b48376de02b62de29148bf1d0a83f3b56257196d4a1"
+    },
+    {
+      "path": "packs/canvio-vn-dishes/art/banh-xeo-seal.png",
+      "bytes": 81336,
+      "sha256": "686847711dde67694e781845175b6d2bbf4139d109aa223943b377b6b15ef73d"
+    },
+    {
+      "path": "packs/canvio-vn-dishes/art/banh-xeo.png",
+      "bytes": 87377,
+      "sha256": "c9d9efcb18ac1b6e2559a7d3eafd65e2caacd4d03f46821359d879d20012b900"
+    },
+    {
+      "path": "packs/canvio-vn-dishes/art/bun-bo-hue-seal.png",
+      "bytes": 88836,
+      "sha256": "4fdbe4204770e209fb306b07c2838c20dfe1b34d8bc896723c30775b30ee7e80"
+    },
+    {
+      "path": "packs/canvio-vn-dishes/art/bun-bo-hue.png",
+      "bytes": 103563,
+      "sha256": "30e51aa70a23a5165fd83b6f0f52e82f8b83086a3c46bd6da1c12659967d9b0e"
+    },
+    {
+      "path": "packs/canvio-vn-dishes/art/bun-cha-ca-seal.png",
+      "bytes": 87940,
+      "sha256": "ca86642669c4eff384168827737010b413f355f79da4c8c9b2c6493c05019da7"
+    },
+    {
+      "path": "packs/canvio-vn-dishes/art/bun-cha-ca.png",
+      "bytes": 100852,
+      "sha256": "c7e8294c81b805716aa39c2ee2e16729d4f9b96a7628351c2d106654c4db49fb"
+    },
+    {
+      "path": "packs/canvio-vn-dishes/art/bun-cha-seal.png",
+      "bytes": 90307,
+      "sha256": "086b541957e07b2dc97e563f91c922c7503b2494ce3d95e8299f3edddee581b8"
+    },
+    {
+      "path": "packs/canvio-vn-dishes/art/bun-cha.png",
+      "bytes": 115392,
+      "sha256": "4ab11db5e4d47c86e4c1e4b9e0e59345b8d78fc2f830f66f7d0d4ebf7fde055b"
+    },
+    {
+      "path": "packs/canvio-vn-dishes/art/bun-dau-mam-tom-seal.png",
+      "bytes": 86586,
+      "sha256": "1dd6c12db8fbadb9bc5a0aca84164f056937d10fde04f0f3a567251571ce7a2d"
+    },
+    {
+      "path": "packs/canvio-vn-dishes/art/bun-dau-mam-tom.png",
+      "bytes": 91675,
+      "sha256": "117c1a739ffc7fd56679b1c40d3dca64b5f376769921cf803f99581819ea9ae3"
+    },
+    {
+      "path": "packs/canvio-vn-dishes/art/bun-thang-seal.png",
+      "bytes": 87817,
+      "sha256": "2de645f6c2177fb44513a06d183b61ea9659664ff7f44e0ce5950c8125e43f82"
+    },
+    {
+      "path": "packs/canvio-vn-dishes/art/bun-thang.png",
+      "bytes": 107116,
+      "sha256": "9e46743e7d944dcefe2ca0463afb8d4a296a2d6493b4014c6025a0673b6bdd4e"
+    },
+    {
+      "path": "packs/canvio-vn-dishes/art/ca-kho-to-seal.png",
+      "bytes": 82216,
+      "sha256": "ecd3695798b2200dcec7b8fd1a8cd242e003e76f32659847703b3bc0ad47e344"
+    },
+    {
+      "path": "packs/canvio-vn-dishes/art/ca-kho-to.png",
+      "bytes": 96813,
+      "sha256": "d9c835a6c1736879dac5b82108c28d3aa7d56e79001c5b3cfdd82019ff78a592"
+    },
+    {
+      "path": "packs/canvio-vn-dishes/art/ca-loc-nuong-trui-seal.png",
+      "bytes": 78988,
+      "sha256": "6bd1a744fc53d23bac633eb9f1e324be7389383eb4109ac8a66ecc4a64f51332"
+    },
+    {
+      "path": "packs/canvio-vn-dishes/art/ca-loc-nuong-trui.png",
+      "bytes": 81509,
+      "sha256": "50f49f5efaeb231e0bdfb77b834869d6fbbc3bd2901f083fc2139c54a411d284"
+    },
+    {
+      "path": "packs/canvio-vn-dishes/art/ca-phe-sua-da-seal.png",
+      "bytes": 74539,
+      "sha256": "174d28a23f5b2d27f6e2b424c9b1b6301bf739f0bc38a872ec8c298f513558e7"
+    },
+    {
+      "path": "packs/canvio-vn-dishes/art/ca-phe-sua-da.png",
+      "bytes": 73206,
+      "sha256": "937c42124d4840f1b488a2d2fb18bad49686da756da0fc46c78c6921c7f9262e"
+    },
+    {
+      "path": "packs/canvio-vn-dishes/art/ca-phe-trung-seal.png",
+      "bytes": 71329,
+      "sha256": "ab42da51fa131ce6905d871b49a2a6323b85db1de3c9f991ff3a9bde65e2100f"
+    },
+    {
+      "path": "packs/canvio-vn-dishes/art/ca-phe-trung.png",
+      "bytes": 64081,
+      "sha256": "c2a7d27b4ad802b406721207ea67c86836129d443c1e655c1276496df12d29e0"
+    },
+    {
+      "path": "packs/canvio-vn-dishes/art/cao-lau-seal.png",
+      "bytes": 82047,
+      "sha256": "ba88c38a8ede72c8caeda48b3579ec4505a5c3e0f1e7d97b2b1dfb20a5b127d3"
+    },
+    {
+      "path": "packs/canvio-vn-dishes/art/cao-lau.png",
+      "bytes": 95067,
+      "sha256": "6a2ffeeb3d3deb91c25e755dbb405dbc4f2f942205fa8ef272473e4273c99dae"
+    },
+    {
+      "path": "packs/canvio-vn-dishes/art/cha-ca-la-vong-seal.png",
+      "bytes": 79522,
+      "sha256": "3bfe633321ec0964a4f318027a4615ccc658659a2b62cc400f5b8075fce9498f"
+    },
+    {
+      "path": "packs/canvio-vn-dishes/art/cha-ca-la-vong.png",
+      "bytes": 84206,
+      "sha256": "d7b618412078d5ffd989d81aa6f99090117566580b2e2ea2c9184966d73e3f4a"
+    },
+    {
+      "path": "packs/canvio-vn-dishes/art/cha-muc-seal.png",
+      "bytes": 71113,
+      "sha256": "e6286e92acac4611785033eb9c06bc415cb970f932cfd54b133c6b19bddc993e"
+    },
+    {
+      "path": "packs/canvio-vn-dishes/art/cha-muc.png",
+      "bytes": 64189,
+      "sha256": "8a77990ba189f865bad42c3fffd54ca64a33995d38ee7d6197cb4b9573967c45"
+    },
+    {
+      "path": "packs/canvio-vn-dishes/art/che-ba-mau-seal.png",
+      "bytes": 70752,
+      "sha256": "9140c359d6e85e8cf3eed8f5a2bdb46caa0640fe185ea744ec6bffa022935046"
+    },
+    {
+      "path": "packs/canvio-vn-dishes/art/che-ba-mau.png",
+      "bytes": 66687,
+      "sha256": "74408acfc375790bac56222586627e2bd89263176bc0a7c538abfcb7e37bcf74"
+    },
+    {
+      "path": "packs/canvio-vn-dishes/art/com-ga-seal.png",
+      "bytes": 68963,
+      "sha256": "983e2d0fd509b6918f3b9dd14387efb3441a77715870387f3d72004ee15d8c91"
+    },
+    {
+      "path": "packs/canvio-vn-dishes/art/com-ga.png",
+      "bytes": 62151,
+      "sha256": "3391fb836ef9109cc452c8dda7a72ec69f13c1188a7ed210c420470e13a1d28d"
+    },
+    {
+      "path": "packs/canvio-vn-dishes/art/com-hen-seal.png",
+      "bytes": 81280,
+      "sha256": "68d2061f14abecd1dfe2c60257839927a9b318956379ce343e3a5a96f88032d3"
+    },
+    {
+      "path": "packs/canvio-vn-dishes/art/com-hen.png",
+      "bytes": 89175,
+      "sha256": "5b9523d3a273902ef75f8f7d40e424f5914763d1b643d97eaf9a81333af348ab"
+    },
+    {
+      "path": "packs/canvio-vn-dishes/art/com-tam-seal.png",
+      "bytes": 74937,
+      "sha256": "c3f118760d2b870d33dea321a5fb086522978f3b58fa53a27cdca1e4dd125e18"
+    },
+    {
+      "path": "packs/canvio-vn-dishes/art/com-tam.png",
+      "bytes": 70041,
+      "sha256": "7a49afedad21afc3462c8a31a9946e13d4c8c393eb61e8a1c3a7a5a0abcdfd19"
+    },
+    {
+      "path": "packs/canvio-vn-dishes/art/goi-cuon-seal.png",
+      "bytes": 76888,
+      "sha256": "4d323f0ddc89fbd8d7a7419f5c652bc9cab91b360d2996c9696d58caee4e9704"
+    },
+    {
+      "path": "packs/canvio-vn-dishes/art/goi-cuon.png",
+      "bytes": 73556,
+      "sha256": "daf5639f02057433bb87b7fa80396db30dc2dc412ab601717d8ba70f2079c51b"
+    },
+    {
+      "path": "packs/canvio-vn-dishes/art/hu-tieu-nam-vang-seal.png",
+      "bytes": 89713,
+      "sha256": "6534d94a9143dde0872ac2faf95bf340c82f296aece4148b78f0f4ad13b78d1d"
+    },
+    {
+      "path": "packs/canvio-vn-dishes/art/hu-tieu-nam-vang.png",
+      "bytes": 103008,
+      "sha256": "2dc195de877781b68de7ce0040f8095c1a67c747a2188c3bf27c1c8556feb97a"
+    },
+    {
+      "path": "packs/canvio-vn-dishes/art/lau-mam-seal.png",
+      "bytes": 83509,
+      "sha256": "b6527143eba75bb66ac753c5625728443fee11a2db832ea7d646fcbff5c1f9ee"
+    },
+    {
+      "path": "packs/canvio-vn-dishes/art/lau-mam.png",
+      "bytes": 93712,
+      "sha256": "5767be175cada8145675c5a446e223a9d7ed5fbc144f955559100c10c0928ad5"
+    },
+    {
+      "path": "packs/canvio-vn-dishes/art/mi-quang-seal.png",
+      "bytes": 88657,
+      "sha256": "8e98be1263e5727ff9867c699da107b27d7f21b367991353ef4a5ac49b43392b"
+    },
+    {
+      "path": "packs/canvio-vn-dishes/art/mi-quang.png",
+      "bytes": 101390,
+      "sha256": "a71e5dff3be788d3ab80960b9f5da10178ddf8e6ff7d75a8a2ac2037ec626bc8"
+    },
+    {
+      "path": "packs/canvio-vn-dishes/art/nem-lui-seal.png",
+      "bytes": 82326,
+      "sha256": "1a5caedfc3c664f10252ea32c1b4799f5f27263a36c0de4c3c499a91039b312b"
+    },
+    {
+      "path": "packs/canvio-vn-dishes/art/nem-lui.png",
+      "bytes": 103582,
+      "sha256": "ea600307649a4a7b873164b078ca9ccfae65de2c31d08237a88675486e327fe7"
+    },
+    {
+      "path": "packs/canvio-vn-dishes/art/nem-ran-seal.png",
+      "bytes": 78440,
+      "sha256": "34dcad2b596303b4c35403eb4008a0c9e01d86f6b8b11c6e284963300f3e2aef"
+    },
+    {
+      "path": "packs/canvio-vn-dishes/art/nem-ran.png",
+      "bytes": 88417,
+      "sha256": "c23498f1881bf61d95aef03a0ca4875423a1c2fa08bd3fed3f68f3e58115bf57"
+    },
+    {
+      "path": "packs/canvio-vn-dishes/art/pho-bo-seal.png",
+      "bytes": 84250,
+      "sha256": "be5070f09fd129ef0e1cf2573872766ced392019dc136a6c004542282cfcf224"
+    },
+    {
+      "path": "packs/canvio-vn-dishes/art/pho-bo.png",
+      "bytes": 101448,
+      "sha256": "5dcfb6d8e2c8bad28b34749f2079be6076f105032eca64caccb1f7b70d33f782"
+    },
+    {
+      "path": "packs/canvio-vn-dishes/art/xoi-xeo-seal.png",
+      "bytes": 66173,
+      "sha256": "fc0d77db2dc55cd2e60749acd67ce63bc74f30de79ccbd882fb711646e023cb0"
+    },
+    {
+      "path": "packs/canvio-vn-dishes/art/xoi-xeo.png",
+      "bytes": 68968,
+      "sha256": "3061c976cbc47db49eedb0d3588537934189936dd469abbd225baefb4566771d"
+    },
+    {
+      "path": "packs/canvio-vn-dishes/LICENSE.txt",
+      "bytes": 1454,
+      "sha256": "7ebead582e3aa406cf7c27a909a256900a77bdb4b17737ca62bd515fc1ad2fc2"
+    },
+    {
+      "path": "packs/canvio-vn-dishes/manifest.json",
+      "bytes": 31332,
+      "sha256": "8637d993aec5f61b2ad14d15583d7572c941f69803bdc65d5f0425b3bad42355"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-1/art/bai-dinh.svg",
+      "bytes": 474,
+      "sha256": "94f2f79a2f71c490d3295ae891c73b9cc65a5fd92501d9778927f0783922d999"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-1/art/banh-khau-xen-muong-lay.svg",
+      "bytes": 525,
+      "sha256": "2ab3bc78dbe1f0699b5d95db4363e4bac1baeef4675c9d00157967b6e695d3e4"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-1/art/bia-le-loi-nam-nhun.svg",
+      "bytes": 459,
+      "sha256": "632ea6135a0e6601adcde0557818eccbe2ec4f6af8ce91d77a1c916dd5a952ba"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-1/art/bia-que-lam-ngu-che-son-la.svg",
+      "bytes": 468,
+      "sha256": "d7e89a48e2a2e655b7c7af09ebc842293417815edff801ae699533e0b85aa007"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-1/art/ca-kho-vu-dai.svg",
+      "bytes": 594,
+      "sha256": "5ce764e03f6b6bec78d60ab56eebe7828413139e10c643a31eaddac106966767"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-1/art/ca-tru.svg",
+      "bytes": 459,
+      "sha256": "8b786aebd93e1bd9ddf4853519b0217477ca033f005e4ee9cdbb2f0c189042ff"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-1/art/cam-sanh-ham-yen.svg",
+      "bytes": 584,
+      "sha256": "34ff3e5b50e6fc5edc23fac2b7a5807d8abca2edd241a7a87028fe284c500678"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-1/art/cao-nguyen-da-dong-van.svg",
+      "bytes": 540,
+      "sha256": "d378d77b2f1441474a67965d69f9082e567e9f602c976560d4ec314342197aa1"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-1/art/cau-long-bien.svg",
+      "bytes": 479,
+      "sha256": "981d012fad80a261a50c3e6b6adc225fd5624930fd58def48a1c859042fb4936"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-1/art/cau-muong-thanh-nam-rom.svg",
+      "bytes": 413,
+      "sha256": "c22de2abe4c5fd8d3f66951d230e136f4d5842a944ce637706625958a60495e9"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-1/art/cau-pa-uon-quynh-nhai.svg",
+      "bytes": 396,
+      "sha256": "2b029370af5d59c08cd0341f47ada7bf6e351b43ea2a9656b71aa7e9b99e5ac1"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-1/art/cay-con-long-tong.svg",
+      "bytes": 455,
+      "sha256": "f4bc4f6187e5b6ff1ddb81a2b3de392f6cb925d947b41fb3b5fadb04d405f00c"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-1/art/cay-da-tan-trao.svg",
+      "bytes": 543,
+      "sha256": "b4c687d97927f572183c804d47e257725a5f2d73b5857465e4d85ac511d39fc6"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-1/art/cay-neu-het-cha-moc-chau.svg",
+      "bytes": 510,
+      "sha256": "6a58a1647cb447565ef1b9f1808efd6bc214923095239d5f71ba85d8373e2695"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-1/art/cham-cheo-thai-son-la.svg",
+      "bytes": 481,
+      "sha256": "c3cdc7f0a4761b5cd6ac59f050863d7eea3cd3f18b8dfa8ac48af0114147fee6"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-1/art/che-shan-suoi-giang.svg",
+      "bytes": 531,
+      "sha256": "f1375d46a96aba6fb6c1e42168a6dc2794bbf9f443a99bee8c1fbd474de96ec9"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-1/art/chua-huong.svg",
+      "bytes": 509,
+      "sha256": "13552bec8254936d7d1d607d37262663bc12ec6c61cb027c8e14120ece301164"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-1/art/chua-mot-cot.svg",
+      "bytes": 469,
+      "sha256": "33d194b61d14a9483cab60b9cce4fa33f3affdacac8147538d371959dda58a5a"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-1/art/co-loa.svg",
+      "bytes": 455,
+      "sha256": "3505cc426e6597cc655ffe5dabaff99978502ae7464e2ce20d26acaeb2298742"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-1/art/com-chay.svg",
+      "bytes": 435,
+      "sha256": "d37a6271f7e68b118df330d76e8d6886e5b37fc520220193f3e4e78358f52f54"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-1/art/com-lang-vong.svg",
+      "bytes": 495,
+      "sha256": "5926931b42ce5be8e82d947ad88efcf02a733b9f14bd2d868e4e33ce00164e71"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-1/art/com-tu-le.svg",
+      "bytes": 486,
+      "sha256": "7c80581be17c738f53846273b0203d9c2d17f98cf7556ce3d45be760581a431f"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-1/art/cot-co-lung-cu.svg",
+      "bytes": 475,
+      "sha256": "85ab5d66d56271dbabd2e1adfefc27f879fa2695d571dab31d1fc1cbabbdae0d"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-1/art/cot-co.svg",
+      "bytes": 519,
+      "sha256": "afebd02bee7f4f7de916a5d629b15c541ccb7991d87e6ba385d65d65c5fef6e1"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-1/art/cot-moc-a-pa-chai.svg",
+      "bytes": 450,
+      "sha256": "679b3828535de5c8acefc088215e40fa12cba65cbddf1f3149175e1626167d2a"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-1/art/dan-may-tre-thai-na-tau.svg",
+      "bytes": 513,
+      "sha256": "9eb78319661b43e070e4822ca30ab7e7b464611b1e1374ab4f7be724927faa28"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-1/art/de-nui.svg",
+      "bytes": 649,
+      "sha256": "5bc3200563e3daac0a083cf0450306dadc43fb7e545e091767ac445b5d1b72d7"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-1/art/den-dong-cuong.svg",
+      "bytes": 652,
+      "sha256": "b2901d427f3c9455a23a1540fb5459e092fa41eba5a6c30cbe290108311a4c51"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-1/art/den-trung-thu-thanh-tuyen.svg",
+      "bytes": 603,
+      "sha256": "6e198be2f1dfd9d8cb8c765195e34069cfe2ce5d5f0a197464f6cacc0dd8fe27"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-1/art/deo-o-quy-ho-tam-duong.svg",
+      "bytes": 422,
+      "sha256": "dcf2100a553c25a176590367fc557a1f295858ac33f10f957fb920936b66a89c"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-1/art/deo-pha-din-thuan-chau.svg",
+      "bytes": 437,
+      "sha256": "f9a321068ec7e9b04d8bdd2af1c55d76e2dd57b0d31687717cd7caa4a1289ddd"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-1/art/det-tho-cam-lu-ban-hon.svg",
+      "bytes": 451,
+      "sha256": "30cab83c4abaa4bd63a0356fa16c309b20df89702d46f564dfb0c69949c0640a"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-1/art/dinh-fansipan.svg",
+      "bytes": 480,
+      "sha256": "d6490fb40748c780e703e935926714cece7c2f2a74bdbaff8f41317754064a6f"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-1/art/dinh-ho-vuong.svg",
+      "bytes": 534,
+      "sha256": "5e76c8114fad5c032c1df27c4046c8f263b96cb70ed735c53d295b2c844cbf87"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-1/art/dinh-hoang-a-tuong.svg",
+      "bytes": 547,
+      "sha256": "c6e9872b13396461f5d73a55e119b02513666780ce384444c4c220be610d76d7"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-1/art/dinh-tan-trao.svg",
+      "bytes": 446,
+      "sha256": "78371a88f9c9e03702416b6ab9d79295240c4fc5da036d7ca70b7dceb6373be2"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-1/art/doan-mon.svg",
+      "bytes": 661,
+      "sha256": "1884398f0bc39b28d942e57a21054b85dc0aa84a6b1d63423938f33307fd40d2"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-1/art/doi-a1-dien-bien-phu.svg",
+      "bytes": 407,
+      "sha256": "fffb028663f850959c34435bb8586dbba21f155e1349e91de42e354bb5beacd6"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-1/art/doi-che-moc-chau.svg",
+      "bytes": 494,
+      "sha256": "b221d987b8133c64323f9e347101c9bdbc169a05276dcff5ce9f3fda6759c768"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-1/art/dong-lua-muong-thanh.svg",
+      "bytes": 471,
+      "sha256": "8c0ecd6fd6f34faaf1ecdcfdb0d895c6f0d1050334471b527d7480e5c72c33e1"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-1/art/dong-tien-son-binh-lu.svg",
+      "bytes": 442,
+      "sha256": "a556eafa7a12851785c00e1cecb2366bcba2f375ffa953e891a2ab7e5ed4bc23"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-1/art/du-luon-khau-pha.svg",
+      "bytes": 482,
+      "sha256": "4d5ce208a89b6ff376f1349d3814ae2ff702ff4d351f0585cfd0a4f00df49cc4"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-1/art/duong-lam.svg",
+      "bytes": 479,
+      "sha256": "5361b7e0e0602089988787c8871a7e45ddfefd91891cd7456c63b1d27f451e04"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-1/art/gau-tao-dao-san.svg",
+      "bytes": 547,
+      "sha256": "dc901172350018a604063f30e296ebc4240bd03bd1576956f5c6633ea8da49da"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-1/art/giay-mong-son-la.svg",
+      "bytes": 459,
+      "sha256": "01b3078ebd6f9b6fd1d8529893731c35f6dc64d3e9958d85002a236cb1459235"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-1/art/gom-bat-trang.svg",
+      "bytes": 506,
+      "sha256": "b9698cd9aeda785cb10bf3ef69ad3109c88aa84a10bf3509ec255f6968c8fa0c"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-1/art/gui-mang-nam-ban.svg",
+      "bytes": 463,
+      "sha256": "9f8690b1546d9f6979aaa4ce20a1e14b02d8d9a68318f11c9784ef40a9b07eba"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-1/art/ham-de-castries-dien-bien-phu.svg",
+      "bytes": 484,
+      "sha256": "e546122484c052ea7f6660e120e7e0ba15764abe3d58f791341448ae901dfedd"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-1/art/hang-mua.svg",
+      "bytes": 495,
+      "sha256": "07cacd6dcba5abd2159801c71620838d145074a2708a397172e8e5af7aca6f20"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-1/art/ho-guom.svg",
+      "bytes": 494,
+      "sha256": "546e978f915ce212b1659373c3bb9bd8c942e799036673d836fbe0d8b25ba4d1"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-1/art/ho-pa-khoang-muong-phang.svg",
+      "bytes": 521,
+      "sha256": "411adab29b124b2c1ae8148b304d8a9d858cfcf0d7af39683fc17d47052e8b2d"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-1/art/ho-thac-ba.svg",
+      "bytes": 473,
+      "sha256": "e4c50964a1009bd7859573f504bf0a5412534cb78d2437d62c364ec1548ff7f2"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-1/art/hoa-ban-dien-bien.svg",
+      "bytes": 555,
+      "sha256": "82c19b4f6e6a0b375b71512ebbd2f038b54d9749242be2e1942e3e681127a8ad"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-1/art/hoa-lu.svg",
+      "bytes": 550,
+      "sha256": "9ccd3de249c507ddd37ca4f75924538dc8f93f8a603d4adf40e6d124d3620f91"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-1/art/hoa-man-na-ka-moc-chau.svg",
+      "bytes": 507,
+      "sha256": "fa48ad97893d8be73449b4d64b0d967960829f72ba1f693679463f3d1a20f251"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-1/art/hoi-giong.svg",
+      "bytes": 569,
+      "sha256": "6d529d527426b6fa1285278a09b35dabcf7fe71c8a7620b51de67d30199fb665"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-1/art/keo-co-ta-van.svg",
+      "bytes": 505,
+      "sha256": "fce7dc155b7fd94d02d3258214f26bc4220905e3e19bcc39cf41bc305578ea5d"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-1/art/khai-an-den-tran.svg",
+      "bytes": 520,
+      "sha256": "d4af231e8d47cc0d8bbb2eedc0832fd30d6141e4c83d468c5081064d1fa28987"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-1/art/khan-pieu-thai-den-son-la.svg",
+      "bytes": 495,
+      "sha256": "bd0e492d726950246720768f644431ab8b915022deddd172b2d5bd1fe97b7224"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-1/art/khau-cut-nha-san-thai-den-son-la.svg",
+      "bytes": 485,
+      "sha256": "f71110a6b49e4cc74440255a2559a4e6eeb474760772d81b1aeca3a66cabb2e6"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-1/art/khen-mong-tua-chua.svg",
+      "bytes": 477,
+      "sha256": "88e6e175f12730cfaffe6d68901b2e969014b99e6de01ff7f5b24bac4ad36e42"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-1/art/khue-van-cac.svg",
+      "bytes": 522,
+      "sha256": "74a51d5b2ae6d924b6af773976cb7d742e42f41ac41a70aa3a268968c80608ca"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-1/art/la-hu-pa-u.svg",
+      "bytes": 480,
+      "sha256": "eb4c0360727ad30b4171eb4f8e8dce555b980f3a40f54d91303ba5d154666f56"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-1/art/lanh-lung-tam.svg",
+      "bytes": 507,
+      "sha256": "f14d9801ed35c5a0d3f00199967b631c6b12d8bc9c238d8dd54935df90b20ce1"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-1/art/ma-pi-leng.svg",
+      "bytes": 514,
+      "sha256": "62784de663fc8dd3e48cba8a3fcad1b474124aaf24c08d7c07b0376f0187cb7c"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-1/art/mong-hoa-bac-ha.svg",
+      "bytes": 504,
+      "sha256": "e02f1fa9b72e5c9f19e4a7beabf2c02478c36b3719b5abdfaf6df43a1145c944"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-1/art/mua-cong-nam-ke.svg",
+      "bytes": 513,
+      "sha256": "b99510a3091a9eef01f3f20ea171b7cef3d44641989c1fc0b8cdc6ff0c4cc950"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-1/art/mua-kho-mu-muong-pon.svg",
+      "bytes": 459,
+      "sha256": "dcb5dcb8099d2170cbaa74ae246cb88363fb26cc35713799b01596e8cc083e3d"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-1/art/na-hang-lam-binh.svg",
+      "bytes": 497,
+      "sha256": "939d699173f7cece80cc48f73497c53d16c2e76e1ece5fd092f65d788660b5bd"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-1/art/nem-con-son-la.svg",
+      "bytes": 442,
+      "sha256": "46235b35bbd317dd7eef7a566cb5ba4308b6d8c694cd5f590388cf0e73d6846e"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-1/art/nha-tho-da-sa-pa.svg",
+      "bytes": 460,
+      "sha256": "5f9bc6809a3464c2ee6adf184ae7ca9b1ca8997dfdd6a0adb878bc1b54ec522d"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-1/art/nha-tho-hai-ly.svg",
+      "bytes": 522,
+      "sha256": "765aa57c1fa238165bc0fd47b2c78976121aafdc7d2dbe72c303004fde9cf301"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-1/art/nha-trinh-tuong-y-ty.svg",
+      "bytes": 417,
+      "sha256": "81f290628e314d66ce28aaec409af770eb8f750df595a4388af0eef78e55105f"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-1/art/nha-tu-son-la.svg",
+      "bytes": 540,
+      "sha256": "17de5fdeb37b5f29ebb864e2644efa61265510f03fe2282ed753307bafc3083d"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-1/art/nhay-lua-pa-then.svg",
+      "bytes": 527,
+      "sha256": "288fc10c34eeb7a1768172720544619c18ffb1f6c4c346abfbaa2832ce23f57e"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-1/art/pa-pinh-top-lai-chau.svg",
+      "bytes": 474,
+      "sha256": "16dbf532c737c8ae83c2e966fb27ed720168d5f38976983bcefc6e84257ab416"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-1/art/phat-diem.svg",
+      "bytes": 664,
+      "sha256": "2c7d505afd370daedc7560042641dde9edc38aa166a60f64c1eaaa4a2dd0eebe"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-1/art/pho-ha-noi.svg",
+      "bytes": 462,
+      "sha256": "e9717f4c099e23205d1ad1f960b09b983d4f32f7d741d7a11661f3599fcd0695"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-1/art/phu-day.svg",
+      "bytes": 477,
+      "sha256": "2499f5630c0a6d2d6f4c1ec788d6dc6c34bee58e6ac0e9db97ac6dc7b20f4091"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-1/art/pu-sam-cap-lai-chau.svg",
+      "bytes": 488,
+      "sha256": "f79317feb704f86323374141f241faaa799a8ced7a11408544527988e0e902e6"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-1/art/pu-si-lung-muong-te.svg",
+      "bytes": 451,
+      "sha256": "5033e1f49d1a25b63380628afa6cfaec442e387120ae11fea6535b85d287b7c7"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-1/art/putaleng-do-quyen-ta-leng.svg",
+      "bytes": 477,
+      "sha256": "4091455a4ff92d3be454c7f301b1bd9e1b30d95b4f5d6ef10ce4c68f2f7f15da"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-1/art/que-van-yen.svg",
+      "bytes": 419,
+      "sha256": "2d76de05d69de0efba1f9b57bc858bd71f390122586ed959301b805c196df7af"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-1/art/roi-nuoc.svg",
+      "bytes": 558,
+      "sha256": "866ca7e2a4034b3b285c1e310b9981fa17e6c4893709501f1d56a850bc9f46ae"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-1/art/ruong-bac-thang-hoang-su-phi.svg",
+      "bytes": 540,
+      "sha256": "21e36af90e58fb327f92faf2723bbafefed4ed8ab2548c892233e21c71afd955"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-1/art/ruong-bac-thang-mu-cang-chai.svg",
+      "bytes": 503,
+      "sha256": "ccfb3207332fd988b76aa53b1244b5fd7a45bae19bcadd8896d9e74dd7b2124f"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-1/art/sam-lai-chau-muong-te.svg",
+      "bytes": 513,
+      "sha256": "25cc362f345248ae5877f9e4a6e4abfe3529c649bac70b5e76d2bcf2c92ce3c2"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-1/art/si-la-can-ho.svg",
+      "bytes": 505,
+      "sha256": "e25da40af887a31896f95e1dced56e56ad683d82a64749d792edbbdf0d1a2329"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-1/art/so-chi-huy-muong-phang.svg",
+      "bytes": 589,
+      "sha256": "269464363d493d894bcceaf44f5814720726299a69005ce7f6a94afd09ca9354"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-1/art/song-lung-khung-long-ta-xua.svg",
+      "bytes": 516,
+      "sha256": "b2a9e999cb4b03eb9da095f0f95a2199eccde052b9d130c016794bc788724ffb"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-1/art/tam-chuc.svg",
+      "bytes": 507,
+      "sha256": "8ea800194748da7bfd064e0e9ccfbe7e303190f1dc56d77e45053f002ed7a9b9"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-1/art/tam-coc.svg",
+      "bytes": 527,
+      "sha256": "37055428b221babd3de688a183410c03e3e1be7138ebe3c6b0015f62409ff314"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-1/art/tam-giac-mach-ha-giang.svg",
+      "bytes": 573,
+      "sha256": "f0b7b78c8ac555b947ba6c8d21a6f1afcab618d9978ea8249e49cec59e6efaee"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-1/art/tam-la-dao-do-ta-phin.svg",
+      "bytes": 474,
+      "sha256": "851d98dfe071e4bd039c07fd19880d119909c45993237c4c5d5bb928cfb53253"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-1/art/tet-te-nuoc-lao-nua-ngam.svg",
+      "bytes": 437,
+      "sha256": "3cf6987486852b26a419c3b5793a4563d92b7c97474d03cd7ca5bf9b7012ce27"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-1/art/thang-co-bac-ha.svg",
+      "bytes": 538,
+      "sha256": "cf2f513feae760331f0b804ed0b55267dac90a4b65ab53ac63181204847cab10"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-1/art/thanh-ban-phu-noong-het.svg",
+      "bytes": 474,
+      "sha256": "bc8bc0145f54032f3db37fda6b7245d322cdb3ae7cdd85bc041401792db653b3"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-1/art/thap-muong-va-sop-cop.svg",
+      "bytes": 466,
+      "sha256": "72e0b24faad0c223a56b6947be4f19b3dd8f5ccce36d78cfbaea46a543ef763a"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-1/art/thap-pho-minh.svg",
+      "bytes": 520,
+      "sha256": "c9ed23b1dd2656507006353fae5b4a0b843e55f0ad041935c40c303b9092f922"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-1/art/then-kin-pang-khong-lao.svg",
+      "bytes": 492,
+      "sha256": "07eeab19ea272c094dafeda4d17df7cab49fdbea0150aaada234e6cd5da6d131"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-1/art/thit-trau-gac-bep-son-la.svg",
+      "bytes": 465,
+      "sha256": "0a9940272cfcf1628b082f2cfc8c81a4562d326d60f4cf737f8049573cf28abd"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-1/art/thuy-dien-lai-chau-nam-nhun.svg",
+      "bytes": 444,
+      "sha256": "af30b4c7a47c593a65e44d3e6d80217b90eb62633796454d5ba333ebc3689f07"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-1/art/tich-dien-doi-son.svg",
+      "bytes": 663,
+      "sha256": "9cb32b8896fe93a413d456f6cd4a78af57c567db69f81170d01ce6c8b0cd2b5e"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-1/art/tra-sen.svg",
+      "bytes": 505,
+      "sha256": "48b147331169e1e6bc09d5294034165f199c43442ffed00d1b7ae8262733a270"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-1/art/trang-an.svg",
+      "bytes": 496,
+      "sha256": "004726b154df14d1cfeef4bd836ea13b70fd0d15fb02b1e327986f58f95937c7"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-1/art/trang-phuc-dao-tien-son-la.svg",
+      "bytes": 519,
+      "sha256": "4004464ea309be54754db0e4acbd678fa94028c8e6ddc2747ebd8d58fc09423e"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-1/art/trang-phuc-lao-dien-bien.svg",
+      "bytes": 482,
+      "sha256": "99bf184b5592c490ede162d6bd7749f00de4a93e23fd22f9c84e87627c872517"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-1/art/trong-dong-lo-lo.svg",
+      "bytes": 662,
+      "sha256": "aa3f4d3a6d56081705e053d366c3bc5fbf1ddc080982228d28ed15100aa595be"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-1/art/trong-dong-ngoc-lu.svg",
+      "bytes": 533,
+      "sha256": "5548d971ced36d85d0d982f306dd7e791122cdd2af75ee0b8fb0a6bee04066fd"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-1/art/trong-sanh-cao-lan.svg",
+      "bytes": 622,
+      "sha256": "9c0cbdf6f20527eb2b739cf7be540b0b23971c4fce24d7f25ee21124d281b59d"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-1/art/xa-nha-ca-ha-nhi-thu-lum.svg",
+      "bytes": 510,
+      "sha256": "51a039ad84304b7f434773efefa0c043ebad1a1d1016346a9081532470094527"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-1/art/xoe-thai-muong-lo.svg",
+      "bytes": 655,
+      "sha256": "bd605706331d38be1142f9acff33db7277dc2d9225563aa17b4a551d4932cad0"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-1/LICENSE.txt",
+      "bytes": 1454,
+      "sha256": "7ebead582e3aa406cf7c27a909a256900a77bdb4b17737ca62bd515fc1ad2fc2"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-1/manifest.json",
+      "bytes": 49029,
+      "sha256": "0bca2284b6b5b4f3bb488d653790bc41048424f8f954d62b908a2367741d89f9"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-2/art/ai-chi-lang.svg",
+      "bytes": 435,
+      "sha256": "e8a69a06c2dcb58438948bf92f8848bc1bbdcd7844cb2596f79ba862e9c710b5"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-2/art/ao-dao-do-cho-don.svg",
+      "bytes": 609,
+      "sha256": "cca5e4704f381785895149e9e6b04f52f620fbdd92b06dcde0cbda22abd11e41"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-2/art/ao-nung-phan-slinh.svg",
+      "bytes": 496,
+      "sha256": "12ea1413181e2e5496bc35145e3d335d1c6f71daf7b92d490bd21e1cd495e5c6"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-2/art/bai-coc-bach-dang-quang-yen.svg",
+      "bytes": 494,
+      "sha256": "946b608208b892e9256bf724175f273be0366fb507991f1af9462a19a0148495"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-2/art/banh-cay-lang-nguyen.svg",
+      "bytes": 468,
+      "sha256": "162ed3951a9602a736d63dbfcf2da50fdcce8fda82f77323f4583dd0beb0ab6b"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-2/art/banh-chung-banh-giay-den-hung.svg",
+      "bytes": 477,
+      "sha256": "4382f5bb13a57798f0e5854d8a378c4ebf745f7030b78ebd97e5173fa278119c"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-2/art/banh-chung-bo-dau.svg",
+      "bytes": 417,
+      "sha256": "643330c7344bfa2a9bac925e3903298b3ecacadad61b70b331bc3025cf6ac0ce"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-2/art/banh-cuon-cao-bang.svg",
+      "bytes": 534,
+      "sha256": "5a808b413d61d6778dd6a3ff4eac700418566f3fdaae1275aefde679e20e370a"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-2/art/banh-phu-the-dinh-bang.svg",
+      "bytes": 461,
+      "sha256": "bddf8666485a0a8dccf6e4bb2cb3ef29166ceda599d07e38bc2d797664093a9c"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-2/art/banh-trung-kien.svg",
+      "bytes": 542,
+      "sha256": "e654cedc9c858336311e4ebb1b6a358bdbf2573b784815b73f5d485a8f4c5ffa"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-2/art/bia-ma-nhai-cao-bang.svg",
+      "bytes": 492,
+      "sha256": "c20705b159ce00329563edc70fd68d1e9731dfb7c4c4ef1380ade60ba9633dec"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-2/art/buoi-doan-hung.svg",
+      "bytes": 432,
+      "sha256": "9ca6e0535e652b0de2eff13f162225ce9c5ddd87677540a9f3c02695432c7c25"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-2/art/bup-che-tan-cuong.svg",
+      "bytes": 476,
+      "sha256": "48d88d3c18de96b1d2237ebf2a8c6fc6e728a387ce8e553a5c746e1b7fc2919c"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-2/art/ca-thinh-lap-thach.svg",
+      "bytes": 523,
+      "sha256": "7f49299d47967bcde64204d1115970546c4050d2a23ba420f35ec85260e175e9"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-2/art/canh-ca-quynh-coi.svg",
+      "bytes": 530,
+      "sha256": "cdb62a64ed037d209f1ff701751b3e9fe70a30350afe43d6d90e02d5fcd2ff2c"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-2/art/cap-vay-muong-hoa-binh.svg",
+      "bytes": 506,
+      "sha256": "2f2d04fbadb868e37d20d945e509f6ff63425e15892739a6c956a215b1d77b19"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-2/art/cau-da-lang-nom.svg",
+      "bytes": 512,
+      "sha256": "1e1136842941daf35c2ee7f67318bfc52e0754fcf4544be7064494c5018f0e73"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-2/art/cha-muc-ha-long.svg",
+      "bytes": 501,
+      "sha256": "4c4c7c77358744f2c16083f11ee19134a34ca30dd3e023da771f55b297f568bb"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-2/art/cham-bac-dong-xam.svg",
+      "bytes": 584,
+      "sha256": "e0d3618b4c4f2582b9628912a680e86f11541ef3177a52eb76e6c4de486b8dfe"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-2/art/chao-sao-che-tan-cuong.svg",
+      "bytes": 541,
+      "sha256": "daf71d4f14a85839c0712b891091ba04963c241ec3bfbf1891cfff61faa91d53"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-2/art/cheo-thai-binh.svg",
+      "bytes": 504,
+      "sha256": "5fbe099b341f53a9b83f2d55ebfd82ce8e73c5475a5330fae6ed074664219d32"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-2/art/chieng-muong-hoa-binh.svg",
+      "bytes": 471,
+      "sha256": "25e123980319eadcf4a193d8fddfe7b992d3e4e05dc5dbac00fe9737f8d731ae"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-2/art/chieu-hoi-thai-binh.svg",
+      "bytes": 585,
+      "sha256": "acf8d057c7f409eefd4cd86a987ec7703f293203733321b810c1820f29dd2255"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-2/art/chua-keo-thai-binh.svg",
+      "bytes": 601,
+      "sha256": "3ffe247142ae5178ed9713db3a6f13d2b377e4cd1599d706c9214cdf0ffa3d7f"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-2/art/chuong-vien-minh.svg",
+      "bytes": 552,
+      "sha256": "9d9ad32694155c71a045f77cf52b74726e470602437a4288567bb48275f47eaf"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-2/art/con-vanh-thai-binh.svg",
+      "bytes": 576,
+      "sha256": "ca34745994a1cdef1d8ef662685893bc101087f156d12179cb1b9406c63d367c"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-2/art/cong-den-hung-nghia-linh.svg",
+      "bytes": 534,
+      "sha256": "f0fdfe61e009eb612a01bb23d7462effd1b488a1d3a25c5728c53049bd0fc5fc"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-2/art/cuu-pham-lien-hoa-but-thap.svg",
+      "bytes": 502,
+      "sha256": "9c1215e45274b00729eda1c6e9acf4f78313abcb8f08905056cb566ae3466513"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-2/art/dan-tinh-cao-bang.svg",
+      "bytes": 476,
+      "sha256": "4667354b619f80ea8ed342439031ab3e56f7945ee4323d22236c5a02cca96da5"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-2/art/dan-tinh-tay-binh-lieu.svg",
+      "bytes": 521,
+      "sha256": "a540781fa331302544edfd79515fe5603dad724815d75a81f133c8f069857d53"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-2/art/dao-phuc-sen.svg",
+      "bytes": 502,
+      "sha256": "ee67567146c080a81c7ad05a957edee188ae535dcac748bf8d700b4c95dae81b"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-2/art/den-cua-ong-cam-pha.svg",
+      "bytes": 481,
+      "sha256": "7db2889d3a6b041e193eb9d2678aff98824294ff20860fe5fad890694d212e4d"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-2/art/den-da-hoa-hung-yen.svg",
+      "bytes": 427,
+      "sha256": "bd7e8267186317cd0903514d6d9d196179883a8f765ce99322203768dacc7336"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-2/art/den-mau-hung-yen.svg",
+      "bytes": 605,
+      "sha256": "4bd826300c6ed3b0ccfd8fdc7ec81c5d7ff2f0579acca51240b0ae5037b8b401"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-2/art/deo-khau-coc-cha.svg",
+      "bytes": 399,
+      "sha256": "a859868dd96d15a6d3f80bb5bee6f3ceaf576bcdaacb2cb32ab48017d9585b46"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-2/art/dinh-dinh-bang-tu-son.svg",
+      "bytes": 499,
+      "sha256": "2f82ba3414a51730a175c8258fcf2c64d644c9ec117024b94c2e41b799c9ba73"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-2/art/dinh-tho-tang-vinh-tuong.svg",
+      "bytes": 438,
+      "sha256": "b469fd61ffcfa8dbe2d63a5da37776567909e93a21ac314a89aa36f52ac8422b"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-2/art/dinh-tra-co-mong-cai.svg",
+      "bytes": 563,
+      "sha256": "887826eea07cb26466e29f64980bf4c1f0366cdfc4e7ad7ba55f054f2e7a1610"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-2/art/doi-che-long-coc.svg",
+      "bytes": 500,
+      "sha256": "9b49dea6155f016ee2557dbd2ca4b458b3a790b0e2d50a0ade14ec4e19a1bf48"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-2/art/doi-tin-keo.svg",
+      "bytes": 529,
+      "sha256": "9d6744b69d9337557714250b1abb9aa1aab0a65b9358be9e587eccfc46d56cf5"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-2/art/don-phon-xuong-yen-the.svg",
+      "bytes": 462,
+      "sha256": "5dd317ee3fa073b7e6fc49fe3550209309e4b515b46bec757dc97c3203bce118"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-2/art/dong-dai-bai-gia-binh.svg",
+      "bytes": 519,
+      "sha256": "7bdd3dcd5d70152555d906f9262e8ff471038040a12861f5c8d42d250929992d"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-2/art/dong-nguom-ngao.svg",
+      "bytes": 594,
+      "sha256": "57e639ea5fd9256bc176e55fe213f077349456fbd1c131fccfd6ebf2d0ca86ac"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-2/art/dong-nhi-thanh.svg",
+      "bytes": 480,
+      "sha256": "d2c05dbb8f1aba396bfa3b28b703bc004c7bbe39e6e898b46ba53ebefa20a28b"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-2/art/dong-puong.svg",
+      "bytes": 430,
+      "sha256": "ee467c3e4a758c5b60e831b28e2a4717a9cb4fd2061a0fbc6cb7fe8f0be6d605"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-2/art/dong-tam-thanh.svg",
+      "bytes": 463,
+      "sha256": "0ccb884ab68a20857ebbc4e6eacb689edb2529dbbfe51c7a04563d8163e526ab"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-2/art/dua-boi-quan-lan-van-don.svg",
+      "bytes": 519,
+      "sha256": "b7c2a90ef0669d0c9969eac224b70a4b5256bc4d562a152f657ff5037c733604"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-2/art/ga-dong-tao.svg",
+      "bytes": 752,
+      "sha256": "5f39aac0143ef0663d76b4568bbcfef01072593c78f3d69d4c691ca012754255"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-2/art/gom-phu-lang.svg",
+      "bytes": 547,
+      "sha256": "67b9513dfd23f0b431b8ce72b1b69be12f686f997c87edc600f4a2ed4699d217"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-2/art/hai-dang-co-to.svg",
+      "bytes": 502,
+      "sha256": "41d1c0a4423a37206332f9b2dc3c98f3152bed86117e69c41dc7797fb019ccad"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-2/art/hang-phuong-hoang.svg",
+      "bytes": 563,
+      "sha256": "99bf3cbd41786d4db21afc1f29f5c90f1963f4dab73baea045a45734c4311a66"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-2/art/hat-de-trung-khanh.svg",
+      "bytes": 529,
+      "sha256": "3c0d13cf78a62d94e93e2e3f92bdd362e5cb1da1839eb3114899810471e3606c"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-2/art/hat-soong-co-san-diu-quang-ninh.svg",
+      "bytes": 568,
+      "sha256": "08d7690c3a59645c513bac4a6cac0853c3bbc6ee2b588edd3beca9556b9f6923"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-2/art/hat-xoan-phu-tho.svg",
+      "bytes": 492,
+      "sha256": "be59e60bb338cfc68d28c22927630aed7e6c4ae4fb7837642f7b60c6964a80a2"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-2/art/ho-ba-be.svg",
+      "bytes": 491,
+      "sha256": "39e1483ad34db5668ef61b8e4eacb91da53c2286e996d29e458bf85ee2255054"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-2/art/ho-cam-son-luc-ngan.svg",
+      "bytes": 585,
+      "sha256": "28f20a10bd8e738ff1a4fbdf43d009beec6bb3bd18ec860dbba78427ec1028f1"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-2/art/ho-nui-coc.svg",
+      "bytes": 498,
+      "sha256": "85a18e9471dc71c193a9325672040e6a2db596921cfac9d0dd3deba7baeb4d0b"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-2/art/ho-thang-hen.svg",
+      "bytes": 588,
+      "sha256": "90f861ef194cc127f5c2811114e768bdaac19d53f150bf690d39635bc57a3cbc"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-2/art/hoa-hoi-lang-son.svg",
+      "bytes": 554,
+      "sha256": "989c740b34f45e59ae8aefbbe4dcac5b25c699d6be6939691c601b472e675036"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-2/art/hoa-thach-rua-na-duong.svg",
+      "bytes": 541,
+      "sha256": "24e819ad8567333a23d21ba2395aa2d168d2229cb49f9c107e95924439438dd8"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-2/art/hon-trong-mai-ha-long.svg",
+      "bytes": 562,
+      "sha256": "11a588f9ffcfed04afd3c57e8780bbd61861cc287e82062db72bf1cc4a20d96b"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-2/art/hong-khong-hat-bao-lam.svg",
+      "bytes": 539,
+      "sha256": "06c50279d106d82886c497c5d02ad44a057f936f3cfbcb2b39815b1466f77681"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-2/art/huong-phja-thap.svg",
+      "bytes": 505,
+      "sha256": "b50f22eadc23eb2f9b3928ecd02662e34224f74c6a1ed9b7126130c369b3cc18"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-2/art/khan-do-dao-thanh-phan-binh-lieu.svg",
+      "bytes": 534,
+      "sha256": "4ade6dbebfdefac70e50f9cb896c5db041734d901c523b5afcbd9a19139be490"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-2/art/lang-co-tho-ha.svg",
+      "bytes": 540,
+      "sha256": "e638e231a1473cdf4c22a1391f37132b7a137362f2842c282d25a3670451d7c3"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-2/art/lang-da-khuoi-ky.svg",
+      "bytes": 510,
+      "sha256": "75aeb95fbeeabecdeb79ae27c95325acd5f9006329388f4598b0f3298c371a48"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-2/art/lang-vua-tran-thai-binh.svg",
+      "bytes": 515,
+      "sha256": "d7343973d1b20b3c411c634524d093603be48a833ce49d5bfd01047a23d6f1ed"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-2/art/le-hoi-tien-cong-quang-yen.svg",
+      "bytes": 512,
+      "sha256": "6191c8697fe05a34bccbf74c72a8506d4ff5a352c08789b7b25da82e3213f9dc"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-2/art/linh-thu-da-phat-tich.svg",
+      "bytes": 544,
+      "sha256": "0d9e31bedf0aadfa924c716b4f8010b41aaad594569400bd97d6ffdd933f80aa"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-2/art/lo-cao-gang-thep.svg",
+      "bytes": 452,
+      "sha256": "6c083e620c41b334e1b8f260d601d0ba222defbd655f836ce0c5cd53d7a88009"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-2/art/mai-da-nguom.svg",
+      "bytes": 436,
+      "sha256": "4dd8272a69220cf761279bd8df6557aee392e222b125e0f24705cf7722ee4c49"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-2/art/mat-ong-van-thuy.svg",
+      "bytes": 544,
+      "sha256": "aa86a9e0015778a561ed22d45b1c92c8f69458377d39485e8aacd1583e27d2c7"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-2/art/mau-son.svg",
+      "bytes": 463,
+      "sha256": "57cdb4ec4690943a1fc9b965ceda2ffa6572ab9886724319a6c7b028a60881d3"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-2/art/mien-dong-bac-kan.svg",
+      "bytes": 464,
+      "sha256": "f54558ab7ea1b4fbb520ff177f4c4abdfb55197dd279ac3b5e75f1c86a9ded37"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-2/art/mo-muong-hoa-binh.svg",
+      "bytes": 509,
+      "sha256": "b1b36b9c3c37dba0400b228310c59cd15897131b40485f3cf50a1d7d9d9e2ff0"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-2/art/moc-ban-vinh-nghiem.svg",
+      "bytes": 569,
+      "sha256": "05780d4fca7cdaf4c93831321ccd52d10f61e30cd882cf47f57993aa71739e20"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-2/art/mua-bat-tay.svg",
+      "bytes": 485,
+      "sha256": "a73a50a825e791ae2d4eb4a7e396444765e2addfd0bd37cfc9781360519e2cca"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-2/art/mua-su-tu-meo.svg",
+      "bytes": 515,
+      "sha256": "d3309c54e7d3f5f18aca5228c83d70f38546c3c22508e2f7d5b54e9aeed9adb4"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-2/art/my-chu-luc-ngan.svg",
+      "bytes": 478,
+      "sha256": "f38c54a99fb12c09b699a288863fcb69f567421c9dd4e6b1142bdb2036420ba5"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-2/art/na-chi-lang.svg",
+      "bytes": 520,
+      "sha256": "a0d72c201b957326d54da52a35967f9edeccc64abd6e0b281393e6ca13722bd1"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-2/art/nang-to-thi.svg",
+      "bytes": 505,
+      "sha256": "4df4f624227e4045b5590c5790f25e8090697b49f148f203dc530d3928ade9bd"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-2/art/nha-chuong-phung-nguyen.svg",
+      "bytes": 434,
+      "sha256": "20ad55454d7463ff728ddace60d6654c8d197d268bade695f8386e4de46f8f57"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-2/art/nha-san-muong-hoa-binh.svg",
+      "bytes": 469,
+      "sha256": "f5be1944fc724a6156c0a450a88f3c39c72eff445e6ccca4d43ff26e3d9bc8c8"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-2/art/nha-san-pac-ngoi.svg",
+      "bytes": 492,
+      "sha256": "c37088ccd24572a634fd7e8ab04b4e62ddd562706467e053f4dbf7e9a41045d2"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-2/art/nha-trinh-tuong-lang-son.svg",
+      "bytes": 454,
+      "sha256": "975cee94f590d9d9d90c45a5d373166149e142b3ce78583e5e4c7ab01c78be77"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-2/art/nhan-long-hung-yen.svg",
+      "bytes": 535,
+      "sha256": "4f79240210c2fa470e99f3cd47bd4ac60fc320e706577e4d5366e222fa32ee6d"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-2/art/nui-mat-than.svg",
+      "bytes": 518,
+      "sha256": "5397d738ba4f1a5e799b80a4ac594eb6003f5aa84a00e0d2fa82d78f1cef88b9"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-2/art/pac-bo.svg",
+      "bytes": 596,
+      "sha256": "c7e25f507afbd4d7741271ea7df7b2d9b026026d56eba2c8167f6234aab7814d"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-2/art/pho-hien-hung-yen.svg",
+      "bytes": 524,
+      "sha256": "4ab5786b5399d677157da71e13854da8a870753837cb8ea1b6bcefd6d4590915"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-2/art/quan-ho-bac-ninh.svg",
+      "bytes": 459,
+      "sha256": "796d490ff696fc217bdd5cc04cd351cabe4cce2f2ccbd8eb142d7ce1e576959a"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-2/art/quyt-bac-kan.svg",
+      "bytes": 507,
+      "sha256": "5fc20ffb124fa775b7d572809c610774df5312f6c09ef871b2d92c5387287491"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-2/art/riu-bac-son.svg",
+      "bytes": 520,
+      "sha256": "f51cf93ef7ea7cc8e34e0889d405e7cd5b58ffa8e57f64e1e723b8638eadfa91"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-2/art/sap-ong-dao-tien.svg",
+      "bytes": 493,
+      "sha256": "17b06f742b36de36dea50208e47b036de0d60341d95d004acdaa883ac393681d"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-2/art/tac-xinh-san-chay-son-dong.svg",
+      "bytes": 476,
+      "sha256": "0ce4db9b88e69ea65c69ed216bd0f7e0d1fbd3ac4ab265d6d5e6aff34d1a6369"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-2/art/tam-dao-ba-dinh.svg",
+      "bytes": 417,
+      "sha256": "cac2a0ea808aaa32858f94fa8b2ce64fecb8358d34c4a26391b4b1620c5d6e09"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-2/art/thac-ban-gioc.svg",
+      "bytes": 560,
+      "sha256": "bd5978bc9890fb1c11cbe9ee374eb1f53a484156063864fda45248c0eb51643b"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-2/art/thai-mieu-nha-tran-dong-trieu.svg",
+      "bytes": 550,
+      "sha256": "1b9e3632a44f42d9413b8cf48fd7e465394328b4bb546bfe9d4047b27b31d27e"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-2/art/thanh-nha-mac-lang-son.svg",
+      "bytes": 435,
+      "sha256": "bef292e983c446eace63faae0da19a4dcd331f57f5ea9468048b9fd52dd8a67b"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-2/art/thap-binh-son-tam-son.svg",
+      "bytes": 470,
+      "sha256": "a4143c52ef655fe80aed096848bf27429927b8a41572db813f5bb581ff2d924a"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-2/art/thap-hue-quang-yen-tu.svg",
+      "bytes": 524,
+      "sha256": "da90088b832a1e0ef57a898fabcb076b4e4396604fd262dab783b015071307b3"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-2/art/tho-mo-cam-pha.svg",
+      "bytes": 531,
+      "sha256": "401ec80918d6609c788b2d8dcf9a59f92d740ad50339be7d06dcd0ebf6934d34"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-2/art/thuong-cang-van-don.svg",
+      "bytes": 535,
+      "sha256": "94715fc5e3fa5782eea788f3f101ed11c773107425a6973d167ad039c9d0d670"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-2/art/thuyen-doc-moc-ba-be.svg",
+      "bytes": 438,
+      "sha256": "7657311ef2a35235b7fe44e434b034f24020d43593cf598a2b19e25a3af4755d"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-2/art/tra-hoa-vang-ba-che.svg",
+      "bytes": 675,
+      "sha256": "e58fb0356c128a01455393fb8d1160c960e9bc3a655b85bdc538a71e70e2b245"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-2/art/tranh-dong-ho-thuan-thanh.svg",
+      "bytes": 568,
+      "sha256": "ba67596c838e91e3ad3d2c7c271f2fa31f1f99c117c4b206e578ca82b6af8dba"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-2/art/trong-quan-duc-bac.svg",
+      "bytes": 529,
+      "sha256": "65db563be279d914f9b030ec5450d1a8989195572bcd6579d2d7266fc34fa4ef"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-2/art/trong-quan-hung-yen.svg",
+      "bytes": 551,
+      "sha256": "11153aabe14c3f687a6e3451b4ef5354ac1bdf35cc1362aad30c14ea531b87c7"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-2/art/tuong-ban-hung-yen.svg",
+      "bytes": 546,
+      "sha256": "b169cd0bf0cf227cf1bca1d15072f3be0bf26b7569fa323b4692f3c096953a6c"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-2/art/vai-thieu-luc-ngan.svg",
+      "bytes": 600,
+      "sha256": "f181d80e2be09b972435d408044cfdc59edbb1304c066896d6a9bcc11035c739"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-2/art/van-hoa-hoa-binh-xom-trai.svg",
+      "bytes": 468,
+      "sha256": "16cff4ef23245055fb7ba52a783312efab1fe5378afa9e8faccb8c88b52b99e4"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-2/art/vit-quay-lang-son.svg",
+      "bytes": 534,
+      "sha256": "49fb5f3ea9a1a9fda59620be45ba6a06b9b07f3b198c7763098f3ff37e73ae13"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-2/art/vuon-thap-bo-da.svg",
+      "bytes": 496,
+      "sha256": "26c87d7189eeeb39fb55f5503a55b93125bfd175b45dae56e6804a3ade4590b1"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-2/LICENSE.txt",
+      "bytes": 1454,
+      "sha256": "7ebead582e3aa406cf7c27a909a256900a77bdb4b17737ca62bd515fc1ad2fc2"
+    },
+    {
+      "path": "packs/canvio-vn-places-bac-2/manifest.json",
+      "bytes": 49297,
+      "sha256": "8c8dfda9d32a52365fa9a09c8f8eec817321a4f0236e3859ef8fc89b544ab6e5"
+    },
+    {
+      "path": "packs/canvio-vn-places-nam/art/ao-ba-om.svg",
+      "bytes": 499,
+      "sha256": "e9851ec97776fc894e09651a376d6120b17e5d3c9e9322db9a214f915a05a1e3"
+    },
+    {
+      "path": "packs/canvio-vn-places-nam/art/ba-chua-xu-nui-sam.svg",
+      "bytes": 524,
+      "sha256": "83bc945769ef536779509729666495d6fe00147ad1f6651aa96857227842a723"
+    },
+    {
+      "path": "packs/canvio-vn-places-nam/art/ba-khia-rach-goc.svg",
+      "bytes": 484,
+      "sha256": "aacb0cf0fab1d35c40913ab4d7fcc948d780a3ecfab048e8fab676787b87289b"
+    },
+    {
+      "path": "packs/canvio-vn-places-nam/art/bach-dinh-vung-tau.svg",
+      "bytes": 474,
+      "sha256": "e471344c649976ae18de7626979fae0035178aa2589414963bac62e1a8241852"
+    },
+    {
+      "path": "packs/canvio-vn-places-nam/art/banh-cong-can-tho.svg",
+      "bytes": 428,
+      "sha256": "40c2d064412817595d86a0d5fd782995f957307c2cfd3e433f28b08cad7f2061"
+    },
+    {
+      "path": "packs/canvio-vn-places-nam/art/banh-khot-vung-tau.svg",
+      "bytes": 580,
+      "sha256": "4434cda083965c650b82a7c205c0bbc75813da3fef20a60c0c572fdf07c8c1f0"
+    },
+    {
+      "path": "packs/canvio-vn-places-nam/art/banh-pia-soc-trang.svg",
+      "bytes": 449,
+      "sha256": "c8217a196cb13319df18d4344b88215eb27d4b46027fad61fb5ce99d813ca9a5"
+    },
+    {
+      "path": "packs/canvio-vn-places-nam/art/banh-tam-ngan-dua.svg",
+      "bytes": 455,
+      "sha256": "8c8ab5da18819b74ba4fb14132b5c348389fbc6b882f38ac5a8733ec17f6b419"
+    },
+    {
+      "path": "packs/canvio-vn-places-nam/art/banh-trang-my-long.svg",
+      "bytes": 487,
+      "sha256": "ee5194bfabb0f35c1de2f7c24a531cd7c2ca0a048dea1bde19ca06418c97d114"
+    },
+    {
+      "path": "packs/canvio-vn-places-nam/art/banh-trang-trang-bang.svg",
+      "bytes": 562,
+      "sha256": "930c40c5d5b8dc2ecbc4727582df8075bde463aabeef12720bee185508c262b9"
+    },
+    {
+      "path": "packs/canvio-vn-places-nam/art/bau-sau-cat-tien.svg",
+      "bytes": 446,
+      "sha256": "9af47ab78d1affbf8ae7a321e686296ac35cb9ec0a1966fcdfef32694a5bbd6f"
+    },
+    {
+      "path": "packs/canvio-vn-places-nam/art/ben-nha-rong.svg",
+      "bytes": 484,
+      "sha256": "8c6df2e8c107ee01804d20ba25b26024866f7a3608f268f8c18d3c0f5b16faf1"
+    },
+    {
+      "path": "packs/canvio-vn-places-nam/art/buoi-nam-roi-binh-minh.svg",
+      "bytes": 553,
+      "sha256": "b259c62661964b43c246bd1e71cc6e0d40f33f3de290bbb17516e30a59ca2872"
+    },
+    {
+      "path": "packs/canvio-vn-places-nam/art/buoi-tan-trieu.svg",
+      "bytes": 418,
+      "sha256": "908fd68f3ee225785d8b14ee7a7ce4cf07e85cb89377b1f878452e0ce4106e8d"
+    },
+    {
+      "path": "packs/canvio-vn-places-nam/art/buu-dien-sai-gon.svg",
+      "bytes": 450,
+      "sha256": "239f17331cc5b786e96957fbe76b2a74ce35d0289c7c69d5fdd4f8413008afaf"
+    },
+    {
+      "path": "packs/canvio-vn-places-nam/art/ca-phe-phin-sai-gon.svg",
+      "bytes": 436,
+      "sha256": "2c7c70d233eaa3e94678b4e388408b19ec98272d78e345845ebf9840c0990832"
+    },
+    {
+      "path": "packs/canvio-vn-places-nam/art/ca-thac-lac-hau-giang.svg",
+      "bytes": 543,
+      "sha256": "2be4e97855f7a69851c6226c550991116c4b70c861051b3c47e8cbf314289103"
+    },
+    {
+      "path": "packs/canvio-vn-places-nam/art/can-cu-ta-thiet.svg",
+      "bytes": 460,
+      "sha256": "7c8453965245daac34ee0aaeab64c9d21974655e7b7b3dbeb7475831b89074cb"
+    },
+    {
+      "path": "packs/canvio-vn-places-nam/art/can-cu-tinh-uy-can-tho.svg",
+      "bytes": 482,
+      "sha256": "34d2758966cc86fdb6b978ab1452cb7e1f113bf47027fd8a8715f53bf18bfb44"
+    },
+    {
+      "path": "packs/canvio-vn-places-nam/art/cau-can-tho.svg",
+      "bytes": 398,
+      "sha256": "76fb2d037208edcadee1742c7bc9ce03979aea1998cf9304fe9c1a66493b43c0"
+    },
+    {
+      "path": "packs/canvio-vn-places-nam/art/cay-neu-cho-ro-dong-nai.svg",
+      "bytes": 465,
+      "sha256": "e28025ca0f4fe0eb504b7569f7999117b51e8e7c1624c76fbdba62f841867469"
+    },
+    {
+      "path": "packs/canvio-vn-places-nam/art/cha-va-bu-gia-map.svg",
+      "bytes": 457,
+      "sha256": "70112bc379ab6ceb524e0a0c9ddc4be0be77cb2c51cac98a3b315a0d08c82be5"
+    },
+    {
+      "path": "packs/canvio-vn-places-nam/art/cham-rieng-cha-pay-tra-vinh.svg",
+      "bytes": 453,
+      "sha256": "7d4debc29aa53d4fcc83d6d795a022dc6d03df6f76c9af26a4dd91155e1ef248"
+    },
+    {
+      "path": "packs/canvio-vn-places-nam/art/chay-gia-gao-bom-bo.svg",
+      "bytes": 415,
+      "sha256": "53607f1c15dd16f88e83235c1751526a279118c1bfbb32700d7c63067c2c6b4c"
+    },
+    {
+      "path": "packs/canvio-vn-places-nam/art/chieu-anh-cac-ha-tien.svg",
+      "bytes": 429,
+      "sha256": "cca78744e1ae1a344624127bfb756e18cd68c3a21d2bae4bb66afa37543b317c"
+    },
+    {
+      "path": "packs/canvio-vn-places-nam/art/cho-ben-thanh.svg",
+      "bytes": 470,
+      "sha256": "53241149bc51f4827a419332b7ea837ccb34b4e13e19c0857d460c0666dc3607"
+    },
+    {
+      "path": "packs/canvio-vn-places-nam/art/cho-noi-cai-rang.svg",
+      "bytes": 579,
+      "sha256": "2737e6945a746378cc98152629a6accaf164a3fd87087dd1d851066a736f9ee1"
+    },
+    {
+      "path": "packs/canvio-vn-places-nam/art/chol-chnam-thmay-nui-cat-tra-vinh.svg",
+      "bytes": 444,
+      "sha256": "dc04a697c24510eef1f9185016082fbdc2b8dd59208ad45aa41c515632827a62"
+    },
+    {
+      "path": "packs/canvio-vn-places-nam/art/chua-ang-tra-vinh.svg",
+      "bytes": 473,
+      "sha256": "0ecbfdeca612356e79138495637983b2d70371ae37368c3423749095499c398d"
+    },
+    {
+      "path": "packs/canvio-vn-places-nam/art/chua-dat-set-soc-trang.svg",
+      "bytes": 523,
+      "sha256": "15d66a50c1358563db13be4ad385cc740edd1858768dfd01bbd052fe822e0727"
+    },
+    {
+      "path": "packs/canvio-vn-places-nam/art/chua-doi-soc-trang.svg",
+      "bytes": 555,
+      "sha256": "365939ad503f9841e7532bdff0406482541ac500045aa6610122fdd1c6cae560"
+    },
+    {
+      "path": "packs/canvio-vn-places-nam/art/chua-ong-cu-lao-pho.svg",
+      "bytes": 516,
+      "sha256": "f9bc037d22dc01cf9c0d77361cefe6522cbd9ed5558d1aee7fe060e401d64a98"
+    },
+    {
+      "path": "packs/canvio-vn-places-nam/art/chua-xa-ton-tri-ton.svg",
+      "bytes": 492,
+      "sha256": "72fe6a99c45053841452ac14a9215a6f64c7303deff0e25fa14f7aa1fe7b1d2d"
+    },
+    {
+      "path": "packs/canvio-vn-places-nam/art/chua-xiem-can.svg",
+      "bytes": 457,
+      "sha256": "8ebe0b3da5778d906f11240e3dab7438d363d43cbbec9c7cf7b795f63bc9d833"
+    },
+    {
+      "path": "packs/canvio-vn-places-nam/art/cua-ca-mau.svg",
+      "bytes": 510,
+      "sha256": "4ef03b88156db756d1b7620adc0d226f4cc6d39475a7368fce626c110525db97"
+    },
+    {
+      "path": "packs/canvio-vn-places-nam/art/da-ba-chong-dinh-quan.svg",
+      "bytes": 417,
+      "sha256": "ace00dc67ff3df849b0e46c37be478f42e2847d617a277740e91b1253a4efc42"
+    },
+    {
+      "path": "packs/canvio-vn-places-nam/art/dan-da-binh-da.svg",
+      "bytes": 425,
+      "sha256": "67c0dbfea4bd52de2a61fc99e811dcf200d05e292e0738ae1cb85448cd4cb068"
+    },
+    {
+      "path": "packs/canvio-vn-places-nam/art/dia-dao-cu-chi.svg",
+      "bytes": 442,
+      "sha256": "ef5920120c6e657b139ca00110f602ecaf7e1b3561e9e881a37c4ca1ce5f6120"
+    },
+    {
+      "path": "packs/canvio-vn-places-nam/art/dien-gio-bac-lieu.svg",
+      "bytes": 458,
+      "sha256": "e7e21a33954601832f90d58f5e3d3498f25c44c94e1c4c54af6044c751e13910"
+    },
+    {
+      "path": "packs/canvio-vn-places-nam/art/dinh-binh-thuy.svg",
+      "bytes": 494,
+      "sha256": "41cbf37cf6b4b01ff248ab31c7ea19349cb4e6e51bf1015f81e95a35f54d438c"
+    },
+    {
+      "path": "packs/canvio-vn-places-nam/art/dinh-cau-phu-quoc.svg",
+      "bytes": 489,
+      "sha256": "9b84e4f4bad4a6951e9ed472316906f2132b189f2f13e76ce56b1cacf747e14a"
+    },
+    {
+      "path": "packs/canvio-vn-places-nam/art/dinh-doc-lap.svg",
+      "bytes": 441,
+      "sha256": "cbc3a847a95b629ae5c61de5427713387c12fee550b0403eebb933e704fc9acd"
+    },
+    {
+      "path": "packs/canvio-vn-places-nam/art/dinh-nguyen-trung-truc-rach-gia.svg",
+      "bytes": 509,
+      "sha256": "8fbacc725a7a6a576ec1502a251bfb955acd2e5d816308523c1c6e25a9230d18"
+    },
+    {
+      "path": "packs/canvio-vn-places-nam/art/don-ca-tai-tu-bac-lieu.svg",
+      "bytes": 450,
+      "sha256": "803ded638d5a614853d4fc1d1f3dbbff6a7d4b35a768a71c855bcf0cc0cf039f"
+    },
+    {
+      "path": "packs/canvio-vn-places-nam/art/dong-khoi-ben-tre.svg",
+      "bytes": 616,
+      "sha256": "8cdbdd298b49c2c558b362002a518dbd4394cb4410335363ada23146fc6cf313"
+    },
+    {
+      "path": "packs/canvio-vn-places-nam/art/du-ke-soc-trang.svg",
+      "bytes": 441,
+      "sha256": "0c8dd4047c5fce89c3ae8ef242b002963527ac9aaa590d2ade957ee4078cf718"
+    },
+    {
+      "path": "packs/canvio-vn-places-nam/art/dua-bo-bay-nui.svg",
+      "bytes": 632,
+      "sha256": "0ef665bb31c6d6dc6686c14648ac2209833e405fe7faa22cc2afc1f9ada73844"
+    },
+    {
+      "path": "packs/canvio-vn-places-nam/art/gac-keo-ong-u-minh.svg",
+      "bytes": 403,
+      "sha256": "a0d8bc5cb77154b661d716c37a16d09dddd4e35672651df19633b54892d810e7"
+    },
+    {
+      "path": "packs/canvio-vn-places-nam/art/gao-cho-dao-can-duoc.svg",
+      "bytes": 510,
+      "sha256": "b75db6415733ef2319eb4a82a10dffc667812287f36f85bb7e6c33d7c9db3900"
+    },
+    {
+      "path": "packs/canvio-vn-places-nam/art/ghe-ngo-soc-trang.svg",
+      "bytes": 491,
+      "sha256": "9de79885b727657b3e5fc6fb04fb67550773e879a654bfc587f9119be0d2440f"
+    },
+    {
+      "path": "packs/canvio-vn-places-nam/art/go-xoai-duc-hoa.svg",
+      "bytes": 446,
+      "sha256": "fc5b58b1fd7e0f9fdf0cc6be1c52b0448feacc087d3e3db0a33489f25afed4ed"
+    },
+    {
+      "path": "packs/canvio-vn-places-nam/art/gom-bien-hoa.svg",
+      "bytes": 495,
+      "sha256": "472f3cd1389a6b8692f07f019894e87fc11f94d9976cafedf69d4259ea38a81f"
+    },
+    {
+      "path": "packs/canvio-vn-places-nam/art/gom-lai-thieu.svg",
+      "bytes": 417,
+      "sha256": "03759ed646778935cbfdd1033c9f07978ca13eb005507e9dcf6a71f514c4a046"
+    },
+    {
+      "path": "packs/canvio-vn-places-nam/art/hai-dang-hon-khoai.svg",
+      "bytes": 428,
+      "sha256": "5b55f40ed3c2b59af6d57423e4423d007c0804195984f283abf1528cb3563728"
+    },
+    {
+      "path": "packs/canvio-vn-places-nam/art/hanh-tim-vinh-chau.svg",
+      "bytes": 434,
+      "sha256": "fb324a7c99bce4fa45c62d1b71b9206fb2c3ac20a15200510b07e8178cc64d1c"
+    },
+    {
+      "path": "packs/canvio-vn-places-nam/art/hat-dieu-binh-phuoc.svg",
+      "bytes": 537,
+      "sha256": "cbe36267ae55942c6fcf796140e2d84c57a6da59b5a4031c4ba2b15e2609e79f"
+    },
+    {
+      "path": "packs/canvio-vn-places-nam/art/ho-dau-tieng.svg",
+      "bytes": 415,
+      "sha256": "360a53ddd5dcf016fcd55ca75acfd09e82ec3d04cd4b89cb737bc64ca134db77"
+    },
+    {
+      "path": "packs/canvio-vn-places-nam/art/hoa-kieng-cai-mon.svg",
+      "bytes": 491,
+      "sha256": "a53b2f7c459fdcf906539d26252bd78e37f6ef87a5c41255951bde0cfc16f082"
+    },
+    {
+      "path": "packs/canvio-vn-places-nam/art/hon-chong-kien-luong.svg",
+      "bytes": 438,
+      "sha256": "bd9271e979d32a5773ce993156c53b559bf79731a92ee49a9bd365d75aadbd70"
+    },
+    {
+      "path": "packs/canvio-vn-places-nam/art/keo-dua-ben-tre.svg",
+      "bytes": 575,
+      "sha256": "fbe6857282baee827af7c9eb4fbe710defafc9ff4cfd2a8b6f01255cf2bea857"
+    },
+    {
+      "path": "packs/canvio-vn-places-nam/art/khom-ben-luc.svg",
+      "bytes": 419,
+      "sha256": "d557a7ca6079738f6376525f25f5bb08bb5c314452fded5360f218285518a96e"
+    },
+    {
+      "path": "packs/canvio-vn-places-nam/art/khom-cau-duc.svg",
+      "bytes": 507,
+      "sha256": "d9d5c33713614c0cf7963566c60fc1da3dae62b04d1552c0751477890c2b1352"
+    },
+    {
+      "path": "packs/canvio-vn-places-nam/art/lam-chay-tam-vu.svg",
+      "bytes": 511,
+      "sha256": "5e55244926cafbd114b5dfafb3479260b7696bc3cc020b60aa35887e0fea361e"
+    },
+    {
+      "path": "packs/canvio-vn-places-nam/art/lang-mac-cuu-ha-tien.svg",
+      "bytes": 450,
+      "sha256": "45a7ba54781e52ed07a3a7c0bd08e3bc0fb468499714b3e926e927edd7f8fd89"
+    },
+    {
+      "path": "packs/canvio-vn-places-nam/art/lang-ong-tra-on.svg",
+      "bytes": 452,
+      "sha256": "e59c229d12d31c06db37fb5a7c8d9f85e7e70bfaf6e34d2f2f406247d6423982"
+    },
+    {
+      "path": "packs/canvio-vn-places-nam/art/lang-sen-tan-hung.svg",
+      "bytes": 481,
+      "sha256": "a8295ec8ef886088607f1d5a33c1478f92dff11b4b57a7c377f2d8ad444a46c7"
+    },
+    {
+      "path": "packs/canvio-vn-places-nam/art/lo-gach-mang-thit.svg",
+      "bytes": 475,
+      "sha256": "d98004e0809000f5c4fc07d10ddc7d8ff9578a7d89929e63d05e85a0397dde6b"
+    },
+    {
+      "path": "packs/canvio-vn-places-nam/art/lung-ngoc-hoang.svg",
+      "bytes": 493,
+      "sha256": "32c13cb628cad1a95264c16d6842eb65c1df9da20b442ba4ecc3d8aa3570ae01"
+    },
+    {
+      "path": "packs/canvio-vn-places-nam/art/mam-chau-doc.svg",
+      "bytes": 510,
+      "sha256": "1673ee3f8335ce1e90d40c9a2f309efbfa87be19a4af9134337f83eed77bc587"
+    },
+    {
+      "path": "packs/canvio-vn-places-nam/art/metro-ben-thanh-suoi-tien.svg",
+      "bytes": 444,
+      "sha256": "9acadc0419f12487a2881e7684e080f461aa2282eac7cdf757962b71a5b24ed1"
+    },
+    {
+      "path": "packs/canvio-vn-places-nam/art/mo-cu-thach-hang-gon.svg",
+      "bytes": 431,
+      "sha256": "4e20fc662c316449c55eafaaf74463b3c89071dcafc3a13ba8056ee0ac74ad5b"
+    },
+    {
+      "path": "packs/canvio-vn-places-nam/art/mo-nguyen-dinh-chieu-ba-tri.svg",
+      "bytes": 464,
+      "sha256": "f35f5ae5032d3e03a99b320947a633898e2f07bb938f65b7339905557ac0ee7f"
+    },
+    {
+      "path": "packs/canvio-vn-places-nam/art/mon-chay-tay-ninh.svg",
+      "bytes": 482,
+      "sha256": "69b1a3ba94d0b8051800f4b42659bac302438b7ef54ac3d77a9c719a9d4ce37e"
+    },
+    {
+      "path": "packs/canvio-vn-places-nam/art/mui-ca-mau.svg",
+      "bytes": 552,
+      "sha256": "f9dfb868286f8a714fead2cc8acc4b09f983f9e776a8a439149f794a7bd88c86"
+    },
+    {
+      "path": "packs/canvio-vn-places-nam/art/muoi-bac-lieu.svg",
+      "bytes": 388,
+      "sha256": "bcaad26e838feebc65b487daf5d7fe09340a71594d9e1cd7915dfe5d876973bc"
+    },
+    {
+      "path": "packs/canvio-vn-places-nam/art/muoi-tom-tay-ninh.svg",
+      "bytes": 512,
+      "sha256": "8d3444fb1742e7fe0aaaaa9e50aceb008a296887483767b01f7a538c18752036"
+    },
+    {
+      "path": "packs/canvio-vn-places-nam/art/nghinh-ong-song-doc.svg",
+      "bytes": 501,
+      "sha256": "cb8634f29041f5674bedc4d18f9b02aed2c53a648ff602cf7646022694693bef"
+    },
+    {
+      "path": "packs/canvio-vn-places-nam/art/nghinh-ong-thang-tam.svg",
+      "bytes": 448,
+      "sha256": "3296a07a82dc3d881ed971417ebffccc2b1fc889206f21a1abeb0d363397f078"
+    },
+    {
+      "path": "packs/canvio-vn-places-nam/art/ngoc-trai-phu-quoc.svg",
+      "bytes": 448,
+      "sha256": "1d3f180ce453f7e56b6522073e1fa039629d3ecadebdc5dbda3c5f71decce2ff"
+    },
+    {
+      "path": "packs/canvio-vn-places-nam/art/nha-co-binh-thuy.svg",
+      "bytes": 482,
+      "sha256": "8fc126b1cda143a2c0511e572d1ae7bdca0cc512f920fee5356f3f7b4d2cb70c"
+    },
+    {
+      "path": "packs/canvio-vn-places-nam/art/nha-co-cai-cuong.svg",
+      "bytes": 561,
+      "sha256": "a995c07a11da1d3c5efb2e2ceb4c825580ff700253fdb0b00395b935a240aa0f"
+    },
+    {
+      "path": "packs/canvio-vn-places-nam/art/nha-cong-tu-bac-lieu.svg",
+      "bytes": 572,
+      "sha256": "05059c20b7e7f58a20f351433d773c5745f04e58b578cde1f5c945c5a2d2972d"
+    },
+    {
+      "path": "packs/canvio-vn-places-nam/art/nha-tho-duc-ba-sai-gon.svg",
+      "bytes": 481,
+      "sha256": "fa306df55127a236d66f2769c2cfb72a03f6dfc14c1e28ec4f2a8f7811d294f1"
+    },
+    {
+      "path": "packs/canvio-vn-places-nam/art/nha-tram-cot-can-duoc.svg",
+      "bytes": 417,
+      "sha256": "01b3c4f4c2f94a08a35c7f73782bea4820f6762d451fa90238617d7e2fd13679"
+    },
+    {
+      "path": "packs/canvio-vn-places-nam/art/nui-ba-den.svg",
+      "bytes": 436,
+      "sha256": "80600e75297a8068cf38ecd5f82082b43a207570e4b3100107dd31be398e3479"
+    },
+    {
+      "path": "packs/canvio-vn-places-nam/art/nui-ba-ra-thac-mo.svg",
+      "bytes": 367,
+      "sha256": "1b13239f0ab4a51340ee7833d3058a6f7e9de79a9d57377bdea61cfb7a657493"
+    },
+    {
+      "path": "packs/canvio-vn-places-nam/art/nuoc-mam-phu-quoc.svg",
+      "bytes": 533,
+      "sha256": "1b16665ab1770940b0247c239157dffc387d848fff67311c7aba4e901947cad3"
+    },
+    {
+      "path": "packs/canvio-vn-places-nam/art/oc-eo-ba-the.svg",
+      "bytes": 477,
+      "sha256": "1f68e7eeb3822d38ae1bc6b6cf70ed009042352c703b95510b607e06d2a2fb6e"
+    },
+    {
+      "path": "packs/canvio-vn-places-nam/art/ro-bam-tra-vinh.svg",
+      "bytes": 448,
+      "sha256": "faaa26cd05ff26809c22332d9192c0727bd04871c42cb3860e142bfed1243f34"
+    },
+    {
+      "path": "packs/canvio-vn-places-nam/art/rua-bien-con-dao.svg",
+      "bytes": 463,
+      "sha256": "d8755bd693a04fe3490f839ef080856769d967169e4601b840ee886e517e9647"
+    },
+    {
+      "path": "packs/canvio-vn-places-nam/art/rung-sac-can-gio.svg",
+      "bytes": 488,
+      "sha256": "58a8c6ff277edd0ed24563cf4a74b2eec20a4c062b295e93e5a6cffc2c6aeb33"
+    },
+    {
+      "path": "packs/canvio-vn-places-nam/art/rung-tram-tra-su.svg",
+      "bytes": 466,
+      "sha256": "e2e5476cd585b1b1ed570c894a75819384e45191e779686a85f3aa2e51e2ff72"
+    },
+    {
+      "path": "packs/canvio-vn-places-nam/art/rung-tram-u-minh-ha.svg",
+      "bytes": 472,
+      "sha256": "72448110d06b95c13ec2041a8a3f0e828056ded1e16afb93b54ae9db11795cd9"
+    },
+    {
+      "path": "packs/canvio-vn-places-nam/art/son-mai-tuong-binh-hiep.svg",
+      "bytes": 494,
+      "sha256": "b03836a0c58b7acc78ab54034e5c5e1237e26861d73bb8b9cfa7c809b682e822"
+    },
+    {
+      "path": "packs/canvio-vn-places-nam/art/tau-hu-ky-my-hoa.svg",
+      "bytes": 482,
+      "sha256": "24af7e9ef4cce0fa0042eadb0ff3324629f8d9770ef0ad30dd58250a5cccd065"
+    },
+    {
+      "path": "packs/canvio-vn-places-nam/art/thach-dong-ha-tien.svg",
+      "bytes": 462,
+      "sha256": "a87a8c5574f6baa94efe3e81b6ec1c8ec3fe78598ed81a6a7b0c91637c633dbb"
+    },
+    {
+      "path": "packs/canvio-vn-places-nam/art/thanh-long-chau-thanh.svg",
+      "bytes": 495,
+      "sha256": "9f45b377d8ffda36d26a76edce9a0aa5f75de8bd15d2155521cabaa2f49c9798"
+    },
+    {
+      "path": "packs/canvio-vn-places-nam/art/thap-binh-thanh.svg",
+      "bytes": 463,
+      "sha256": "d18e01a7a02b77da702ec7a57c2d68719ed83d71c6f9824c9ff11dea6193a0e0"
+    },
+    {
+      "path": "packs/canvio-vn-places-nam/art/thap-vinh-hung.svg",
+      "bytes": 422,
+      "sha256": "f8170c042d8af6c40bc010f0136d21bb87af165dc49c26dcd7bc70f1ceb6b811"
+    },
+    {
+      "path": "packs/canvio-vn-places-nam/art/tho-cam-cham-chau-phong.svg",
+      "bytes": 467,
+      "sha256": "c2dcee2c31fc18ea18de9c5bef82f4fd9ce29207d0219f690c86709e7b4d047f"
+    },
+    {
+      "path": "packs/canvio-vn-places-nam/art/tho-cam-stieng-binh-phuoc.svg",
+      "bytes": 471,
+      "sha256": "9acec3aac2f22bc61fd9e14c15502264b09313b7c1e23fc75de831d8aa66ee51"
+    },
+    {
+      "path": "packs/canvio-vn-places-nam/art/thot-not-bay-nui.svg",
+      "bytes": 499,
+      "sha256": "05d39d2e70542fada7a728cec83c864e23dcfca2f99c4154b4100d17773df74e"
+    },
+    {
+      "path": "packs/canvio-vn-places-nam/art/toa-thanh-tay-ninh.svg",
+      "bytes": 615,
+      "sha256": "17ce3afefafd6d7c9dad9d735bcf92eaaa19270462996ccc56eed2b227ab5870"
+    },
+    {
+      "path": "packs/canvio-vn-places-nam/art/tom-kho-ca-mau.svg",
+      "bytes": 465,
+      "sha256": "546137a6f85b98abf5bf77166454ac4a55a8a8cd210e5b6c0abf50e7714c1158"
+    },
+    {
+      "path": "packs/canvio-vn-places-nam/art/trang-co-bu-lach.svg",
+      "bytes": 451,
+      "sha256": "8d148ad78be2527575b41f222b975fdfff595fa90bd471eca5c5d748eeeb610a"
+    },
+    {
+      "path": "packs/canvio-vn-places-nam/art/trong-binh-an-tan-tru.svg",
+      "bytes": 436,
+      "sha256": "0c5e8afae1b5edd3d3b69ddce4fd5474bbf4de8f99b22ca4854dc18f57059e6e"
+    },
+    {
+      "path": "packs/canvio-vn-places-nam/art/trung-uong-cuc-tan-bien.svg",
+      "bytes": 484,
+      "sha256": "910353c1877fec716c01498fc3eb5427ccf34fe33dc1edf594e65ce9a20ebbdc"
+    },
+    {
+      "path": "packs/canvio-vn-places-nam/art/tuong-chua-kito-vua-vung-tau.svg",
+      "bytes": 455,
+      "sha256": "e386a35beea96ab35b6519744047fb9030a5e323a464ea493e13729d71f22214"
+    },
+    {
+      "path": "packs/canvio-vn-places-nam/art/van-mieu-tran-bien.svg",
+      "bytes": 507,
+      "sha256": "6e0f46852b5d7aae8545586ba6c51d7e154f286aa912ceb8002aa7d891aa3a94"
+    },
+    {
+      "path": "packs/canvio-vn-places-nam/art/van-thanh-mieu-vinh-long.svg",
+      "bytes": 581,
+      "sha256": "eabe52a39eae768d62888f1239695705181c906e22d381866a9889ab444f2ded"
+    },
+    {
+      "path": "packs/canvio-vn-places-nam/art/vuon-chim-bac-lieu.svg",
+      "bytes": 440,
+      "sha256": "fe263e27ffecc143092712cb29d37e2271c6ff254196c58c2b51afd871d3ea80"
+    },
+    {
+      "path": "packs/canvio-vn-places-nam/art/vuon-co-bang-lang.svg",
+      "bytes": 534,
+      "sha256": "8316d2c8c913f68b0a33a0eda4fdaa6f57b2cf70945f2e6374752bbebdb34052"
+    },
+    {
+      "path": "packs/canvio-vn-places-nam/LICENSE.txt",
+      "bytes": 1454,
+      "sha256": "7ebead582e3aa406cf7c27a909a256900a77bdb4b17737ca62bd515fc1ad2fc2"
+    },
+    {
+      "path": "packs/canvio-vn-places-nam/manifest.json",
+      "bytes": 49392,
+      "sha256": "54b3f9e0a765b2628d1f7a378a3c3945f4d91a8dc605ad2ec89530b5d32f70c4"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/ao-dai-hue.svg",
+      "bytes": 390,
+      "sha256": "07e1cbf65c237c57eb2ab39eba989984c5ba1a8faf4bbc98fb7aa0d7e9075702"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/bai-choi-hoi-an.svg",
+      "bytes": 454,
+      "sha256": "38c55e17ca89e048dac1b6b0920b849cba41be8f95af7c5cf1446b0fa996f0b8"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/bai-choi-phu-yen.svg",
+      "bytes": 390,
+      "sha256": "07787a68202ed3ee4c3bf1bcaf6988a0420942c958a6262ac4ef7ada231dc1b9"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/banh-can-phan-rang.svg",
+      "bytes": 586,
+      "sha256": "ac6302533710af0c5a3198fe558fadfacb035623945f890208edf2b849c06316"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/banh-it-la-gai.svg",
+      "bytes": 446,
+      "sha256": "97367f2203cf039bcc3e69e6b21875fce397f4b33af4895e98aac37bdf6d2349"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/banh-loc-quang-binh.svg",
+      "bytes": 439,
+      "sha256": "0743516d06c0be70977b760a18d6b4902d0e9b94bbd3208dc58d76ad87d80bd6"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/banh-muot-dien-chau.svg",
+      "bytes": 662,
+      "sha256": "591a26f2fa32a54f66c68a741d7251c3f4ab6556c1f41df51fb049b0e730c88d"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/banh-trang-hoa-da.svg",
+      "bytes": 490,
+      "sha256": "207958624ce719669f69edca2c76944bb3770a4e23eac19f81c6716d51ea0a3c"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/bau-trang-bac-binh.svg",
+      "bytes": 564,
+      "sha256": "d033ed960d4773f972b1e0a2e0ecad3cc18aa72758ae246ab6722d7ef99d1215"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/bia-ma-nhai-con-cuong.svg",
+      "bytes": 492,
+      "sha256": "642d8704a00ee0c7b5f7dfbd57d01ac00141395865455cba62753ff154953a2f"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/bia-vinh-lang-lam-kinh.svg",
+      "bytes": 507,
+      "sha256": "dd412d24965d4d004bb076f087da28de6fdbd00006a77f3d479e7abec32311d9"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/bien-ho-pleiku.svg",
+      "bytes": 387,
+      "sha256": "aa9354ca5a9999ccd0a76b4e0f1349372a39dc2428332d8f966b978de7899c79"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/bun-bo-hue.svg",
+      "bytes": 425,
+      "sha256": "d704537d4a2a284aae4c1cde6bb51cf0c8f0d9f243858fb99b51e2f53f678efd"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/ca-hue-song-huong.svg",
+      "bytes": 504,
+      "sha256": "70fa278c83528000397f9e14e7be59112ab819b9d04e45e85cbec32eec0f3fca"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/ca-ngu-dai-duong-phu-yen.svg",
+      "bytes": 529,
+      "sha256": "e9f4e4a7c058c354e8b7f50b5510eb0f5e27e07578936a4d9bdfcd92afecbbcf"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/ca-phe-buon-ma-thuot.svg",
+      "bytes": 499,
+      "sha256": "6c27fe5c2fd2a4eadf00288ff8a4c41f068bc7ad7775b234bb329467fe62b01e"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/cau-ham-rong.svg",
+      "bytes": 512,
+      "sha256": "77bfb55ee0bc7b320216b2aa74534d62143b40c3a96637c163f63d26d6e4421a"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/cau-hien-luong.svg",
+      "bytes": 450,
+      "sha256": "d2df2e6a3d0320d32f5f7cd79f21c1c02a9c434c1def8f6dfb02698def52530e"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/cau-rong-da-nang.svg",
+      "bytes": 453,
+      "sha256": "8c5e583236b7f83433d7ac0053de03af3f46a21e9b6daf55e3485633bad20439"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/cau-treo-kon-klor.svg",
+      "bytes": 445,
+      "sha256": "315d7987ea22eb5477c5291e108378f6f0273605016432a0d11dd1955e33f7ed"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/cau-truong-tien.svg",
+      "bytes": 538,
+      "sha256": "9453510ca9c67041c89483c51c716be2b64efc3f2cf1a3faa8e0388acd0ac91e"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/cay-bong-pon-poong.svg",
+      "bytes": 542,
+      "sha256": "31e5e4f621ed553000d707f8be44fc9beb1a75730cac425cd5fa3c04d074cd0f"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/chao-canh-quang-binh.svg",
+      "bytes": 443,
+      "sha256": "de2598751002721e0207501296373c33e6129bf2140022cdddf10ea3ae160175"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/chao-luon-vinh.svg",
+      "bytes": 516,
+      "sha256": "8171e33fcd59eca7b1579a775b3f4e4b28ccc506b7a15b13bff388026ea1085c"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/che-lam-phu-quang.svg",
+      "bytes": 460,
+      "sha256": "45c171467582f968d61bea42caabf3b5b0c81246ce3a8fe4a8bd304810f8af75"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/chieng-muong-thanh-hoa.svg",
+      "bytes": 521,
+      "sha256": "641ca17f399f036b29496efae0952cc6fa0b148f7c033f47d1ec4a0db234a575"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/chieu-coi-nga-son.svg",
+      "bytes": 511,
+      "sha256": "3a5c26795d170dca5b889781a79c395540fbea94efebf5577f8a15cbbd970835"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/chua-cau-hoi-an.svg",
+      "bytes": 513,
+      "sha256": "4f6c39fe4a7605210fca394b75ae9c6de3494f885ddc56efe5f3b4e59b13fd39"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/chua-thap-thap-di-da.svg",
+      "bytes": 572,
+      "sha256": "6b38507b7c211f5e83b530ebf77e47c5ca98e7e459265b0a640ac235d3b16b37"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/chua-thien-mu.svg",
+      "bytes": 541,
+      "sha256": "ed1c0b97da838b636209128fbda09c064854af1cd0a4dce1fe6005206c0c6d50"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/cong-chieng-dak-lak.svg",
+      "bytes": 492,
+      "sha256": "7534bcc04e346ebb4241b0468f6fb4edbd1c103dac6c95f0ab3951e00fac99a7"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/cong-to-vo-ly-son.svg",
+      "bytes": 403,
+      "sha256": "117cb4f20c9056c1dd9aabc48c51188bd792b1e79c63f9b2e70641cb0c9bd2aa"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/cu-lao-cham.svg",
+      "bytes": 473,
+      "sha256": "0c52f709d55cf7ddcb7397e0bba0ddd4237a6e1e58b9354fc5a9224c84f9b11f"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/cua-tung-quang-tri.svg",
+      "bytes": 412,
+      "sha256": "c29089782a62207c690b5a1fef38da94d1ac2b5c138b79116c0be6cec8c4bd2e"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/cuu-dinh-hue.svg",
+      "bytes": 443,
+      "sha256": "5fac3267c1ee5fecc322c14c47e76115d7ed20d33a8199f5981ae7c7fc783549"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/dac-khu-con-co.svg",
+      "bytes": 425,
+      "sha256": "077d04b3c617db67e3af9b93bdd4902af8a723a04eaf7fad7b53ece710dfb9c4"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/dai-tho-tra-kieu.svg",
+      "bytes": 495,
+      "sha256": "a15bc75fb1895fcd21de5e4d44e48b708548846fe60c86e3a0a11b01003965ca"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/dan-chapi-raglai.svg",
+      "bytes": 507,
+      "sha256": "2cc1da369186742df926b354e031442b766e4a219d94d401be46b0f0f785a8ba"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/dan-da-dak-son.svg",
+      "bytes": 454,
+      "sha256": "4c135c86cdfcf0fced36df4e20efc66a9de693a3407751169173db0f77fe93eb"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/dan-ta-lu.svg",
+      "bytes": 380,
+      "sha256": "5e8de767dcba199ec9dacdab3034e96f3c85d56ef4f9dda7d8a73bb0f10dd982"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/dan-trung-gia-lai.svg",
+      "bytes": 401,
+      "sha256": "89bf4d6897208148e4aa41fd8b1e88e9c76f0edd4e508835f508c5ed0f34d2ce"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/dao-che-thanh-chuong.svg",
+      "bytes": 555,
+      "sha256": "67c9e3ad37c12010ccdfd2ad0f624ad116fd6c85adb1dcaec81e593b21df3e56"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/dap-trong-ma-coong.svg",
+      "bytes": 457,
+      "sha256": "821cd3fb83719146f6b6fc325b6e4b3763d1ac2eba21d2fecbfae1ac9d436f4a"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/den-cuong-dien-chau.svg",
+      "bytes": 480,
+      "sha256": "1ad92cd9b9c27145339b6bb9ce0bafef70d5c4219d74ec59066485c28ec8a74f"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/den-long-hoi-an.svg",
+      "bytes": 511,
+      "sha256": "2883e0d3b7b9b98d86e7a99b047e0732d56e9d74ef08e9820ec1bed3dec15fd3"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/det-ba-na-kon-ko-tu.svg",
+      "bytes": 428,
+      "sha256": "67c43219a65996e1756b1e55f13340dc2688d9d15a09a1bca2a99abbdba1e4ae"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/det-tho-cam-my-nghiep.svg",
+      "bytes": 447,
+      "sha256": "d874cf6d1393216e544b6f8a23362cdc9d520682ecfd01f369a15532d4adf0db"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/det-zeng-a-luoi.svg",
+      "bytes": 425,
+      "sha256": "b08622b5a8ab5c0a7ff5958d1ec10a18c51c55c5d375d221a059edd9f85b3568"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/dia-dao-vinh-moc.svg",
+      "bytes": 417,
+      "sha256": "17f123bdb136917ef7fdc86e12a21f0512afabd5d58454ada4d574bc3b682c2b"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/dong-phong-nha.svg",
+      "bytes": 455,
+      "sha256": "b85da458471524df7280f24d350502885e5941c5f326dfb662a62fc3131b6f0b"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/dua-thuyen-kien-giang.svg",
+      "bytes": 442,
+      "sha256": "48749daf7db073ea0b60bfdc4a44b003820a78ed37267af72df934f3e1b87975"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/eo-gio-quy-nhon.svg",
+      "bytes": 421,
+      "sha256": "6e14bd1b179002d3ce8622b637c76bfe80bf2704995fd6a136f5d0eae1d8665b"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/ga-da-lat.svg",
+      "bytes": 404,
+      "sha256": "8a6ff99fc08d164fceef0e1d45ce002ab6e8ee1a695afa65902650e7b39d6b98"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/ganh-da-dia.svg",
+      "bytes": 565,
+      "sha256": "c5316db1ec15f0c88c3675d953734bb773e092de4505c41360cd2631ce4bb697"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/goi-la-kon-tum.svg",
+      "bytes": 539,
+      "sha256": "1fca42515c42102004263b2d420aacc6274dd2bf3bba1880e0b031ac3b753b3b"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/gom-bau-truc.svg",
+      "bytes": 467,
+      "sha256": "22c73b77dfc7580c408e23b6492f14abd60d84399b8efc9d0ec944a0fd2901fa"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/gom-chu-ru-don-duong.svg",
+      "bytes": 464,
+      "sha256": "6ba89f0d6d56961dc09a4384e7ad224811b84895bc5455f977aa4e1a3ab2f34e"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/gom-thanh-ha.svg",
+      "bytes": 459,
+      "sha256": "f91492d2adfb601612c0f49fde8947e41c91e23ccbdad661c3142979ff352b52"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/guong-nuoc-pu-luong.svg",
+      "bytes": 493,
+      "sha256": "0baab583e499c2857f8f6c2a84b91510f0b8478819e54a643b6849b3acbdaf67"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/hai-dang-ke-ga.svg",
+      "bytes": 448,
+      "sha256": "35d1015751016c2b81243e2ce3d3f35d85e9c7b73499e0d0371faf18695596c4"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/hai-dang-mui-dien.svg",
+      "bytes": 532,
+      "sha256": "3d12b1c964f6bf4e6e0415a7255306cbfbed57aa7b124f97e07c5ee6160eb2a6"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/hai-van-quan.svg",
+      "bytes": 501,
+      "sha256": "42e8f33838b3c1c24c2685955089dfea24e34dda1309f7aafb23e992bf43e582"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/hang-c7-krong-no.svg",
+      "bytes": 462,
+      "sha256": "900b4092cb96395bd6f64de8445570b794a2cacdaff27581010aa1b970ea59e5"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/hang-son-doong.svg",
+      "bytes": 436,
+      "sha256": "e79b871dee05464ebd4afa65bb4f46f389ebc14f5c5d6ec4ad08deff3bee4a7c"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/hat-boi-binh-dinh.svg",
+      "bytes": 519,
+      "sha256": "b96389f9c75b61540fb7e8d17c87be2eb95d9f5a85b799e6ba5f3cbcc8edf367"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/ho-ben-en.svg",
+      "bytes": 498,
+      "sha256": "0847d2a9ec0aa0df3a83b9a57718a61959bc4106a9c555fa764ac5093a060516"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/ho-khoan-le-thuy.svg",
+      "bytes": 448,
+      "sha256": "738a1d520ab7b546efb276aa2edbcf908708f37bfc2129f0bf64d8f659141ea6"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/ho-lak.svg",
+      "bytes": 545,
+      "sha256": "dfca348590792734080ecf3b892cfd9e5baee6473ce50606a11753006cd014c4"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/ho-ta-dung.svg",
+      "bytes": 476,
+      "sha256": "90096f959901cafe2ea94e34a15cdd9a3d892c2e722c40c2047c3d0cf2950b89"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/ho-tieu-vinh-linh.svg",
+      "bytes": 445,
+      "sha256": "b9b97861733a6869008f9e0d00f868e1edc28e2ede9c38c6e309689d1fd0d1c2"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/hoa-giay-thanh-tien.svg",
+      "bytes": 500,
+      "sha256": "64d5ced78f9387a45a195866aa9a2b19c698f26a95679dd77c03e2bae04e4a5b"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/hon-chong-nha-trang.svg",
+      "bytes": 592,
+      "sha256": "e8991fe336e8cf0b72a92924cbc550599290c43b092dd9f521522644c3fda98f"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/hon-trong-mai-sam-son.svg",
+      "bytes": 530,
+      "sha256": "0a558994895599111f43995379069e517b13cf6b841900635f850d48701a9a43"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/khao-le-hoang-sa-ly-son.svg",
+      "bytes": 437,
+      "sha256": "351a83a990b29fa00c227ceba4f820c7f7d03b027c88862b481de00b185503d3"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/kho-gie-trieng-dak-glei.svg",
+      "bytes": 372,
+      "sha256": "705f455b3c90095197f7fcb62426be12c9f1287e5b943c69d40d0bd255d06da6"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/la-vang-quang-tri.svg",
+      "bytes": 477,
+      "sha256": "315fcc09c362e4ed4f949952e41a4d3e40b66ed0aee3d7ec4496ef7b53562bcf"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/lan-chau-cua-lo.svg",
+      "bytes": 579,
+      "sha256": "e8d42c04b7a49ec7110911693ab8aee2eb64a783b7b0565274ea27ad077647a2"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/lang-ba-trieu-nui-tung.svg",
+      "bytes": 476,
+      "sha256": "0c33753bc5b5a7bdb85875809fe4aad1c72046c05de4fb4ae3d37636cb3ca7b3"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/lang-khai-dinh.svg",
+      "bytes": 526,
+      "sha256": "3e9da5b8f706d1c16a178db655924b9d15465218d9920af571f0bed0a61c367b"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/lang-minh-mang.svg",
+      "bytes": 576,
+      "sha256": "77405f6f39d3ccb01f6208d47c909074471699522e074eb7ec26f6d0c3b6e476"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/lang-sen-kim-lien.svg",
+      "bytes": 520,
+      "sha256": "c94bb7424e1fd3183f1b8439593036ce19a9491fd95917b76457c125355aade1"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/langbiang-lam-vien.svg",
+      "bytes": 421,
+      "sha256": "04f625c39ff163332c71b0c6519b7ccf3ed6b8615edd6683237fea472541850b"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/le-hoi-den-qua-son.svg",
+      "bytes": 569,
+      "sha256": "2bc24d0bac8f716396cb5668b39e6b7806c6ea4fbfb779c672b26b84175b31d2"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/le-hoi-dien-hue-nam.svg",
+      "bytes": 591,
+      "sha256": "d6f190ece40793f21b3a2a00081ffa11ee51c31e507b728d908fc8059a00c406"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/le-hoi-quan-the-am.svg",
+      "bytes": 490,
+      "sha256": "9ff242dffeefcab807cf18c7ea8c27a98d64dae1711f021c5a61cd26729e14f8"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/le-kate-ninh-thuan.svg",
+      "bytes": 450,
+      "sha256": "f33fd1bd72f7ce1ed64906bfc303ade94304b913b419d5013487f377134d71d7"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/lo-nung-chau-sa.svg",
+      "bytes": 446,
+      "sha256": "ee9d14e87c76269f16e3045120e183b4cfcdb0d0646a38055d561e26b0513759"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/mai-anh-dao-da-lat.svg",
+      "bytes": 489,
+      "sha256": "c04b6f8c2942db8af924e1b1d09943a2d5c6137f7d669ac624e01a426153190b"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/mang-den-kon-plong.svg",
+      "bytes": 424,
+      "sha256": "8dee28c7c148942ec5eb5fc9c94e872a89ed2f97cdd52cbe4ccadca1eefc6519"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/mat-na-xuan-pha.svg",
+      "bytes": 542,
+      "sha256": "8d5075c386dbf140aa7609ac936962d1b3081972d1787917da7100cfb1795877"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/mi-quang.svg",
+      "bytes": 426,
+      "sha256": "8f10bc27ef84dec99c22b32e0e842ca1e60f96e435b4ee0575226488cb5b995e"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/mo-chum-sa-huynh.svg",
+      "bytes": 466,
+      "sha256": "53460c5bfddfc5b65c282f7fe8f576763e4737522bff31c5ba60e842ad74575a"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/nem-chua-thanh-hoa.svg",
+      "bytes": 487,
+      "sha256": "9b4992fd35c958817c445573184084b06801402b540f605af27c6897231028fe"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/nem-nuong-ninh-hoa.svg",
+      "bytes": 417,
+      "sha256": "5fd08ed7e01d91f84658027db88dfdc3ddb7aa476c300b568c3fd31fea8a644b"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/ngo-mon-hue.svg",
+      "bytes": 584,
+      "sha256": "c161bdcf4ab2d656af17ad62680a7c9b16e4f6bcc890a7fa0cd94f2de9e7116c"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/ngu-hanh-son-da-nang.svg",
+      "bytes": 443,
+      "sha256": "c0866b4e5729b5f358d02406e9e7bbf0d8d28441363f627a6e97d0fa42e5142c"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/nha-dai-e-de.svg",
+      "bytes": 515,
+      "sha256": "5bbc814c287f320c32ddf38ff095702b6d4d1e0caeeb70e898637a917d74d741"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/nha-day-buon-ma-thuot.svg",
+      "bytes": 437,
+      "sha256": "22ca3a58f57c3c427335e1729cec52518898554487bb2277293a7dbf3b8480a1"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/nha-guol-co-tu.svg",
+      "bytes": 437,
+      "sha256": "948397cebed77f62056ed046af3ac9051e06c6b2001979f7289bf3ada67cccb3"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/nha-mo-jrai-gia-lai.svg",
+      "bytes": 556,
+      "sha256": "712782082b2377c39e3e6a0781a718398afd418b09fabcb7634de9b456a35ab1"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/nha-nhac-hue.svg",
+      "bytes": 464,
+      "sha256": "eaece9ec6099e6ec00872cbfb5cf526fb4c2e5f135107751cafc30e9c033948c"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/nha-rong-kon-klor.svg",
+      "bytes": 399,
+      "sha256": "9d408aaed370db9a8df8a0ac1929190135ba735ba950aea23a9c7fc3666bd6ee"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/nha-ruong-phuoc-tich.svg",
+      "bytes": 433,
+      "sha256": "c4218c9566ba255580d1e440b5fc472e7b3b7508063996205fbd5f46a373e3ca"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/nha-san-thai-thanh-hoa.svg",
+      "bytes": 508,
+      "sha256": "821861820a885e77ee256a3aabb1836f9ccd8797fa879a289fea1e8ae6dc05e4"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/nha-tho-go-kon-tum.svg",
+      "bytes": 502,
+      "sha256": "7d89b25724897f92216963fbca7dc847f423d656b96f96ee0d737a4a36cf2009"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/nha-tho-mang-lang.svg",
+      "bytes": 511,
+      "sha256": "e0b8bd8977cdb38cca6c57526bf6d5667a6d0ba651c4dc756806f5719445c8e5"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/nho-ninh-thuan.svg",
+      "bytes": 615,
+      "sha256": "a7991abb750ed5c2b13c433d35161df71c07bb1619634a55490a82b5a2dd8c1f"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/nhut-thanh-chuong.svg",
+      "bytes": 571,
+      "sha256": "a949442e55e14f8fd58ce86338aa9603e0c4410da2225e0c4630bb4b121a2d08"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/non-ngua-phu-gia.svg",
+      "bytes": 492,
+      "sha256": "36146b878e7cef6b36ca68fbbae0c1316a577c497f323eeef2a12b9d843b000a"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/nui-chua.svg",
+      "bytes": 519,
+      "sha256": "7f6fb71cbb03ea7cd0adcba717926a11518714ab55eebd297f197f7924658dcc"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/nui-lua-chu-dang-ya.svg",
+      "bytes": 511,
+      "sha256": "4953cf6e748e5aa92492d9bd22d5b6b434995d6b9e830ac041dfd548823de4b5"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/nui-lua-nam-blang.svg",
+      "bytes": 466,
+      "sha256": "4394340efe4a78e8e8236173652b2cdcfbc48e1339f87b8ccc53697696c24eb4"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/nuoc-mam-nam-o.svg",
+      "bytes": 395,
+      "sha256": "3fa143d1dea99beb21b9ed4b55f15af69c4d8d6846b8b26c986c2487de9d2656"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/nuoc-mam-phan-thiet.svg",
+      "bytes": 455,
+      "sha256": "3c3db9625b0a772bfc17bfe2fcb526d91615ba4c97e9aa510b15f8d8d5582aff"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/ot-ndrong-mnong.svg",
+      "bytes": 448,
+      "sha256": "87d60245b37f6861da269636aaa54917c260e9951088e988289681574fc3d71f"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/pha-tam-giang.svg",
+      "bytes": 406,
+      "sha256": "a2ba7fb8cee07702e682ea7cba0c249e9ca6b6852b561ae991abbc1fad9b4911"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/pho-kho-gia-lai.svg",
+      "bytes": 443,
+      "sha256": "ebf373ae32a2f9f8aa84d16db926cffb1ff71f83f471cdb343f32f9e3268b60a"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/quang-binh-quan.svg",
+      "bytes": 547,
+      "sha256": "e41e2f0a8758406b10d230e5cd9e01a5bf7e6705d74bd95f3bf9f3c8495e70d9"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/riu-tay-roc-tung.svg",
+      "bytes": 410,
+      "sha256": "aa94f26a8c3d9fbb8f4abae98cdd2279bbc0aaf6dbe8de013a2f19faa4ece8d6"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/ruong-muoi-hon-khoi.svg",
+      "bytes": 454,
+      "sha256": "dda664b581f36ed75307a1ffdfe81489554dc8974065ad16a1edac0634d9be27"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/ruou-bau-da.svg",
+      "bytes": 548,
+      "sha256": "1e83e43366b0512413edd308272653f0257d633883c8e2e819ede6907a293394"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/sach-la-chu-thai-ky-son.svg",
+      "bytes": 596,
+      "sha256": "af7af678baa03a3ac13eb9e6021eecbb5eb90da5065d1b63a14c8f566556aa42"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/sam-ngoc-linh.svg",
+      "bytes": 442,
+      "sha256": "78b73578f10dcf9811ca68e23affa090cb952a4152b13739a1b131c26966d2b9"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/so-huyet-o-loan.svg",
+      "bytes": 403,
+      "sha256": "871a57e184c71a5ed404ac269848abaecae6e506197f2545addb9c0c67dd401e"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/suoi-ca-than-cam-luong.svg",
+      "bytes": 544,
+      "sha256": "a5517949581627c476ac2eb5040e9c74ac360af35a69982fafd8cab1f9491c2f"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/thac-dray-nur.svg",
+      "bytes": 548,
+      "sha256": "e4badc6624a8c359fbb6c8150d46ce66c68fb33737659fea6307f4e3fb4b8e82"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/thac-khe-kem-pu-mat.svg",
+      "bytes": 493,
+      "sha256": "8825ba4ecb3c557f9979c74c947784511c92f8ecd1637be9cc12f1211387b139"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/thac-phu-cuong.svg",
+      "bytes": 448,
+      "sha256": "442af9b7bbfe131cffad89b3cdee4f4619621db19e9266002c097f7f995d779b"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/thanh-co-dien-khanh.svg",
+      "bytes": 544,
+      "sha256": "bbae5aff260abe02e88c9a632eb52aabd04b2c00bba04e8a93290d0ebd128b70"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/thanh-co-quang-tri.svg",
+      "bytes": 421,
+      "sha256": "9f8f686f60e31e3c12fb61a90840d140d4680ea08322edfa7a54fb7c8dce931f"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/thanh-co-vinh.svg",
+      "bytes": 477,
+      "sha256": "c8e9edb1d72bb219bf1f420bf7c185a8a79d3a6b51ce6ef6467a1bea52bcbcf2"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/thanh-dien-hai.svg",
+      "bytes": 540,
+      "sha256": "428605a0e43f09939a2183ccd02b06f86b4547a33c704034b906e5dbc3a2cf0d"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/thanh-long-binh-thuan.svg",
+      "bytes": 521,
+      "sha256": "02319fa179580d813f0cee08dc0aeb60bafc41d3b03c1a190ab5502178136979"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/thanh-nha-ho.svg",
+      "bytes": 472,
+      "sha256": "aef62d7e4709139f1cc8a3ba72150131e96afa7655c386cccee0c8105227c12e"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/thap-ba-po-nagar.svg",
+      "bytes": 481,
+      "sha256": "6724b7815d750f70cb4490d1557db8d972fdfdaafde42925b8dff4cac9c5a0a1"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/thap-dong-dong-son.svg",
+      "bytes": 556,
+      "sha256": "ef5f38c9a03e738506082bc8c99976e9b4dd7fea2c7e3fd8b2deae8a4178a15e"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/thap-duong-long.svg",
+      "bytes": 473,
+      "sha256": "697235ed0413ebb923a808369f913afb031b33913496cce1da60d62c3afb6a35"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/thap-my-son.svg",
+      "bytes": 511,
+      "sha256": "20c9b141274b3124797f4ac09883af627c501e320205576ddded39201a6e6603"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/thap-nhan.svg",
+      "bytes": 407,
+      "sha256": "c20f31e3f98ee4cd7b0eaa5c1a76725ea0db16f815cc2cb7bb9a060d41f4e679"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/thap-po-klong-garai.svg",
+      "bytes": 487,
+      "sha256": "fcf62e8aa8750e252ec8676333ac44cb015d03a21924ca01b6adb30c633e8d9f"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/thap-po-sah-inu.svg",
+      "bytes": 460,
+      "sha256": "58c971862c32a817bf5ec0459979e9e6dc2971ffc3321a46eca46d8fed292f7d"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/thien-an-song-tra.svg",
+      "bytes": 421,
+      "sha256": "c445629451924e9815a9ed12a8a741aa799dbabfb610b56e94d4503fc6849050"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/tho-cam-e-de.svg",
+      "bytes": 429,
+      "sha256": "699110a2473d16ba7384de8b270cf2d3e0060b67ec7c8bb4a308919b3f39166a"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/tho-cam-hre-lang-teng.svg",
+      "bytes": 409,
+      "sha256": "4b1e3f2cf1979983d872d9bc70e2b4b103f0f67b3abe42be3cee50d861d0cc05"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/tho-cam-jrai-gia-lai.svg",
+      "bytes": 520,
+      "sha256": "867b13a2cca50da9f32848e2082fedbde4f6dd1bee10bf35ac22d8670f40fa15"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/tho-cam-k-ho-lang-biang.svg",
+      "bytes": 447,
+      "sha256": "dabfee1d5c42ab61d13fecd7386e3ad13168b243f13cbfe8c1ce0773b5e7f964"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/tho-cam-thai-nghe-an.svg",
+      "bytes": 662,
+      "sha256": "f2e4e68e82e9287036c5a9bc6a9de95d63bc8e4d3d364bdc8cac469239e1a8d0"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/tieng-sam-o-du.svg",
+      "bytes": 591,
+      "sha256": "ba0b4525df9999b3e95e2930bbcf2d0288b29f8e504503d84403130fa52f6c2e"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/toi-ly-son.svg",
+      "bytes": 455,
+      "sha256": "2ec710f56bff6fa4bef1ae311a816e7c842f49be2d857021ce1366dbfe871ac1"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/tra-blao-bao-loc.svg",
+      "bytes": 487,
+      "sha256": "b1619d13f71adae769a6b65ee291b644e81249d32bc922d180d971f94089b2b7"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/tram-huong-khanh-hoa.svg",
+      "bytes": 490,
+      "sha256": "b7e98d69e5628b2d7fa57df37dd737088851d29a08ca50f121b93d7c4dfdbd2b"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/trong-te-yen-thanh.svg",
+      "bytes": 516,
+      "sha256": "7e4cdd406ef54c15d8efa6928055da4dc68ac36bbad3c35efdf71b74e19277c9"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/truong-bon-do-luong.svg",
+      "bytes": 536,
+      "sha256": "59904f8267ef124802668033bb8b6ec692e5c603a7714859205c43cddf7d4470"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/truong-luy-quang-ngai.svg",
+      "bytes": 410,
+      "sha256": "2e1414596705c48f0e979b879cd7834b1d1973dc821cb262a494b9004a242ec5"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/vien-hai-duong-hoc-nha-trang.svg",
+      "bytes": 534,
+      "sha256": "0f51b3e3d43f9fdac664377c4414030580e3bc3f5aed86a42ea46c3684059d6d"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/vinh-lang-co.svg",
+      "bytes": 492,
+      "sha256": "243711034281d87086fbb493d3532cefb21799d47a6cc4795d47ba827e376a2a"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/vo-co-truyen-binh-dinh.svg",
+      "bytes": 477,
+      "sha256": "bd2428c845342d3a3b27e8e2df8aad9b21a9e80e0bf92e701daa90153b8c7b40"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/voi-buon-don.svg",
+      "bytes": 536,
+      "sha256": "4a3f2995ecb4ce4a8285ee59c2cbd74048a92bafa7deaaf354b6d66acd33e594"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/vooc-cha-va-son-tra.svg",
+      "bytes": 519,
+      "sha256": "d32636aaef8e11feffc049e10bf3651b908543b42fc636d6edf682c55b2681b1"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/art/yen-sao-khanh-hoa.svg",
+      "bytes": 505,
+      "sha256": "0043904442469597544d86c8481a0ad93356624e72fa9e8c015f8ccbda6f531f"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/LICENSE.txt",
+      "bytes": 1454,
+      "sha256": "7ebead582e3aa406cf7c27a909a256900a77bdb4b17737ca62bd515fc1ad2fc2"
+    },
+    {
+      "path": "packs/canvio-vn-places-trung/manifest.json",
+      "bytes": 70123,
+      "sha256": "c0ff7cb2b6e99c5192803c016e0832aea4fb9ec6dd7f8d0c8eaa8490af33eea2"
+    },
+    {
+      "path": "packs/catalog.json",
+      "bytes": 2464,
+      "sha256": "9fddf41e7db5329e5fe46650d473c4cc4164b18970bcdb9bd4a9610fa3bc9a35"
     },
     {
       "path": "patches/canvio-p42-r6.patch",
@@ -2228,7 +5658,7 @@
     {
       "path": "tests/hosted/hosted-runtime-report.json",
       "bytes": 18296,
-      "sha256": "dd35825abeff552a474239d99899d91e79216fdaea000159f183e66cbff8ff97"
+      "sha256": "52a0d2c20594ef76b030609a36b40a6c2c4fb4e3e62f010c296eba125b919831"
     },
     {
       "path": "tests/hosted/integrated-source-contracts.cjs",
@@ -2577,8 +6007,8 @@
     },
     {
       "path": "tests/p143/inline-source-inventory.json",
-      "bytes": 499463,
-      "sha256": "3145f43807151dbff043c2ad6e12c8cfc6832eaab521a3e38c9372aaf503023c"
+      "bytes": 504504,
+      "sha256": "4badf85cd46d434a065ae0508902c1182f0ce0131d1b65b9581e80b2f69ce3f2"
     },
     {
       "path": "tests/p143/js-global-scanner.cjs",
@@ -2597,13 +6027,13 @@
     },
     {
       "path": "tests/p143/source-module-map.json",
-      "bytes": 8163,
-      "sha256": "3093b1e01f78c0cce33df52e425bbf652e17c22a2576de433e43c715fd7c9b15"
+      "bytes": 8678,
+      "sha256": "30653f208e386a979715e048980e0287f8b02066066b4a0e77bf631f9197b6d5"
     },
     {
       "path": "tests/p143/style-template-loader-inventory.json",
-      "bytes": 930117,
-      "sha256": "1915190f1608c66b2c4a558b951e4267da3c158a0ebff2dec8c9e1d705d9fe76"
+      "bytes": 939854,
+      "sha256": "f786cbfe25362335977105c4282790d6af9794ae27ab032e10b7765046b6242a"
     },
     {
       "path": "tests/p143/verify-style-template-inventory.cjs",
@@ -2767,8 +6197,8 @@
     },
     {
       "path": "tests/p145/run-p1454-browser.py",
-      "bytes": 4128,
-      "sha256": "a5f96b9d01979acb5a3f557f80f76c8a556475628e5222cc5b23096f8f597612"
+      "bytes": 4258,
+      "sha256": "dd76495ed31faa3b0b97c4755675ac2b22cfbe61888cc67254f9f46a42b0e8ae"
     },
     {
       "path": "tests/p145/run-p1454-tests.cjs",
@@ -2787,8 +6217,8 @@
     },
     {
       "path": "tests/p145/run-p1455-browser.py",
-      "bytes": 3995,
-      "sha256": "005bdfd6aea32edf15c4341f14781829f6798a263b85dab85a917f53e8609768"
+      "bytes": 4185,
+      "sha256": "8a2355795e888291e0c67a7231dda078fdc584c79fe7e4d173dd155779ede2af"
     },
     {
       "path": "tests/p145/run-p1455-tests.cjs",
@@ -3012,8 +6442,8 @@
     },
     {
       "path": "tests/p250/run-p250-browser.py",
-      "bytes": 14136,
-      "sha256": "fd10f70e4102d7a060dad46dd6e595c160e8163d0adb91ba92cd8323baee1b3e"
+      "bytes": 14480,
+      "sha256": "fc10ad7656a92eb46129161d607da9ba1f27454e2e7928437dccfd0ff9e5cb49"
     },
     {
       "path": "tests/p252/run-p252-voice-browser.py",
@@ -3031,6 +6461,46 @@
       "sha256": "5e631c27a98f5c56fb57aae7ba3b5b774f1d5730865a295a610a6d88788c1215"
     },
     {
+      "path": "tests/p258/run-p258-browser.py",
+      "bytes": 6312,
+      "sha256": "f88a6a6e5e5cbb166bd04f1a5432bf9485363a91e35d11718dee13d5e7a64a56"
+    },
+    {
+      "path": "tests/p258/run-p258-tests.cjs",
+      "bytes": 3432,
+      "sha256": "a242054d0e89d9de8f643a009153790eb3e5e2f47ea98b3678ed3929c2641c52"
+    },
+    {
+      "path": "tests/p259/run-p259-browser.py",
+      "bytes": 5088,
+      "sha256": "06d870bd6ea308f6fc0fe3e843b9cb4005f7b6c32f45a83753e107f4a7bd7d5b"
+    },
+    {
+      "path": "tests/p259/run-p259-tests.cjs",
+      "bytes": 4754,
+      "sha256": "05f486e8c48954e942cd67d733184735024e23e53e7e8aa29fbd3544b6aba863"
+    },
+    {
+      "path": "tests/p260/run-p260-browser.py",
+      "bytes": 5101,
+      "sha256": "cc864bb5903516553854fdc036df755383e3e3211fdeb8fd627acf8f5d6fedd9"
+    },
+    {
+      "path": "tests/p260/run-p260-tests.cjs",
+      "bytes": 1958,
+      "sha256": "4a56d3bad46a6cfdd54e72450338e6235dd9f276dab8154bc2b96d9d654c242b"
+    },
+    {
+      "path": "tests/p261/run-p261-browser.py",
+      "bytes": 4828,
+      "sha256": "1ce162544b39a52062f8f7850df0427bb016800fd76b3acc639c07676efaf1d8"
+    },
+    {
+      "path": "tests/p261/run-p261-tests.cjs",
+      "bytes": 2873,
+      "sha256": "d2471c48addfe66ae7672e4c230d611af30960c62d92950fc192de7195a0ed28"
+    },
+    {
       "path": "tests/p262/run-p262-browser.py",
       "bytes": 8913,
       "sha256": "b60a401cef5c604ae390a7916ca5e5b85ce5228a2f1b9ed0868c833d0c4300ab"
@@ -3039,6 +6509,21 @@
       "path": "tests/p262/run-p262-tests.cjs",
       "bytes": 2420,
       "sha256": "4dfe010249397a137311a8518775733d4ba9baea29a1a4885e43c004cd412d93"
+    },
+    {
+      "path": "tests/p268/run-p268-browser.py",
+      "bytes": 9799,
+      "sha256": "d6c3d9156efeade1ff2b7b01101ff58d48917d4f22412cb66f626c598687386c"
+    },
+    {
+      "path": "tests/p268/run-p268-tests.cjs",
+      "bytes": 6488,
+      "sha256": "3de547c1a14b1f2fa093a62e9fc81d8d1b0032bdd13972ca9a23df92b3659859"
+    },
+    {
+      "path": "tests/p268/run-p268-worker-tests.cjs",
+      "bytes": 1574,
+      "sha256": "f773a7ab70632725306bb0b332d108fc7aa4c4234e59a6f6968997cab575dbb6"
     },
     {
       "path": "tests/p47/fixtures/restore-fixture-corrupt.zip",

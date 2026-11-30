@@ -1,14 +1,14 @@
 {
   "format": "CANVIO_P143_STYLE_TEMPLATE_LOADER_INVENTORY",
   "version": 1,
-  "generatedAt": "2026-11-30T02:07:19.052Z",
+  "generatedAt": "2026-11-30T03:10:52.535Z",
   "source": "restored canonical index.html after all workflow-managed module integration steps",
   "purpose": "Inventory inline styles, template elements, dynamic resource-loader call sites and lexical global-reference ordering candidates. Global references are not a human-reviewed semantic boot-order or runtime data-flow graph.",
-  "htmlBytes": 6710243,
+  "htmlBytes": 6835465,
   "styles": {
     "blockCount": 125,
-    "inlineStyleAttributeCount": 1739,
-    "totalStyleBytes": 451034,
+    "inlineStyleAttributeCount": 1791,
+    "totalStyleBytes": 453240,
     "blocks": [
       {
         "order": 0,
@@ -14752,6 +14752,318 @@
         "element": "div",
         "bytes": 37,
         "sha256": "fbe2b4886d21632c2e6b6f679d96f5f3ac37c11b17dc6568a18fde8fc257fc64"
+      },
+      {
+        "order": 1739,
+        "element": "div",
+        "bytes": 54,
+        "sha256": "250dad817daecafa6d46cf12637bac61032dfa1f243f2c3a65b5e0caa96403a3"
+      },
+      {
+        "order": 1740,
+        "element": "div",
+        "bytes": 22,
+        "sha256": "5a5048952d242b29e564ca1353d3c9ddfa5d67b9e3b74cfd0231aeb4c49c2973"
+      },
+      {
+        "order": 1741,
+        "element": "input",
+        "bytes": 15,
+        "sha256": "01b0acaffa18d67cb3360a8d8ae2e1ab1c619472a375859226e775478bff13f1"
+      },
+      {
+        "order": 1742,
+        "element": "div",
+        "bytes": 94,
+        "sha256": "eb37070a66daa29d59a200484b938998caf841d7126812b8c1a2178524f1ce33"
+      },
+      {
+        "order": 1743,
+        "element": "div",
+        "bytes": 14,
+        "sha256": "fe3c94c16fd78a459ea53a732cc9c5eefb1550f281866bedb279d960c6ab4996"
+      },
+      {
+        "order": 1744,
+        "element": "div",
+        "bytes": 54,
+        "sha256": "250dad817daecafa6d46cf12637bac61032dfa1f243f2c3a65b5e0caa96403a3"
+      },
+      {
+        "order": 1745,
+        "element": "div",
+        "bytes": 22,
+        "sha256": "8855a80bad7c378f78949bbee4ccaa5d7a47d2dfa108525ce7705dbd8408eacb"
+      },
+      {
+        "order": 1746,
+        "element": "div",
+        "bytes": 51,
+        "sha256": "87f7de7b6dc8266d63ff38120101687c885c1442ebc25b4c6b23e6fcb0dd3eb0"
+      },
+      {
+        "order": 1747,
+        "element": "input",
+        "bytes": 22,
+        "sha256": "5a5048952d242b29e564ca1353d3c9ddfa5d67b9e3b74cfd0231aeb4c49c2973"
+      },
+      {
+        "order": 1748,
+        "element": "select",
+        "bytes": 15,
+        "sha256": "d272ef216064725bdfdcfc22de7fd85d586d31075e5a30492f9dfb3270c3827c"
+      },
+      {
+        "order": 1749,
+        "element": "div",
+        "bytes": 94,
+        "sha256": "eb37070a66daa29d59a200484b938998caf841d7126812b8c1a2178524f1ce33"
+      },
+      {
+        "order": 1750,
+        "element": "button",
+        "bytes": 15,
+        "sha256": "df928149c547d26722b18692fa36070dad6d9451a63ab82169f416898bc3ed4b"
+      },
+      {
+        "order": 1751,
+        "element": "div",
+        "bytes": 14,
+        "sha256": "fe3c94c16fd78a459ea53a732cc9c5eefb1550f281866bedb279d960c6ab4996"
+      },
+      {
+        "order": 1752,
+        "element": "div",
+        "bytes": 54,
+        "sha256": "7598b6eb4fe52585ece8f375d767e42f8824375dff60362932ef1e3222cdd38b"
+      },
+      {
+        "order": 1753,
+        "element": "div",
+        "bytes": 22,
+        "sha256": "77d393cb1e79975379e0625d19a13dcc783187633263f23ca0f8e03da84f4f18"
+      },
+      {
+        "order": 1754,
+        "element": "div",
+        "bytes": 12,
+        "sha256": "735cd1f81ae2e042ca03be577042b8f696107ea774682b13fefd943d2c428f2d"
+      },
+      {
+        "order": 1755,
+        "element": "div",
+        "bytes": 35,
+        "sha256": "c9dc9b5648100561ab85fe19947f892630d4bb92cf612adebc927d20cb552a43"
+      },
+      {
+        "order": 1756,
+        "element": "input",
+        "bytes": 22,
+        "sha256": "25d3e31816ce55ebe91fa36ba46a9ab74215ece77b483a133a0bba418942fc6a"
+      },
+      {
+        "order": 1757,
+        "element": "div",
+        "bytes": 153,
+        "sha256": "1adc194c41cbea38f304cc3ced70dba9fc009e214f27d73a9a1e4bad96271fca"
+      },
+      {
+        "order": 1758,
+        "element": "div",
+        "bytes": 51,
+        "sha256": "d5a00d2aaca7ec009188941e6ba6668f9e5b1adfec9cf4f261a18b1939d2b2d5"
+      },
+      {
+        "order": 1759,
+        "element": "div",
+        "bytes": 104,
+        "sha256": "1686e43984d7e9f8751cf26ef402569eb61c242a04e4be5d864890e33c9afd97"
+      },
+      {
+        "order": 1760,
+        "element": "div",
+        "bytes": 30,
+        "sha256": "ce9e2506512fdc3e702268bb2f60972458ed6b4dbecbc44233718ecf41ec808b"
+      },
+      {
+        "order": 1761,
+        "element": "div",
+        "bytes": 45,
+        "sha256": "31e614a53a023dad3d174e8a1c9c65a3e826ad6c518bc702d8d5e2314528952e"
+      },
+      {
+        "order": 1762,
+        "element": "div",
+        "bytes": 14,
+        "sha256": "fe3c94c16fd78a459ea53a732cc9c5eefb1550f281866bedb279d960c6ab4996"
+      },
+      {
+        "order": 1763,
+        "element": "div",
+        "bytes": 54,
+        "sha256": "7598b6eb4fe52585ece8f375d767e42f8824375dff60362932ef1e3222cdd38b"
+      },
+      {
+        "order": 1764,
+        "element": "b",
+        "bytes": 6,
+        "sha256": "83725d2c6e001811760dca3f24f0eb6ca7095ea532834f0636f7d23de84d2319"
+      },
+      {
+        "order": 1765,
+        "element": "div",
+        "bytes": 93,
+        "sha256": "12821d2e0f6391ec9c0da2a619a7989a112d0a18cc95bc8e39c2d9ac6c6fa724"
+      },
+      {
+        "order": 1766,
+        "element": "select",
+        "bytes": 24,
+        "sha256": "43f05046cb15834da6f7090d1bb926d46b00d85c0778a183b7e62681dac31ee5"
+      },
+      {
+        "order": 1767,
+        "element": "select",
+        "bytes": 24,
+        "sha256": "43f05046cb15834da6f7090d1bb926d46b00d85c0778a183b7e62681dac31ee5"
+      },
+      {
+        "order": 1768,
+        "element": "input",
+        "bytes": 24,
+        "sha256": "43f05046cb15834da6f7090d1bb926d46b00d85c0778a183b7e62681dac31ee5"
+      },
+      {
+        "order": 1769,
+        "element": "input",
+        "bytes": 24,
+        "sha256": "43f05046cb15834da6f7090d1bb926d46b00d85c0778a183b7e62681dac31ee5"
+      },
+      {
+        "order": 1770,
+        "element": "label",
+        "bytes": 28,
+        "sha256": "3817cc6ebea4a6161c54b8c5d5195ab36b8363ef33053096d661b081d1ff9f33"
+      },
+      {
+        "order": 1771,
+        "element": "textarea",
+        "bytes": 59,
+        "sha256": "dec8ee0bc2ba1143261b53e95455a5e8add1c1369012d06eb7711b55469cc283"
+      },
+      {
+        "order": 1772,
+        "element": "div",
+        "bytes": 48,
+        "sha256": "8d7fb6bc627b7ef75e673aa8f924ed1bc531f2b40390fa7ee2905799629238e1"
+      },
+      {
+        "order": 1773,
+        "element": "div",
+        "bytes": 122,
+        "sha256": "09ff6969ed53a79666dabc9cbdb7760ff97cd223d55bf1ce518c91125ae47d49"
+      },
+      {
+        "order": 1774,
+        "element": "image",
+        "bytes": 33,
+        "sha256": "477562e81ee2fd1ea297780bf57c677a8713e62c56d04429d3ad8cdb7e3b12d9"
+      },
+      {
+        "order": 1775,
+        "element": "div",
+        "bytes": 54,
+        "sha256": "7598b6eb4fe52585ece8f375d767e42f8824375dff60362932ef1e3222cdd38b"
+      },
+      {
+        "order": 1776,
+        "element": "b",
+        "bytes": 6,
+        "sha256": "83725d2c6e001811760dca3f24f0eb6ca7095ea532834f0636f7d23de84d2319"
+      },
+      {
+        "order": 1777,
+        "element": "div",
+        "bytes": 50,
+        "sha256": "8927551b68aed6127840a9925baefabb536d766b569c82173735000e11ad471d"
+      },
+      {
+        "order": 1778,
+        "element": "div",
+        "bytes": 93,
+        "sha256": "4f64245e084afe12693beff7128285a494fd36c4571de31b036d574a03683308"
+      },
+      {
+        "order": 1779,
+        "element": "select",
+        "bytes": 24,
+        "sha256": "43f05046cb15834da6f7090d1bb926d46b00d85c0778a183b7e62681dac31ee5"
+      },
+      {
+        "order": 1780,
+        "element": "input",
+        "bytes": 24,
+        "sha256": "43f05046cb15834da6f7090d1bb926d46b00d85c0778a183b7e62681dac31ee5"
+      },
+      {
+        "order": 1781,
+        "element": "input",
+        "bytes": 24,
+        "sha256": "43f05046cb15834da6f7090d1bb926d46b00d85c0778a183b7e62681dac31ee5"
+      },
+      {
+        "order": 1782,
+        "element": "select",
+        "bytes": 24,
+        "sha256": "43f05046cb15834da6f7090d1bb926d46b00d85c0778a183b7e62681dac31ee5"
+      },
+      {
+        "order": 1783,
+        "element": "div",
+        "bytes": 48,
+        "sha256": "0021f986e412826d72407bee3dd6fbb3a2823ab80366e3580cd8e1b96f014b81"
+      },
+      {
+        "order": 1784,
+        "element": "div",
+        "bytes": 66,
+        "sha256": "cac13c735d69e355c8baf32296891866c03f65ede1d68a70bbb86ce6f654a3bb"
+      },
+      {
+        "order": 1785,
+        "element": "div",
+        "bytes": 49,
+        "sha256": "31cc57e5690d7fbd2efa4e0e4592c34b12bc008562140fb96ab3be8c95ae072c"
+      },
+      {
+        "order": 1786,
+        "element": "input",
+        "bytes": 24,
+        "sha256": "3167a1b42f099fa2921ffa89dd83a745d8ebabe3f302bbc4abbbf4fce104634d"
+      },
+      {
+        "order": 1787,
+        "element": "label",
+        "bytes": 22,
+        "sha256": "5a5048952d242b29e564ca1353d3c9ddfa5d67b9e3b74cfd0231aeb4c49c2973"
+      },
+      {
+        "order": 1788,
+        "element": "input",
+        "bytes": 24,
+        "sha256": "43f05046cb15834da6f7090d1bb926d46b00d85c0778a183b7e62681dac31ee5"
+      },
+      {
+        "order": 1789,
+        "element": "div",
+        "bytes": 93,
+        "sha256": "4f64245e084afe12693beff7128285a494fd36c4571de31b036d574a03683308"
+      },
+      {
+        "order": 1790,
+        "element": "div",
+        "bytes": 14,
+        "sha256": "43a97fe4943c812e3f8666ff8ae23b50fea757d4fd93892a735ac53715135c6d"
       }
     ]
   },
@@ -14760,11 +15072,11 @@
     "blocks": []
   },
   "dynamicLoaders": {
-    "count": 96,
+    "count": 98,
     "countsByKind": {
       "dynamic-script-element": 4,
-      "dedicated-worker": 5,
-      "dynamic-fetch": 67,
+      "dedicated-worker": 6,
+      "dynamic-fetch": 68,
       "document-write": 3,
       "script-src-assignment": 4,
       "dynamic-import": 13
@@ -15397,7 +15709,7 @@
         "kind": "dynamic-fetch",
         "scriptOrder": 208,
         "scriptId": "canvio-lot250",
-        "offset": 26478,
+        "offset": 26745,
         "excerpt": "omfy){try{var base=CVComfyP120P126.normalizeBase(comfy),j=await(await fetch(base+'/system_stats')).json(),dev=j.devices&&j.devices[0];if(dev&&dev.vram_total){out.vramGB=+(dev.vram_total/1073741824).toFixed(1);o"
       },
       {
@@ -15441,6 +15753,20 @@
         "scriptId": "canvio-lot257",
         "offset": 11129,
         "excerpt": "i],url=sameOriginUrl(entry.path,manifestUrl.href); var res=await w.fetch(url.href,{credentials:'same-origin',cache:'no-store',redirect:'error'});if(!res.ok)throw new Error('Không tải được '+entry.path+' ('+r"
+      },
+      {
+        "kind": "dynamic-fetch",
+        "scriptOrder": 218,
+        "scriptId": "canvio-lot258icons",
+        "offset": 9365,
+        "excerpt": "added to CV.assets. var vnItems=null; function vnFetch(path){return w.fetch('packs/'+path,{credentials:'same-origin',redirect:'error'}).then(function(r){if(!r.ok)throw new Error('Không tải được '+path+' ('+r.st"
+      },
+      {
+        "kind": "dedicated-worker",
+        "scriptOrder": 222,
+        "scriptId": "canvio-lot268",
+        "offset": 3936,
+        "excerpt": "kerFailed||typeof w.Worker!=='function')return worker; try{ worker=new Worker(new URL('assets/canvio-p268-index-worker.js',d.baseURI),{name:'canvio-p268-index'}); worker.onmessage=function(event){ var m"
       }
     ]
   },
@@ -24639,7 +24965,7 @@
         "providerKind": "window-or-globalThis-assignment",
         "toOrder": 208,
         "toId": "canvio-lot250",
-        "toSha256": "b5f0467a43025f959033d0ecc0298d8f82d7cf81451a057006491c0bb999c076",
+        "toSha256": "a004570dbd2fc5f38dab0049e92696cd203fc72232c6d83ff26f459b0feb7747",
         "priorProviderCount": 2,
         "priorProviderOrders": [
           1,
@@ -25937,7 +26263,7 @@
         "providerKind": "window-or-globalThis-assignment",
         "toOrder": 208,
         "toId": "canvio-lot250",
-        "toSha256": "b5f0467a43025f959033d0ecc0298d8f82d7cf81451a057006491c0bb999c076",
+        "toSha256": "a004570dbd2fc5f38dab0049e92696cd203fc72232c6d83ff26f459b0feb7747",
         "priorProviderCount": 1,
         "priorProviderOrders": [
           179
