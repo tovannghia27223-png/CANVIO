@@ -49,7 +49,10 @@ SNAPSHOT = """() => {
     primaryBackground: normalize(primaryStyle.backgroundColor),
     expectedPrimaryBackground: resolve('var(--cv-accent, var(--brand, #4f46e5))'),
     secondaryBackground: normalize(secondaryStyle.backgroundColor),
-    expectedSecondaryBackground: resolve('var(--surface-3, #f3f6fc)')
+    expectedSecondaryBackground: resolve('var(--surface-3, #f3f6fc)'),
+    topbarFound: !!document.querySelector('#cv-top.cv189-sticky'),
+    topbarBackground: document.querySelector('#cv-top.cv189-sticky') && normalize(getComputedStyle(document.querySelector('#cv-top.cv189-sticky')).backgroundColor),
+    expectedTopbarBackground: resolve('var(--surface)')
   };
   probe.remove();
   return result;
@@ -118,6 +121,8 @@ try:
                     check(suffix + ': secondary action uses neutral surface',
                           state['secondaryBackground'] == state['expectedSecondaryBackground'] and
                           state['secondaryBackground'] != state['expectedActiveBackground'])
+                    check(suffix + ': sticky header inherits Spatial surface',
+                          not state['topbarFound'] or state['topbarBackground'] == state['expectedTopbarBackground'])
 
                 page.locator('#p262-secondary').hover()
                 page.wait_for_timeout(400)
