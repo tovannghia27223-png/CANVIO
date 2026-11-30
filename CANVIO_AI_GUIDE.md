@@ -4784,3 +4784,7 @@ Module `canvio-p250-studio-complete.js` (`CVStudioCompleteP250`, lot `canvio-lot
 - Nguồn: `canvio-p264-asset-hub.js` (`canvio-lot264`), `canvio-p264-graphic-maker.js` (`canvio-lot264g`); cả hai nằm ở trang Thư viện, có nút trên thanh nhảy P258.
 - `packs/library/` được dựng sẵn: `index.json` + shard có SHA-256 + `licenses/` + `NOTICE.md`. Sửa shard hay ảnh thì phải dựng lại chỉ mục; không nới bộ lọc `safeBody`.
 - Chỉ tải `packs/library` sau thao tác của người dùng. Không thêm owner lưu trữ: mọi thứ đi qua `CV.assets` (tối đa 200 mục) và `canvio145:meta`.
+
+## P264K — design kit
+- `canvio-p264-design-kit.js` (`canvio-lot264k`) phải nằm sau `canvio-lot264g`; thêm mẫu qua `CVGraphicMakerP264.register`.
+- Mẫu mới phải escape mọi chữ nhập bằng `kit.text`; lựa chọn khai báo trong `choices` (có thể kèm `def`).

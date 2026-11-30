@@ -6,9 +6,9 @@ const store=Object.create(null),records=[];let created=0,limit=0;
 const assets={list:()=>records.slice(),addBlob:async f=>{const r={id:'a'+(++created),name:f.name,mime:f.type};records.unshift(r);return r;},remove:async()=>{},use(){}};
 const doc={readyState:'loading',addEventListener(){},getElementById(){return null;},head:{appendChild(){}}};
 const fetched=[];
-const w={CV:{assets},crypto:webcrypto,File,Blob,URL,setTimeout,clearTimeout,localStorage:{getItem:k=>store[k]??null,setItem:(k,v)=>{store[k]=String(v);}},
+const w={CV:{assets},document:null,crypto:webcrypto,File,Blob,URL,setTimeout,clearTimeout,localStorage:{getItem:k=>store[k]??null,setItem:(k,v)=>{store[k]=String(v);}},
  fetch:async u=>{fetched.push(u);const file=path.resolve(root,u);assert.ok(file.startsWith(path.join(root,'packs')+path.sep),'fetch stays inside packs: '+u);const b=fs.readFileSync(file);return{ok:true,status:200,arrayBuffer:async()=>b.buffer.slice(b.byteOffset,b.byteOffset+b.length),json:async()=>JSON.parse(b)};}};
-for(const f of ['canvio-p264-asset-hub.js','canvio-p264-graphic-maker.js']){
+for(const f of ['canvio-p264-asset-hub.js','canvio-p264-graphic-maker.js','canvio-p264-design-kit.js']){
  const src=fs.readFileSync(path.join(root,f),'utf8');
  assert.ok(!/\beval\s*\(|new Function|https?:\/\/(?!www\.w3\.org)/.test(src),f+': no eval or remote URL');
  vm.runInNewContext(src,{window:w,document:doc,TextDecoder},{filename:f});
@@ -47,7 +47,12 @@ const sha=b=>createHash('sha256').update(b).digest('hex');
  await H.add(row,{});
  assert.equal(JSON.parse(store['canvio145:meta'])[records[0].id].packId,'canvio-library-lucide');
  /* graphic maker */
- const list=G.templates();assert.ok(list.length>=24);
+ const list=G.templates();assert.ok(list.length>=55,'templates: '+list.length);
+ for(const group of ['Nền','Hình & nhãn','Infographic','Nhân vật','Cảnh minh họa','Bố cục dự án'])assert.ok(list.some(t=>t.group===group),group);
+ for(const t of list)for(const choice of t.choices)for(const value of choice.values){const out=G.render(t.id,{options:{[choice.key]:value},seed:3}).svg;assert.ok(!/NaN|undefined|Infinity/.test(out),t.id+' '+choice.key+'='+value);}
+ for(const role of w.CVDesignKitP264.roles)for(const pose of w.CVDesignKitP264.poses)assert.ok(!/NaN|undefined/.test(G.render('ch-one',{options:{role,pose}}).svg));
+ assert.equal(G.render('ch-one',{options:{role:'__proto__'}}).svg,G.render('ch-one',{}).svg);
+ assert.throws(()=>G.register({id:'ch-one',draw(){}}));
  for(const t of list)for(const size of G.sizes)for(const palette of G.palettes()){
   const out=G.render(t.id,{size,palette,seed:5}).svg;
   assert.ok(!/NaN|undefined|Infinity/.test(out),t.id+' '+size);

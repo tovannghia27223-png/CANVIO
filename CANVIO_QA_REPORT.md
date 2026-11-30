@@ -995,3 +995,8 @@ Chạy CI thật trên GitHub cho PR #107; thử trên Chrome thật, bàn phím
 - Node `tests/p264/run-p264-tests.cjs`: 14.485 mục, 19.882 thân SVG qua bộ lọc an toàn, SHA-256 của mọi shard và 2.163 tệp hình khớp chỉ mục; tìm theo 20 chủ đề; chặn script/thuộc tính lạ; mọi mẫu × khổ × bảng màu; escape chữ nhập; giới hạn 200 mục.
 - Chromium `tests/p264/run-p264-browser.py`: chỉ tải kho khi người dùng tìm; xem trước, đổi màu/nền, tải SVG/PNG, thêm/chèn kèm giấy phép; 26 mẫu hiển thị được; 390px không tràn ngang; không lỗi trang; không request ra ngoài.
 - Chưa kiểm: thiết bị thật, Safari/Firefox, tốc độ trên mạng chậm.
+
+## P264K — Nhân vật, cảnh, bố cục, chuyển động (2026-11-30)
+- Node: mọi mẫu × mọi lựa chọn dựng không lỗi; lựa chọn lạ bị bỏ qua; không trùng mã mẫu.
+- Chromium: chọn vai trò/tư thế; lịch mở đúng tháng hiện tại; 4 hiệu ứng xuất WebM, khung hình thay đổi theo thời gian; clip vào Video Engine.
+- Chưa kiểm: máy thật, Safari/Firefox, ghi video khi tab bị ẩn lâu.

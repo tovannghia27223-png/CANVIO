@@ -27,7 +27,7 @@
       "license": "MIT",
       "manifest": "canvio-vn-places-bac-1/manifest.json",
       "totalBytes": 56583,
-      "description": "112 icon nét vector nguyên bản (MIT) từ vnlogos."
+      "description": "112 icon nét vector nguyên bản (MIT)."
     },
     {
       "id": "canvio-vn-places-bac-2",
@@ -36,7 +36,7 @@
       "license": "MIT",
       "manifest": "canvio-vn-places-bac-2/manifest.json",
       "totalBytes": 57577,
-      "description": "112 icon nét vector nguyên bản (MIT) từ vnlogos."
+      "description": "112 icon nét vector nguyên bản (MIT)."
     },
     {
       "id": "canvio-vn-places-trung",
@@ -45,7 +45,7 @@
       "license": "MIT",
       "manifest": "canvio-vn-places-trung/manifest.json",
       "totalBytes": 77537,
-      "description": "160 icon nét vector nguyên bản (MIT) từ vnlogos."
+      "description": "160 icon nét vector nguyên bản (MIT)."
     },
     {
       "id": "canvio-vn-places-nam",
@@ -54,7 +54,7 @@
       "license": "MIT",
       "manifest": "canvio-vn-places-nam/manifest.json",
       "totalBytes": 53598,
-      "description": "112 icon nét vector nguyên bản (MIT) từ vnlogos."
+      "description": "112 icon nét vector nguyên bản (MIT)."
     },
     {
       "id": "canvio-vn-dishes",
@@ -63,7 +63,7 @@
       "license": "MIT",
       "manifest": "canvio-vn-dishes/manifest.json",
       "totalBytes": 6066061,
-      "description": "72 hình món ăn và con dấu nguyên bản (MIT) từ vnlogos, PNG 384px nền trong."
+      "description": "72 hình món ăn và con dấu nguyên bản (MIT), PNG 384px nền trong."
     }
   ]
 }

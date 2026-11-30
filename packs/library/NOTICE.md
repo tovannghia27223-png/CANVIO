@@ -10,4 +10,4 @@ Mỗi bộ giữ nguyên giấy phép của tác giả; bản đầy đủ nằm
 | Phosphor | 1512 | MIT | Phosphor Icons | https://github.com/phosphor-icons/core@2b75f3ad12b420c9504ef05df8d2564a28f8500e |
 | Bootstrap | 2078 | MIT | The Bootstrap Authors | https://github.com/twbs/icons@8ead55224786ab489ad7e5db78b3ab23b2045934 |
 | Fluent 3D | 1595 | MIT | Microsoft Corporation | https://github.com/microsoft/fluentui-emoji@1ffb34c752ecf5d402f04cfb4b392c77f57c54bc |
-| Việt Nam | 568 | MIT | Nguyễn Văn Rin | https://github.com/RinNguyens/vnlogos@5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f |
+| Việt Nam | 568 | MIT | Nguyễn Văn Rin | CANVIO · hình vẽ của Nguyễn Văn Rin |
