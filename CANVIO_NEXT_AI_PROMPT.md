@@ -689,3 +689,10 @@ Nối tiếp P231–P236 (editor vừa khít màn hình). Người dùng muốn 
 - P280 now requires three safe HTTPS values from the provider: original image URL, original File page URL and exact licence URL. Missing or unsafe licence URLs are rejected.
 - Tests: `tests/p280/run-p280-tests.cjs` includes missing and `javascript:` licence URL cases. Source commit `8e13393`, test commit `a2d1739`.
 - Run full hosted workflow on the exact new head before merge. Never mark P280 complete based only on local/module-level test evidence.
+
+
+## P280.8 — Commons import browser regression
+
+- `tests/p280/run-p280-browser.py` now imports the Commons fallback fixture into the existing `CV.assets` owner and verifies that P145 records provider/source = Wikimedia Commons, `cc-by-sa`, original File-page URL and provider tag.
+- The browser provider is mocked; do not describe this as live Commons/CORS acceptance.
+- Re-run the complete exact-head workflow, including Node contracts, P143, canonical index audit, inherited regressions and Chromium, before merge.

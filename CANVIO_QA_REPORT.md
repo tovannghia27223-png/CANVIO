@@ -1064,3 +1064,11 @@ Chạy CI thật trên GitHub cho PR #107; thử trên Chrome thật, bàn phím
 - `normalizeCommons()` now requires an HTTPS provider-supplied licence URL alongside the original file and File-page URLs. Missing or unsafe licence URLs reject the image; no legal URL is invented.
 - P280 Node tests cover missing `LicenseUrl` and a `javascript:` licence URL. The CC0/PDM/BY/BY-SA allowlist and NC/ND exclusions remain.
 - Source fix: `8e13393`; regression: `a2d1739`. A full exact-head hosted run is required before merge.
+
+
+## P280.8 — Chromium end-to-end Commons provenance test (candidate · 2026-11-30)
+
+- Extended `tests/p280/run-p280-browser.py`: after the Wikimedia Commons CC BY-SA fallback fixture is displayed, Chromium imports it into the canonical Asset Library and waits for exactly one new CV.assets item.
+- The test asserts P145 metadata stores the actual provider/source, normalized `cc-by-sa` licence, original Commons File-page URL and `wikimedia-commons` tag.
+- This is a mocked provider fixture, not live Commons/CORS acceptance. Full exact-head hosted CI is still required.
+- Test commit: `35b29ad`.

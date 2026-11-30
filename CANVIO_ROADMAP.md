@@ -1942,3 +1942,10 @@ Còn dở (P240–P248 đã có trên `main` nhưng phần lớn mới một ph�
 - Bỏ cơ chế tự điền URL CC 4.0 khi Commons không cung cấp `LicenseUrl`, vì có thể làm sai phiên bản license thật của tác phẩm.
 - P280 giờ chỉ nhận ảnh khi URL tác phẩm, trang File và URL giấy phép đều là HTTPS hợp lệ do nguồn cung cấp; thiếu hoặc URL nguy hiểm thì loại. Node test thêm thiếu LicenseUrl và javascript URL.
 - Commit nguồn `8e13393`, test `a2d1739`. Chờ full CI exact-head và P143 trước merge.
+
+
+## P280.8 — Kiểm thử Chromium lưu provenance Commons (candidate · 2026-11-30)
+
+- Chromium nay không chỉ xem preview Commons: test còn nhập ảnh vào kho Asset Library hiện tại, rồi kiểm tra P145 lưu đúng nhà cung cấp, license CC BY-SA, URL File gốc và tag Wikimedia Commons.
+- Test dùng fixture giả lập; không được ghi nhận là kiểm thử API live/CORS. Chờ full exact-head CI.
+- Commit: `35b29ad`.

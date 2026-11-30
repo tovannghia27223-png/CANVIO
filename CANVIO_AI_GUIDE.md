@@ -4870,3 +4870,11 @@ Module `canvio-p250-studio-complete.js` (`CVStudioCompleteP250`, lot `canvio-lot
 - Node P280 bổ sung regression cho cả hai trường hợp thiếu LicenseUrl và URL `javascript:`. Giữ lại whitelist CC0/PDM/CC BY/CC BY-SA và chặn NC/ND.
 - Source fix commit `8e13393e2801df501f778e2b1660984b31f323b0`; regression commit `a2d17398743b2c329b6e0014646d760b906353a7`.
 - Cần exact-head full hosted workflow; run #1254 được khởi chạy trên head cũ và không chứng minh được commit sửa mới. Không merge trước khi P280 Node, P143, full index audit, inherited regressions và Chromium đều PASS.
+
+
+## P280.8 — Chromium kiểm thử nhập ảnh Commons vào P145 end-to-end (candidate · 2026-11-30)
+
+- Mở rộng `tests/p280/run-p280-browser.py`: sau khi Commons fallback trả ảnh CC BY-SA, Chromium chọn ảnh và bấm “Chỉ thêm vào thư viện”; đợi CV.assets tăng đúng một mục.
+- Kiểm tra sidecar `canvio145:meta` được lưu với `source='Wikimedia Commons'`, `provider='Wikimedia Commons'`, `license='cc-by-sa'`, URL trang File gốc và tag `wikimedia-commons`. Không chỉ kiểm tra preview/label nữa.
+- Giữ fixture mạng giả lập, không tuyên bố đây là thử nghiệm live Commons/CORS. Exact-head workflow vẫn phải chạy toàn bộ P280 Chromium/P143 và regressions trước khi merge.
+- Test commit: `35b29ad664f4560731c680113a79f1d11149ed43`.

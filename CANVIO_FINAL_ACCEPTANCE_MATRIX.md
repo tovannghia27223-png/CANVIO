@@ -86,3 +86,6 @@
 
 
 | P280.7 Commons licence URL | Node verifies missing and unsafe provider-supplied licence URLs are rejected rather than synthesized | Exact-head hosted workflow, P143 and full Chromium/inherited regressions remain required. |
+
+
+| P280.8 Commons import provenance | Chromium fixture adds the Commons photo to canonical CV.assets and verifies P145 source, provider, CC BY-SA, original page URL and source tag | Exact-head hosted workflow and live provider/CORS remain required. |

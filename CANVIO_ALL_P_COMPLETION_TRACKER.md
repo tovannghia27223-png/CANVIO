@@ -487,3 +487,10 @@ The successful workflow also completed canonical index restoration, P143 parity/
 | P | Trạng thái | Đã sửa | Chờ nghiệm thu |
 |---|---|---|---|
 | P280.7 | Candidate · PR #130 | Requires exact HTTPS provider-supplied Commons licence URL; rejects missing/unsafe links; Node regression added | Exact-head full workflow, P143, full index audit, inherited suites and Chromium. |
+
+
+## P280.8 — Commons import provenance acceptance (candidate · 2026-11-30)
+
+| P | Trạng thái | Đã sửa | Chờ nghiệm thu |
+|---|---|---|---|
+| P280.8 | Candidate · PR #130 | Chromium fixture imports a Commons CC BY-SA photo into CV.assets and asserts provider-aware P145 metadata | Exact-head full workflow, P143 and live Commons/CORS acceptance. |
