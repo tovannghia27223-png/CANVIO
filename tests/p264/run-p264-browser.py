@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """P264/P264G Chromium: on-demand combined search, recolour, licensed insert, downloads, original graphics, mobile."""
-import json, os, sys, threading, http.server, socketserver, functools, shutil
+import base64, json, os, sys, threading, http.server, socketserver, functools, shutil
 from playwright.sync_api import sync_playwright
 ROOT=os.path.abspath(os.path.join(os.path.dirname(__file__),'../..'))
 CHROME=os.environ.get('CHROME_BIN') or shutil.which('google-chrome') or shutil.which('chromium')
@@ -45,10 +45,8 @@ with sync_playwright() as p:
     n=count();page.click('#cv264-add');wait('CV.assets.list().length===%d'%(n+1));check('library chart is saved to CV.assets',True)
     tab('graphic');page.locator('.cv264-item',has_text='Ruy băng tiêu đề').click();page.click('#cv264-open')
     check('a graphic opens in the maker for editing',page.input_value('#cv264g-t')=='sh-ribbon')
-    import io
-    from PIL import Image
-    buf=io.BytesIO();Image.new('RGB',(2400,1200),(20,140,90)).save(buf,'JPEG')
-    n=count();page.set_input_files('#cv264-photo',{'name':'anh-van-phong.jpg','mimeType':'image/jpeg','buffer':buf.getvalue()})
+    photo=base64.b64decode(page.evaluate("(()=>{const c=document.createElement('canvas');c.width=2400;c.height=1200;const x=c.getContext('2d');x.fillStyle='#148c5a';x.fillRect(0,0,2400,1200);return c.toDataURL('image/jpeg').split(',')[1]})()"))
+    n=count();page.set_input_files('#cv264-photo',{'name':'anh-van-phong.jpg','mimeType':'image/jpeg','buffer':photo})
     wait('CV.assets.list().length===%d'%(n+1))
     wait("document.querySelector('#cv264-grid').textContent.includes('anh-van-phong')")
     check('own photo is added, scaled down and listed',page.evaluate("new Promise(r=>{const i=new Image();i.onload=()=>r(i.naturalWidth);i.src=CVAssetHubP264.locals().find(x=>x.local==='photo'&&x.label.startsWith('anh-van-phong')).src})")==1600)
