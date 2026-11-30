@@ -5,10 +5,10 @@
  "version": "1.0.0",
  "name": "Địa danh & văn hoá miền Nam",
  "title": "Địa danh & văn hoá miền Nam",
- "description": "112 icon nét vector nguyên bản (MIT) từ vnlogos.",
+ "description": "112 icon nét vector nguyên bản (MIT).",
  "license": "MIT",
- "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f",
- "notice": "Copyright (c) 2026 Nguyễn Văn Rin. MIT License; full text in LICENSE.txt next to this manifest. Original artwork from vnlogos (dishes and line icons only).",
+ "source": "CANVIO · hình vẽ của Nguyễn Văn Rin",
+ "notice": "Copyright (c) 2026 Nguyễn Văn Rin. MIT License; full text in LICENSE.txt next to this manifest. Artwork owned by the CANVIO author.",
  "files": [
   {
    "path": "art/cho-ben-thanh.svg",
@@ -23,7 +23,7 @@
     "ho-chi-minh"
    ],
    "spdx": "MIT",
-   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+   "source": "CANVIO · hình vẽ của Nguyễn Văn Rin"
   },
   {
    "path": "art/nha-tho-duc-ba-sai-gon.svg",
@@ -38,7 +38,7 @@
     "ho-chi-minh"
    ],
    "spdx": "MIT",
-   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+   "source": "CANVIO · hình vẽ của Nguyễn Văn Rin"
   },
   {
    "path": "art/buu-dien-sai-gon.svg",
@@ -53,7 +53,7 @@
     "ho-chi-minh"
    ],
    "spdx": "MIT",
-   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+   "source": "CANVIO · hình vẽ của Nguyễn Văn Rin"
   },
   {
    "path": "art/dinh-doc-lap.svg",
@@ -68,7 +68,7 @@
     "ho-chi-minh"
    ],
    "spdx": "MIT",
-   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+   "source": "CANVIO · hình vẽ của Nguyễn Văn Rin"
   },
   {
    "path": "art/ben-nha-rong.svg",
@@ -83,7 +83,7 @@
     "ho-chi-minh"
    ],
    "spdx": "MIT",
-   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+   "source": "CANVIO · hình vẽ của Nguyễn Văn Rin"
   },
   {
    "path": "art/metro-ben-thanh-suoi-tien.svg",
@@ -98,7 +98,7 @@
     "ho-chi-minh"
    ],
    "spdx": "MIT",
-   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+   "source": "CANVIO · hình vẽ của Nguyễn Văn Rin"
   },
   {
    "path": "art/dia-dao-cu-chi.svg",
@@ -113,7 +113,7 @@
     "ho-chi-minh"
    ],
    "spdx": "MIT",
-   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+   "source": "CANVIO · hình vẽ của Nguyễn Văn Rin"
   },
   {
    "path": "art/rung-sac-can-gio.svg",
@@ -128,7 +128,7 @@
     "ho-chi-minh"
    ],
    "spdx": "MIT",
-   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+   "source": "CANVIO · hình vẽ của Nguyễn Văn Rin"
   },
   {
    "path": "art/ca-phe-phin-sai-gon.svg",
@@ -143,7 +143,7 @@
     "ho-chi-minh"
    ],
    "spdx": "MIT",
-   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+   "source": "CANVIO · hình vẽ của Nguyễn Văn Rin"
   },
   {
    "path": "art/gom-lai-thieu.svg",
@@ -158,7 +158,7 @@
     "ho-chi-minh"
    ],
    "spdx": "MIT",
-   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+   "source": "CANVIO · hình vẽ của Nguyễn Văn Rin"
   },
   {
    "path": "art/son-mai-tuong-binh-hiep.svg",
@@ -173,7 +173,7 @@
     "ho-chi-minh"
    ],
    "spdx": "MIT",
-   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+   "source": "CANVIO · hình vẽ của Nguyễn Văn Rin"
   },
   {
    "path": "art/bach-dinh-vung-tau.svg",
@@ -188,7 +188,7 @@
     "ho-chi-minh"
    ],
    "spdx": "MIT",
-   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+   "source": "CANVIO · hình vẽ của Nguyễn Văn Rin"
   },
   {
    "path": "art/tuong-chua-kito-vua-vung-tau.svg",
@@ -203,7 +203,7 @@
     "ho-chi-minh"
    ],
    "spdx": "MIT",
-   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+   "source": "CANVIO · hình vẽ của Nguyễn Văn Rin"
   },
   {
    "path": "art/nghinh-ong-thang-tam.svg",
@@ -218,7 +218,7 @@
     "ho-chi-minh"
    ],
    "spdx": "MIT",
-   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+   "source": "CANVIO · hình vẽ của Nguyễn Văn Rin"
   },
   {
    "path": "art/rua-bien-con-dao.svg",
@@ -233,7 +233,7 @@
     "ho-chi-minh"
    ],
    "spdx": "MIT",
-   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+   "source": "CANVIO · hình vẽ của Nguyễn Văn Rin"
   },
   {
    "path": "art/banh-khot-vung-tau.svg",
@@ -248,7 +248,7 @@
     "ho-chi-minh"
    ],
    "spdx": "MIT",
-   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+   "source": "CANVIO · hình vẽ của Nguyễn Văn Rin"
   },
   {
    "path": "art/van-mieu-tran-bien.svg",
@@ -263,7 +263,7 @@
     "dong-nai"
    ],
    "spdx": "MIT",
-   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+   "source": "CANVIO · hình vẽ của Nguyễn Văn Rin"
   },
   {
    "path": "art/chua-ong-cu-lao-pho.svg",
@@ -278,7 +278,7 @@
     "dong-nai"
    ],
    "spdx": "MIT",
-   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+   "source": "CANVIO · hình vẽ của Nguyễn Văn Rin"
   },
   {
    "path": "art/mo-cu-thach-hang-gon.svg",
@@ -293,7 +293,7 @@
     "dong-nai"
    ],
    "spdx": "MIT",
-   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+   "source": "CANVIO · hình vẽ của Nguyễn Văn Rin"
   },
   {
    "path": "art/dan-da-binh-da.svg",
@@ -308,7 +308,7 @@
     "dong-nai"
    ],
    "spdx": "MIT",
-   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+   "source": "CANVIO · hình vẽ của Nguyễn Văn Rin"
   },
   {
    "path": "art/da-ba-chong-dinh-quan.svg",
@@ -323,7 +323,7 @@
     "dong-nai"
    ],
    "spdx": "MIT",
-   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+   "source": "CANVIO · hình vẽ của Nguyễn Văn Rin"
   },
   {
    "path": "art/nui-ba-ra-thac-mo.svg",
@@ -338,7 +338,7 @@
     "dong-nai"
    ],
    "spdx": "MIT",
-   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+   "source": "CANVIO · hình vẽ của Nguyễn Văn Rin"
   },
   {
    "path": "art/chay-gia-gao-bom-bo.svg",
@@ -353,7 +353,7 @@
     "dong-nai"
    ],
    "spdx": "MIT",
-   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+   "source": "CANVIO · hình vẽ của Nguyễn Văn Rin"
   },
   {
    "path": "art/can-cu-ta-thiet.svg",
@@ -368,7 +368,7 @@
     "dong-nai"
    ],
    "spdx": "MIT",
-   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+   "source": "CANVIO · hình vẽ của Nguyễn Văn Rin"
   },
   {
    "path": "art/gom-bien-hoa.svg",
@@ -383,7 +383,7 @@
     "dong-nai"
    ],
    "spdx": "MIT",
-   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+   "source": "CANVIO · hình vẽ của Nguyễn Văn Rin"
   },
   {
    "path": "art/bau-sau-cat-tien.svg",
@@ -398,7 +398,7 @@
     "dong-nai"
    ],
    "spdx": "MIT",
-   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+   "source": "CANVIO · hình vẽ của Nguyễn Văn Rin"
   },
   {
    "path": "art/buoi-tan-trieu.svg",
@@ -413,7 +413,7 @@
     "dong-nai"
    ],
    "spdx": "MIT",
-   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+   "source": "CANVIO · hình vẽ của Nguyễn Văn Rin"
   },
   {
    "path": "art/cay-neu-cho-ro-dong-nai.svg",
@@ -428,7 +428,7 @@
     "dong-nai"
    ],
    "spdx": "MIT",
-   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+   "source": "CANVIO · hình vẽ của Nguyễn Văn Rin"
   },
   {
    "path": "art/tho-cam-stieng-binh-phuoc.svg",
@@ -443,7 +443,7 @@
     "dong-nai"
    ],
    "spdx": "MIT",
-   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+   "source": "CANVIO · hình vẽ của Nguyễn Văn Rin"
   },
   {
    "path": "art/hat-dieu-binh-phuoc.svg",
@@ -458,7 +458,7 @@
     "dong-nai"
    ],
    "spdx": "MIT",
-   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+   "source": "CANVIO · hình vẽ của Nguyễn Văn Rin"
   },
   {
    "path": "art/cha-va-bu-gia-map.svg",
@@ -473,7 +473,7 @@
     "dong-nai"
    ],
    "spdx": "MIT",
-   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+   "source": "CANVIO · hình vẽ của Nguyễn Văn Rin"
   },
   {
    "path": "art/trang-co-bu-lach.svg",
@@ -488,7 +488,7 @@
     "dong-nai"
    ],
    "spdx": "MIT",
-   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+   "source": "CANVIO · hình vẽ của Nguyễn Văn Rin"
   },
   {
    "path": "art/toa-thanh-tay-ninh.svg",
@@ -503,7 +503,7 @@
     "tay-ninh"
    ],
    "spdx": "MIT",
-   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+   "source": "CANVIO · hình vẽ của Nguyễn Văn Rin"
   },
   {
    "path": "art/nui-ba-den.svg",
@@ -518,7 +518,7 @@
     "tay-ninh"
    ],
    "spdx": "MIT",
-   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+   "source": "CANVIO · hình vẽ của Nguyễn Văn Rin"
   },
   {
    "path": "art/banh-trang-trang-bang.svg",
@@ -533,7 +533,7 @@
     "tay-ninh"
    ],
    "spdx": "MIT",
-   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+   "source": "CANVIO · hình vẽ của Nguyễn Văn Rin"
   },
   {
    "path": "art/muoi-tom-tay-ninh.svg",
@@ -548,7 +548,7 @@
     "tay-ninh"
    ],
    "spdx": "MIT",
-   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+   "source": "CANVIO · hình vẽ của Nguyễn Văn Rin"
   },
   {
    "path": "art/ho-dau-tieng.svg",
@@ -563,7 +563,7 @@
     "tay-ninh"
    ],
    "spdx": "MIT",
-   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+   "source": "CANVIO · hình vẽ của Nguyễn Văn Rin"
   },
   {
    "path": "art/thap-binh-thanh.svg",
@@ -578,7 +578,7 @@
     "tay-ninh"
    ],
    "spdx": "MIT",
-   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+   "source": "CANVIO · hình vẽ của Nguyễn Văn Rin"
   },
   {
    "path": "art/trung-uong-cuc-tan-bien.svg",
@@ -593,7 +593,7 @@
     "tay-ninh"
    ],
    "spdx": "MIT",
-   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+   "source": "CANVIO · hình vẽ của Nguyễn Văn Rin"
   },
   {
    "path": "art/mon-chay-tay-ninh.svg",
@@ -608,7 +608,7 @@
     "tay-ninh"
    ],
    "spdx": "MIT",
-   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+   "source": "CANVIO · hình vẽ của Nguyễn Văn Rin"
   },
   {
    "path": "art/nha-tram-cot-can-duoc.svg",
@@ -623,7 +623,7 @@
     "tay-ninh"
    ],
    "spdx": "MIT",
-   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+   "source": "CANVIO · hình vẽ của Nguyễn Văn Rin"
   },
   {
    "path": "art/lang-sen-tan-hung.svg",
@@ -638,7 +638,7 @@
     "tay-ninh"
    ],
    "spdx": "MIT",
-   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+   "source": "CANVIO · hình vẽ của Nguyễn Văn Rin"
   },
   {
    "path": "art/trong-binh-an-tan-tru.svg",
@@ -653,7 +653,7 @@
     "tay-ninh"
    ],
    "spdx": "MIT",
-   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+   "source": "CANVIO · hình vẽ của Nguyễn Văn Rin"
   },
   {
    "path": "art/lam-chay-tam-vu.svg",
@@ -668,7 +668,7 @@
     "tay-ninh"
    ],
    "spdx": "MIT",
-   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+   "source": "CANVIO · hình vẽ của Nguyễn Văn Rin"
   },
   {
    "path": "art/go-xoai-duc-hoa.svg",
@@ -683,7 +683,7 @@
     "tay-ninh"
    ],
    "spdx": "MIT",
-   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+   "source": "CANVIO · hình vẽ của Nguyễn Văn Rin"
   },
   {
    "path": "art/gao-cho-dao-can-duoc.svg",
@@ -698,7 +698,7 @@
     "tay-ninh"
    ],
    "spdx": "MIT",
-   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+   "source": "CANVIO · hình vẽ của Nguyễn Văn Rin"
   },
   {
    "path": "art/thanh-long-chau-thanh.svg",
@@ -713,7 +713,7 @@
     "tay-ninh"
    ],
    "spdx": "MIT",
-   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+   "source": "CANVIO · hình vẽ của Nguyễn Văn Rin"
   },
   {
    "path": "art/khom-ben-luc.svg",
@@ -728,7 +728,7 @@
     "tay-ninh"
    ],
    "spdx": "MIT",
-   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+   "source": "CANVIO · hình vẽ của Nguyễn Văn Rin"
   },
   {
    "path": "art/van-thanh-mieu-vinh-long.svg",
@@ -743,7 +743,7 @@
     "vinh-long"
    ],
    "spdx": "MIT",
-   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+   "source": "CANVIO · hình vẽ của Nguyễn Văn Rin"
   },
   {
    "path": "art/nha-co-cai-cuong.svg",
@@ -758,7 +758,7 @@
     "vinh-long"
    ],
    "spdx": "MIT",
-   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+   "source": "CANVIO · hình vẽ của Nguyễn Văn Rin"
   },
   {
    "path": "art/lang-ong-tra-on.svg",
@@ -773,7 +773,7 @@
     "vinh-long"
    ],
    "spdx": "MIT",
-   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+   "source": "CANVIO · hình vẽ của Nguyễn Văn Rin"
   },
   {
    "path": "art/mo-nguyen-dinh-chieu-ba-tri.svg",
@@ -788,7 +788,7 @@
     "vinh-long"
    ],
    "spdx": "MIT",
-   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+   "source": "CANVIO · hình vẽ của Nguyễn Văn Rin"
   },
   {
    "path": "art/dong-khoi-ben-tre.svg",
@@ -803,7 +803,7 @@
     "vinh-long"
    ],
    "spdx": "MIT",
-   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+   "source": "CANVIO · hình vẽ của Nguyễn Văn Rin"
   },
   {
    "path": "art/chua-ang-tra-vinh.svg",
@@ -818,7 +818,7 @@
     "vinh-long"
    ],
    "spdx": "MIT",
-   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+   "source": "CANVIO · hình vẽ của Nguyễn Văn Rin"
   },
   {
    "path": "art/ao-ba-om.svg",
@@ -833,7 +833,7 @@
     "vinh-long"
    ],
    "spdx": "MIT",
-   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+   "source": "CANVIO · hình vẽ của Nguyễn Văn Rin"
   },
   {
    "path": "art/lo-gach-mang-thit.svg",
@@ -848,7 +848,7 @@
     "vinh-long"
    ],
    "spdx": "MIT",
-   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+   "source": "CANVIO · hình vẽ của Nguyễn Văn Rin"
   },
   {
    "path": "art/buoi-nam-roi-binh-minh.svg",
@@ -863,7 +863,7 @@
     "vinh-long"
    ],
    "spdx": "MIT",
-   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+   "source": "CANVIO · hình vẽ của Nguyễn Văn Rin"
   },
   {
    "path": "art/tau-hu-ky-my-hoa.svg",
@@ -878,7 +878,7 @@
     "vinh-long"
    ],
    "spdx": "MIT",
-   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+   "source": "CANVIO · hình vẽ của Nguyễn Văn Rin"
   },
   {
    "path": "art/keo-dua-ben-tre.svg",
@@ -893,7 +893,7 @@
     "vinh-long"
    ],
    "spdx": "MIT",
-   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+   "source": "CANVIO · hình vẽ của Nguyễn Văn Rin"
   },
   {
    "path": "art/hoa-kieng-cai-mon.svg",
@@ -908,7 +908,7 @@
     "vinh-long"
    ],
    "spdx": "MIT",
-   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+   "source": "CANVIO · hình vẽ của Nguyễn Văn Rin"
   },
   {
    "path": "art/banh-trang-my-long.svg",
@@ -923,7 +923,7 @@
     "vinh-long"
    ],
    "spdx": "MIT",
-   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+   "source": "CANVIO · hình vẽ của Nguyễn Văn Rin"
   },
   {
    "path": "art/ro-bam-tra-vinh.svg",
@@ -938,7 +938,7 @@
     "vinh-long"
    ],
    "spdx": "MIT",
-   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+   "source": "CANVIO · hình vẽ của Nguyễn Văn Rin"
   },
   {
    "path": "art/cham-rieng-cha-pay-tra-vinh.svg",
@@ -953,7 +953,7 @@
     "vinh-long"
    ],
    "spdx": "MIT",
-   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+   "source": "CANVIO · hình vẽ của Nguyễn Văn Rin"
   },
   {
    "path": "art/chol-chnam-thmay-nui-cat-tra-vinh.svg",
@@ -968,7 +968,7 @@
     "vinh-long"
    ],
    "spdx": "MIT",
-   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+   "source": "CANVIO · hình vẽ của Nguyễn Văn Rin"
   },
   {
    "path": "art/cho-noi-cai-rang.svg",
@@ -983,7 +983,7 @@
     "can-tho"
    ],
    "spdx": "MIT",
-   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+   "source": "CANVIO · hình vẽ của Nguyễn Văn Rin"
   },
   {
    "path": "art/cau-can-tho.svg",
@@ -998,7 +998,7 @@
     "can-tho"
    ],
    "spdx": "MIT",
-   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+   "source": "CANVIO · hình vẽ của Nguyễn Văn Rin"
   },
   {
    "path": "art/nha-co-binh-thuy.svg",
@@ -1013,7 +1013,7 @@
     "can-tho"
    ],
    "spdx": "MIT",
-   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+   "source": "CANVIO · hình vẽ của Nguyễn Văn Rin"
   },
   {
    "path": "art/dinh-binh-thuy.svg",
@@ -1028,7 +1028,7 @@
     "can-tho"
    ],
    "spdx": "MIT",
-   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+   "source": "CANVIO · hình vẽ của Nguyễn Văn Rin"
   },
   {
    "path": "art/vuon-co-bang-lang.svg",
@@ -1043,7 +1043,7 @@
     "can-tho"
    ],
    "spdx": "MIT",
-   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+   "source": "CANVIO · hình vẽ của Nguyễn Văn Rin"
   },
   {
    "path": "art/lung-ngoc-hoang.svg",
@@ -1058,7 +1058,7 @@
     "can-tho"
    ],
    "spdx": "MIT",
-   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+   "source": "CANVIO · hình vẽ của Nguyễn Văn Rin"
   },
   {
    "path": "art/can-cu-tinh-uy-can-tho.svg",
@@ -1073,7 +1073,7 @@
     "can-tho"
    ],
    "spdx": "MIT",
-   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+   "source": "CANVIO · hình vẽ của Nguyễn Văn Rin"
   },
   {
    "path": "art/banh-cong-can-tho.svg",
@@ -1088,7 +1088,7 @@
     "can-tho"
    ],
    "spdx": "MIT",
-   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+   "source": "CANVIO · hình vẽ của Nguyễn Văn Rin"
   },
   {
    "path": "art/ghe-ngo-soc-trang.svg",
@@ -1103,7 +1103,7 @@
     "can-tho"
    ],
    "spdx": "MIT",
-   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+   "source": "CANVIO · hình vẽ của Nguyễn Văn Rin"
   },
   {
    "path": "art/chua-doi-soc-trang.svg",
@@ -1118,7 +1118,7 @@
     "can-tho"
    ],
    "spdx": "MIT",
-   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+   "source": "CANVIO · hình vẽ của Nguyễn Văn Rin"
   },
   {
    "path": "art/chua-dat-set-soc-trang.svg",
@@ -1133,7 +1133,7 @@
     "can-tho"
    ],
    "spdx": "MIT",
-   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+   "source": "CANVIO · hình vẽ của Nguyễn Văn Rin"
   },
   {
    "path": "art/du-ke-soc-trang.svg",
@@ -1148,7 +1148,7 @@
     "can-tho"
    ],
    "spdx": "MIT",
-   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+   "source": "CANVIO · hình vẽ của Nguyễn Văn Rin"
   },
   {
    "path": "art/banh-pia-soc-trang.svg",
@@ -1163,7 +1163,7 @@
     "can-tho"
    ],
    "spdx": "MIT",
-   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+   "source": "CANVIO · hình vẽ của Nguyễn Văn Rin"
   },
   {
    "path": "art/hanh-tim-vinh-chau.svg",
@@ -1178,7 +1178,7 @@
     "can-tho"
    ],
    "spdx": "MIT",
-   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+   "source": "CANVIO · hình vẽ của Nguyễn Văn Rin"
   },
   {
    "path": "art/khom-cau-duc.svg",
@@ -1193,7 +1193,7 @@
     "can-tho"
    ],
    "spdx": "MIT",
-   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+   "source": "CANVIO · hình vẽ của Nguyễn Văn Rin"
   },
   {
    "path": "art/ca-thac-lac-hau-giang.svg",
@@ -1208,7 +1208,7 @@
     "can-tho"
    ],
    "spdx": "MIT",
-   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+   "source": "CANVIO · hình vẽ của Nguyễn Văn Rin"
   },
   {
    "path": "art/ba-chua-xu-nui-sam.svg",
@@ -1223,7 +1223,7 @@
     "an-giang"
    ],
    "spdx": "MIT",
-   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+   "source": "CANVIO · hình vẽ của Nguyễn Văn Rin"
   },
   {
    "path": "art/oc-eo-ba-the.svg",
@@ -1238,7 +1238,7 @@
     "an-giang"
    ],
    "spdx": "MIT",
-   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+   "source": "CANVIO · hình vẽ của Nguyễn Văn Rin"
   },
   {
    "path": "art/dua-bo-bay-nui.svg",
@@ -1253,7 +1253,7 @@
     "an-giang"
    ],
    "spdx": "MIT",
-   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+   "source": "CANVIO · hình vẽ của Nguyễn Văn Rin"
   },
   {
    "path": "art/thot-not-bay-nui.svg",
@@ -1268,7 +1268,7 @@
     "an-giang"
    ],
    "spdx": "MIT",
-   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+   "source": "CANVIO · hình vẽ của Nguyễn Văn Rin"
   },
   {
    "path": "art/rung-tram-tra-su.svg",
@@ -1283,7 +1283,7 @@
     "an-giang"
    ],
    "spdx": "MIT",
-   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+   "source": "CANVIO · hình vẽ của Nguyễn Văn Rin"
   },
   {
    "path": "art/tho-cam-cham-chau-phong.svg",
@@ -1298,7 +1298,7 @@
     "an-giang"
    ],
    "spdx": "MIT",
-   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+   "source": "CANVIO · hình vẽ của Nguyễn Văn Rin"
   },
   {
    "path": "art/mam-chau-doc.svg",
@@ -1313,7 +1313,7 @@
     "an-giang"
    ],
    "spdx": "MIT",
-   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+   "source": "CANVIO · hình vẽ của Nguyễn Văn Rin"
   },
   {
    "path": "art/chua-xa-ton-tri-ton.svg",
@@ -1328,7 +1328,7 @@
     "an-giang"
    ],
    "spdx": "MIT",
-   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+   "source": "CANVIO · hình vẽ của Nguyễn Văn Rin"
   },
   {
    "path": "art/nuoc-mam-phu-quoc.svg",
@@ -1343,7 +1343,7 @@
     "an-giang"
    ],
    "spdx": "MIT",
-   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+   "source": "CANVIO · hình vẽ của Nguyễn Văn Rin"
   },
   {
    "path": "art/dinh-cau-phu-quoc.svg",
@@ -1358,7 +1358,7 @@
     "an-giang"
    ],
    "spdx": "MIT",
-   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+   "source": "CANVIO · hình vẽ của Nguyễn Văn Rin"
   },
   {
    "path": "art/ngoc-trai-phu-quoc.svg",
@@ -1373,7 +1373,7 @@
     "an-giang"
    ],
    "spdx": "MIT",
-   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+   "source": "CANVIO · hình vẽ của Nguyễn Văn Rin"
   },
   {
    "path": "art/thach-dong-ha-tien.svg",
@@ -1388,7 +1388,7 @@
     "an-giang"
    ],
    "spdx": "MIT",
-   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+   "source": "CANVIO · hình vẽ của Nguyễn Văn Rin"
   },
   {
    "path": "art/lang-mac-cuu-ha-tien.svg",
@@ -1403,7 +1403,7 @@
     "an-giang"
    ],
    "spdx": "MIT",
-   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+   "source": "CANVIO · hình vẽ của Nguyễn Văn Rin"
   },
   {
    "path": "art/chieu-anh-cac-ha-tien.svg",
@@ -1418,7 +1418,7 @@
     "an-giang"
    ],
    "spdx": "MIT",
-   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+   "source": "CANVIO · hình vẽ của Nguyễn Văn Rin"
   },
   {
    "path": "art/hon-chong-kien-luong.svg",
@@ -1433,7 +1433,7 @@
     "an-giang"
    ],
    "spdx": "MIT",
-   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+   "source": "CANVIO · hình vẽ của Nguyễn Văn Rin"
   },
   {
    "path": "art/dinh-nguyen-trung-truc-rach-gia.svg",
@@ -1448,7 +1448,7 @@
     "an-giang"
    ],
    "spdx": "MIT",
-   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+   "source": "CANVIO · hình vẽ của Nguyễn Văn Rin"
   },
   {
    "path": "art/mui-ca-mau.svg",
@@ -1463,7 +1463,7 @@
     "ca-mau"
    ],
    "spdx": "MIT",
-   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+   "source": "CANVIO · hình vẽ của Nguyễn Văn Rin"
   },
   {
    "path": "art/rung-tram-u-minh-ha.svg",
@@ -1478,7 +1478,7 @@
     "ca-mau"
    ],
    "spdx": "MIT",
-   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+   "source": "CANVIO · hình vẽ của Nguyễn Văn Rin"
   },
   {
    "path": "art/gac-keo-ong-u-minh.svg",
@@ -1493,7 +1493,7 @@
     "ca-mau"
    ],
    "spdx": "MIT",
-   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+   "source": "CANVIO · hình vẽ của Nguyễn Văn Rin"
   },
   {
    "path": "art/ba-khia-rach-goc.svg",
@@ -1508,7 +1508,7 @@
     "ca-mau"
    ],
    "spdx": "MIT",
-   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+   "source": "CANVIO · hình vẽ của Nguyễn Văn Rin"
   },
   {
    "path": "art/cua-ca-mau.svg",
@@ -1523,7 +1523,7 @@
     "ca-mau"
    ],
    "spdx": "MIT",
-   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+   "source": "CANVIO · hình vẽ của Nguyễn Văn Rin"
   },
   {
    "path": "art/tom-kho-ca-mau.svg",
@@ -1538,7 +1538,7 @@
     "ca-mau"
    ],
    "spdx": "MIT",
-   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+   "source": "CANVIO · hình vẽ của Nguyễn Văn Rin"
   },
   {
    "path": "art/nghinh-ong-song-doc.svg",
@@ -1553,7 +1553,7 @@
     "ca-mau"
    ],
    "spdx": "MIT",
-   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+   "source": "CANVIO · hình vẽ của Nguyễn Văn Rin"
   },
   {
    "path": "art/hai-dang-hon-khoai.svg",
@@ -1568,7 +1568,7 @@
     "ca-mau"
    ],
    "spdx": "MIT",
-   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+   "source": "CANVIO · hình vẽ của Nguyễn Văn Rin"
   },
   {
    "path": "art/don-ca-tai-tu-bac-lieu.svg",
@@ -1583,7 +1583,7 @@
     "ca-mau"
    ],
    "spdx": "MIT",
-   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+   "source": "CANVIO · hình vẽ của Nguyễn Văn Rin"
   },
   {
    "path": "art/nha-cong-tu-bac-lieu.svg",
@@ -1598,7 +1598,7 @@
     "ca-mau"
    ],
    "spdx": "MIT",
-   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+   "source": "CANVIO · hình vẽ của Nguyễn Văn Rin"
   },
   {
    "path": "art/dien-gio-bac-lieu.svg",
@@ -1613,7 +1613,7 @@
     "ca-mau"
    ],
    "spdx": "MIT",
-   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+   "source": "CANVIO · hình vẽ của Nguyễn Văn Rin"
   },
   {
    "path": "art/thap-vinh-hung.svg",
@@ -1628,7 +1628,7 @@
     "ca-mau"
    ],
    "spdx": "MIT",
-   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+   "source": "CANVIO · hình vẽ của Nguyễn Văn Rin"
   },
   {
    "path": "art/chua-xiem-can.svg",
@@ -1643,7 +1643,7 @@
     "ca-mau"
    ],
    "spdx": "MIT",
-   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+   "source": "CANVIO · hình vẽ của Nguyễn Văn Rin"
   },
   {
    "path": "art/muoi-bac-lieu.svg",
@@ -1658,7 +1658,7 @@
     "ca-mau"
    ],
    "spdx": "MIT",
-   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+   "source": "CANVIO · hình vẽ của Nguyễn Văn Rin"
   },
   {
    "path": "art/vuon-chim-bac-lieu.svg",
@@ -1673,7 +1673,7 @@
     "ca-mau"
    ],
    "spdx": "MIT",
-   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+   "source": "CANVIO · hình vẽ của Nguyễn Văn Rin"
   },
   {
    "path": "art/banh-tam-ngan-dua.svg",
@@ -1688,7 +1688,7 @@
     "ca-mau"
    ],
    "spdx": "MIT",
-   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+   "source": "CANVIO · hình vẽ của Nguyễn Văn Rin"
   }
  ]
 }
