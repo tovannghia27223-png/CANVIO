@@ -120,6 +120,7 @@ try:
                           state['secondaryBackground'] != state['expectedActiveBackground'])
 
                 page.locator('#p262-secondary').hover()
+                page.wait_for_timeout(400)
                 hover = page.evaluate("getComputedStyle(document.getElementById('p262-secondary')).backgroundColor")
                 expected = page.evaluate("""() => {
                   const p=document.createElement('div');
@@ -132,6 +133,8 @@ try:
                   c.fillStyle=a;const x=c.fillStyle;c.fillStyle=b;return x===c.fillStyle;
                 }""", [hover, expected])
                 check(label + '/' + theme + ': secondary hover remains a soft accent', same)
+                # Park the pointer so the next theme measures the resting state, not hover.
+                page.mouse.move(1, 1)
 
             if label == 'mobile':
                 mobile = page.evaluate("""() => ({
