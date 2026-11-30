@@ -115,7 +115,7 @@ function add(row,o){
   return Promise.resolve(assets.addBlob(f)).then(function(){
    var added=assets.list().find(function(a){return!before.has(String(a.id))&&a.name===f.name;});
    if(!added)throw new Error('Thư viện không xác nhận đã lưu.');
-   try{var meta=JSON.parse(w.localStorage.getItem('canvio145:meta')||'{}');meta[added.id]={license:String(row.set.license||'unknown').toLowerCase(),source:row.set.source,author:row.creator||row.set.author,packId:'canvio-library-'+row.set.id,tags:[row.set.license,row.key]};w.localStorage.setItem('canvio145:meta',JSON.stringify(meta));}
+   try{var meta=JSON.parse(w.localStorage.getItem('canvio145:meta')||'{}');meta[added.id]={license:String(row.set.license||'unknown').toUpperCase()==='ISC'?'mit':String(row.set.license||'unknown').toLowerCase(),source:row.set.source,author:row.creator||row.set.author,packId:'canvio-library-'+row.set.id,tags:[row.set.license,row.key]};w.localStorage.setItem('canvio145:meta',JSON.stringify(meta));}
    catch(e){return Promise.resolve(assets.remove(added.id)).then(function(){throw new Error('Không lưu được thông tin giấy phép; đã hoàn tác.');});}
    return{id:String(added.id),name:f.name};
   });
