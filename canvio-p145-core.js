@@ -6,6 +6,7 @@
 if (window.CVContentCoreP145) return;
 var LIC = {
   'cc0': { label: 'CC0', attr: false, commercial: true, share: false },
+  'pdm': { label: 'Public Domain Mark', attr: false, commercial: true, share: false },
   'mit': { label: 'MIT / ISC', attr: true, commercial: true, share: false },
   'apache-2.0': { label: 'Apache-2.0', attr: true, commercial: true, share: false },
   'ofl': { label: 'SIL OFL (font)', attr: false, commercial: true, share: false },
@@ -161,13 +162,14 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
 function tests() {
   var a = [{ id: '1', name: 'a.png' }, { id: '2', name: 'b.mp3' }, { id: '3', name: 'c.svg' }, { id: '4', name: 'd.png' }];
   var meta = { '1': { license: 'cc0' }, '2': { license: 'cc-by-nc', author: 'X' }, '3': { license: 'cc-by' }, '4': { license: 'bogus' } };
-  var pers = licenseReport(a, meta, false), pub = licenseReport(a, meta, true);
+  var pers = licenseReport(a, meta, false), pub = licenseReport(a, meta, true), pdm = licenseReport([{ id: 'pdm' }], { pdm: { license: 'pdm', source: 'Wikimedia Commons' } }, true);
   var csv = parseCsv('\uFEFFten,mo ta\r\n"An, B","nói ""hi"""\nChi;x\n\n'), mg = mergeTemplate('<b>{{ten}}</b>{{zz}}', [{ ten: '<i>x</i>' }]);
   var jl = toJsonl([{ prompt: 'a', response: 'b' }, { prompt: '', response: 'c' }, null], 'sys').split('\n');
   var mu = parseMusicLink('https://music.youtube.com/watch?v=abc'), cue = cueSheet([{ url: 'https://soundcloud.com/x/y', title: 'T', videoAt: 12, start: 5, end: 20, bpm: 120 }, { url: 'javascript:alert(1)' }, { url: 'https://youtu.be/q', videoAt: 2 }]);
   return {
     personalModeNeverBlocks: pers.counts.block === 0 && pers.rows[1].level === 'ok',
     publicModeBlocksNC: pub.rows[1].level === 'block' && pub.counts.block === 2,
+    publicDomainMarkIsCommercial: pdm.rows[0].licenseLabel === 'Public Domain Mark' && pdm.rows[0].level === 'ok' && pdm.counts.block === 0,
     unknownLicenseWarns: pers.rows[3].level === 'warn' && pers.rows[3].license === 'unknown',
     attributionRequiredWithoutAuthorWarns: pers.rows[2].level === 'warn' && pers.rows[0].level === 'ok',
     creditLinesOnlyForAttr: creditLines(pers).length === 2 && /X/.test(creditLines(pers)[0]),
