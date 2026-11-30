@@ -21,7 +21,7 @@ function normalize(r){
  return{id:text(r.id,100),title:text(r.title,180)||'Ảnh không có tiêu đề',creator:creator||'Không rõ tác giả',
  creatorUrl:safeUrl(r.creator_url),url:url,thumbnail:thumb||url,landing:landing,license:normalizedLicense,
  licenseLabel:ALLOWED[String(r.license).toLowerCase().replace(/^cc-/,'')].label,licenseUrl:licenseUrl,
- provider:text(r.provider,80),source:text(r.source,80),width:Math.max(0,Number(r.width)||0),height:Math.max(0,Number(r.height)||0),
+ provider:'Openverse',source:text(r.source,80)||text(r.provider,80)||'Openverse',width:Math.max(0,Number(r.width)||0),height:Math.max(0,Number(r.height)||0),
  filetype:text(r.filetype,24),attribution:text(r.attribution,900),category:text(r.category,40)};
 }
 function plain(value,max){
@@ -197,7 +197,10 @@ function mount(){
  function doSearch(next){
   var q=$('query').value.trim(),lic=$('license').value,pg=next?state.page+1:1,token=++state.searchToken;
   if(q.length<2){say('Nhập từ khóa ít nhất 2 ký tự.');return;}
-  $('search').disabled=true;say('Đang tìm ảnh chụp thật…');
+  $('search').disabled=true;
+  // Hide stale cards/details immediately so a new search cannot select an old result while the API is pending.
+  if(!next){state.rows=[];state.selected=null;$('grid').replaceChildren();$('detail').hidden=true;$('more').hidden=true;}
+  say('Đang tìm ảnh chụp thật…');
   apiFetch(q,pg,lic).then(function(res){
    if(token!==state.searchToken)return;
    state.query=q;state.license=lic;state.page=res.page;state.pageCount=res.pageCount;
