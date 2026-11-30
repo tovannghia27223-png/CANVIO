@@ -58,11 +58,19 @@ function storeMeta(id,p){
 }
 function fetchPhoto(p){
  if(!p||!safeUrl(p.url))return Promise.reject(new Error('Địa chỉ ảnh không an toàn.'));
- return w.fetch(p.url,{method:'GET',mode:'cors',credentials:'omit'}).then(function(r){
-  if(!r.ok)throw new Error('Không tải được tệp ảnh ('+r.status+'). Hãy mở trang nguồn để kiểm tra.');
-  var type=String(r.headers&&r.headers.get&&r.headers.get('content-type')||'').split(';')[0].toLowerCase();
-  if(!/^image\/(jpeg|png|webp)$/.test(type))throw new Error('Tệp nguồn không phải JPG, PNG hoặc WebP được hỗ trợ.');
-  return r.blob().then(function(b){if(!b.size||b.size>MAX_BYTES)throw new Error('Ảnh quá lớn (giới hạn 20 MB) hoặc tệp rỗng.');return new w.File([b],(p.title||'canvio-photo').replace(/[^\p{L}\p{N}._ -]+/gu,'').slice(0,70)+'.'+(type==='image/jpeg'?'jpg':type.split('/')[1]),{type:type});});
+ function read(url){
+  return w.fetch(url,{method:'GET',mode:'cors',credentials:'omit'}).then(function(r){
+   if(!r.ok)throw new Error('Không tải được tệp ảnh ('+r.status+').');
+   var type=String(r.headers&&r.headers.get&&r.headers.get('content-type')||'').split(';')[0].toLowerCase();
+   if(!/^image\/(jpeg|png|webp)$/.test(type))throw new Error('Tệp nguồn không phải JPG, PNG hoặc WebP được hỗ trợ.');
+   return r.blob().then(function(b){if(!b.size||b.size>MAX_BYTES)throw new Error('Ảnh quá lớn (giới hạn 20 MB) hoặc tệp rỗng.');return new w.File([b],(p.title||'canvio-photo').replace(/[^\p{L}\p{N}._ -]+/gu,'').slice(0,70)+'.'+(type==='image/jpeg'?'jpg':type.split('/')[1]),{type:type});});
+  });
+ }
+ return read(p.url).catch(function(originalError){
+  // A provider host may block cross-origin downloads. Retry its Openverse thumbnail,
+  // which is normally served through the catalog API; never silently hotlink it into CV.assets.
+  if(!p.thumbnail||p.thumbnail===p.url||!safeUrl(p.thumbnail))throw originalError;
+  return read(p.thumbnail).catch(function(){throw new Error(originalError.message+' No usable thumbnail fallback. Open the original source page instead.');});
  });
 }
 function addToLibrary(p,insert){
