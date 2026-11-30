@@ -1991,3 +1991,16 @@ Còn dở (P240–P248 đã có trên `main` nhưng phần lớn mới một ph�
 - **Canonical build:** trong workflow #1284, module được build vào `index.html`, sau đó chạy P143/inventory/HTML audits; workflow commit generated candidate `d6f620978a97fee36d8e56aab4d3a602d3197c82`. Đây là head được PR #130 squash-merge thành `a3fb7879115b7b7491f75e5f013638ebfbaf9550`.
 - **Lượt chạy follow-up:** run #1286 trên generated head được GitHub ghi `action_required` và không tạo job; không tính nó là một lượt test pass hay fail. Kết quả nghiệm thu runtime được ghi theo job #1284 đã build/audit candidate trong cùng workspace trước khi commit.
 - **Cổng còn mở:** Openverse/Commons live CORS và license thực tế cần thử với mạng thật; Safari, Firefox và thiết bị vật lý chưa nghiệm thu; 14 cổng P70 vẫn pending. Không tuyên bố MP4/H.264 export, reverse-image search Internet, cloud sync hoặc stable release đã hoàn tất. Manifest vẫn giữ `releaseCertified:false` cho tới khi có đủ bằng chứng đời thực.
+
+---
+
+## 23.3.113 — Spatial Theme + UI/UX Convergence (2026-12-01)
+
+**Status:** implementation candidate; acceptance remains pending until the hosted PR workflow completes.
+
+- P230.2 removes the global neon-pink lock and maps system accent roles to the active Spatial theme's existing --brand* tokens. Theme manager stays the only source of theme selection.
+- P262.2 strengthens the existing premium design layer with shared typography, 4/8 spacing, motion/easing, responsive form sizing and touch-sized controls.
+- Video workspace receives visual consistency on P233/P231 shell: theme-aware controls and selection, stable preview canvas and normalized toolbar. Existing canonical Video Engine timeline, project/media store and export paths are preserved.
+- No paid API, external font fetch, added package, separate timeline or second database.
+- New source-of-truth document: CANVIO_DESIGN_SYSTEM.md.
+- Automated acceptance required: P230 Node + Chromium (six Spatial themes, five workspace families, desktop/mobile), P262 Node + Chromium (theme/style/touch/reduced-motion), P143 canonical source parity, HTML/inline JS audits and complete hosted candidate workflow. Browser/device checks not covered by CI remain explicitly open.
