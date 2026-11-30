@@ -1,0 +1,21 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict');
+const {webcrypto}=require('node:crypto');
+const source=fs.readFileSync(path.join(__dirname,'../../assets/canvio-p268-index-worker.js'),'utf8');
+const replies=[];
+const self={postMessage:m=>replies.push(m)};
+const sb={self,crypto:webcrypto,TextEncoder,TextDecoder,ArrayBuffer,Uint8Array,Array,Set,Map,Promise,String,Number,Object,Error};
+vm.createContext(sb);vm.runInContext(source,sb,{filename:'canvio-p268-index-worker.js'});
+(async()=>{
+ const checks={};
+ await self.onmessage({data:{id:1,type:'filter',query:'nhan su',kind:'all',items:[{id:'1',name:'Nhân sự',path:'HR/a.svg',kind:'svg'},{id:'2',name:'Chart',path:'HR/chart.svg',kind:'svg'}]}});
+ assert.deepEqual(Array.from(replies.pop().result),['1']);checks.vietnameseDiacriticSearch=true;
+ const buffer=new TextEncoder().encode('CANVIO P268 SHA').buffer;
+ await self.onmessage({data:{id:2,type:'hash',buffer}});
+ const hash=replies.pop();assert.match(hash.result,/^[a-f0-9]{64}$/);checks.sha256ReturnsHex=!!hash.ok;
+ await self.onmessage({data:{id:3,type:'hash',buffer:'not-buffer'}});
+ const bad=replies.pop();assert.equal(bad.ok,false);checks.invalidHashPayloadRejected=!bad.ok;
+ await self.onmessage({data:{id:4,type:'unknown'}});
+ assert.equal(replies.pop().ok,false);checks.unknownOperationRejected=true;
+ console.log(JSON.stringify({suite:'P268 local worker',passed:Object.keys(checks).length,failed:0,checks},null,2));
+})().catch(e=>{console.error(e.stack||e);process.exit(1);});
