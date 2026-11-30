@@ -33,10 +33,11 @@ function commonsLicense(value){
  if(/cc by|attribution(?:\s|$)/.test(s))return'by';
  return'';
 }
-function normalizeCommons(page){
+function normalizeCommons(page,licenseFilter){
  if(!page||!Array.isArray(page.imageinfo)||!page.imageinfo[0])return null;
  var ii=page.imageinfo[0],meta=ii.extmetadata||{},rawLicense=meta.LicenseShortName&&meta.LicenseShortName.value;
- var license=commonsLicense(rawLicense);if(!license||(stateLicenseOnly==='cc0'&&license!=='cc0'))return null;
+ var license=commonsLicense(rawLicense);if(!license||(licenseFilter==='cc0'&&license!=='cc0'))return null;
+ var mime=String(ii.mime||'').toLowerCase();if(!/^image\/(jpeg|png|webp)$/.test(mime))return null;
  var url=safeUrl(ii.url),thumb=safeUrl(ii.thumburl),landing=safeUrl(ii.descriptionurl||page.canonicalurl);
  var licenseUrl=safeUrl(plain(meta.LicenseUrl&&meta.LicenseUrl.value,500));
  if(!licenseUrl)licenseUrl=license==='cc0'?'https://creativecommons.org/publicdomain/zero/1.0/':license==='pdm'?'https://creativecommons.org/publicdomain/mark/1.0/':license==='by-sa'?'https://creativecommons.org/licenses/by-sa/4.0/':'https://creativecommons.org/licenses/by/4.0/';
@@ -46,7 +47,7 @@ function normalizeCommons(page){
  return{id:'commons-'+text(page.pageid,30),title:plain((meta.ObjectName&&meta.ObjectName.value)||String(page.title||'').replace(/^File:/,''),180)||'Ảnh Wikimedia Commons',
  creator:creator,creatorUrl:href?safeUrl(href[1]):'',url:url,thumbnail:thumb||url,landing:landing,license:license,
  licenseLabel:ALLOWED[license].label,licenseUrl:licenseUrl,provider:'Wikimedia Commons',source:'Wikimedia Commons',
- width:Math.max(0,Number(ii.width)||0),height:Math.max(0,Number(ii.height)||0),filetype:text(String(ii.mime||'').replace(/^image\//,''),24),
+ width:Math.max(0,Number(ii.width)||0),height:Math.max(0,Number(ii.height)||0),filetype:text(mime.replace(/^image\//,''),24),
  attribution:plain(credit,900)||creator,category:'photograph'};
 }
 function commonsSearch(query,page,license){
