@@ -2,7 +2,7 @@
   "format": "CANVIO_DELIVERY_MANIFEST",
   "schemaVersion": 2,
   "candidate": "23.3.112-p239-p248-studio-pro",
-  "generatedAt": "2026-11-30T03:34:51.766Z",
+  "generatedAt": "2026-11-30T04:11:47.495Z",
   "hashAlgorithm": "SHA-256",
   "indexSha256": "128c4b44128d7cd2a9ef3995b5ca50cc99c83df7d953b0587a4c119374cf38cf",
   "indexBytes": 6835465,
@@ -1492,8 +1492,8 @@
     },
     {
       "path": "CANVIO_SESSION_SUMMARY_2026-11-21.md",
-      "bytes": 49681,
-      "sha256": "5401d7b837e1689879493aeffd4b069f309437fbfc870ccd4f9d2f73d990d8d0"
+      "bytes": 50154,
+      "sha256": "47ebeb54d892c1e76323360a1c34d2a3580f7e7fbf0903d5c2ef95cb84441626"
     },
     {
       "path": "canvio-home-creative-flow.js",
@@ -5658,7 +5658,7 @@
     {
       "path": "tests/hosted/hosted-runtime-report.json",
       "bytes": 18296,
-      "sha256": "52a0d2c20594ef76b030609a36b40a6c2c4fb4e3e62f010c296eba125b919831"
+      "sha256": "8f51d183aad669e04b4f391d60aaeded033dffcbbe2ed0068f39eb6a195fdfa3"
     },
     {
       "path": "tests/hosted/integrated-source-contracts.cjs",
@@ -6008,7 +6008,7 @@
     {
       "path": "tests/p143/inline-source-inventory.json",
       "bytes": 504504,
-      "sha256": "4badf85cd46d434a065ae0508902c1182f0ce0131d1b65b9581e80b2f69ce3f2"
+      "sha256": "4a637f1ae5c73e756e6ded8be8efc4fe066dce438b8a41fec864e7f8c0940c59"
     },
     {
       "path": "tests/p143/js-global-scanner.cjs",
@@ -6033,7 +6033,7 @@
     {
       "path": "tests/p143/style-template-loader-inventory.json",
       "bytes": 939854,
-      "sha256": "f786cbfe25362335977105c4282790d6af9794ae27ab032e10b7765046b6242a"
+      "sha256": "673df513d8eba4070b1bf5affefeb1e310503789396aed0929cc66b640295ab8"
     },
     {
       "path": "tests/p143/verify-style-template-inventory.cjs",
@@ -6452,8 +6452,8 @@
     },
     {
       "path": "tests/p257/run-p257-browser.py",
-      "bytes": 5056,
-      "sha256": "2a1dc972e6a86794be3b1b8e66d84ba7e1e80680202b8e18f01d332ce8fb6d71"
+      "bytes": 5237,
+      "sha256": "aaa12c6b7428ef27ee6e974de287520c1c419c75d9aab5cf2d1a78c42b9180db"
     },
     {
       "path": "tests/p257/run-p257-tests.cjs",
