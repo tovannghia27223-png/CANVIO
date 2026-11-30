@@ -438,3 +438,10 @@ The successful workflow also completed canonical index restoration, P143 parity/
 | P280.1 | Chưa đóng | Có thể cải thiện phân trang/cache kết quả và fallback lỗi nguồn | Chỉ làm sau khi P280 green, giữ giới hạn rate và không tải hàng loạt. |
 | P281 | Chưa đóng | Chưa triển khai reverse-image search toàn Internet hoặc semantic model | Chỉ chọn giải pháp free/local; không tự gửi ảnh riêng tư lên server. |
 | P282 | Chưa đóng | Chưa triển khai xuất MP4/H.264 cross-browser | Dùng codec có hỗ trợ thật; không đổi đuôi WebM thành MP4. |
+
+
+## P280.1 — IconPark asset extension (candidate · 2026-11-30)
+
+| P | Status | Implemented | Remaining acceptance |
+|---|---|---|---|
+| P280.1 | Candidate · PR #130 / feat/p280-real-photo-library | 66 curated non-brand IconPark SVGs; 9 SHA-256 shards; Apache-2.0 full license; original per-icon author preserved; P264 currentColor recolour and P145 provenance | Exact-head CI/P143/canonical build; inspect real inserted assets; physical device, Safari and Firefox. |
