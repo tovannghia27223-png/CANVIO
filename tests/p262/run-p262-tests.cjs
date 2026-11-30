@@ -19,7 +19,7 @@ function makeDocument() {
 const { doc, nodes } = makeDocument();
 const win = {};
 vm.runInNewContext(source, { window: win, document: doc });
-assert.equal(win.CVDesignSystemP262.version, '262.2.0');
+assert.equal(win.CVDesignSystemP262.version, '262.3.0');
 assert.equal(doc.documentElement.attrs['data-cv-design-system'], 'p262');
 assert.ok(nodes.has('canvio-p262-premium-design-system'));
 const style = nodes.get('canvio-p262-premium-design-system');
@@ -38,6 +38,8 @@ assert.match(style.textContent, /--cv-ds-space-8:32px/);
 assert.match(style.textContent, /--cv-ds-motion-base:180ms/);
 assert.match(style.textContent, /min-height:44px!important/);
 assert.match(style.textContent, /font-size:16px!important/);
+assert.match(style.textContent, /\.cv231-shell\.cv233-video \.cv231-actions \.btn\{min-height:40px;font-size:13px;padding-inline:12px\}/);
+assert.doesNotMatch(style.textContent, /\.cv231-shell\.cv233-video \.cv231-actions \.btn\{min-height:36px;font-size:12px/);
 const audit = win.CVDesignSystemP262.audit();
 assert.equal(audit.mounted, true);
 assert.equal(audit.tokenLayer, true);
