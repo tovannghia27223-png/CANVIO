@@ -32,7 +32,7 @@ var CSS=[
 ].join('\n');
 function mount(){var style=doc.getElementById(STYLE_ID);if(!style){style=doc.createElement('style');style.id=STYLE_ID;(doc.head||doc.documentElement).appendChild(style)}style.textContent=CSS;doc.documentElement.setAttribute('data-cv-accent-system','p230');return style}
 function audit(){var probes=['.side button.active','.btn-primary','.btn-soft','#ws-export','#cv229-inspector button'],results={};probes.forEach(function(selector){var el=doc.querySelector(selector);if(!el){results[selector]=null;return}var cs=root.getComputedStyle(el);results[selector]={background:cs.backgroundColor,backgroundImage:cs.backgroundImage,color:cs.color,borderColor:cs.borderColor}});var theme=null;try{theme=root.CV229&&root.CV229.state?root.CV229.state().theme:null}catch(e){}return{version:'230.3.0',mounted:!!doc.getElementById(STYLE_ID),theme:theme,accent:root.getComputedStyle(doc.body).getPropertyValue('--cv-accent').trim(),themeAware:CSS.indexOf('--cv-accent:var(--brand')>=0,probes:results}}
-root.CVUnifiedThemeP230={version:'230.2.0',styleId:STYLE_ID,css:CSS,mount:mount,sync:mount,audit:audit};
+root.CVUnifiedThemeP230={version:'230.3.0',styleId:STYLE_ID,css:CSS,mount:mount,sync:mount,audit:audit};
 if(doc.readyState==='loading')doc.addEventListener('DOMContentLoaded',mount,{once:true});else mount();
 if(root.MutationObserver&&doc.documentElement){var observer=new root.MutationObserver(function(){if(!doc.getElementById(STYLE_ID))mount()});observer.observe(doc.documentElement,{childList:true,subtree:true})}
 })(typeof window!=='undefined'?window:null,typeof document!=='undefined'?document:null);
