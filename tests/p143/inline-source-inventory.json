@@ -1,17 +1,17 @@
 {
   "format": "CANVIO_P143_INLINE_SOURCE_INVENTORY",
   "version": 1,
-  "generatedAt": "2026-11-30T12:42:21.817Z",
+  "generatedAt": "2026-11-30T16:42:19.868Z",
   "source": "restored canonical index.html after hosted workflow integration steps",
   "purpose": "Complete script-tag inventory in browser execution order; known global reference detection is heuristic, not a semantic dependency DAG.",
-  "htmlBytes": 6942625,
-  "scriptTagCount": 226,
-  "inlineScriptCount": 226,
+  "htmlBytes": 6980237,
+  "scriptTagCount": 227,
+  "inlineScriptCount": 227,
   "externalScriptCount": 0,
   "moduleScriptCount": 0,
   "asyncScriptCount": 0,
   "deferScriptCount": 0,
-  "uniqueScriptIds": 223,
+  "uniqueScriptIds": 224,
   "duplicateScriptIds": [],
   "modules": [
     {
@@ -14116,8 +14116,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 22498,
-      "sha256": "7ad1fc270d72bbcb090d1c5ffe9ea024c12ddb7546e346536fa349c1a28138dd",
+      "bytes": 22828,
+      "sha256": "fae47b95617a2928b86016ead47249048468af24591674c773163c25919b4b18",
       "exportedGlobals": [
         "CVContentCoreP145"
       ],
@@ -14138,22 +14138,22 @@
             "name": "CANVIOSecurity",
             "count": 1,
             "lines": [
-              126
+              127
             ]
           },
           {
             "name": "crypto",
             "count": 1,
             "lines": [
-              61
+              62
             ]
           },
           {
             "name": "CV",
             "count": 2,
             "lines": [
-              133,
-              135
+              134,
+              136
             ]
           },
           {
@@ -14167,7 +14167,7 @@
             "name": "MutationObserver",
             "count": 1,
             "lines": [
-              160
+              161
             ]
           }
         ],
@@ -14176,15 +14176,15 @@
             "name": "CV",
             "count": 5,
             "lines": [
-              133,
-              135
+              134,
+              136
             ]
           }
         ],
         "writes": [
           {
             "name": "CVContentCoreP145",
-            "line": 186,
+            "line": 188,
             "kind": "window.property"
           }
         ],
@@ -19884,8 +19884,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 23310,
-      "sha256": "e7545a70995bb32323bae9f29f97f82c19ff85a3f3dcdd2b2e1fb2ddf1432c41",
+      "bytes": 23418,
+      "sha256": "74f1aba0cab0250aacb1a555444f85d79bc2e815d598e44af73377cb731d7746",
       "exportedGlobals": [],
       "globalDeclarations": [],
       "globalPropertyReads": [],
@@ -19988,8 +19988,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 35416,
-      "sha256": "e5f7c0771aa3627829e6ba89194b08822c8364a9fe7ab62f4a1b2965be468b7a",
+      "bytes": 35690,
+      "sha256": "f91cf6d64aecce8e1e3ed14952f75a9adefdef18873b0c13b1b9c7ce8b8a325c",
       "exportedGlobals": [],
       "globalDeclarations": [],
       "globalPropertyReads": [],
@@ -20040,8 +20040,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 28824,
-      "sha256": "d5e36bd3268722d5a5f72eb0cdb39163a31dff81de6bcd2ebcadd584ad6558b0",
+      "bytes": 28993,
+      "sha256": "07040fec5a2b65efdd54966b53d8ab690c3b8d53dc2bbff969b311a28cb63782",
       "exportedGlobals": [],
       "globalDeclarations": [],
       "globalPropertyReads": [],
@@ -20066,8 +20066,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 34432,
-      "sha256": "4a8378f5e6f49faca53d9d4ccc189e83048ccf51caa78a51765a0d408c83da5a",
+      "bytes": 35904,
+      "sha256": "175141be794e93085b0fc43bb6e815884b17de9ca589fb8f76a7cdd3c62eda96",
       "exportedGlobals": [],
       "globalDeclarations": [],
       "globalPropertyReads": [],
@@ -20092,8 +20092,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 36860,
-      "sha256": "18f7939775d5f779a95c8c018cf56bbe46f5bf214d300a5e56e6a212689867b3",
+      "bytes": 36919,
+      "sha256": "3e9235eda7f9e56970d39debee6e61f6cb07967e2698683c95182cf9ed80d780",
       "exportedGlobals": [],
       "globalDeclarations": [],
       "globalPropertyReads": [],
@@ -20120,6 +20120,32 @@
       "noModule": false,
       "bytes": 30676,
       "sha256": "4860fe3694f8eb10105c1f8bc28aa9011681dc44a09e24e3a1b93e4eee659328",
+      "exportedGlobals": [],
+      "globalDeclarations": [],
+      "globalPropertyReads": [],
+      "knownGlobalReads": [],
+      "globalReferenceEvidence": {
+        "propertyReads": [],
+        "knownReads": [],
+        "writes": [],
+        "scannerLimitations": [
+          "Template literal bodies and interpolation expressions are skipped as one lexical region.",
+          "Destructured globals, alias flow, computed property names, eval and dynamically assembled identifiers are not resolved.",
+          "Top-level bindings are detected only for simple var/let/const/function/class declarations.",
+          "This scanner is lexical evidence, not a JavaScript AST or proof of runtime data flow."
+        ]
+      }
+    },
+    {
+      "order": 226,
+      "id": "canvio-lot280",
+      "type": "classic",
+      "src": null,
+      "async": false,
+      "defer": false,
+      "noModule": false,
+      "bytes": 35163,
+      "sha256": "3caf928395c8e46e56ad3ca78ed6d5e94917b5b428d8440958248082176f28e5",
       "exportedGlobals": [],
       "globalDeclarations": [],
       "globalPropertyReads": [],

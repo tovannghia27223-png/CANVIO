@@ -428,3 +428,97 @@ The successful workflow also completed canonical index restoration, P143 parity/
 | P161.2 / P74.1 | Merged in PR #102 (08efae6) | Existing Three.js r187 camera API; hosted GLB pose readback including nonzero X/Y/Z; Draco/Meshopt/KTX2 fixtures | Complex animated/multi-camera production GLBs and physical GPU/device acceptance |
 | P166.2 | Merged in PR #102 (08efae6) | P131 sanitizer, actual GrapesJS/CSS Manager handoff and save; lazy-readiness Node test; P160–P166 Chromium 32/32 | Static landing only; no form backend, CRM, hosting or live publish |
 | Integrated CI | Exact same-tree run #836 PASS 66/66 | P143, full HTML audit, P47–P70, Node contracts, P107 ZIP round-trip and hosted Chromium | Post-merge #838 is tracked independently; P70 fourteen manual gates remain pending |
+
+
+## P280 — Photo Library + Unified Asset Hub (candidate · 2026-11-30)
+
+| P | Trạng thái | Đã triển khai trong nhánh | Chờ nghiệm thu |
+|---|---|---|---|
+| P280 | Candidate · feat/p280-real-photo-library | Openverse photo search chỉ khi bấm; whitelist CC0/CC BY/CC BY-SA; xem thông tin và ghi nguồn; import qua P264 vào CV.assets + metadata P145; tab Fonts trong P264 dùng P259/P257; local dHash similarity | Exact-head CI/P143/canonical index; thử nguồn ảnh thật và CORS; Safari, Firefox, thiết bị thật; xác minh từng license. |
+| P280.1 | Chưa đóng | Có thể cải thiện phân trang/cache kết quả và fallback lỗi nguồn | Chỉ làm sau khi P280 green, giữ giới hạn rate và không tải hàng loạt. |
+| P281 | Chưa đóng | Chưa triển khai reverse-image search toàn Internet hoặc semantic model | Chỉ chọn giải pháp free/local; không tự gửi ảnh riêng tư lên server. |
+| P282 | Chưa đóng | Chưa triển khai xuất MP4/H.264 cross-browser | Dùng codec có hỗ trợ thật; không đổi đuôi WebM thành MP4. |
+
+
+## P280.1 — IconPark asset extension (candidate · 2026-11-30)
+
+| P | Status | Implemented | Remaining acceptance |
+|---|---|---|---|
+| P280.1 | Candidate · PR #130 / feat/p280-real-photo-library | 66 curated non-brand IconPark SVGs; 9 SHA-256 shards; Apache-2.0 full license; original per-icon author preserved; P264 currentColor recolour and P145 provenance | Exact-head CI/P143/canonical build; inspect real inserted assets; physical device, Safari and Firefox. |
+
+
+## P280.2 — Photo-source fallback (candidate · 2026-11-30)
+
+| P | Status | Implemented | Remaining acceptance |
+|---|---|---|---|
+| P280.2 | Candidate · PR #130 | Sequential Openverse → Wikimedia Commons fallback; per-file extmetadata; JPEG/PNG/WebP; CC0/PDM/CC BY/CC BY-SA allowlist; Node and Chromium failure-path fixtures | Live API/CORS/rate limits, provider outages, Safari/Firefox, physical devices, original-page license verification. |
+
+
+## P280.3 — Unified image workspace + PDM ledger (candidate · 2026-11-30)
+
+| P | Status | Implemented | Remaining acceptance |
+|---|---|---|---|
+| P280.3 | Candidate · PR #130 | One photo surface for Openverse/Commons, local uploads and dHash; hide duplicate icon panels in Photo/Fonts tabs; P145/P257/P268 PDM normalization | Full exact-head Node/Chromium CI; live API/CORS; Safari/Firefox/physical devices. |
+
+
+## P280.4 — P280 source repair (candidate · 2026-11-30)
+
+| P | Trạng thái | Đã sửa | Chờ nghiệm thu |
+|---|---|---|---|
+| P280.4 | Candidate · PR #130 | Fixed malformed photo-pane JS concatenation; strict NC/ND license rejection; P145 provider-aware provenance; P280 API 280.1.1; Node coverage for BY/SA, NC/ND and Commons provenance | Full exact-head hosted workflow after docs commit; live API/CORS and original license verification; Safari/Firefox/physical devices. |
+
+
+## P280.5 — P268 CC BY-SA sidecar mapping (candidate · 2026-11-30)
+
+| P | Trạng thái | Đã sửa | Chờ nghiệm thu |
+|---|---|---|---|
+| P280.5 | Candidate · PR #130 | P268 maps SPDX CC-BY-SA-4.0 and normalized aliases to existing P145 cc-by-sa; local library regression includes BY-SA; P145 share-alike warning unchanged | Exact-head hosted workflow/P143; real-folder browser/device acceptance. |
+
+
+## P280.6 — Final photo pane string closure (candidate · 2026-11-30)
+
+| P | Trạng thái | Đã sửa | Chờ nghiệm thu |
+|---|---|---|---|
+| P280.6 | Candidate · PR #130 | Closes the final single-quoted My Photos HTML string; exact previous full workflow identified missing terminator | Exact-head Node VM, canonical syntax, P143, full Chromium and all inherited suites. |
+
+
+## P280.7 — Commons licence URL provenance (candidate · 2026-11-30)
+
+| P | Trạng thái | Đã sửa | Chờ nghiệm thu |
+|---|---|---|---|
+| P280.7 | Candidate · PR #130 | Requires exact HTTPS provider-supplied Commons licence URL; rejects missing/unsafe links; Node regression added | Exact-head full workflow, P143, full index audit, inherited suites and Chromium. |
+
+
+## P280.8 — Commons import provenance acceptance (candidate · 2026-11-30)
+
+| P | Trạng thái | Đã sửa | Chờ nghiệm thu |
+|---|---|---|---|
+| P280.8 | Candidate · PR #130 | Chromium fixture imports a Commons CC BY-SA photo into CV.assets and asserts provider-aware P145 metadata | Exact-head full workflow, P143 and live Commons/CORS acceptance. |
+
+
+## P280.9 — Attribution-required photo metadata (candidate · 2026-11-30)
+
+| P | Trạng thái | Đã sửa | Chờ nghiệm thu |
+|---|---|---|---|
+| P280.9 | Candidate · PR #130 | Openverse CC BY/SA and Commons CC BY/SA require provider-supplied creator/Artist/Credit; no fabricated author; Node checks added | Exact-head full workflow, P143, P280 Chromium and live provider review. |
+
+
+## P280.10 — Chromium fixture licence parity (candidate · 2026-11-30)
+
+| P | Trạng thái | Đã sửa | Chờ nghiệm thu |
+|---|---|---|---|
+| P280.10 | Candidate · PR #130 | Commons browser fixture and P145 assertion now both use CC BY-SA 4.0 with the exact licence URL | Exact-head full workflow including P280 Chromium/P143. |
+
+
+## P280.11 — P259 Typography consolidated acceptance (candidate · 2026-11-30)
+
+| P | Trạng thái | Đã sửa | Chờ nghiệm thu |
+|---|---|---|---|
+| P280.11 | Candidate · PR #130 | Restored nine P259 font pairings and heading/body preview in the P280 Typography pane; migrated P259 Chromium acceptance away from its hidden legacy card | Exact-head full workflow, P143, P259/P280 Chromium, real network/CORS, Safari/Firefox/device. |
+
+
+## P280.12 — P280 Browser Harness Python Assertion (candidate · 2026-11-30)
+
+| P | Trạng thái | Đã sửa | Chờ nghiệm thu |
+|---|---|---|---|
+| P280.12 | Candidate · PR #130 | Replaced JavaScript-only `.includes()` in Python photo-attribution browser assertion with native Python membership | Exact-head P280 Chromium, complete workflow and evidence packaging. |

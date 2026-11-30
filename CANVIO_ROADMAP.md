@@ -1885,3 +1885,95 @@ Còn dở (P240–P248 đã có trên `main` nhưng phần lớn mới một ph�
 - Còn mở: ảnh chụp thật, bộ icon nét Việt Nam mới, tìm bằng hình ảnh, đổi màu hình Việt Nam, xuất MP4.
 
 - 2026-11-30: Kho thành phần hợp nhất: tab Tất cả / Icon / Đồ họa / Biểu đồ / Hình & ảnh; ảnh của người dùng được thu nhỏ (tối đa 1600px) rồi lưu vào `CV.assets`. Chưa có kho ảnh chụp sẵn.
+
+
+## P280 — Ảnh chụp thật + gom phông chữ vào Asset Hub (candidate · 2026-11-30)
+- Tạo tab Ảnh chụp thật bằng Openverse: tìm ảnh từ khóa, lọc CC0/CC BY/CC BY-SA, xem trước, tác giả, giấy phép, nguồn gốc và ghi nguồn trước khi thêm.
+- Dùng đúng CV.assets/P145; P264 tiếp tục nén ảnh tối đa 1600 px và giới hạn 200 mục. Không tạo kho file thứ hai.
+- Gom giao diện 31 họ phông Việt P259 vào tab Phông chữ trong CVAssetHubP264; cài qua P257 và lưu cùng CV.assets.
+- Bổ sung tìm ảnh gần giống ở kho cá nhân bằng dHash 64-bit cục bộ; không gửi file mẫu qua mạng.
+- Không tự nhập logo ngân hàng/thương hiệu. Chỉ thêm ảnh CC0/CC BY/CC BY-SA và vẫn yêu cầu kiểm tra giấy phép tại trang tác phẩm gốc.
+- Phạm vi chưa khép: exact-head CI và P143; thử Openverse/host ảnh thật; Safari/Firefox/máy thật; tìm kiếm ngược/ngữ nghĩa trên Internet; MP4/H.264. Không đánh dấu xong các phần này chỉ vì đã có code.
+
+
+## P280.1 — Bộ icon IconPark bổ sung (candidate · 2026-11-30)
+- Thêm 66 biểu tượng chọn lọc từ IconPark vào packs/library hiện có; giữ tên, từ khóa, danh mục, tác giả gốc; 9 shard có SHA-256 và Apache-2.0.
+- Loại các icon thuộc danh mục Brand và mục có tên brand/logo; không nhập logo chủ thể thứ ba.
+- Màu icon được chuẩn hóa thành currentColor để dùng lại công cụ recolor của P264. Import tiếp tục qua CV.assets và P145, không tạo store mới.
+- Còn chờ exact-head Node/Chromium/P143/canonical index; Safari/Firefox và thiết bị thật vẫn thủ công.
+
+
+## P280.2 — Dự phòng nguồn ảnh Commons (candidate · 2026-11-30)
+- Openverse là nguồn ảnh chính; Wikimedia Commons là nguồn dự phòng khi Openverse lỗi/429 hoặc không có kết quả hợp lệ. Hai API gọi tuần tự, chỉ sau thao tác Tìm.
+- Commons dùng MediaWiki API, chỉ nhận JPG/PNG/WebP và CC0/PDM/CC BY/CC BY-SA có metadata tác giả/giấy phép. Vẫn yêu cầu người dùng kiểm tra trang File gốc.
+- Còn mở: xác minh API live, CORS, rate limits, Safari/Firefox, thiết bị thật. Không biến fallback thành công cụ scrape hoặc tải hàng loạt.
+
+
+## P280.3 — Hợp nhất tab ảnh và PDM (candidate · 2026-11-30)
+- Gom tìm ảnh mở, ảnh riêng của người dùng và so khớp ảnh tương tự vào một bề mặt; ẩn thanh tìm/lưới icon cũ khi vào tab photo. Tab phông chữ cũng chỉ giữ đúng giao diện typography.
+- P145/P257/P268 hiểu Public Domain Mark: PDM-1.0 → pdm, public-domain asset có thể dùng thương mại; giấy phép CC BY/SA vẫn ghi nguồn/tác giả.
+- Còn chờ exact-head hosted full CI, live source/CORS, Safari/Firefox và máy thật.
+
+
+## P280.4 — Sửa lỗi triển khai P280 và siết kiểm giấy phép (candidate · 2026-11-30)
+
+- Đã sửa lỗi cú pháp nối chuỗi trong panel ảnh và sửa provenance P145 để ghi đúng Openverse/Wikimedia Commons.
+- Commons license parser từ chối NC/ND và chỉ nhận CC0, PDM, CC BY, CC BY-SA; không dùng regex rộng khiến ảnh NC/ND lọt vào kho thương mại.
+- P280 API 280.1.1; Node test mở rộng license/provenance. Không tạo kho ảnh mới; giữ P264 1600px / 200 mục, CV.assets, P145.
+- CI exact-head trước đó #1246 dừng tại syntax check; lỗi đã sửa trong các commit 20669e6 / 3d5168c / 1169746. Chờ full CI trên head sau cập nhật docs.
+- Còn mở: thử API và CORS nguồn ảnh thật, xác minh từng trang ảnh gốc, Safari/Firefox, thiết bị thật. dHash vẫn chỉ gần trùng cục bộ; MP4/H.264, tìm ảnh ngữ nghĩa Internet và 14 cổng P70 không được đánh dấu hoàn tất.
+
+
+## P280.5 — Đồng bộ sidecar CC BY-SA trong P268 (candidate · 2026-11-30)
+
+- P268 trước đó chưa map `CC-BY-SA-4.0` từ license sidecar sang mã `cc-by-sa` đã có trong P145, làm một số ảnh/đồ họa hợp lệ hiện sai là “unknown”.
+- Đã map `CC-BY-SA-4.0`, `cc-by-sa` và `cc-by-sa-4.0`; regression của P268 đã được mở rộng. Quy tắc share-alike trong P145 vẫn giữ nguyên.
+- Cần full CI exact-head và P143 sau commit docs; Safari/Firefox và thiết bị thật vẫn đang mở.
+
+
+## P280.6 — Đóng dấu nháy cuối trong template ảnh (candidate · 2026-11-30)
+
+- Workflow #1250 bắt lỗi chuỗi HTML thứ hai: đoạn `Ảnh của tôi` thiếu dấu nháy đơn đóng trước dấu chấm phẩy. Đã sửa trong commit `ad1104f`.
+- Giữ nguyên toàn bộ Node/Chromium/HTML checks; cần full CI exact-head mới xác nhận. Không merge khi P143, audit HTML và browser suite bị skipped.
+
+
+## P280.7 — Bắt buộc URL giấy phép gốc từ Commons (candidate · 2026-11-30)
+
+- Bỏ cơ chế tự điền URL CC 4.0 khi Commons không cung cấp `LicenseUrl`, vì có thể làm sai phiên bản license thật của tác phẩm.
+- P280 giờ chỉ nhận ảnh khi URL tác phẩm, trang File và URL giấy phép đều là HTTPS hợp lệ do nguồn cung cấp; thiếu hoặc URL nguy hiểm thì loại. Node test thêm thiếu LicenseUrl và javascript URL.
+- Commit nguồn `8e13393`, test `a2d1739`. Chờ full CI exact-head và P143 trước merge.
+
+
+## P280.8 — Kiểm thử Chromium lưu provenance Commons (candidate · 2026-11-30)
+
+- Chromium nay không chỉ xem preview Commons: test còn nhập ảnh vào kho Asset Library hiện tại, rồi kiểm tra P145 lưu đúng nhà cung cấp, license CC BY-SA, URL File gốc và tag Wikimedia Commons.
+- Test dùng fixture giả lập; không được ghi nhận là kiểm thử API live/CORS. Chờ full exact-head CI.
+- Commit: `35b29ad`.
+
+
+## P280.9 — Yêu cầu metadata tác giả cho giấy phép BY/BY-SA (candidate · 2026-11-30)
+
+- Openverse và Commons chỉ cho nhận ảnh CC BY/CC BY-SA khi có creator/Artist/Credit. Thiếu thông tin ghi công thì loại ảnh, không tự điền “Không rõ tác giả”.
+- CC0/PDM vẫn chấp nhận metadata thiếu creator, nhưng luôn giữ URL nguồn và giấy phép.
+- Node suite bổ sung test cho cả hai nguồn. Source `f4ab500`, tests `963ca5c`; chờ exact-head CI và Chromium.
+
+
+## P280.10 — Sửa fixture Chromium đúng CC BY-SA (candidate · 2026-11-30)
+
+- Fixture Commons trước đây khai báo CC BY 4.0 nhưng assertion đợi P145 `cc-by-sa`. Đã đổi sang CC BY-SA 4.0 và URL license đúng phiên bản.
+- Giữ nguyên kiểm tra source, provider, tác giả, URL File gốc và tag; test commit `eaa4b72`. Chờ full CI exact-head.
+
+
+## P280.11 — Đồng bộ kiểm thử Typography theo giao diện mới (candidate · 2026-11-30)
+
+- CI #1264 không qua vì browser test P259 cũ vẫn thao tác thẻ độc lập đã ẩn; đây là test path lỗi thời sau khi P259 được gom vào P280. Không mở lại thẻ trùng.
+- Đã chuyển test Chromium P259 sang tab Phông chữ trong P280: lọc monospace, cài 62 WOFF2, metadata OFL trong P145, CSS nhúng, Be Vietnam Pro, pairing và offline.
+- Bổ sung lại 9 preset ghép font P259 ngay trong tab P280 kèm preview heading/body, tránh mất tính năng khi hợp nhất.
+- Commit UI `f5db02b`, test `9631cfe`. Cần full CI exact-head trước merge.
+
+
+## P280.12 — Sửa cú pháp assertion Python trong test ảnh (candidate · 2026-11-30)
+
+- P259 Typography đã PASS 20/20 trên giao diện hợp nhất.
+- P280 browser test dừng do dùng nhầm `.includes()` của JavaScript trong Python. Đã đổi sang phép kiểm tra chuỗi bằng `in`; không sửa runtime.
+- Commit test `79e0f27`; cần full CI exact-head và P280 Chromium trước merge.

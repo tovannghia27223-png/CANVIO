@@ -627,3 +627,102 @@ Nối tiếp P231–P236 (editor vừa khít màn hình). Người dùng muốn 
 - Keep limits explicit: stored ZIP only, 250 MiB / 10,000 entries, 16 folder levels, 10,000 files, SHA cap 64 MiB, insert cap 25 MiB; no video/3D thumbnails or P268.1 encryption yet.
 - P257 PR #124 must first be merged/green, then rebase or sync P268 branch against latest main without dropping generated files. Do not squash away tested commits without rerunning CI.
 - After P268, only proceed to P268.1 after reviewing threat model and secret lifecycle; then P269–P283 in roadmap order. Preserve free-only and existing storage owners; no invented cloud sync. P70 stays blocked until its 14 manual gates have evidence.
+
+
+## Continuation — P280 real photo library and unified Asset Hub (candidate · 2026-11-30)
+- Branch: feat/p280-real-photo-library. Source: canvio-p280-photo-library.js; inline lot: canvio-lot280; public API: CVPhotoLibraryP280.
+- The P264 Asset Hub now hosts the P280 Photos pane and a new Typography tab backed by P259/P257. P259's duplicate standalone card is hidden. Do not create a second asset database; all imported photos/fonts must continue through CV.assets and P145 metadata.
+- Photo source is Openverse Images API. Search is explicit only; use HTTPS, photograph category, and the CC0/CC BY/CC BY-SA allowlist (or CC0-only). Always preserve creator, original work URL, license URL, provider and attribution. The catalog is not a legal guarantee; users must verify the source work's license. Do not add proprietary bank/company logos.
+- P280 imports original image first, with Openverse thumbnail fallback if CORS blocks the original. It accepts JPEG/PNG/WebP up to 20 MiB and then uses P264's 1600 px normalization. At most 200 items remain in the existing Asset Library.
+- P280 image matching is local dHash (64 bits) over at most 300 raster assets. It sends no reference image to a remote service; it is only near-duplicate/structural matching, not semantic image recognition or Internet reverse-image search.
+- Tests added: tests/p280/run-p280-tests.cjs and tests/p280/run-p280-browser.py. Run exact-head hosted CI, fix rather than skip failures, verify P143 source/inline parity, generated canonical index, manifest and docs. Do not merge before green hosted regressions.
+- Remaining manual: test real Openverse endpoints/provider CORS; confirm license details from each original source; Safari, Firefox, physical phone/laptop, offline/failure states and storage near the 200-item cap.
+- Still open: browser-native MP4/H.264 output where supported with a safe fallback; semantic reverse-image search if a truly free/local model is available; a separate icon-pack addition only if it adds a distinct, licensed stroke style not already represented by Tabler/Lucide/Phosphor/Bootstrap; P70's 14 manual release gates remain blocked.
+
+
+## Continuation — P280.1 IconPark curated pack
+- Branch: feat/p280-real-photo-library, PR #130. The P264 pack index now includes 66 curated IconPark SVGs across 9 SHA-256 shards; source pinned to bytedance/IconPark@8dc132da4c85671ba6a5962c87aa2bdafbf158e9, Apache-2.0 full license vendored under packs/library/licenses/.
+- Keep the 66 source author names in row[7]; CVAssetHubP264.prepare() maps that to row.creator, UI displays it and add() writes per-icon creator to canvio145:meta. P145 normalization must stay consistent: ISC => mit, Apache-2.0 => apache-2.0.
+- Brand category and names containing brand/logo are excluded. Do not pull proprietary bank/company logos. No CDN/runtime calls.
+- Verify the exact current branch head: run node tests/p264/run-p264-tests.cjs and tests/p264/run-p264-browser.py, full hosted workflow, P143, generated index, hash shards and license ledger. Repair failures; do not skip or loosen assertions.
+- Safari, Firefox and physical-device acceptance are still open. Openverse live catalog/CORS and each photo's source license also still need verification; MP4/H.264 and Internet reverse-image search are separate open items.
+
+
+## P280.2 continuation — resilient photo providers
+- P280 now tries Openverse first and falls back sequentially to Wikimedia Commons on API error/429/empty valid results. Commons uses MediaWiki generator=search + imageinfo extmetadata, 20 assets/page, CORS origin=*; accept only JPEG/PNG/WebP with CC0, PDM, CC BY or CC BY-SA metadata. Do not admit NC/ND/unknown licenses.
+- Do not parallel-scrape or bulk-download. Preserve file page, author/credit and license URL. P264 import and P145 metadata remain the sole owner; local dHash still sends no user photo anywhere.
+- Tests: tests/p280/run-p280-tests.cjs and tests/p280/run-p280-browser.py include a 503-to-Commons fallback fixture. Verify exact current PR head and full hosted CI; then test live API/CORS/rate limits, Safari, Firefox and physical devices.
+
+
+## P280.3 continuation — unified photo surface and PDM ledger
+- The Photo tab now hides the P264 icon search/grid and presents stock photo search, personal uploads, source attribution and local similarity in one pane. Personal uploads use P264 importPhoto (1600 px cap) and refresh the same CV.assets shelf; fonts tab likewise hides icon grid/search.
+- P145 adds pdm as a commercial-use Public Domain Mark with no attribution requirement; P257 accepts SPDX PDM-1.0 and maps it to P145 pdm; P268 maps PDM sidecars. P280 keeps CC BY/CC BY-SA author/credit metadata.
+- Verify exact branch head and full hosted workflow including P145/P257/P268/P264/P280 Node and Chromium; do not merge on static syntax alone. Safari, Firefox, physical device, live provider CORS/rate limits remain open.
+
+
+## P280.4 — Current repair verification handoff
+
+- P280 source repaired: photo pane JavaScript string concatenation, strict Commons NC/ND license rejection, source-aware P145 provenance. API version 280.1.1.
+- Regression additions are in `tests/p280/run-p280-tests.cjs`. Required checks: `node tests/p280/run-p280-tests.cjs`, `node --check canvio-p280-photo-library.js`, hosted Chromium P280, P143 source/inline parity and full candidate workflow.
+- Previous exact-head workflow #1246 failed on the P280 syntax error. The source fix is committed; do not mark P280 complete until the newest exact-head run (after this documentation commit) is green and the canonical index is regenerated/verified.
+- Do not merge a head that only passes the P280 Node test while other inherited suites are skipped or failing. Keep provider-live CORS/license review, Safari, Firefox and physical-device testing open.
+- Do not claim semantic Internet reverse-image search or MP4/H.264 export; the existing dHash only matches near-duplicates in the local Asset Library.
+
+
+## P280.5 — P268 sidecar license mapping
+
+- P268 now maps `CC-BY-SA-4.0`, `cc-by-sa` and `cc-by-sa-4.0` to the existing P145 `cc-by-sa` code. This avoids displaying a licensed local image as unknown after a folder scan.
+- `CVLocalLibraryP268.tests().licenseSPDXMapped` now covers CC0, PDM, Apache-2.0 and CC BY-SA.
+- Preserve P145's public derivative/share-alike warning. Re-run P268 Node, full exact-head workflow, P143, Chromium and canonical index. Manual folder permissions/device checks remain open.
+
+
+## P280.6 — Final photo pane parse repair
+
+- The latest previous workflow (#1250) exposed another missing quote at the end of `photoPane.innerHTML`. The string is closed before the semicolon in commit `ad1104f`.
+- This second defect is not resolved by the earlier concatenation-operator fix. Require the newest exact-head workflow to pass: P280 VM parse, integrated module syntax, P143 source/inline parity, complete index audit, all established suites and Chromium.
+- Do not merge while inherited steps are skipped. Manual live provider/CORS, source-license checks, Safari, Firefox and physical-device acceptance remain open.
+
+
+## P280.7 — Commons licence URL hardening
+
+- Do not synthesize a CC 4.0 URL when Wikimedia Commons omits `LicenseUrl`; the original work could use an older licence version.
+- P280 now requires three safe HTTPS values from the provider: original image URL, original File page URL and exact licence URL. Missing or unsafe licence URLs are rejected.
+- Tests: `tests/p280/run-p280-tests.cjs` includes missing and `javascript:` licence URL cases. Source commit `8e13393`, test commit `a2d1739`.
+- Run full hosted workflow on the exact new head before merge. Never mark P280 complete based only on local/module-level test evidence.
+
+
+## P280.8 — Commons import browser regression
+
+- `tests/p280/run-p280-browser.py` now imports the Commons fallback fixture into the existing `CV.assets` owner and verifies that P145 records provider/source = Wikimedia Commons, `cc-by-sa`, original File-page URL and provider tag.
+- The browser provider is mocked; do not describe this as live Commons/CORS acceptance.
+- Re-run the complete exact-head workflow, including Node contracts, P143, canonical index audit, inherited regressions and Chromium, before merge.
+
+
+## P280.9 — Attribution-required licence guard
+
+- Openverse and Commons CC BY / CC BY-SA results are now rejected when creator/Artist/Credit is absent. Do not synthesize a creator label for licences that require attribution.
+- CC0/PDM can remain eligible without creator metadata, but original work and licence links must still be preserved.
+- Tests: `tests/p280/run-p280-tests.cjs`; public contract flags include `byRequiresCreator` and `commonsByRequiresCredit`. Commits: source `f4ab500`, tests `963ca5c`.
+- Verify the latest exact branch head with Node, P143, canonical index audit and full Chromium before merge. The live API and Safari/Firefox/physical-device gates remain manual.
+
+
+## P280.10 — Commons fixture correction
+
+- The P280 Chromium Commons fixture now consistently declares CC BY-SA 4.0 and `https://creativecommons.org/licenses/by-sa/4.0/`; the P145 provenance assertion already checks `cc-by-sa`.
+- This removes a test-fixture mismatch; it is not runtime acceptance evidence by itself. Require the newest exact-head hosted Node/P143/Chromium workflow.
+- Test commit: `eaa4b72`.
+
+
+## P280.11 — Typography regression after consolidation
+
+- Keep `#cv259-card` hidden; it is a compatibility panel, not the user entry point.
+- P259 browser acceptance now runs through `#cv264-card [data-tab=fonts]` and `#cv280-font-pane`, checks 31 families / 62 WOFF2, OFL provenance in P145, same-origin P257 installation, Vietnamese glyph render, CSS self-contained export, nine P259 pairings and offline FontFace load.
+- P280 restored the nine P259 pairing buttons and a live heading/body preview so no original font feature is lost.
+- Verify newest exact-head workflow and P143/Chromium before merge. Commits: UI `f5db02b`, test `9631cfe`.
+
+
+## P280.12 — Photo browser harness correction
+
+- P259 Typography through the unified Asset Hub passed 20/20 checks in workflow #1267.
+- P280 browser test reached attribution assertion and failed because Python code called JavaScript `.includes()`. Replaced with `'CANVIO Fixture Photographer' in value`; no runtime behavior changed.
+- Test commit: `79e0f27`. Re-run exact-head full workflow and P280 Chromium. Do not merge based only on the P259 pass.

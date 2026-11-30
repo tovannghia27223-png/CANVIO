@@ -43,6 +43,7 @@ const bytes=Buffer.from(svg),sha=webcrypto.subtle.digest('SHA-256',bytes).then(b
  function pass(name,value){checks[name]=!!value;console.log((value?'PASS ':'FAIL ')+name);}
  const statics=api.tests();pass('static contracts',Object.values(statics).every(Boolean));
  pass('valid manifest accepted',api.validateManifest(manifest).ok);
+ pass('Public Domain Mark is an allowed free asset license',api.validateManifest(makeManifest('1.0.0',svg,'PDM-1.0')).ok);
  pass('GPL license rejected',!api.validateManifest(makeManifest('1.0.0',svg,'GPL-3.0')).ok);
  pass('path traversal rejected',!api.validateManifest(makeManifest('1.0.0',svg,'CC0-1.0','../secret.svg')).ok);
  pass('duplicate paths rejected',!api.validateManifest({...manifest,files:[manifest.files[0],manifest.files[0]]}).ok);
