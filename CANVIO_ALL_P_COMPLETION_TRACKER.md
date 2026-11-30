@@ -445,3 +445,10 @@ The successful workflow also completed canonical index restoration, P143 parity/
 | P | Status | Implemented | Remaining acceptance |
 |---|---|---|---|
 | P280.1 | Candidate · PR #130 / feat/p280-real-photo-library | 66 curated non-brand IconPark SVGs; 9 SHA-256 shards; Apache-2.0 full license; original per-icon author preserved; P264 currentColor recolour and P145 provenance | Exact-head CI/P143/canonical build; inspect real inserted assets; physical device, Safari and Firefox. |
+
+
+## P280.2 — Photo-source fallback (candidate · 2026-11-30)
+
+| P | Status | Implemented | Remaining acceptance |
+|---|---|---|---|
+| P280.2 | Candidate · PR #130 | Sequential Openverse → Wikimedia Commons fallback; per-file extmetadata; JPEG/PNG/WebP; CC0/PDM/CC BY/CC BY-SA allowlist; Node and Chromium failure-path fixtures | Live API/CORS/rate limits, provider outages, Safari/Firefox, physical devices, original-page license verification. |
