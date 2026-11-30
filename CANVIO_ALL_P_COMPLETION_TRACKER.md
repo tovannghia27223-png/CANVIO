@@ -452,3 +452,10 @@ The successful workflow also completed canonical index restoration, P143 parity/
 | P | Status | Implemented | Remaining acceptance |
 |---|---|---|---|
 | P280.2 | Candidate · PR #130 | Sequential Openverse → Wikimedia Commons fallback; per-file extmetadata; JPEG/PNG/WebP; CC0/PDM/CC BY/CC BY-SA allowlist; Node and Chromium failure-path fixtures | Live API/CORS/rate limits, provider outages, Safari/Firefox, physical devices, original-page license verification. |
+
+
+## P280.3 — Unified image workspace + PDM ledger (candidate · 2026-11-30)
+
+| P | Status | Implemented | Remaining acceptance |
+|---|---|---|---|
+| P280.3 | Candidate · PR #130 | One photo surface for Openverse/Commons, local uploads and dHash; hide duplicate icon panels in Photo/Fonts tabs; P145/P257/P268 PDM normalization | Full exact-head Node/Chromium CI; live API/CORS; Safari/Firefox/physical devices. |
