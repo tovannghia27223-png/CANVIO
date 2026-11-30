@@ -1,4 +1,4 @@
-/* P230 — Single Accent System. One hue across all CANVIO workspaces and controls. */
+/* P230 — Single Accent System. One active Spatial hue across CANVIO workspaces and controls. */
 (function (root, doc) {
 'use strict';
 if (!root || !doc || root.CVUnifiedThemeP230) return;
@@ -24,14 +24,14 @@ var CSS=[
 'html body[class] :is(.eyebrow,.cv-pwf-kicker,.cv-pwf-count,.cv-pwf-steps article>span,.badgeSoft,.cv11-chip,.cvh-ic){color:var(--cv-accent-ink)!important;}',
 'html body[class] :is(.badgeSoft,.cv11-chip,.cv-pwf-count,.cvh-ic){background:var(--cv-accent-soft)!important;border-color:var(--cv-accent-line)!important;}',
 'html body[class] .eyebrow::before{background:linear-gradient(90deg,var(--cv-accent),var(--cv-accent-2,var(--cv-accent)))!important;}',
-'html body[class] #cv-top.cv189-sticky{background:linear-gradient(90deg,#0B0B10,#2A1030)!important;box-shadow:0 3px 0 var(--cv-accent)!important;}',
+'html body[class] #cv-top.cv189-sticky{background:var(--surface)!important;background-image:none!important;backdrop-filter:blur(14px)!important;box-shadow:0 3px 0 var(--cv-accent)!important;}',
 'html body[class][class] :is(.btn-primary,.btn.btn-primary,.sh-b.pri,.mkBtn,#mkBtn,#ws-export,#ws-jgo,#ws-obc button[data-a="open"],button[data-variant="primary"],button[data-tone="primary"]){background-color:var(--cv-accent)!important;background-image:linear-gradient(135deg,var(--cv-accent),var(--cv-accent-2,var(--cv-accent)))!important;border-color:var(--cv-accent)!important;}',
 'html body[class] :is(.ws-ic,.cc-dock-mark){background:linear-gradient(135deg,var(--cv-accent),var(--cv-accent-2,var(--cv-accent)))!important;color:#fff!important}',
 'html[data-skin] body[class] .top :is(.btn-primary,#ws-export),html[data-skin] body[class] .top button.btn.btn-primary{background:var(--cv-accent)!important;background-image:none!important;background-size:auto!important;border-color:var(--cv-accent)!important;color:#fff!important;box-shadow:none!important;text-shadow:none!important;}',
  '@media(prefers-reduced-motion:reduce){body :is(button,a,input,select,textarea){transition:none!important;}}'
 ].join('\n');
 function mount(){var style=doc.getElementById(STYLE_ID);if(!style){style=doc.createElement('style');style.id=STYLE_ID;(doc.head||doc.documentElement).appendChild(style)}style.textContent=CSS;doc.documentElement.setAttribute('data-cv-accent-system','p230');return style}
-function audit(){var probes=['.side button.active','.btn-primary','.btn-soft','#ws-export','#cv229-inspector button'],results={};probes.forEach(function(selector){var el=doc.querySelector(selector);if(!el){results[selector]=null;return}var cs=root.getComputedStyle(el);results[selector]={background:cs.backgroundColor,backgroundImage:cs.backgroundImage,color:cs.color,borderColor:cs.borderColor}});var theme=null;try{theme=root.CV229&&root.CV229.state?root.CV229.state().theme:null}catch(e){}return{version:'230.2.0',mounted:!!doc.getElementById(STYLE_ID),theme:theme,accent:root.getComputedStyle(doc.body).getPropertyValue('--cv-accent').trim(),themeAware:CSS.indexOf('--cv-accent:var(--brand')>=0,probes:results}}
+function audit(){var probes=['.side button.active','.btn-primary','.btn-soft','#ws-export','#cv229-inspector button'],results={};probes.forEach(function(selector){var el=doc.querySelector(selector);if(!el){results[selector]=null;return}var cs=root.getComputedStyle(el);results[selector]={background:cs.backgroundColor,backgroundImage:cs.backgroundImage,color:cs.color,borderColor:cs.borderColor}});var theme=null;try{theme=root.CV229&&root.CV229.state?root.CV229.state().theme:null}catch(e){}return{version:'230.3.0',mounted:!!doc.getElementById(STYLE_ID),theme:theme,accent:root.getComputedStyle(doc.body).getPropertyValue('--cv-accent').trim(),themeAware:CSS.indexOf('--cv-accent:var(--brand')>=0,probes:results}}
 root.CVUnifiedThemeP230={version:'230.2.0',styleId:STYLE_ID,css:CSS,mount:mount,sync:mount,audit:audit};
 if(doc.readyState==='loading')doc.addEventListener('DOMContentLoaded',mount,{once:true});else mount();
 if(root.MutationObserver&&doc.documentElement){var observer=new root.MutationObserver(function(){if(!doc.getElementById(STYLE_ID))mount()});observer.observe(doc.documentElement,{childList:true,subtree:true})}
