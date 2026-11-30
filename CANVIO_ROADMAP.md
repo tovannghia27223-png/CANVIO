@@ -1885,3 +1885,12 @@ Còn dở (P240–P248 đã có trên `main` nhưng phần lớn mới một ph�
 - Còn mở: ảnh chụp thật, bộ icon nét Việt Nam mới, tìm bằng hình ảnh, đổi màu hình Việt Nam, xuất MP4.
 
 - 2026-11-30: Kho thành phần hợp nhất: tab Tất cả / Icon / Đồ họa / Biểu đồ / Hình & ảnh; ảnh của người dùng được thu nhỏ (tối đa 1600px) rồi lưu vào `CV.assets`. Chưa có kho ảnh chụp sẵn.
+
+
+## P280 — Ảnh chụp thật + gom phông chữ vào Asset Hub (candidate · 2026-11-30)
+- Tạo tab Ảnh chụp thật bằng Openverse: tìm ảnh từ khóa, lọc CC0/CC BY/CC BY-SA, xem trước, tác giả, giấy phép, nguồn gốc và ghi nguồn trước khi thêm.
+- Dùng đúng CV.assets/P145; P264 tiếp tục nén ảnh tối đa 1600 px và giới hạn 200 mục. Không tạo kho file thứ hai.
+- Gom giao diện 31 họ phông Việt P259 vào tab Phông chữ trong CVAssetHubP264; cài qua P257 và lưu cùng CV.assets.
+- Bổ sung tìm ảnh gần giống ở kho cá nhân bằng dHash 64-bit cục bộ; không gửi file mẫu qua mạng.
+- Không tự nhập logo ngân hàng/thương hiệu. Chỉ thêm ảnh CC0/CC BY/CC BY-SA và vẫn yêu cầu kiểm tra giấy phép tại trang tác phẩm gốc.
+- Phạm vi chưa khép: exact-head CI và P143; thử Openverse/host ảnh thật; Safari/Firefox/máy thật; tìm kiếm ngược/ngữ nghĩa trên Internet; MP4/H.264. Không đánh dấu xong các phần này chỉ vì đã có code.
