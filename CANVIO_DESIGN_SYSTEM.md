@@ -17,6 +17,7 @@ Spatial Appearance exposes Glass Titanium, Midnight Studio, Aurora Light, Cyber 
 - Semantic success, warning, danger, chart-series and illustration colors keep their own meaning; they are not forced to the main accent.
 - P262 consumes these tokens and owns no second theme state or storage namespace.
 - Primary actions and selected navigation follow the current theme. Secondary controls remain neutral at rest and use soft accent on hover/focus.
+- Sticky application chrome uses the active theme's `--surface` token with the active accent as a restrained edge indicator; no fixed purple/black gradient is allowed to override Spatial palettes.
 - Project Brand Kit palettes are design content; they must not unpredictably recolor the application shell.
 
 ## Typography
@@ -55,10 +56,10 @@ Use shared 120/180/240ms motion tokens with a decelerating easing curve only for
 
 ## Video workspace
 
-Video uses the existing P231/P233 shell and canonical Video Engine timeline/media/project owners. Keep timeline, preview, inspector, asset rail and actions grouped; preserve native handlers and data contracts. Use current Spatial accent for selection/focus and neutral dark preview for footage evaluation; normalize toolbar size and timecode readability. Do not add another timeline, project store, database or fake cloud sync.
+Video uses the existing P231/P233 shell and canonical Video Engine timeline/media/project owners. Keep timeline, preview, inspector, asset rail and actions grouped; preserve native handlers and data contracts. Use current Spatial accent for selection/focus and neutral dark preview for footage evaluation; normalize toolbar actions to 40px desktop / 44px touch targets with 13px control labels, and keep timecode readable. Do not add another timeline, project store, database or fake cloud sync.
 
 ## Acceptance
 
-Check all six themes and design/site/media/projects/AI workspaces on desktop and mobile: accent follows current theme; secondary controls remain neutral at rest; no stale/pink colors after switching; consistent type/control sizes; visible focus; touch sizes; no horizontal overflow; reduced-motion; no uncaught browser errors; existing timeline and save/restore still work.
+Check all six themes and design/site/media/projects/AI workspaces on desktop and mobile: accent follows current theme; sticky chrome inherits the active Spatial surface; secondary controls remain neutral at rest; no stale/pink colors after switching; consistent type/control sizes; visible focus; touch sizes; no horizontal overflow; reduced-motion; no uncaught browser errors; existing timeline and save/restore still work.
 
 Hosted Node/Chromium checks cover the routes and fixtures they exercise. They do not certify Safari/Firefox, physical devices, every project, cloud sync or production media export.
