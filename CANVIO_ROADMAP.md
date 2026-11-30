@@ -2004,3 +2004,11 @@ Còn dở (P240–P248 đã có trên `main` nhưng phần lớn mới một ph�
 - No paid API, external font fetch, added package, separate timeline or second database.
 - New source-of-truth document: CANVIO_DESIGN_SYSTEM.md.
 - Automated acceptance required: P230 Node + Chromium (six Spatial themes, five workspace families, desktop/mobile), P262 Node + Chromium (theme/style/touch/reduced-motion), P143 canonical source parity, HTML/inline JS audits and complete hosted candidate workflow. Browser/device checks not covered by CI remain explicitly open.
+
+
+## 23.3.113 follow-up — Spatial chrome + Video control sizing (2026-12-01)
+
+- **P230.3:** sticky top chrome now reads the active Spatial `--surface` token; removed the remaining hard-coded black/purple gradient. The active theme accent remains a narrow edge indicator rather than a replacement surface color.
+- **P262.3:** Video Studio toolbar actions now use 40px controls and 13px labels on desktop, with 44px touch targets on compact viewports. Timeline, preview renderer, project persistence and native handlers remain owned by P231/P233/Video Engine.
+- **Regression:** P230 Node test guards against fixed legacy hue values; P262 Node test guards toolbar dimensions; P262 Chromium test checks sticky chrome against the live Spatial surface across six themes and workspace changes.
+- **Status:** candidate only until the exact PR-head workflow finishes. Safari/Firefox/physical-device and real footage/audio checks remain open; do not claim stable release.
