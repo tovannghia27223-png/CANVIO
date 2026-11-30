@@ -1026,3 +1026,10 @@ Chạy CI thật trên GitHub cho PR #107; thử trên Chrome thật, bàn phím
 - Commons chỉ nhận ảnh JPG/PNG/WebP có extmetadata và whitelist CC0/PDM/CC BY/CC BY-SA; lưu creator, credit, URL trang File, URL giấy phép. Loại NC/ND/unknown.
 - Node test thêm license mapping và Commons normalization/fallback; Chromium mô phỏng Openverse 503 rồi Commons trả CC BY, kiểm provenance.
 - Còn chờ exact-head CI, live provider/network/CORS acceptance, rate limit trên môi trường sản xuất, thiết bị thật/Safari/Firefox và xác minh điều khoản trang File gốc.
+
+
+## P280.3 — UX ảnh hợp nhất và PDM (candidate · 2026-11-30)
+- Photo tab hiện một bề mặt duy nhất: ẩn search/filter/grid icon cũ khi vào tab ảnh; gộp kho ảnh trực tuyến, ảnh tải từ máy, attribution và local similarity vào chung pane. refreshMine() cập nhật ngay sau khi thêm ảnh từ nguồn mở hoặc máy.
+- Fonts tab ẩn grid/search cũ và chỉ hiện Typography trong Asset Hub. P264 import vẫn là owner, không thêm store.
+- P145 đã nhận mã pdm (Public Domain Mark, commercial-use allowed); P257 nhận SPDX PDM-1.0; P268 map sidecar PDM. Node tests bổ sung cho P145/P257/P268. Chromium kiểm ảnh riêng, tab không trùng thanh tìm.
+- Cần exact-head full CI và kiểm thử thủ công Safari/Firefox/máy thật; Openverse/Commons live CORS/rate limits cũng cần nghiệm thu.
