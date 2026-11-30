@@ -197,8 +197,8 @@ function mount(){
  $('search').addEventListener('click',function(){doSearch(false);});
  $('query').addEventListener('keydown',function(e){if(e.key==='Enter')doSearch(false);});
  $('more').addEventListener('click',function(){doSearch(true);});
- $('insert').addEventListener('click',function(){var p=state.selected,b=this;if(!p)return;b.disabled=true;addToLibrary(p,true).then(function(x){say('Đã lưu '+x.name+' vào Thư viện tài nguyên và chèn vào thiết kế. '+x.license.toUpperCase()+'.');},function(e){say('Chưa thể thêm ảnh: '+e.message);}).finally(function(){b.disabled=false;});});
- $('add').addEventListener('click',function(){var p=state.selected,b=this;if(!p)return;b.disabled=true;addToLibrary(p,false).then(function(x){say('Đã thêm '+x.name+' vào Thư viện tài nguyên · '+x.license.toUpperCase()+'.');},function(e){say('Chưa thể thêm ảnh: '+e.message);}).finally(function(){b.disabled=false;});});
+ $('insert').addEventListener('click',function(){var p=state.selected,b=this;if(!p)return;b.disabled=true;addToLibrary(p,true).then(function(x){refreshMine();say('Đã lưu '+x.name+' vào Thư viện tài nguyên và chèn vào thiết kế. '+x.license.toUpperCase()+'.');},function(e){say('Chưa thể thêm ảnh: '+e.message);}).finally(function(){b.disabled=false;});});
+ $('add').addEventListener('click',function(){var p=state.selected,b=this;if(!p)return;b.disabled=true;addToLibrary(p,false).then(function(x){refreshMine();say('Đã thêm '+x.name+' vào Thư viện tài nguyên · '+x.license.toUpperCase()+'.');},function(e){say('Chưa thể thêm ảnh: '+e.message);}).finally(function(){b.disabled=false;});});
  $('copy').addEventListener('click',function(){if(!state.selected)return;copy(attribution(state.selected)).then(function(){say('Đã sao chép dòng ghi nguồn.');},function(){ $('credit').focus();$('credit').select();say('Hãy nhấn Ctrl+C để sao chép dòng ghi nguồn.');});});
  $('sim-file').addEventListener('change',function(e){
   var file=e.target.files&&e.target.files[0];e.target.value='';if(!file)return;
