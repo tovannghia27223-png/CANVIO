@@ -1828,3 +1828,16 @@ Module `canvio-p250-studio-complete.js` (`CVStudioCompleteP250`, lot `canvio-lot
 
 - 568 hình vẽ gốc từ vnlogos (commit 5e6cf6b, © Nguyễn Văn Rin, MIT): 496 icon nét địa danh/văn hoá, 72 hình món ăn (PNG 384px). 5 gói `packs/canvio-vn-*`.
 - Không đưa vào logo ngân hàng, thương hiệu và bộ Pro: giấy phép của dự án nguồn không cấp quyền cho các mục đó.
+
+
+## P262 — Premium Design Language (2026-11-30 · candidate)
+- Goal: make CANVIO feel like a professional creative workspace while keeping its existing tools and workflows easy to discover.
+- Design direction: refined hierarchy, consistent spacing and component geometry, restrained surface treatments, readable typography, theme-aware accent use, visible keyboard focus and motion/accessibility preferences.
+- Implementation: additive visual layer over P230 unified theme tokens and P231–P236 editor shells. No duplicate state owner or data persistence.
+- Candidate validation: P262 Node contract 18 assertions; CI still must verify exact-head canonical embedding, P143 parity, whole-app regressions, static HTML/JS audits and same-origin browser acceptance.
+- Do not declare visual completion until all main workspace pages, theme modes, editor shells and responsive breakpoints have been reviewed in browser.
+
+
+### P262 regression compatibility note (2026-11-30)
+- P55's retained title assertions were updated for the 23.3.113-p262-premium-design-system candidate, while the P62 lineage assertion remains in place.
+- This change only aligns test expectations with the candidate version marker; all inherited P70 release gates remain unchanged.
