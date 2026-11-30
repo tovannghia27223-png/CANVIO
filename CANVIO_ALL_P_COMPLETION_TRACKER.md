@@ -515,3 +515,10 @@ The successful workflow also completed canonical index restoration, P143 parity/
 | P | Trạng thái | Đã sửa | Chờ nghiệm thu |
 |---|---|---|---|
 | P280.11 | Candidate · PR #130 | Restored nine P259 font pairings and heading/body preview in the P280 Typography pane; migrated P259 Chromium acceptance away from its hidden legacy card | Exact-head full workflow, P143, P259/P280 Chromium, real network/CORS, Safari/Firefox/device. |
+
+
+## P280.12 — P280 Browser Harness Python Assertion (candidate · 2026-11-30)
+
+| P | Trạng thái | Đã sửa | Chờ nghiệm thu |
+|---|---|---|---|
+| P280.12 | Candidate · PR #130 | Replaced JavaScript-only `.includes()` in Python photo-attribution browser assertion with native Python membership | Exact-head P280 Chromium, complete workflow and evidence packaging. |

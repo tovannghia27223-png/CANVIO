@@ -1095,3 +1095,10 @@ Chạy CI thật trên GitHub cho PR #107; thử trên Chrome thật, bàn phím
 - Kept the duplicate P259 card hidden. Rewrote `tests/p259/run-p259-browser.py` to exercise the single visible P280 Typography pane: four monospace entries, installation of all 62 local WOFF2 variants through P257, P145 OFL metadata, CSS export, Vietnamese glyph rendering, font pairings and offline font loading.
 - Restored all nine P259 preset pairings inside P280 with live heading/body preview, so consolidating the card does not drop existing typography features.
 - Commits: P280 UI `f5db02b`; P259 Chromium harness `9631cfe`. Require exact-head full workflow/P143/Chromium before merge. Live source CORS, Safari, Firefox and physical-device checks remain separate.
+
+
+## P280.12 — Fix Python membership assertion in Chromium photo acceptance (candidate · 2026-11-30)
+
+- Workflow #1267 passed P259 Typography through the unified Asset Hub (20/20 checks): 31 families/62 WOFF2, OFL P145 metadata, SHA verification, Vietnamese glyphs, CSS export, nine pairings, mobile and offline.
+- P280 Chromium reached photo selection and failed on a test-harness typo: Python called JavaScript `.includes()` on a Python string. Replaced it with Python membership syntax; runtime source is unchanged.
+- Test commit: `79e0f27`. Require a new exact-head full workflow, including P280 browser and packaging/evidence steps, before merge.

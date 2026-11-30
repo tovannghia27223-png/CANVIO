@@ -719,3 +719,10 @@ Nối tiếp P231–P236 (editor vừa khít màn hình). Người dùng muốn 
 - P259 browser acceptance now runs through `#cv264-card [data-tab=fonts]` and `#cv280-font-pane`, checks 31 families / 62 WOFF2, OFL provenance in P145, same-origin P257 installation, Vietnamese glyph render, CSS self-contained export, nine P259 pairings and offline FontFace load.
 - P280 restored the nine P259 pairing buttons and a live heading/body preview so no original font feature is lost.
 - Verify newest exact-head workflow and P143/Chromium before merge. Commits: UI `f5db02b`, test `9631cfe`.
+
+
+## P280.12 — Photo browser harness correction
+
+- P259 Typography through the unified Asset Hub passed 20/20 checks in workflow #1267.
+- P280 browser test reached attribution assertion and failed because Python code called JavaScript `.includes()`. Replaced with `'CANVIO Fixture Photographer' in value`; no runtime behavior changed.
+- Test commit: `79e0f27`. Re-run exact-head full workflow and P280 Chromium. Do not merge based only on the P259 pass.

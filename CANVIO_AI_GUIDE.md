@@ -4903,3 +4903,10 @@ Module `canvio-p250-studio-complete.js` (`CVStudioCompleteP250`, lot `canvio-lot
 - Khôi phục trong P280 UI nhóm 9 cặp phông định sẵn từ P259 qua `f.pairings()`, có preview heading/body; không mất preset sau khi bỏ card độc lập.
 - Commits source `f5db02bb659cc683c8f1a8df8ae6f987dcd0b577`; browser regression `9631cfec958c8985fb19ff380c52177e4e5349b1`.
 - Trạng thái candidate; cần exact-head full workflow, P259/P280 Chromium và P143. Không đánh dấu PASS chỉ vì đã sửa test; live CORS, Safari/Firefox và thiết bị thật vẫn là cổng riêng.
+
+
+## P280.12 — Sửa Python assertion trong Chromium photo acceptance (candidate · 2026-11-30)
+
+- Workflow #1267 đã chạy thành công P259 Typography qua Asset Hub với 20/20 checks: legacy card hidden; 31 families/62 WOFF2; OFL P145; SHA verification; Vietnamese glyphs; CSS embed; 9 pairings; mobile; offline.
+- Browser acceptance P280 tiếp tục đến bước chọn ảnh rồi dừng vì test Python dùng `.includes()` kiểu JavaScript trên chuỗi Python tại assertion attribution. Đổi sang phép membership `'...' in value`; không thay đổi runtime.
+- Commit test: `79e0f27b42cd4be1382217153c2f7a98f08e9309`. Cần workflow exact-head mới chạy P280 Chromium end-to-end và các bước package/evidence trước merge.

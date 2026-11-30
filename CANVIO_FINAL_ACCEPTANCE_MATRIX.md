@@ -98,3 +98,6 @@
 
 
 | P280.11 Typography consolidation | P259 browser test now uses P280 unified pane and confirms 62 WOFF2 installation, P145 OFL, CSS, Vietnamese glyphs, 9 pairings and offline loading | Exact-head full workflow must pass; live source/CORS and Safari/Firefox/device remain open. |
+
+
+| P280.12 Python browser assertion | P259 Typography browser test passed 20/20; P280 browser harness now uses valid Python membership syntax for creator attribution | Exact-head P280 browser acceptance and full workflow/evidence are still required. |

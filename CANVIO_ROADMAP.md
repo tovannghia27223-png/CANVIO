@@ -1970,3 +1970,10 @@ Còn dở (P240–P248 đã có trên `main` nhưng phần lớn mới một ph�
 - Đã chuyển test Chromium P259 sang tab Phông chữ trong P280: lọc monospace, cài 62 WOFF2, metadata OFL trong P145, CSS nhúng, Be Vietnam Pro, pairing và offline.
 - Bổ sung lại 9 preset ghép font P259 ngay trong tab P280 kèm preview heading/body, tránh mất tính năng khi hợp nhất.
 - Commit UI `f5db02b`, test `9631cfe`. Cần full CI exact-head trước merge.
+
+
+## P280.12 — Sửa cú pháp assertion Python trong test ảnh (candidate · 2026-11-30)
+
+- P259 Typography đã PASS 20/20 trên giao diện hợp nhất.
+- P280 browser test dừng do dùng nhầm `.includes()` của JavaScript trong Python. Đã đổi sang phép kiểm tra chuỗi bằng `in`; không sửa runtime.
+- Commit test `79e0f27`; cần full CI exact-head và P280 Chromium trước merge.
