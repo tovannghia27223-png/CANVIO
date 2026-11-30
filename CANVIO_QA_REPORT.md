@@ -1012,3 +1012,10 @@ Chạy CI thật trên GitHub cho PR #107; thử trên Chrome thật, bàn phím
 - Test harness mới: Node tests/p280/run-p280-tests.cjs; Chromium tests/p280/run-p280-browser.py. Ở thời điểm ghi mục này, chưa có kết quả exact-head hosted CI; không coi việc tạo test source là bằng chứng PASS.
 - Chưa được xác minh: Openverse và các host ảnh ngoài trong mạng sản xuất, ảnh có CORS lỗi, Safari/Firefox, thiết bị thật, quyền thực tế trên từng ảnh, hiệu năng với thư viện gần giới hạn 200 mục. dHash chỉ tìm ảnh gần giống trong kho cục bộ, không phải AI reverse-search.
 - Không đóng các mục xuất MP4/H.264, logo thương hiệu, hay 14 cổng nghiệm thu P70.
+
+
+## P280.1 — IconPark trong Asset Hub (candidate · 2026-11-30)
+- Đã thêm 66 icon chọn lọc của IconPark, không lấy danh mục Brand/logo. Source pin 8dc132da4c85671ba6a5962c87aa2bdafbf158e9; giấy phép Apache-2.0 và tệp đầy đủ packs/library/licenses/iconpark-apache-2.0.txt.
+- Index packs/library/index.json tăng từ 14.485 lên 14.551 tài nguyên; 9 shard SVG SHA-256; item rows giữ tác giả gốc. Icon được chuẩn hóa màu currentColor và kiểm tra cùng allowlist SVG của P264.
+- P264 lưu per-icon author và license vào P145. ISC vẫn normalize thành mit; IconPark lưu apache-2.0. Node/browser tests mở rộng cho tìm icon, preview, insert và provenance.
+- Chưa được xác minh: exact-head CI của thay đổi này, máy thật, Safari/Firefox và quyền/điều khoản của từng dự án con ngoài license Apache chung của package.
