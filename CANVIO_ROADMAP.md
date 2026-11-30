@@ -1956,3 +1956,9 @@ Còn dở (P240–P248 đã có trên `main` nhưng phần lớn mới một ph�
 - Openverse và Commons chỉ cho nhận ảnh CC BY/CC BY-SA khi có creator/Artist/Credit. Thiếu thông tin ghi công thì loại ảnh, không tự điền “Không rõ tác giả”.
 - CC0/PDM vẫn chấp nhận metadata thiếu creator, nhưng luôn giữ URL nguồn và giấy phép.
 - Node suite bổ sung test cho cả hai nguồn. Source `f4ab500`, tests `963ca5c`; chờ exact-head CI và Chromium.
+
+
+## P280.10 — Sửa fixture Chromium đúng CC BY-SA (candidate · 2026-11-30)
+
+- Fixture Commons trước đây khai báo CC BY 4.0 nhưng assertion đợi P145 `cc-by-sa`. Đã đổi sang CC BY-SA 4.0 và URL license đúng phiên bản.
+- Giữ nguyên kiểm tra source, provider, tác giả, URL File gốc và tag; test commit `eaa4b72`. Chờ full CI exact-head.

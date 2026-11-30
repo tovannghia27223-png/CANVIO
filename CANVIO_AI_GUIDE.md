@@ -4887,3 +4887,10 @@ Module `canvio-p250-studio-complete.js` (`CVStudioCompleteP250`, lot `canvio-lot
 - Mở rộng P280 Node tests và `CVPhotoLibraryP280.tests()` kiểm cả Openverse BY thiếu creator và Commons BY-SA thiếu Artist/Credit.
 - Commits: source `f4ab50052159b6389fcccc2612bba901944cb398`, tests `963ca5c3b722266beaedd5b845a0ef283d4a30ec`.
 - Trạng thái candidate. Cần full exact-head hosted workflow và Chromium; không đánh đồng fixture với provider live.
+
+
+## P280.10 — Đồng bộ fixture Chromium Commons CC BY-SA (candidate · 2026-11-30)
+
+- Khi rà lại assertion end-to-end P145, fixture Commons trong `tests/p280/run-p280-browser.py` đang khai báo CC BY 4.0 nhưng assertion kiểm P145 `cc-by-sa`. Đồng bộ fixture sang CC BY-SA 4.0 và URL `https://creativecommons.org/licenses/by-sa/4.0/`.
+- Giữ nguyên kiểm chứng source/provider, tác giả, trang File gốc và tag `wikimedia-commons`; test nay thật sự xác minh đúng metadata share-alike.
+- Commit test: `eaa4b729bf6cf118fd681ca8c04ffeff6ff6b691`. Cần exact-head full workflow trên head sau cùng; chưa có tuyên bố browser PASS.

@@ -704,3 +704,10 @@ Nối tiếp P231–P236 (editor vừa khít màn hình). Người dùng muốn 
 - CC0/PDM can remain eligible without creator metadata, but original work and licence links must still be preserved.
 - Tests: `tests/p280/run-p280-tests.cjs`; public contract flags include `byRequiresCreator` and `commonsByRequiresCredit`. Commits: source `f4ab500`, tests `963ca5c`.
 - Verify the latest exact branch head with Node, P143, canonical index audit and full Chromium before merge. The live API and Safari/Firefox/physical-device gates remain manual.
+
+
+## P280.10 — Commons fixture correction
+
+- The P280 Chromium Commons fixture now consistently declares CC BY-SA 4.0 and `https://creativecommons.org/licenses/by-sa/4.0/`; the P145 provenance assertion already checks `cc-by-sa`.
+- This removes a test-fixture mismatch; it is not runtime acceptance evidence by itself. Require the newest exact-head hosted Node/P143/Chromium workflow.
+- Test commit: `eaa4b72`.

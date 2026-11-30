@@ -92,3 +92,6 @@
 
 
 | P280.9 attribution-required images | Node tests verify CC BY/CC BY-SA images without real creator/credit are rejected for both Openverse and Commons | Exact-head hosted workflow, Chromium, live provider metadata and manual device acceptance remain open. |
+
+
+| P280.10 Chromium fixture parity | Commons fixture is now CC BY-SA 4.0 and the P145 provenance assertion expects cc-by-sa with its exact versioned URL | Exact-head browser workflow and live provider/CORS remain pending. |

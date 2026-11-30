@@ -1080,3 +1080,10 @@ Chạy CI thật trên GitHub cho PR #107; thử trên Chrome thật, bàn phím
 - CC0/PDM may still display an unknown creator when source metadata is absent; provenance and original links remain preserved.
 - P280 Node tests cover Openverse BY without creator and Commons BY-SA without Artist/Credit.
 - Source commit `f4ab500`; tests commit `963ca5c`. Exact-head hosted workflow and Chromium remain required; fixtures are not live-provider acceptance.
+
+
+## P280.10 — Align Commons Chromium fixture with CC BY-SA assertion (candidate · 2026-11-30)
+
+- The P280 browser fixture previously declared CC BY 4.0 while the new P145 end-to-end assertion expected `cc-by-sa`. Updated the fixture to CC BY-SA 4.0 and its exact versioned licence URL.
+- The test still verifies provider, author, original File-page URL and Wikimedia Commons tag. It now exercises the intended share-alike metadata path.
+- Test commit: `eaa4b72`. A full exact-head hosted run is still required.

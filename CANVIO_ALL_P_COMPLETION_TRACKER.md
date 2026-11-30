@@ -501,3 +501,10 @@ The successful workflow also completed canonical index restoration, P143 parity/
 | P | Trạng thái | Đã sửa | Chờ nghiệm thu |
 |---|---|---|---|
 | P280.9 | Candidate · PR #130 | Openverse CC BY/SA and Commons CC BY/SA require provider-supplied creator/Artist/Credit; no fabricated author; Node checks added | Exact-head full workflow, P143, P280 Chromium and live provider review. |
+
+
+## P280.10 — Chromium fixture licence parity (candidate · 2026-11-30)
+
+| P | Trạng thái | Đã sửa | Chờ nghiệm thu |
+|---|---|---|---|
+| P280.10 | Candidate · PR #130 | Commons browser fixture and P145 assertion now both use CC BY-SA 4.0 with the exact licence URL | Exact-head full workflow including P280 Chromium/P143. |
