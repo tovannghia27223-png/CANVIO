@@ -145,7 +145,7 @@ function mount(){
  var tabs=card.querySelector('.cv264-tabs'),before=card.querySelector('.cv264-bar'),main=card.querySelector('.cv264-main');
  if(!tabs||!before||!main)return false;
  var photoPane=d.createElement('section');photoPane.id='cv280-photo-pane';photoPane.hidden=true;photoPane.className='cv280-pane';
- photoPane.innerHTML='<div class="cv280-head"><div><b>Ảnh chụp thật · Thư viện ảnh mở</b><div class="tiny">Tìm ảnh từ Openverse, xem tác giả và giấy phép trước khi lưu. Chỉ gọi nguồn khi bạn bấm Tìm.</div></div><span class="cv280-source">Openverse + Wikimedia Commons · ảnh giấy phép mở</span></div><div class="cv280-controls"><input id="cv280-query" class="input" type="search" maxlength="100" placeholder="Tìm ảnh: văn phòng, teamwork, business, coffee…"><select id="cv280-license" class="input" aria-label="Bộ lọc giấy phép"><option value="commercial">Có thể dùng thương mại · CC0 / PDM / CC BY / CC BY-SA</option><option value="cc0">CC0 · Public domain dedication</option></select><button type="button" class="btn btn-primary sm" id="cv280-search">Tìm ảnh</button></div><div id="cv280-status" class="tiny" role="status" aria-live="polite">Ảnh chụp từ nguồn mở sẽ xuất hiện tại đây. Không tự tải khi mở trang.</div><div class="cv280-grid" id="cv280-grid"></div><button type="button" class="btn btn-soft sm" id="cv280-more" hidden>Xem thêm ảnh</button><div class="cv280-detail" id="cv280-detail" hidden><img id="cv280-preview" alt=""><div class="cv280-detail-copy"><b id="cv280-title"></b><div class="tiny" id="cv280-creditline"></div><div class="tiny" id="cv280-license"></div><textarea id="cv280-credit" rows="2" readonly aria-label="Dòng ghi nguồn"></textarea><div class="cv280-actions"><button type="button" class="btn btn-primary sm" id="cv280-insert">Thêm &amp; chèn vào thiết kế</button><button type="button" class="btn btn-soft sm" id="cv280-add">Chỉ thêm vào thư viện</button><button type="button" class="btn btn-soft sm" id="cv280-copy">Sao chép ghi nguồn</button><a class="btn btn-ghost sm" id="cv280-source-link" target="_blank" rel="noopener noreferrer">Mở trang ảnh gốc ↗</a></div><div class="tiny">Openverse tổng hợp từ nhiều kho. Hãy kiểm tra giấy phép tại trang gốc trước khi xuất bản hoặc sử dụng thương mại.</div></div></div><div class="cv280-divider"></div><div class="cv280-head"><div><b>Tìm ảnh tương tự trong thư viện của bạn</b><div class="tiny">So khớp hình dạng/độ sáng cục bộ (dHash), không gửi ảnh đi nơi khác; phù hợp tìm ảnh gần trùng, không phải tìm kiếm ngữ nghĩa bằng AI.</div></div><label class="btn btn-soft sm">Chọn ảnh mẫu<input id="cv280-sim-file" type="file" accept="image/png,image/jpeg,image/webp"></label></div><div id="cv280-sim-status" class="tiny" role="status" aria-live="polite"></div><div id="cv280-sim-grid" class="cv280-grid"></div>';
+ photoPane.innerHTML='<div class="cv280-head"><div><b>Ảnh chụp thật · Thư viện ảnh mở</b><div class="tiny">Tìm ảnh từ Openverse, xem tác giả và giấy phép trước khi lưu. Chỉ gọi nguồn khi bạn bấm Tìm.</div></div><span class="cv280-source">Openverse + Wikimedia Commons · ảnh giấy phép mở</span></div><div class="cv280-controls"><input id="cv280-query" class="input" type="search" maxlength="100" placeholder="Tìm ảnh: văn phòng, teamwork, business, coffee…"><select id="cv280-license" class="input" aria-label="Bộ lọc giấy phép"><option value="commercial">Có thể dùng thương mại · CC0 / PDM / CC BY / CC BY-SA</option><option value="cc0">CC0 · Public domain dedication</option></select><button type="button" class="btn btn-primary sm" id="cv280-search">Tìm ảnh</button></div><div id="cv280-status" class="tiny" role="status" aria-live="polite">Ảnh chụp từ nguồn mở sẽ xuất hiện tại đây. Không tự tải khi mở trang.</div><div class="cv280-grid" id="cv280-grid"></div><button type="button" class="btn btn-soft sm" id="cv280-more" hidden>Xem thêm ảnh</button><div class="cv280-detail" id="cv280-detail" hidden><img id="cv280-preview" alt=""><div class="cv280-detail-copy"><b id="cv280-title"></b><div class="tiny" id="cv280-creditline"></div><div class="tiny" id="cv280-license"></div><textarea id="cv280-credit" rows="2" readonly aria-label="Dòng ghi nguồn"></textarea><div class="cv280-actions"><button type="button" class="btn btn-primary sm" id="cv280-insert">Thêm &amp; chèn vào thiết kế</button><button type="button" class="btn btn-soft sm" id="cv280-add">Chỉ thêm vào thư viện</button><button type="button" class="btn btn-soft sm" id="cv280-copy">Sao chép ghi nguồn</button><a class="btn btn-ghost sm" id="cv280-source-link" target="_blank" rel="noopener noreferrer">Mở trang ảnh gốc ↗</a></div><div class="tiny">Openverse tổng hợp từ nhiều kho. Hãy kiểm tra giấy phép tại trang gốc trước khi xuất bản hoặc sử dụng thương mại.</div></div></div><div class="cv280-divider"></div><div class="cv280-head"><div><b>Tìm ảnh tương tự trong thư viện của bạn</b><div class="tiny">So khớp hình dạng/độ sáng cục bộ (dHash), không gửi ảnh đi nơi khác; phù hợp tìm ảnh gần trùng, không phải tìm kiếm ngữ nghĩa bằng AI.</div></div><label class="btn btn-soft sm">Chọn ảnh mẫu<input id="cv280-sim-file" type="file" accept="image/png,image/jpeg,image/webp"></label></div><div id="cv280-sim-status" class="tiny" role="status" aria-live="polite"></div><div id="cv280-sim-grid" class="cv280-grid"></div>'<div class="cv280-divider"></div><div class="cv280-head"><div><b>Ảnh của tôi</b><div class="tiny">Ảnh từ máy tính được lưu ngay trong Asset Library chung; dùng lại ở thiết kế khác mà không cần nhập lại.</div></div><label class="btn btn-soft sm">Thêm ảnh từ máy<input id="cv280-own-file" type="file" accept="image/png,image/jpeg,image/webp" multiple></label></div><div id="cv280-own-status" class="tiny" role="status" aria-live="polite"></div><div id="cv280-own-grid" class="cv280-grid"></div>;
  var fontTab=d.createElement('button');fontTab.type='button';fontTab.className='btn btn-soft sm';fontTab.setAttribute('data-tab','fonts');fontTab.setAttribute('aria-pressed','false');fontTab.textContent='Phông chữ';
  var photoTab=tabs.querySelector('[data-tab="photo"]');tabs.insertBefore(fontTab,photoTab||null);
  var fontPane=d.createElement('section');fontPane.id='cv280-font-pane';fontPane.hidden=true;fontPane.className='cv280-pane';
@@ -158,11 +158,11 @@ function mount(){
  function $(id){return card.querySelector('#cv280-'+id);}
  function say(value){$('status').textContent=String(value||'');}
  function setActive(name){
-  var isFont=name==='fonts',isPhoto=name==='photo';
+  var isFont=name==='fonts',isPhoto=name==='photo',hideHub=isFont||isPhoto;
   fontPane.hidden=!isFont;photoPane.hidden=!isPhoto;
-  before.hidden=isFont;main.hidden=isFont;before.style.display=isFont?'none':'';main.style.display=isFont?'none':'';
+  before.hidden=hideHub;main.hidden=hideHub;before.style.display=hideHub?'none':'';main.style.display=hideHub?'none':'';
   tabs.querySelectorAll('[data-tab]').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-tab')===name));});
-  if(isFont)refreshFonts();
+  if(isFont)refreshFonts();if(isPhoto)refreshMine();
  }
  function choose(p){
   state.selected=p;$('detail').hidden=false;$('preview').src=p.url;$('preview').alt=p.title;
@@ -211,6 +211,27 @@ function mount(){
     $('sim-status').textContent=found.length?'Đã so khớp '+rows.length+' ảnh trong thư viện. Kết quả là độ gần về cấu trúc hình ảnh, không phải nhận diện chủ thể.':'Chưa có ảnh cục bộ để so khớp.';
    });
   }).catch(function(e){$('sim-status').textContent='Không so khớp được: '+e.message;});
+ });
+ function refreshMine(){
+  var a=assets(),grid=$('own-grid');if(!grid)return;grid.replaceChildren();
+  var rows=a?a.list().filter(function(x){return/^data:image\/(png|jpeg|webp);base64,/i.test(String(x.data||''));}).slice(0,200):[];
+  rows.forEach(function(x){
+   var b=d.createElement('button');b.type='button';b.className='cv280-card';b.title=x.name||'Ảnh của tôi';
+   var im=d.createElement('img');im.loading='lazy';im.src=x.data;im.alt='';
+   var t=d.createElement('b');t.textContent=x.name||'Ảnh của tôi';
+   var sub=d.createElement('div');sub.className='tiny';sub.textContent='Đã lưu trong Asset Library';
+   b.appendChild(im);b.appendChild(t);b.appendChild(sub);b.addEventListener('click',function(){if(a&&a.use)a.use(x.id);$('own-status').textContent='Đã chọn '+(x.name||'ảnh của tôi')+' trong thiết kế.';});
+   grid.appendChild(b);
+  });
+  $('own-status').textContent=rows.length?rows.length+' ảnh đã lưu · dùng trực tiếp trong thiết kế.':'Chưa có ảnh riêng. Thêm ảnh từ máy tính hoặc tìm ảnh có giấy phép mở ở phía trên.';
+ }
+ $('own-file').addEventListener('change',function(e){
+  var files=Array.prototype.slice.call(e.target.files||[]);e.target.value='';if(!files.length)return;
+  var hub=w.CVAssetHubP264;if(!hub||typeof hub.importPhoto!=='function'){$('own-status').textContent='Asset Library chưa sẵn sàng.';return;}
+  $('own-status').textContent='Đang chuẩn hóa và lưu ảnh…';
+  files.reduce(function(chain,file){return chain.then(function(){return hub.importPhoto(file);});},Promise.resolve()).then(function(){
+   refreshMine();$('own-status').textContent='Đã thêm '+files.length+' ảnh vào Asset Library.';
+  }).catch(function(err){refreshMine();$('own-status').textContent='Không thêm được ảnh: '+err.message;});
  });
  function refreshFonts(){
   var f=fontApi();if(!f){$('font-status').textContent='P259 Typography chưa sẵn sàng.';return;}
