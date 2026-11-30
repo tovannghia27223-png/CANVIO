@@ -50,6 +50,7 @@ const sha=b=>createHash('sha256').update(b).digest('hex');
  assert.ok(!(await(await H.file(row,{color:'"><script>',bgColor:'x'})).text()).includes('<script'));
  await H.add(row,{});
  assert.equal(JSON.parse(store['canvio145:meta'])[records[0].id].packId,'canvio-library-lucide');
+ assert.equal(JSON.parse(store['canvio145:meta'])[records[0].id].license,'mit','ISC source normalizes to the shared P145 code');
  const iconpark=ix.rows.filter(r=>r.set.id==='iconpark');
  assert.equal(iconpark.length,66,'curated IconPark icon count');
  assert.ok(iconpark.every(r=>r.creator),'per-icon author preserved');
