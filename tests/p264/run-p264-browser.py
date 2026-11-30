@@ -117,11 +117,15 @@ with sync_playwright() as p:
     today=page.evaluate("[String(new Date().getMonth()+1),String(new Date().getFullYear())]")
     check('calendar starts at the current month',[page.input_value('#cv264g-o-month'),page.input_value('#cv264g-o-year')]==today)
     page.select_option('#cv264g-t','ly-event');page.select_option('#cv264g-sec','3')
+    prefers_mp4=page.evaluate("!!(window.MediaRecorder && ['video/mp4;codecs=avc1.42E01E','video/mp4'].some(t=>MediaRecorder.isTypeSupported(t)))")
     for fx in ('reveal','rise','zoom','pan'):
         page.select_option('#cv264g-fx',fx)
         with page.expect_download(timeout=40000) as d: page.click('#cv264g-video')
         data=open(d.value.path(),'rb').read()
-        check('motion export '+fx+' is a real WebM',data[:4]==b'\x1a\x45\xdf\xa3' and len(data)>8000)
+        filename=d.value.suggested_filename
+        real_mp4=filename.endswith('.mp4') and data[4:8]==b'ftyp'
+        real_webm=filename.endswith('.webm') and data[:4]==b'\x1a\x45\xdf\xa3'
+        check('motion export '+fx+' uses MP4 when supported, otherwise real WebM', (real_mp4 if prefers_mp4 else real_webm) and len(data)>8000)
     decoded=page.evaluate("""async()=>{const f=await CVGraphicMakerP264.video('ly-event',{},'reveal',2);const v=document.createElement('video');v.muted=true;v.src=URL.createObjectURL(f);await new Promise((a,b)=>{v.onloadeddata=a;v.onerror=b});const grab=async t=>{v.currentTime=t;await new Promise(r=>v.onseeked=r);const c=document.createElement('canvas');c.width=64;c.height=64;const x=c.getContext('2d');x.drawImage(v,0,0,64,64);return Array.from(x.getImageData(0,0,64,64).data)};const a=await grab(0.05),b=await grab(1.8);let diff=0;for(let i=0;i<a.length;i++)diff+=Math.abs(a[i]-b[i]);return {w:v.videoWidth,diff:diff/a.length}}""")
     check('video frames really change over time',decoded['w']>=640 and decoded['diff']>2)
     page.click('#cv264g-tovideo')
