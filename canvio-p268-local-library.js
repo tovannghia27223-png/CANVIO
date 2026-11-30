@@ -285,11 +285,11 @@ async function scanAgain(){
  finally{scanBusy=false;if(b)b.disabled=false;}
 }
 function mount(){
- var page=d.querySelector('#page-assets');if(!page||d.getElementById('cv268-card'))return false;
+ var page=d.querySelector('#cv264-local-host');if(!page||d.getElementById('cv268-card'))return false;
  var card=d.createElement('section');card.id='cv268-card';card.className='cv268-root';
- card.style.cssText='margin-top:12px;position:relative;z-index:6;isolation:isolate;background:var(--surface,#fff);border:1px solid var(--line,#e7ecf5);border-radius:var(--r-lg,14px);box-shadow:var(--sh-1,0 3px 12px rgba(27,39,72,.07));padding:18px;min-width:0;pointer-events:auto';
- card.innerHTML='<div class="cardTop"><h3>Thư viện trên máy · P268</h3><span class="sub">Đọc tại máy · không upload · không database mới</span></div>'+
- '<p class="tiny">Chọn một thư mục cục bộ để quét ảnh, SVG, font, GLB, video và âm thanh. Chỉ mục/thumbnail không tải lên. Quyền thư mục nằm trong phiên hiện tại; tải lại trang thì cần chọn lại thư mục.</p>'+
+ card.style.cssText='margin-top:10px;padding:12px 0 0;border-top:1px solid var(--line,#e7ecf5);position:relative;z-index:6;isolation:isolate;background:transparent;min-width:0;pointer-events:auto';
+ card.innerHTML='<div class="cardTop"><h3>Nhập từ thư mục hoặc tệp ZIP</h3><span class="sub">Đọc tại máy · không upload · không database mới</span></div>'+
+ '<p class="tiny">Duyệt ảnh, SVG, phông chữ, 3D, video và âm thanh ngay trên máy. Tệp chỉ được đưa vào thư viện chung khi bấm Chèn; CANVIO không tải thư mục lên máy chủ. Quyền thư mục cần cấp lại sau khi tải lại trang.</p>'+
  '<div class="cv268-toolbar"><button type="button" class="btn btn-primary sm" id="cv268-folder">Chọn thư mục</button><button type="button" class="btn btn-soft sm" id="cv268-scan">Quét lại</button><button type="button" class="btn btn-soft sm" id="cv268-index">Lưu chỉ mục vào thư mục</button><button type="button" class="btn btn-soft sm" id="cv268-zip">Nhập ZIP STORE</button><input type="file" id="cv268-zip-file" accept=".zip,application/zip" hidden></div>'+
  '<div id="cv268-status" class="tiny" role="status" aria-live="polite">Chưa có quyền thư mục. Nhấn Chọn thư mục; dữ liệu không rời máy.</div>'+
  '<div class="cv268-filter"><input id="cv268-search" class="input" placeholder="Tìm tên, đường dẫn, license…" aria-label="Tìm trong thư viện"><select id="cv268-kind" class="input" aria-label="Lọc loại"><option value="all">Tất cả loại</option><option value="image">Ảnh</option><option value="svg">SVG</option><option value="font">Phông chữ</option><option value="3d">3D</option><option value="video">Video</option><option value="audio">Âm thanh</option></select><span class="tiny" id="cv268-page">0 / 0</span><button type="button" class="btn btn-ghost sm" id="cv268-more" disabled>Xem thêm</button></div>'+
@@ -306,7 +306,7 @@ function mount(){
  d.getElementById('cv268-search').addEventListener('input',function(){refreshFilter().catch(function(e){setStatus(e.message,true);});});
  d.getElementById('cv268-kind').addEventListener('change',refreshFilter);
  d.getElementById('cv268-more').addEventListener('click',function(){pageNo++;renderRows();});
- if(typeof w.showDirectoryPicker!=='function')setStatus('Trình duyệt không có File System Access; dùng Nhập ZIP STORE để nạp thư viện cục bộ.',false);
+ if(typeof w.showDirectoryPicker!=='function')setStatus('Trình duyệt này không hỗ trợ duyệt thư mục trực tiếp; hãy dùng Nhập ZIP STORE.',false);
  return true;
 }
 function ready(){try{mount();if(w.MutationObserver&&d.documentElement){var mo=new MutationObserver(function(){if(mount())mo.disconnect();});mo.observe(d.documentElement,{childList:true,subtree:true});}}catch(e){}}
