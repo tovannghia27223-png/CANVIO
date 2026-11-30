@@ -4938,3 +4938,11 @@ Module `canvio-p250-studio-complete.js` (`CVStudioCompleteP250`, lot `canvio-lot
 - Evidence status: source and hosted workflow results are pending at the time this guide entry is prepared. Do not mark the update accepted until the PR's generated canonical index, Node tests, Chromium runs, parity audit and workflow jobs all pass. Safari/Firefox and physical-device acceptance remain separate checks.
 
 For the full visual contract, see CANVIO_DESIGN_SYSTEM.md. Preserve preceding guide sections.
+
+
+### 23.3.113 follow-up — P230.3 / P262.3 theme and Video toolbar QA (2026-12-01)
+
+- P230.3 removes the remaining fixed black-to-purple gradient from the sticky top chrome. The bar now inherits the active Spatial `--surface` token and keeps only a thin active-accent edge; CV229 remains the sole theme owner.
+- P262.3 normalizes Video Studio toolbar actions to 40px / 13px on desktop and retains 44px touch sizing on compact viewports. The existing P231/P233 shell and Video Engine handlers/timeline are unchanged.
+- Regression coverage: P230 source contract rejects the old fixed hue; P262 source contract verifies the Video toolbar dimensions; P262 Chromium acceptance compares the sticky bar to the current theme surface while switching the six palettes and workspaces.
+- Acceptance remains candidate-only until the exact-head hosted workflow completes. Safari, Firefox and physical-device testing remain separate manual gates.
