@@ -428,3 +428,13 @@ The successful workflow also completed canonical index restoration, P143 parity/
 | P161.2 / P74.1 | Merged in PR #102 (08efae6) | Existing Three.js r187 camera API; hosted GLB pose readback including nonzero X/Y/Z; Draco/Meshopt/KTX2 fixtures | Complex animated/multi-camera production GLBs and physical GPU/device acceptance |
 | P166.2 | Merged in PR #102 (08efae6) | P131 sanitizer, actual GrapesJS/CSS Manager handoff and save; lazy-readiness Node test; P160–P166 Chromium 32/32 | Static landing only; no form backend, CRM, hosting or live publish |
 | Integrated CI | Exact same-tree run #836 PASS 66/66 | P143, full HTML audit, P47–P70, Node contracts, P107 ZIP round-trip and hosted Chromium | Post-merge #838 is tracked independently; P70 fourteen manual gates remain pending |
+
+
+## P280 — Photo Library + Unified Asset Hub (candidate · 2026-11-30)
+
+| P | Trạng thái | Đã triển khai trong nhánh | Chờ nghiệm thu |
+|---|---|---|---|
+| P280 | Candidate · feat/p280-real-photo-library | Openverse photo search chỉ khi bấm; whitelist CC0/CC BY/CC BY-SA; xem thông tin và ghi nguồn; import qua P264 vào CV.assets + metadata P145; tab Fonts trong P264 dùng P259/P257; local dHash similarity | Exact-head CI/P143/canonical index; thử nguồn ảnh thật và CORS; Safari, Firefox, thiết bị thật; xác minh từng license. |
+| P280.1 | Chưa đóng | Có thể cải thiện phân trang/cache kết quả và fallback lỗi nguồn | Chỉ làm sau khi P280 green, giữ giới hạn rate và không tải hàng loạt. |
+| P281 | Chưa đóng | Chưa triển khai reverse-image search toàn Internet hoặc semantic model | Chỉ chọn giải pháp free/local; không tự gửi ảnh riêng tư lên server. |
+| P282 | Chưa đóng | Chưa triển khai xuất MP4/H.264 cross-browser | Dùng codec có hỗ trợ thật; không đổi đuôi WebM thành MP4. |
