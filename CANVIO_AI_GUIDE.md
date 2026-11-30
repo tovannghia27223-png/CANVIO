@@ -4735,6 +4735,19 @@ Module `canvio-p250-studio-complete.js` (`CVStudioCompleteP250`, lot `canvio-lot
 - Sửa bước CI «Integrate P257» (biểu thức chính quy thiếu dấu thoát làm main fail).
 - Kiểm thử: tests/video-frame/run-video-frame-browser.py và tests/p252. Chưa kiểm trên máy thật.
 
+## P258–P261 · ghép vào main (2026-11-30)
+- P258: 16 biểu tượng SVG gốc có tìm kiếm tiếng Việt. Chưa đạt mục tiêu ≥ 5.000 (chưa đóng gói Lucide/Tabler/Phosphor).
+- P259: 31 họ phông Việt (OFL-1.1) cài qua trình quản lý gói P257, nạp và xuất CSS offline. Mục tiêu 60–100 họ; chưa nhúng phông vào PDF/PPTX.
+- P260: 17 dạng biểu đồ, 6+ mẫu dữ liệu HR, xuất SVG/shape PPTX (đã sửa 2 lỗi cú pháp khiến module không chạy).
+- P261: Brand Kit nhiều thương hiệu, trích màu logo (đã sửa trộn màu và lỗi với logo 1–2 màu), kiểm tương phản WCAG.
+- Thêm thanh «Kho tài nguyên» ở đầu trang Thư viện.
+- Chưa kiểm trên máy thật.
+
+## Kho hình Việt Nam (bổ sung P258)
+
+- Giao diện nằm trong module P258 (`CVBusinessHrIconsP258.vietnam`). Hình món ăn được dựng thành PNG vì bộ kiểm SVG của P257 chặn `url(`; không nới bộ kiểm.
+- Tạo lại gói phải giữ `LICENSE.txt` trong từng thư mục. Không thêm logo bên thứ ba khi chủ dự án chưa quyết định.
+
 
 ## P262 — Premium Design Language (2026-11-30 · candidate)
 - Adds a single visual refinement layer for the existing CANVIO workspace: consistent spacing/radius/shadow tokens; clearer heading and helper-text hierarchy; calmer cards, fields, tabs, navigation, dialogs and empty states.
@@ -4748,3 +4761,14 @@ Module `canvio-p250-studio-complete.js` (`CVStudioCompleteP250`, lot `canvio-lot
 ### P262 follow-up — P55 compatibility adjustment (2026-11-30)
 - P262 advances the Studio Pro candidate title to 23.3.113. P55's retained lineage assertions now expect the P262 candidate title/version while continuing to assert the P62 lineage marker.
 - The P262-specific source contract remains 18 assertions. This is a test-fixture compatibility update, not a change to P55 release-certification policy.
+
+## P268.1 — Thư viện thư mục cục bộ (candidate, 2026-11-30)
+- Module: canvio-p268-local-library.js, public API window.CVLocalLibraryP268; intended canonical inline lot canvio-lot268. Worker: assets/canvio-p268-index-worker.js.
+- Uses user-granted File System Access directory handles in memory for the current page session. Re-select the folder after reload; no directory handle or file bytes are uploaded or placed in a second IndexedDB database.
+- Indexes image, SVG, font, GLB/glTF, video and audio names/types/sizes/mtime with 16-level depth and 10,000 supported-item bounds. Yields to the UI after 40 visited files. Search removes Vietnamese diacritics in the local worker; optional SHA-256 is capped at 64 MiB/file.
+- Displays small local previews for raster/SVG entries. Large video/3D/audio records currently show type labels, not extracted video frames or 3D renders. Virtualized-by-page list currently displays 40 rows at a time.
+- The user explicitly chooses Chèn before a file is copied into the existing CV.assets owner; insert cap is 25 MiB. License sidecars named <asset-path>.license.json are mapped into the existing P145 canvio145:meta ledger. Unknown licenses stay unknown. SVG insertion fails closed unless the P131 CANVIOSecurity.sanitizeSvg owner is available. If P145 metadata cannot be saved, the module attempts to remove the newly inserted asset.
+- Explicit Lưu chỉ mục writes .canvio-library-index.json into the selected folder; no background writes. ZIP fallback is deliberately strict: only stored/uncompressed ZIP, no encryption/data descriptor, paths and local headers checked, CRC32 validated, 250 MiB / 10,000 entry bounds. Deflated ZIP and general third-party archive compatibility are not claimed.
+- Candidate checks added: tests/p268/run-p268-tests.cjs, tests/p268/run-p268-worker-tests.cjs, tests/p268/run-p268-browser.py. Hosted Chromium uses a mock File System Access folder with 2,000 entries; it is not a physical-device or real permission prompt acceptance.
+- Not implemented: P268.1 encryption/lock, video/3D thumbnail rendering, cross-device sync, cloud upload, general ZIP decompression, and Firefox/Safari native folder API support. On browsers without File System Access, use the ZIP STORE fallback.
+- Status remains CANDIDATE until exact-head hosted Node + Chromium, P143 source/inline parity and generated canonical index.html pass. Real user's folder, physical device memory/time and Chrome/Edge permission-revocation cases remain manual.

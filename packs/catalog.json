@@ -1,0 +1,69 @@
+{
+  "format": "CANVIO_PACK_CATALOG",
+  "schemaVersion": 1,
+  "packs": [
+    {
+      "id": "canvio-hr-starter",
+      "title": "HR Starter SVG · CANVIO",
+      "version": "1.0.0",
+      "license": "CC0-1.0",
+      "manifest": "canvio-hr-starter/manifest.json",
+      "totalBytes": 3932,
+      "description": "Năm biểu tượng SVG vector nguyên bản cho tuyển dụng, đội ngũ, đào tạo, phân tích nhân sự và chính sách."
+    },
+    {
+      "id": "canvio-font-vietnamese",
+      "title": "Vietnamese Type Essentials · 31 families",
+      "version": "1.1.0",
+      "license": "OFL-1.1",
+      "manifest": "canvio-font-vietnamese/manifest.json",
+      "totalBytes": 377588,
+      "description": "31 SIL OFL-1.1 font families with Vietnamese WOFF2 subsets; 400 and 700 normal weights; self-hosted and offline after install."
+    },
+    {
+      "id": "canvio-vn-places-bac-1",
+      "title": "Địa danh & văn hoá miền Bắc (1/2)",
+      "version": "1.0.0",
+      "license": "MIT",
+      "manifest": "canvio-vn-places-bac-1/manifest.json",
+      "totalBytes": 56583,
+      "description": "112 icon nét vector nguyên bản (MIT) từ vnlogos."
+    },
+    {
+      "id": "canvio-vn-places-bac-2",
+      "title": "Địa danh & văn hoá miền Bắc (2/2)",
+      "version": "1.0.0",
+      "license": "MIT",
+      "manifest": "canvio-vn-places-bac-2/manifest.json",
+      "totalBytes": 57577,
+      "description": "112 icon nét vector nguyên bản (MIT) từ vnlogos."
+    },
+    {
+      "id": "canvio-vn-places-trung",
+      "title": "Địa danh & văn hoá miền Trung",
+      "version": "1.0.0",
+      "license": "MIT",
+      "manifest": "canvio-vn-places-trung/manifest.json",
+      "totalBytes": 77537,
+      "description": "160 icon nét vector nguyên bản (MIT) từ vnlogos."
+    },
+    {
+      "id": "canvio-vn-places-nam",
+      "title": "Địa danh & văn hoá miền Nam",
+      "version": "1.0.0",
+      "license": "MIT",
+      "manifest": "canvio-vn-places-nam/manifest.json",
+      "totalBytes": 53598,
+      "description": "112 icon nét vector nguyên bản (MIT) từ vnlogos."
+    },
+    {
+      "id": "canvio-vn-dishes",
+      "title": "Món ăn Việt Nam",
+      "version": "1.0.0",
+      "license": "MIT",
+      "manifest": "canvio-vn-dishes/manifest.json",
+      "totalBytes": 6066061,
+      "description": "72 hình món ăn và con dấu nguyên bản (MIT) từ vnlogos, PNG 384px nền trong."
+    }
+  ]
+}

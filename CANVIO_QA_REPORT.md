@@ -946,6 +946,20 @@ Chạy CI thật trên GitHub cho PR #107; thử trên Chrome thật, bàn phím
 - Sửa bước CI «Integrate P257» (biểu thức chính quy thiếu dấu thoát làm main fail).
 - Kiểm thử: tests/video-frame/run-video-frame-browser.py và tests/p252. Chưa kiểm trên máy thật.
 
+## P258–P261 · ghép vào main (2026-11-30)
+- P258: 16 biểu tượng SVG gốc có tìm kiếm tiếng Việt. Chưa đạt mục tiêu ≥ 5.000 (chưa đóng gói Lucide/Tabler/Phosphor).
+- P259: 31 họ phông Việt (OFL-1.1) cài qua trình quản lý gói P257, nạp và xuất CSS offline. Mục tiêu 60–100 họ; chưa nhúng phông vào PDF/PPTX.
+- P260: 17 dạng biểu đồ, 6+ mẫu dữ liệu HR, xuất SVG/shape PPTX (đã sửa 2 lỗi cú pháp khiến module không chạy).
+- P261: Brand Kit nhiều thương hiệu, trích màu logo (đã sửa trộn màu và lỗi với logo 1–2 màu), kiểm tương phản WCAG.
+- Thêm thanh «Kho tài nguyên» ở đầu trang Thư viện.
+- Chưa kiểm trên máy thật.
+
+## Kho hình Việt Nam (bổ sung P258)
+
+- Chromium: kho chỉ tải khi mở; đủ 568 mục; mọi tệp khớp SHA-256; thêm SVG và PNG vào Asset Library kèm giấy phép MIT; giữ giới hạn 200 mục; không tràn ngang ở 390px.
+- Chưa thử trên máy/điện thoại thật.
+
+
 
 ## P262 — Premium Design Language (2026-11-30 · candidate QA)
 - Scope: global design-token and component-surface refinement layered over P230 theme variables and P231–P236 editor shells.
@@ -961,3 +975,13 @@ Chạy CI thật trên GitHub cho PR #107; thử trên Chrome thật, bàn phím
 - Updated P55 assertions now expect 23.3.113-p262-premium-design-system / Premium Design System while retaining the P62 lineage condition. The correction uses properly escaped regular expressions.
 - Latest exact-head verification run #1147 is queued for commit fec063f86f2b4d94042b08ab1fb4c8be194fd089. Do not mark the candidate PASS or merge PR #125 until the hosted regression, integrated contracts and browser acceptance complete successfully.
 - P70's pre-existing manual acceptance gates remain OPEN; this PR does not claim production certification.
+
+- Hash integrity is not publisher authentication. No stock archive, background download, CDN or second local database is introduced.
+
+## P268 — Local folder library candidate (2026-11-30)
+- Added standalone candidate source canvio-p268-local-library.js and worker assets/canvio-p268-index-worker.js. It uses the existing Asset Library and P145 metadata ledger; does not create a new IndexedDB database or upload files.
+- Folder selection is user-triggered. It indexes local image/SVG/font/GLB/glTF/video/audio metadata, optional bounded SHA-256, Vietnamese search and per-page listing. Small image/SVG thumbnails are local object URLs revoked after image load.
+- Insert is an explicit per-item action with a 25 MiB cap. P131 sanitizes SVG; P145 records license/source sidecar metadata; failed metadata write attempts to roll back the newly inserted asset. Directory index is written to the selected folder only after an explicit click.
+- ZIP fallback is stored-only and validates CRC32 and local/central path/header agreement; deflate/encryption/data descriptors are rejected.
+- Added Node and Chromium candidate harnesses. No hosted exact-head result is claimed yet. The Chromium test uses a mock 2,000-file directory; actual user permissions, a physical directory and low-memory device performance remain manual.
+- Known limits: no video-frame/3D thumbnails, no P268.1 encrypted lock, no cloud or cross-device sync, no general-purpose ZIP decompressor. P70 stays fail-closed with 14 manual release gates open.

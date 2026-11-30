@@ -1816,6 +1816,19 @@ Module `canvio-p250-studio-complete.js` (`CVStudioCompleteP250`, lot `canvio-lot
 - Sửa bước CI «Integrate P257» (biểu thức chính quy thiếu dấu thoát làm main fail).
 - Kiểm thử: tests/video-frame/run-video-frame-browser.py và tests/p252. Chưa kiểm trên máy thật.
 
+## P258–P261 · ghép vào main (2026-11-30)
+- P258: 16 biểu tượng SVG gốc có tìm kiếm tiếng Việt. Chưa đạt mục tiêu ≥ 5.000 (chưa đóng gói Lucide/Tabler/Phosphor).
+- P259: 31 họ phông Việt (OFL-1.1) cài qua trình quản lý gói P257, nạp và xuất CSS offline. Mục tiêu 60–100 họ; chưa nhúng phông vào PDF/PPTX.
+- P260: 17 dạng biểu đồ, 6+ mẫu dữ liệu HR, xuất SVG/shape PPTX (đã sửa 2 lỗi cú pháp khiến module không chạy).
+- P261: Brand Kit nhiều thương hiệu, trích màu logo (đã sửa trộn màu và lỗi với logo 1–2 màu), kiểm tương phản WCAG.
+- Thêm thanh «Kho tài nguyên» ở đầu trang Thư viện.
+- Chưa kiểm trên máy thật.
+
+## Kho hình Việt Nam (bổ sung P258)
+
+- 568 hình vẽ gốc từ vnlogos (commit 5e6cf6b, © Nguyễn Văn Rin, MIT): 496 icon nét địa danh/văn hoá, 72 hình món ăn (PNG 384px). 5 gói `packs/canvio-vn-*`.
+- Không đưa vào logo ngân hàng, thương hiệu và bộ Pro: giấy phép của dự án nguồn không cấp quyền cho các mục đó.
+
 
 ## P262 — Premium Design Language (2026-11-30 · candidate)
 - Goal: make CANVIO feel like a professional creative workspace while keeping its existing tools and workflows easy to discover.
@@ -1828,3 +1841,12 @@ Module `canvio-p250-studio-complete.js` (`CVStudioCompleteP250`, lot `canvio-lot
 ### P262 regression compatibility note (2026-11-30)
 - P55's retained title assertions were updated for the 23.3.113-p262-premium-design-system candidate, while the P62 lineage assertion remains in place.
 - This change only aligns test expectations with the candidate version marker; all inherited P70 release gates remain unchanged.
+
+## P268 — Thư viện thư mục cục bộ (candidate · 2026-11-30)
+- CVLocalLibraryP268 reads a user-selected folder locally; does not upload or create another IndexedDB namespace. The directory handle exists only in page memory and must be re-selected after reload.
+- Indexes images/SVG/fonts/GLB/glTF/video/audio up to 10,000 entries and 16 nested levels. Search normalizes Vietnamese text in a same-origin worker; optional SHA-256 is bounded to 64 MiB/file. The list shows 40 entries per page and small image/SVG previews. Video/3D/audio previews are not implemented yet.
+- License sidecars <asset-path>.license.json feed the existing P145 ledger. Unknown licenses remain unknown; public reuse policy stays with the existing P145 gate. SVG insertion requires P131 sanitizer.
+- Chèn copies only the user-selected file into the existing CV.assets owner (maximum 25 MiB) and writes its P145 license metadata. Lưu chỉ mục writes .canvio-library-index.json into the selected folder only after the user presses the button.
+- Fallback ZIP reader accepts stored/uncompressed ZIP only; checks EOCD, entry bounds, local/central header agreement, traversal/duplicate paths and CRC32. Deflate, encrypted ZIP and data-descriptor ZIP are intentionally rejected.
+- Added tests: tests/p268/run-p268-tests.cjs, tests/p268/run-p268-worker-tests.cjs, tests/p268/run-p268-browser.py (mock 2,000-file folder). P268 is not DONE until hosted exact-head CI confirms all three, canonical index.html embedding and P143 parity.
+- Open/manual: real user folder permissions and revocation, 7 GB RAM/GTX 1650 and mobile timing, Safari/Firefox fallback, video/GLB thumbnail extraction, P268.1 encryption, and multi-device sync (not claimed).

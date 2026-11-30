@@ -619,3 +619,11 @@ Nối tiếp P231–P236 (editor vừa khít màn hình). Người dùng muốn 
 - Validate exact-head P257 Node tests, hosted Chromium install/verify/uninstall, P143 source parity, canonical `index.html`, generated manifest and docs before merge. If tests fail, fix P257 rather than bypassing checks.
 - After P257 merges, continue P258 icon catalog; then P259 typography, P260 charts, P261 brand kits, P264 unified library, P262 illustrations/backgrounds, P263 image-source rules, P265 license CI, P266 performance, P267 HR acceptance. P268 local folder library follows, then P268.1 and P269–P283.
 - Preserve the free-only policy and the existing `CV.assets` / IndexedDB / OPFS owners. No paid APIs, stock redistribution, fake cloud sync or duplicate timeline/database. P70 remains blocked with 14 manual release gates open.
+
+## Continuation — P268 local Asset Library candidate
+- Inspect feat/p268-local-folder-library and finish exact-head checks for canvio-p268-local-library.js, assets/canvio-p268-index-worker.js, tests/p268/run-p268-tests.cjs, tests/p268/run-p268-worker-tests.cjs, tests/p268/run-p268-browser.py.
+- The workflow now has P268 canonical lot integration, P143 source-map registration, syntax check, Node tests and Chromium test. Run hosted CI and fix failures before merge. Confirm the bot-generated canonical index.html, the exact P143 pair and the manifest are on the PR head.
+- P268 uses local folder handles in page memory; user must select again after reload. It inserts files only after a direct click into existing CV.assets; license sidecars go through P145. It does not add another database, upload path or cloud sync.
+- Keep limits explicit: stored ZIP only, 250 MiB / 10,000 entries, 16 folder levels, 10,000 files, SHA cap 64 MiB, insert cap 25 MiB; no video/3D thumbnails or P268.1 encryption yet.
+- P257 PR #124 must first be merged/green, then rebase or sync P268 branch against latest main without dropping generated files. Do not squash away tested commits without rerunning CI.
+- After P268, only proceed to P268.1 after reviewing threat model and secret lifecycle; then P269–P283 in roadmap order. Preserve free-only and existing storage owners; no invented cloud sync. P70 stays blocked until its 14 manual gates have evidence.

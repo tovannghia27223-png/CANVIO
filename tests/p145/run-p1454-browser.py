@@ -16,7 +16,7 @@ with sync_playwright() as p:
  page.on('pageerror',lambda e:errors.append(str(e)[:220]))
  page.goto(url,wait_until='commit',timeout=60000)
  page.wait_for_function('!!(window.CV && CV.go && window.CVMusicComposerP1454)',timeout=90000,polling=500)
- page.evaluate("CV.go('videoEngine')");page.wait_for_timeout(1500)
+ page.wait_for_load_state('domcontentloaded',timeout=90000);page.evaluate("CV.go('videoEngine')");page.wait_for_selector('#cv1454-music',state='attached',timeout=30000);page.wait_for_timeout(1500)
  checks['composer panel mounts']=page.evaluate("!!document.getElementById('cv1454-music')")
  checks['module unit suite']=page.evaluate("Object.values(CVMusicComposerP1454.tests()).every(Boolean)")
  data=page.evaluate("""async()=>{const out={};for(const mood of Object.keys(CVMusicComposerP1454.moods)){const r=await CVMusicComposerP1454.render(mood,{bpm:96,bars:4,seed:23});let peak=0,rms=0;for(const x of r.samples){peak=Math.max(peak,Math.abs(x));rms+=x*x;}out[mood]={duration:r.duration,peak,rms:Math.sqrt(rms/r.samples.length),bytes:r.wav.length,head:Array.from(r.wav.slice(0,12))};}return out;}""")

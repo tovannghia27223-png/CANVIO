@@ -1,0 +1,1094 @@
+{
+ "format": "CANVIO_ASSET_PACK",
+ "schemaVersion": 1,
+ "id": "canvio-vn-dishes",
+ "version": "1.0.0",
+ "name": "Món ăn Việt Nam",
+ "title": "Món ăn Việt Nam",
+ "description": "72 hình món ăn và con dấu nguyên bản (MIT) từ vnlogos, PNG 384px nền trong.",
+ "license": "MIT",
+ "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f",
+ "notice": "Copyright (c) 2026 Nguyễn Văn Rin. MIT License; full text in LICENSE.txt next to this manifest. Original artwork from vnlogos (dishes and line icons only).",
+ "files": [
+  {
+   "path": "art/banh-beo-seal.png",
+   "name": "Bánh bèo chén (con dấu)",
+   "kind": "image",
+   "mime": "image/png",
+   "bytes": 86539,
+   "sha256": "f2154fd9e94c0a03bb3ecfd280f2c7c844259226815c6043195cb7a933b78fb5",
+   "tags": [
+    "vietnam",
+    "mon-an",
+    "trung"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/banh-beo.png",
+   "name": "Bánh bèo chén",
+   "kind": "image",
+   "mime": "image/png",
+   "bytes": 101833,
+   "sha256": "853a0b0d1a5e8b8c945972615a82e2277cab1624baee0b32706b3994dc7722ac",
+   "tags": [
+    "vietnam",
+    "mon-an",
+    "trung"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/banh-bot-loc-seal.png",
+   "name": "Bánh bột lọc (con dấu)",
+   "kind": "image",
+   "mime": "image/png",
+   "bytes": 76622,
+   "sha256": "edd0c7054571bdd3e89439ee32ee321099e16dd4990f3d22c79496de77a371ee",
+   "tags": [
+    "vietnam",
+    "mon-an",
+    "trung"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/banh-bot-loc.png",
+   "name": "Bánh bột lọc",
+   "kind": "image",
+   "mime": "image/png",
+   "bytes": 84043,
+   "sha256": "1bf26b18720e22e1c60876c3118a697136d2c12b3da3547f4c627dcd2789612a",
+   "tags": [
+    "vietnam",
+    "mon-an",
+    "trung"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/banh-can-seal.png",
+   "name": "Bánh căn (con dấu)",
+   "kind": "image",
+   "mime": "image/png",
+   "bytes": 89146,
+   "sha256": "f66e4227ed4d4894f22b5cf1c4e7f1634f46f8f875e56ffda5a31fe30b362d56",
+   "tags": [
+    "vietnam",
+    "mon-an",
+    "trung"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/banh-can.png",
+   "name": "Bánh căn",
+   "kind": "image",
+   "mime": "image/png",
+   "bytes": 111448,
+   "sha256": "f508776d5dfa7e920742fdad9fe79381bd6b6a1301fd2718733b72c46417ac72",
+   "tags": [
+    "vietnam",
+    "mon-an",
+    "trung"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/banh-canh-cua-seal.png",
+   "name": "Bánh canh cua (con dấu)",
+   "kind": "image",
+   "mime": "image/png",
+   "bytes": 88530,
+   "sha256": "59739a691fffb3701cbc35cad00aacd4de8994400b8f005c45f4d6bf16584c51",
+   "tags": [
+    "vietnam",
+    "mon-an",
+    "nam"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/banh-canh-cua.png",
+   "name": "Bánh canh cua",
+   "kind": "image",
+   "mime": "image/png",
+   "bytes": 99396,
+   "sha256": "6300195ff69c3f18b9cc010a1b71daa1d05502eda6f8dbc348406536b0592f7c",
+   "tags": [
+    "vietnam",
+    "mon-an",
+    "nam"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/banh-chung-seal.png",
+   "name": "Bánh chưng (con dấu)",
+   "kind": "image",
+   "mime": "image/png",
+   "bytes": 63738,
+   "sha256": "a214d6a8acd79d834ba8cc86a2dc23afb5270867fe21c4172c9dc60cc16665d8",
+   "tags": [
+    "vietnam",
+    "mon-an",
+    "bac"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/banh-chung.png",
+   "name": "Bánh chưng",
+   "kind": "image",
+   "mime": "image/png",
+   "bytes": 51914,
+   "sha256": "e680b4a699adc936448a72a861e8f285458b3b98ca6f2f2093eb4cca962726a0",
+   "tags": [
+    "vietnam",
+    "mon-an",
+    "bac"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/banh-cuon-seal.png",
+   "name": "Bánh cuốn (con dấu)",
+   "kind": "image",
+   "mime": "image/png",
+   "bytes": 80875,
+   "sha256": "2c11a986fd47502a1833606fcfd5875034fca0a8d436e5be45f47228ed14e080",
+   "tags": [
+    "vietnam",
+    "mon-an",
+    "bac"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/banh-cuon.png",
+   "name": "Bánh cuốn",
+   "kind": "image",
+   "mime": "image/png",
+   "bytes": 77674,
+   "sha256": "5926cca850291d9f88f5e9d6b4ff99f449ed6243b26337784ba64d07b04afb34",
+   "tags": [
+    "vietnam",
+    "mon-an",
+    "bac"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/banh-da-cua-seal.png",
+   "name": "Bánh đa cua (con dấu)",
+   "kind": "image",
+   "mime": "image/png",
+   "bytes": 86745,
+   "sha256": "fe83b696a3842865e83f995e58fcd6f0923d6f6ec01268a458bfee76d13a669f",
+   "tags": [
+    "vietnam",
+    "mon-an",
+    "bac"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/banh-da-cua.png",
+   "name": "Bánh đa cua",
+   "kind": "image",
+   "mime": "image/png",
+   "bytes": 97323,
+   "sha256": "97fb9b4f31cb1e6e63e4ac7ddb3cf020023e786dfe0449282b67836d78a6f3fe",
+   "tags": [
+    "vietnam",
+    "mon-an",
+    "bac"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/banh-khot-seal.png",
+   "name": "Bánh khọt (con dấu)",
+   "kind": "image",
+   "mime": "image/png",
+   "bytes": 89032,
+   "sha256": "7fbe97a89cbfcbfa42188af267676b5189bf15778f93959e0b422403b43100a2",
+   "tags": [
+    "vietnam",
+    "mon-an",
+    "nam"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/banh-khot.png",
+   "name": "Bánh khọt",
+   "kind": "image",
+   "mime": "image/png",
+   "bytes": 93495,
+   "sha256": "84b97b87a1da2d7d94a6387d9e7a594a2341e3e2465801012682c94f1fd29ba1",
+   "tags": [
+    "vietnam",
+    "mon-an",
+    "nam"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/banh-mi-hoi-an-seal.png",
+   "name": "Bánh mì Hội An (con dấu)",
+   "kind": "image",
+   "mime": "image/png",
+   "bytes": 72908,
+   "sha256": "0adb1ce3baef1931e0db9ca6d6e4edc4969b44f88160195c06159f718d85946d",
+   "tags": [
+    "vietnam",
+    "mon-an",
+    "trung"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/banh-mi-hoi-an.png",
+   "name": "Bánh mì Hội An",
+   "kind": "image",
+   "mime": "image/png",
+   "bytes": 79325,
+   "sha256": "58e93808f19e714f702bf0dd3b528964c73c9ce83169420368e14310ab7be140",
+   "tags": [
+    "vietnam",
+    "mon-an",
+    "trung"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/banh-tet-seal.png",
+   "name": "Bánh tét (con dấu)",
+   "kind": "image",
+   "mime": "image/png",
+   "bytes": 81943,
+   "sha256": "2ea12965660a65b352dadfbae25943135b8b84456f70645d7fb2d2677f3017a8",
+   "tags": [
+    "vietnam",
+    "mon-an",
+    "nam"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/banh-tet.png",
+   "name": "Bánh tét",
+   "kind": "image",
+   "mime": "image/png",
+   "bytes": 92943,
+   "sha256": "ac775ee3c290bf4d1eb5257ac69fcdb1d51ec670bfed1ce18086a63109208f3f",
+   "tags": [
+    "vietnam",
+    "mon-an",
+    "nam"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/banh-trang-cuon-thit-heo-seal.png",
+   "name": "Bánh tráng cuốn thịt heo (con dấu)",
+   "kind": "image",
+   "mime": "image/png",
+   "bytes": 81663,
+   "sha256": "4a08a36650c31879c9ea6e2d974971d8a21fe9c27584d0d31e10940e438f73b1",
+   "tags": [
+    "vietnam",
+    "mon-an",
+    "trung"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/banh-trang-cuon-thit-heo.png",
+   "name": "Bánh tráng cuốn thịt heo",
+   "kind": "image",
+   "mime": "image/png",
+   "bytes": 83281,
+   "sha256": "131e756a2199dee0849a9b48376de02b62de29148bf1d0a83f3b56257196d4a1",
+   "tags": [
+    "vietnam",
+    "mon-an",
+    "trung"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/banh-xeo-seal.png",
+   "name": "Bánh xèo (con dấu)",
+   "kind": "image",
+   "mime": "image/png",
+   "bytes": 81336,
+   "sha256": "686847711dde67694e781845175b6d2bbf4139d109aa223943b377b6b15ef73d",
+   "tags": [
+    "vietnam",
+    "mon-an",
+    "nam"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/banh-xeo.png",
+   "name": "Bánh xèo",
+   "kind": "image",
+   "mime": "image/png",
+   "bytes": 87377,
+   "sha256": "c9d9efcb18ac1b6e2559a7d3eafd65e2caacd4d03f46821359d879d20012b900",
+   "tags": [
+    "vietnam",
+    "mon-an",
+    "nam"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/bun-bo-hue-seal.png",
+   "name": "Bún bò Huế (con dấu)",
+   "kind": "image",
+   "mime": "image/png",
+   "bytes": 88836,
+   "sha256": "4fdbe4204770e209fb306b07c2838c20dfe1b34d8bc896723c30775b30ee7e80",
+   "tags": [
+    "vietnam",
+    "mon-an",
+    "trung"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/bun-bo-hue.png",
+   "name": "Bún bò Huế",
+   "kind": "image",
+   "mime": "image/png",
+   "bytes": 103563,
+   "sha256": "30e51aa70a23a5165fd83b6f0f52e82f8b83086a3c46bd6da1c12659967d9b0e",
+   "tags": [
+    "vietnam",
+    "mon-an",
+    "trung"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/bun-cha-ca-seal.png",
+   "name": "Bún chả cá (con dấu)",
+   "kind": "image",
+   "mime": "image/png",
+   "bytes": 87940,
+   "sha256": "ca86642669c4eff384168827737010b413f355f79da4c8c9b2c6493c05019da7",
+   "tags": [
+    "vietnam",
+    "mon-an",
+    "trung"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/bun-cha-ca.png",
+   "name": "Bún chả cá",
+   "kind": "image",
+   "mime": "image/png",
+   "bytes": 100852,
+   "sha256": "c7e8294c81b805716aa39c2ee2e16729d4f9b96a7628351c2d106654c4db49fb",
+   "tags": [
+    "vietnam",
+    "mon-an",
+    "trung"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/bun-cha-seal.png",
+   "name": "Bún chả (con dấu)",
+   "kind": "image",
+   "mime": "image/png",
+   "bytes": 90307,
+   "sha256": "086b541957e07b2dc97e563f91c922c7503b2494ce3d95e8299f3edddee581b8",
+   "tags": [
+    "vietnam",
+    "mon-an",
+    "bac"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/bun-cha.png",
+   "name": "Bún chả",
+   "kind": "image",
+   "mime": "image/png",
+   "bytes": 115392,
+   "sha256": "4ab11db5e4d47c86e4c1e4b9e0e59345b8d78fc2f830f66f7d0d4ebf7fde055b",
+   "tags": [
+    "vietnam",
+    "mon-an",
+    "bac"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/bun-dau-mam-tom-seal.png",
+   "name": "Bún đậu mắm tôm (con dấu)",
+   "kind": "image",
+   "mime": "image/png",
+   "bytes": 86586,
+   "sha256": "1dd6c12db8fbadb9bc5a0aca84164f056937d10fde04f0f3a567251571ce7a2d",
+   "tags": [
+    "vietnam",
+    "mon-an",
+    "bac"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/bun-dau-mam-tom.png",
+   "name": "Bún đậu mắm tôm",
+   "kind": "image",
+   "mime": "image/png",
+   "bytes": 91675,
+   "sha256": "117c1a739ffc7fd56679b1c40d3dca64b5f376769921cf803f99581819ea9ae3",
+   "tags": [
+    "vietnam",
+    "mon-an",
+    "bac"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/bun-thang-seal.png",
+   "name": "Bún thang (con dấu)",
+   "kind": "image",
+   "mime": "image/png",
+   "bytes": 87817,
+   "sha256": "2de645f6c2177fb44513a06d183b61ea9659664ff7f44e0ce5950c8125e43f82",
+   "tags": [
+    "vietnam",
+    "mon-an",
+    "bac"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/bun-thang.png",
+   "name": "Bún thang",
+   "kind": "image",
+   "mime": "image/png",
+   "bytes": 107116,
+   "sha256": "9e46743e7d944dcefe2ca0463afb8d4a296a2d6493b4014c6025a0673b6bdd4e",
+   "tags": [
+    "vietnam",
+    "mon-an",
+    "bac"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/ca-kho-to-seal.png",
+   "name": "Cá kho tộ (con dấu)",
+   "kind": "image",
+   "mime": "image/png",
+   "bytes": 82216,
+   "sha256": "ecd3695798b2200dcec7b8fd1a8cd242e003e76f32659847703b3bc0ad47e344",
+   "tags": [
+    "vietnam",
+    "mon-an",
+    "nam"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/ca-kho-to.png",
+   "name": "Cá kho tộ",
+   "kind": "image",
+   "mime": "image/png",
+   "bytes": 96813,
+   "sha256": "d9c835a6c1736879dac5b82108c28d3aa7d56e79001c5b3cfdd82019ff78a592",
+   "tags": [
+    "vietnam",
+    "mon-an",
+    "nam"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/ca-loc-nuong-trui-seal.png",
+   "name": "Cá lóc nướng trui (con dấu)",
+   "kind": "image",
+   "mime": "image/png",
+   "bytes": 78988,
+   "sha256": "6bd1a744fc53d23bac633eb9f1e324be7389383eb4109ac8a66ecc4a64f51332",
+   "tags": [
+    "vietnam",
+    "mon-an",
+    "nam"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/ca-loc-nuong-trui.png",
+   "name": "Cá lóc nướng trui",
+   "kind": "image",
+   "mime": "image/png",
+   "bytes": 81509,
+   "sha256": "50f49f5efaeb231e0bdfb77b834869d6fbbc3bd2901f083fc2139c54a411d284",
+   "tags": [
+    "vietnam",
+    "mon-an",
+    "nam"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/ca-phe-sua-da-seal.png",
+   "name": "Cà phê sữa đá (con dấu)",
+   "kind": "image",
+   "mime": "image/png",
+   "bytes": 74539,
+   "sha256": "174d28a23f5b2d27f6e2b424c9b1b6301bf739f0bc38a872ec8c298f513558e7",
+   "tags": [
+    "vietnam",
+    "mon-an",
+    "nam"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/ca-phe-sua-da.png",
+   "name": "Cà phê sữa đá",
+   "kind": "image",
+   "mime": "image/png",
+   "bytes": 73206,
+   "sha256": "937c42124d4840f1b488a2d2fb18bad49686da756da0fc46c78c6921c7f9262e",
+   "tags": [
+    "vietnam",
+    "mon-an",
+    "nam"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/ca-phe-trung-seal.png",
+   "name": "Cà phê trứng (con dấu)",
+   "kind": "image",
+   "mime": "image/png",
+   "bytes": 71329,
+   "sha256": "ab42da51fa131ce6905d871b49a2a6323b85db1de3c9f991ff3a9bde65e2100f",
+   "tags": [
+    "vietnam",
+    "mon-an",
+    "bac"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/ca-phe-trung.png",
+   "name": "Cà phê trứng",
+   "kind": "image",
+   "mime": "image/png",
+   "bytes": 64081,
+   "sha256": "c2a7d27b4ad802b406721207ea67c86836129d443c1e655c1276496df12d29e0",
+   "tags": [
+    "vietnam",
+    "mon-an",
+    "bac"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/cao-lau-seal.png",
+   "name": "Cao lầu (con dấu)",
+   "kind": "image",
+   "mime": "image/png",
+   "bytes": 82047,
+   "sha256": "ba88c38a8ede72c8caeda48b3579ec4505a5c3e0f1e7d97b2b1dfb20a5b127d3",
+   "tags": [
+    "vietnam",
+    "mon-an",
+    "trung"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/cao-lau.png",
+   "name": "Cao lầu",
+   "kind": "image",
+   "mime": "image/png",
+   "bytes": 95067,
+   "sha256": "6a2ffeeb3d3deb91c25e755dbb405dbc4f2f942205fa8ef272473e4273c99dae",
+   "tags": [
+    "vietnam",
+    "mon-an",
+    "trung"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/cha-ca-la-vong-seal.png",
+   "name": "Chả cá Lã Vọng (con dấu)",
+   "kind": "image",
+   "mime": "image/png",
+   "bytes": 79522,
+   "sha256": "3bfe633321ec0964a4f318027a4615ccc658659a2b62cc400f5b8075fce9498f",
+   "tags": [
+    "vietnam",
+    "mon-an",
+    "bac"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/cha-ca-la-vong.png",
+   "name": "Chả cá Lã Vọng",
+   "kind": "image",
+   "mime": "image/png",
+   "bytes": 84206,
+   "sha256": "d7b618412078d5ffd989d81aa6f99090117566580b2e2ea2c9184966d73e3f4a",
+   "tags": [
+    "vietnam",
+    "mon-an",
+    "bac"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/cha-muc-seal.png",
+   "name": "Chả mực (con dấu)",
+   "kind": "image",
+   "mime": "image/png",
+   "bytes": 71113,
+   "sha256": "e6286e92acac4611785033eb9c06bc415cb970f932cfd54b133c6b19bddc993e",
+   "tags": [
+    "vietnam",
+    "mon-an",
+    "bac"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/cha-muc.png",
+   "name": "Chả mực",
+   "kind": "image",
+   "mime": "image/png",
+   "bytes": 64189,
+   "sha256": "8a77990ba189f865bad42c3fffd54ca64a33995d38ee7d6197cb4b9573967c45",
+   "tags": [
+    "vietnam",
+    "mon-an",
+    "bac"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/che-ba-mau-seal.png",
+   "name": "Chè ba màu (con dấu)",
+   "kind": "image",
+   "mime": "image/png",
+   "bytes": 70752,
+   "sha256": "9140c359d6e85e8cf3eed8f5a2bdb46caa0640fe185ea744ec6bffa022935046",
+   "tags": [
+    "vietnam",
+    "mon-an",
+    "nam"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/che-ba-mau.png",
+   "name": "Chè ba màu",
+   "kind": "image",
+   "mime": "image/png",
+   "bytes": 66687,
+   "sha256": "74408acfc375790bac56222586627e2bd89263176bc0a7c538abfcb7e37bcf74",
+   "tags": [
+    "vietnam",
+    "mon-an",
+    "nam"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/com-ga-seal.png",
+   "name": "Cơm gà (con dấu)",
+   "kind": "image",
+   "mime": "image/png",
+   "bytes": 68963,
+   "sha256": "983e2d0fd509b6918f3b9dd14387efb3441a77715870387f3d72004ee15d8c91",
+   "tags": [
+    "vietnam",
+    "mon-an",
+    "trung"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/com-ga.png",
+   "name": "Cơm gà",
+   "kind": "image",
+   "mime": "image/png",
+   "bytes": 62151,
+   "sha256": "3391fb836ef9109cc452c8dda7a72ec69f13c1188a7ed210c420470e13a1d28d",
+   "tags": [
+    "vietnam",
+    "mon-an",
+    "trung"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/com-hen-seal.png",
+   "name": "Cơm hến (con dấu)",
+   "kind": "image",
+   "mime": "image/png",
+   "bytes": 81280,
+   "sha256": "68d2061f14abecd1dfe2c60257839927a9b318956379ce343e3a5a96f88032d3",
+   "tags": [
+    "vietnam",
+    "mon-an",
+    "trung"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/com-hen.png",
+   "name": "Cơm hến",
+   "kind": "image",
+   "mime": "image/png",
+   "bytes": 89175,
+   "sha256": "5b9523d3a273902ef75f8f7d40e424f5914763d1b643d97eaf9a81333af348ab",
+   "tags": [
+    "vietnam",
+    "mon-an",
+    "trung"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/com-tam-seal.png",
+   "name": "Cơm tấm (con dấu)",
+   "kind": "image",
+   "mime": "image/png",
+   "bytes": 74937,
+   "sha256": "c3f118760d2b870d33dea321a5fb086522978f3b58fa53a27cdca1e4dd125e18",
+   "tags": [
+    "vietnam",
+    "mon-an",
+    "nam"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/com-tam.png",
+   "name": "Cơm tấm",
+   "kind": "image",
+   "mime": "image/png",
+   "bytes": 70041,
+   "sha256": "7a49afedad21afc3462c8a31a9946e13d4c8c393eb61e8a1c3a7a5a0abcdfd19",
+   "tags": [
+    "vietnam",
+    "mon-an",
+    "nam"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/goi-cuon-seal.png",
+   "name": "Gỏi cuốn (con dấu)",
+   "kind": "image",
+   "mime": "image/png",
+   "bytes": 76888,
+   "sha256": "4d323f0ddc89fbd8d7a7419f5c652bc9cab91b360d2996c9696d58caee4e9704",
+   "tags": [
+    "vietnam",
+    "mon-an",
+    "nam"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/goi-cuon.png",
+   "name": "Gỏi cuốn",
+   "kind": "image",
+   "mime": "image/png",
+   "bytes": 73556,
+   "sha256": "daf5639f02057433bb87b7fa80396db30dc2dc412ab601717d8ba70f2079c51b",
+   "tags": [
+    "vietnam",
+    "mon-an",
+    "nam"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/hu-tieu-nam-vang-seal.png",
+   "name": "Hủ tiếu Nam Vang (con dấu)",
+   "kind": "image",
+   "mime": "image/png",
+   "bytes": 89713,
+   "sha256": "6534d94a9143dde0872ac2faf95bf340c82f296aece4148b78f0f4ad13b78d1d",
+   "tags": [
+    "vietnam",
+    "mon-an",
+    "nam"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/hu-tieu-nam-vang.png",
+   "name": "Hủ tiếu Nam Vang",
+   "kind": "image",
+   "mime": "image/png",
+   "bytes": 103008,
+   "sha256": "2dc195de877781b68de7ce0040f8095c1a67c747a2188c3bf27c1c8556feb97a",
+   "tags": [
+    "vietnam",
+    "mon-an",
+    "nam"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/lau-mam-seal.png",
+   "name": "Lẩu mắm (con dấu)",
+   "kind": "image",
+   "mime": "image/png",
+   "bytes": 83509,
+   "sha256": "b6527143eba75bb66ac753c5625728443fee11a2db832ea7d646fcbff5c1f9ee",
+   "tags": [
+    "vietnam",
+    "mon-an",
+    "nam"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/lau-mam.png",
+   "name": "Lẩu mắm",
+   "kind": "image",
+   "mime": "image/png",
+   "bytes": 93712,
+   "sha256": "5767be175cada8145675c5a446e223a9d7ed5fbc144f955559100c10c0928ad5",
+   "tags": [
+    "vietnam",
+    "mon-an",
+    "nam"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/mi-quang-seal.png",
+   "name": "Mì Quảng (con dấu)",
+   "kind": "image",
+   "mime": "image/png",
+   "bytes": 88657,
+   "sha256": "8e98be1263e5727ff9867c699da107b27d7f21b367991353ef4a5ac49b43392b",
+   "tags": [
+    "vietnam",
+    "mon-an",
+    "trung"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/mi-quang.png",
+   "name": "Mì Quảng",
+   "kind": "image",
+   "mime": "image/png",
+   "bytes": 101390,
+   "sha256": "a71e5dff3be788d3ab80960b9f5da10178ddf8e6ff7d75a8a2ac2037ec626bc8",
+   "tags": [
+    "vietnam",
+    "mon-an",
+    "trung"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/nem-lui-seal.png",
+   "name": "Nem lụi (con dấu)",
+   "kind": "image",
+   "mime": "image/png",
+   "bytes": 82326,
+   "sha256": "1a5caedfc3c664f10252ea32c1b4799f5f27263a36c0de4c3c499a91039b312b",
+   "tags": [
+    "vietnam",
+    "mon-an",
+    "trung"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/nem-lui.png",
+   "name": "Nem lụi",
+   "kind": "image",
+   "mime": "image/png",
+   "bytes": 103582,
+   "sha256": "ea600307649a4a7b873164b078ca9ccfae65de2c31d08237a88675486e327fe7",
+   "tags": [
+    "vietnam",
+    "mon-an",
+    "trung"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/nem-ran-seal.png",
+   "name": "Nem rán (con dấu)",
+   "kind": "image",
+   "mime": "image/png",
+   "bytes": 78440,
+   "sha256": "34dcad2b596303b4c35403eb4008a0c9e01d86f6b8b11c6e284963300f3e2aef",
+   "tags": [
+    "vietnam",
+    "mon-an",
+    "bac"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/nem-ran.png",
+   "name": "Nem rán",
+   "kind": "image",
+   "mime": "image/png",
+   "bytes": 88417,
+   "sha256": "c23498f1881bf61d95aef03a0ca4875423a1c2fa08bd3fed3f68f3e58115bf57",
+   "tags": [
+    "vietnam",
+    "mon-an",
+    "bac"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/pho-bo-seal.png",
+   "name": "Phở bò (con dấu)",
+   "kind": "image",
+   "mime": "image/png",
+   "bytes": 84250,
+   "sha256": "be5070f09fd129ef0e1cf2573872766ced392019dc136a6c004542282cfcf224",
+   "tags": [
+    "vietnam",
+    "mon-an",
+    "bac"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/pho-bo.png",
+   "name": "Phở bò",
+   "kind": "image",
+   "mime": "image/png",
+   "bytes": 101448,
+   "sha256": "5dcfb6d8e2c8bad28b34749f2079be6076f105032eca64caccb1f7b70d33f782",
+   "tags": [
+    "vietnam",
+    "mon-an",
+    "bac"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/xoi-xeo-seal.png",
+   "name": "Xôi xéo (con dấu)",
+   "kind": "image",
+   "mime": "image/png",
+   "bytes": 66173,
+   "sha256": "fc0d77db2dc55cd2e60749acd67ce63bc74f30de79ccbd882fb711646e023cb0",
+   "tags": [
+    "vietnam",
+    "mon-an",
+    "bac"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  },
+  {
+   "path": "art/xoi-xeo.png",
+   "name": "Xôi xéo",
+   "kind": "image",
+   "mime": "image/png",
+   "bytes": 68968,
+   "sha256": "3061c976cbc47db49eedb0d3588537934189936dd469abbd225baefb4566771d",
+   "tags": [
+    "vietnam",
+    "mon-an",
+    "bac"
+   ],
+   "spdx": "MIT",
+   "source": "vnlogos (original artwork) · https://github.com/RinNguyens/vnlogos · 5e6cf6bb2cc0e690b19e6f997fc395a8f828ae4f"
+  }
+ ]
+}
