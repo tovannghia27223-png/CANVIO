@@ -19,7 +19,7 @@ function makeDocument() {
 const { doc, nodes } = makeDocument();
 const win = {};
 vm.runInNewContext(source, { window: win, document: doc });
-assert.equal(win.CVDesignSystemP262.version, '262.1.0');
+assert.equal(win.CVDesignSystemP262.version, '262.2.0');
 assert.equal(doc.documentElement.attrs['data-cv-design-system'], 'p262');
 assert.ok(nodes.has('canvio-p262-premium-design-system'));
 const style = nodes.get('canvio-p262-premium-design-system');
@@ -32,6 +32,12 @@ assert.match(style.textContent, /background:var\(--surface-3,#f3f6fc\)!important
 assert.doesNotMatch(style.textContent, /#side \.nav :is\(a,button\)\.active/);
 assert.match(style.textContent, /@media\(max-width:560px\)/);
 assert.match(style.textContent, /prefers-reduced-motion/);
+assert.match(style.textContent, /--cv-ds-text-body:14px/);
+assert.match(style.textContent, /--cv-ds-text-h1:clamp/);
+assert.match(style.textContent, /--cv-ds-space-8:32px/);
+assert.match(style.textContent, /--cv-ds-motion-base:180ms/);
+assert.match(style.textContent, /min-height:44px!important/);
+assert.match(style.textContent, /font-size:16px!important/);
 const audit = win.CVDesignSystemP262.audit();
 assert.equal(audit.mounted, true);
 assert.equal(audit.tokenLayer, true);
@@ -44,4 +50,4 @@ const countBefore = nodes.size;
 win.CVDesignSystemP262.mount();
 assert.equal(nodes.size, countBefore, 'mount must be idempotent');
 assert.equal(nodes.get('canvio-p262-premium-design-system'), style);
-console.log(JSON.stringify({ suite: 'P262 Premium Design System', passed: 22, total: 22 }, null, 2));
+console.log(JSON.stringify({ suite: 'P262 Premium Design System', passed: 28, total: 28 }, null, 2));
