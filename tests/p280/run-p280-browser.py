@@ -5,7 +5,7 @@ from playwright.sync_api import sync_playwright
 ROOT=os.path.abspath(os.path.join(os.path.dirname(__file__),'../..'))
 CHROME=os.environ.get('CHROME_BIN') or shutil.which('google-chrome') or shutil.which('chromium')
 # Valid 2x2 PNG. The same image is served as the mocked Openverse result and used for local similarity.
-PNG=base64.b64decode('iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAIAAAD91JpzAAAAFElEQVR4nGP8z8AARMAgYKSAAwAABQAB/6X4WQAAAABJRU5ErkJggg==')
+PNG=base64.b64decode('iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAIAAAD91JpzAAAAFklEQVR4nGOUy9vCwMDAxMDAwMDAAAAOlAFEMtU4gAAAAABJRU5ErkJggg==')
 class Quiet(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*args): pass
 server=socketserver.ThreadingTCPServer(('127.0.0.1',0),functools.partial(Quiet,directory=ROOT))
