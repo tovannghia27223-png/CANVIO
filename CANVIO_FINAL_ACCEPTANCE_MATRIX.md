@@ -65,3 +65,6 @@
 
 
 | P280 real photo search + unified font tab | Node tests for explicit-only Openverse search, commercial-use license allowlist, safe HTTPS URLs, attribution and dHash; Chromium harness for mocked catalog result → P264 import → P145 metadata, local photo similarity, P259 fonts in the same hub and mobile overflow; P143 source/inline parity | Openverse live-source CORS and per-work license verification; anonymous API rate limits; Safari/Firefox and physical devices; semantic Internet reverse-image search and MP4/H.264 remain separate acceptance gates. |
+
+
+| P280.1 curated IconPark pack | P264 Node validates 66 entries, non-brand exclusion, per-icon creator, safe SVG, shard hashes and Apache-2.0 P145 metadata; Chromium checks search/preview/insert and attribution | Exact-head hosted CI still required; visual review on real devices and Safari/Firefox. |
