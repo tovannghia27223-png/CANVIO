@@ -56,7 +56,7 @@ with sync_playwright() as p:
     check('real-photo search is explicit and results carry a licence',page.locator('#cv280-grid .cv280-card').count()==1 and 'CC0' in page.locator('#cv280-grid').inner_text())
     page.click('#cv280-grid .cv280-card')
     page.wait_for_function("document.querySelector('#cv280-detail').hidden===false")
-    check('selected photo shows attribution and original source',page.locator('#cv280-credit').input_value().includes('CANVIO Fixture Photographer') and page.get_attribute('#cv280-source-link','href')=='https://source-fixture.test/photo/01')
+    check('selected photo shows attribution and original source','CANVIO Fixture Photographer' in page.locator('#cv280-credit').input_value() and page.get_attribute('#cv280-source-link','href')=='https://source-fixture.test/photo/01')
     page.click('#cv280-add')
     page.wait_for_function("CV.assets.list().length==="+str(before+1),timeout=20000,polling=150)
     meta=page.evaluate("""()=>{const a=CV.assets.list()[0],m=JSON.parse(localStorage.getItem('canvio145:meta')||'{}')[a.id];return {name:a.name,license:m&&m.license,source:m&&m.source,author:m&&m.author,url:m&&m.url}}""")
