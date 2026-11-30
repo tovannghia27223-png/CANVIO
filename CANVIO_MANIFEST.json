@@ -2,7 +2,7 @@
   "format": "CANVIO_DELIVERY_MANIFEST",
   "schemaVersion": 2,
   "candidate": "23.3.112-p239-p248-studio-pro",
-  "generatedAt": "2026-11-30T01:57:35.482Z",
+  "generatedAt": "2026-11-30T02:27:26.981Z",
   "hashAlgorithm": "SHA-256",
   "indexSha256": "7894ba969e41d325c83295d0dc09844bbfe9ba68911946be6372295e784081a9",
   "indexBytes": 6710243,
@@ -32,8 +32,8 @@
     },
     {
       "path": ".github/workflows/canvio-candidate-runtime.yml",
-      "bytes": 170860,
-      "sha256": "86bdc601721c0cd83e8c3ec662b7810e0defb7bb0e51b6a89a644264cec3da1a"
+      "bytes": 170946,
+      "sha256": "46b5c09d0618d34adbe9f47c33ca76c20e45aa75d3e770165f83465e62eaff1b"
     },
     {
       "path": ".github/workflows/canvio-lottie-web.yml",
@@ -1487,8 +1487,8 @@
     },
     {
       "path": "CANVIO_SESSION_SUMMARY_2026-11-21.md",
-      "bytes": 48735,
-      "sha256": "c660b61a14314de4391b0573302bb339bdf42eea5220634065bcdec6980da9bd"
+      "bytes": 49208,
+      "sha256": "5f236a0a61f999d14ea74fb4ba35834c57a48b015498c3bb0dc42cf85fdb1590"
     },
     {
       "path": "canvio-home-creative-flow.js",
@@ -2228,7 +2228,7 @@
     {
       "path": "tests/hosted/hosted-runtime-report.json",
       "bytes": 18296,
-      "sha256": "f6c3b8b7fa28d5993d5ad7c263394535752c2732490c1208f465f5b36389b8a6"
+      "sha256": "dd35825abeff552a474239d99899d91e79216fdaea000159f183e66cbff8ff97"
     },
     {
       "path": "tests/hosted/integrated-source-contracts.cjs",
@@ -2578,7 +2578,7 @@
     {
       "path": "tests/p143/inline-source-inventory.json",
       "bytes": 499463,
-      "sha256": "b5c5b71b1b8bc7b9901968dac8cbe10ccf766122dfe4334b71e2dcd6249e2c86"
+      "sha256": "3145f43807151dbff043c2ad6e12c8cfc6832eaab521a3e38c9372aaf503023c"
     },
     {
       "path": "tests/p143/js-global-scanner.cjs",
@@ -2603,7 +2603,7 @@
     {
       "path": "tests/p143/style-template-loader-inventory.json",
       "bytes": 930117,
-      "sha256": "f800b6b39462ecc3d5022d983ad1d6c7adf2583c902952428e8f3b6fab8d835b"
+      "sha256": "1915190f1608c66b2c4a558b951e4267da3c158a0ebff2dec8c9e1d705d9fe76"
     },
     {
       "path": "tests/p143/verify-style-template-inventory.cjs",
