@@ -12,3 +12,5 @@ Mỗi bộ giữ nguyên giấy phép của tác giả; bản đầy đủ nằm
 | Phosphor | 1512 | MIT | Phosphor Icons | https://github.com/phosphor-icons/core@2b75f3ad12b420c9504ef05df8d2564a28f8500e |
 | Bootstrap | 2078 | MIT | The Bootstrap Authors | https://github.com/twbs/icons@8ead55224786ab489ad7e5db78b3ab23b2045934 |
 | Fluent 3D | 1595 | MIT | Microsoft Corporation | https://github.com/microsoft/fluentui-emoji@1ffb34c752ecf5d402f04cfb4b392c77f57c54bc |
+
+| IconPark · biểu tượng hỗn hợp | 66 | Apache-2.0 | IconPark Contributors (tác giả từng icon được giữ trong chỉ mục) | https://github.com/bytedance/IconPark@8dc132da4c85671ba6a5962c87aa2bdafbf158e9 |
