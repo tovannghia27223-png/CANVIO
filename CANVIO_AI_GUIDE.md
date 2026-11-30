@@ -4825,3 +4825,12 @@ Module `canvio-p250-studio-complete.js` (`CVStudioCompleteP250`, lot `canvio-lot
 - Dữ liệu Commons chỉ hiển thị/nhập sau thao tác tìm rõ ràng. Không scrape hàng loạt; tôn trọng rate limit và pagination của từng API. Openverse công khai anonymous access miễn phí nhưng có rate limit và giới hạn phân trang; xem docs: https://api.openverse.org/v1/. Commons imageinfo/extmetadata được mô tả tại https://www.mediawiki.org/wiki/API:Imageinfo và https://commons.wikimedia.org/wiki/Commons:Machine-readable_data.
 - Dữ liệu từ cả hai nguồn đi chung qua P264 importPhoto, 1600px cap và P145. Reference image cho dHash vẫn chỉ chạy tại máy người dùng.
 - Kiểm thử: Node P280 kiểm license mapping Commons và fallback khi Openverse lỗi; Chromium P280 mô phỏng HTTP 503 từ Openverse, trả Commons CC BY, xem preview/tác giả/giấy phép và đảm bảo request chỉ tới hai host cho phép. Exact-head CI và thử endpoints live vẫn cần xác minh.
+
+
+## P280.3 — Màn hình ảnh hợp nhất + chuẩn hóa PDM trong P145 (candidate · 2026-11-30)
+
+- Tab Hình & ảnh của P264 nay là một màn hình tập trung: tìm ảnh chụp mở (Openverse → Wikimedia Commons fallback), xem tác giả/giấy phép, thêm/chèn, khay “Ảnh của tôi” và tìm ảnh tương tự cục bộ. Ẩn thanh tìm icon và lưới chính khi ở tab photo để tránh hai thanh tìm kiếm/lặp giao diện; ảnh riêng và ảnh tải từ nguồn mở cùng xuất hiện trong một khay, cùng lưu trong CV.assets. Bộ chọn ảnh máy dùng P264 importPhoto, giữ chuẩn hóa tối đa 1600px.
+- Tab Phông chữ tương tự: ẩn thanh/lưới icon khi hoạt động, chỉ hiển thị giao diện 31 họ font Việt trong Asset Hub.
+- Bổ sung giấy phép Public Domain Mark (pdm) vào bảng giấy phép P145, xem là có thể dùng thương mại, không yêu cầu attribution theo PDM. Đồng bộ P257 PDM-1.0 → P145 pdm; P268 đọc sidecar PDM-1.0 và ghi mã pdm. CC BY / CC BY-SA vẫn cần tác giả/nguồn.
+- Bộ thử mới: P145 kiểm Public Domain Mark không cảnh báo/khóa đăng công khai; P257 kiểm PDM-1.0 được duyệt; P268 kiểm PDM sidecar. P280 Chromium kiểm tab ảnh không hiển thị thanh tìm thứ hai và ảnh riêng nằm trong cùng CV.assets.
+- Trạng thái vẫn candidate cho tới khi full hosted CI exact-head pass. Không tuyên bố đã thử Safari/Firefox hoặc thiết bị vật lý.
