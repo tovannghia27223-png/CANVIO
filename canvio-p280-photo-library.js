@@ -46,7 +46,7 @@ function normalizeCommons(page,licenseFilter){
  var href=artist&&/href=["']([^"']+)["']/.exec(artist);
  return{id:'commons-'+text(page.pageid,30),title:plain((meta.ObjectName&&meta.ObjectName.value)||String(page.title||'').replace(/^File:/,''),180)||'Ảnh Wikimedia Commons',
  creator:creator,creatorUrl:href?safeUrl(href[1]):'',url:url,thumbnail:thumb||url,landing:landing,license:license,
- licenseLabel:ALLOWED[license].label,licenseUrl:licenseUrl,provider:'Wikimedia Commons',source:'Wikimedia Commons',
+ license:licenseKey(license),licenseLabel:ALLOWED[license].label,licenseUrl:licenseUrl,provider:'Wikimedia Commons',source:'Wikimedia Commons',
  width:Math.max(0,Number(ii.width)||0),height:Math.max(0,Number(ii.height)||0),filetype:text(mime.replace(/^image\//,''),24),
  attribution:plain(credit,900)||creator,category:'photograph'};
 }
