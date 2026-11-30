@@ -1,10 +1,10 @@
 {
   "format": "CANVIO_P143_STYLE_TEMPLATE_LOADER_INVENTORY",
   "version": 1,
-  "generatedAt": "2026-11-30T12:42:22.034Z",
+  "generatedAt": "2026-11-30T16:42:20.088Z",
   "source": "restored canonical index.html after all workflow-managed module integration steps",
   "purpose": "Inventory inline styles, template elements, dynamic resource-loader call sites and lexical global-reference ordering candidates. Global references are not a human-reviewed semantic boot-order or runtime data-flow graph.",
-  "htmlBytes": 6942625,
+  "htmlBytes": 6980237,
   "styles": {
     "blockCount": 125,
     "inlineStyleAttributeCount": 1793,
@@ -15084,11 +15084,11 @@
     "blocks": []
   },
   "dynamicLoaders": {
-    "count": 99,
+    "count": 102,
     "countsByKind": {
       "dynamic-script-element": 4,
       "dedicated-worker": 6,
-      "dynamic-fetch": 69,
+      "dynamic-fetch": 72,
       "document-write": 3,
       "script-src-assignment": 4,
       "dynamic-import": 13
@@ -15749,21 +15749,21 @@
         "kind": "dynamic-fetch",
         "scriptOrder": 216,
         "scriptId": "canvio-lot257",
-        "offset": 5764,
+        "offset": 5835,
         "excerpt": "w Error('Asset không có dữ liệu cục bộ để xác minh.'); var r=await w.fetch(a.data);if(!r.ok)throw new Error('Không đọc được dữ liệu asset cục bộ.'); return r.blob(); } function registryPrefix(id){return REG_P"
       },
       {
         "kind": "dynamic-fetch",
         "scriptOrder": 216,
         "scriptId": "canvio-lot257",
-        "offset": 8753,
+        "offset": 8824,
         "excerpt": "a sẵn sàng.'); var manifestUrl=sameOriginUrl(value),response=await w.fetch(manifestUrl.href,{credentials:'same-origin',cache:'no-store',redirect:'error'}); if(!response.ok)throw new Error('Không tải được mani"
       },
       {
         "kind": "dynamic-fetch",
         "scriptOrder": 216,
         "scriptId": "canvio-lot257",
-        "offset": 11129,
+        "offset": 11200,
         "excerpt": "i],url=sameOriginUrl(entry.path,manifestUrl.href); var res=await w.fetch(url.href,{credentials:'same-origin',cache:'no-store',redirect:'error'});if(!res.ok)throw new Error('Không tải được '+entry.path+' ('+r"
       },
       {
@@ -15777,15 +15777,36 @@
         "kind": "dedicated-worker",
         "scriptOrder": 222,
         "scriptId": "canvio-lot268",
-        "offset": 3936,
+        "offset": 4054,
         "excerpt": "kerFailed||typeof w.Worker!=='function')return worker; try{ worker=new Worker(new URL('assets/canvio-p268-index-worker.js',d.baseURI),{name:'canvio-p268-index'}); worker.onmessage=function(event){ var m"
       },
       {
         "kind": "dynamic-fetch",
         "scriptOrder": 223,
         "scriptId": "canvio-lot264",
-        "offset": 9268,
+        "offset": 9291,
         "excerpt": "n out.map(function(x){return x[1];}); } function get(path){ return w.fetch(BASE+path,{credentials:'same-origin',redirect:'error'}).then(function(r){if(!r.ok)throw new Error('Không tải được '+path+' ('+r.status"
+      },
+      {
+        "kind": "dynamic-fetch",
+        "scriptOrder": 226,
+        "scriptId": "canvio-lot280",
+        "offset": 5271,
+        "excerpt": ".set('formatversion','2');u.searchParams.set('origin','*'); return w.fetch(u.toString(),{method:'GET',mode:'cors',credentials:'omit',headers:{Accept:'application/json'}}).then(function(r){ if(!r.ok)throw new"
+      },
+      {
+        "kind": "dynamic-fetch",
+        "scriptOrder": 226,
+        "scriptId": "canvio-lot280",
+        "offset": 8207,
+        "excerpt": "page,license){ var url=buildSearchUrl(query,page,license); return w.fetch(url,{method:'GET',mode:'cors',credentials:'omit',headers:{Accept:'application/json'}}).then(function(r){ if(r.status===429)throw new"
+      },
+      {
+        "kind": "dynamic-fetch",
+        "scriptOrder": 226,
+        "scriptId": "canvio-lot280",
+        "offset": 9990,
+        "excerpt": "Error('Địa chỉ ảnh không an toàn.')); function read(url){ return w.fetch(url,{method:'GET',mode:'cors',credentials:'omit'}).then(function(r){ if(!r.ok)throw new Error('Không tải được tệp ảnh ('+r.status+'"
       }
     ]
   },
@@ -24049,7 +24070,7 @@
         "providerKind": "window-or-globalThis-assignment",
         "toOrder": 124,
         "toId": "canvio-lot145c",
-        "toSha256": "7ad1fc270d72bbcb090d1c5ffe9ea024c12ddb7546e346536fa349c1a28138dd",
+        "toSha256": "fae47b95617a2928b86016ead47249048468af24591674c773163c25919b4b18",
         "priorProviderCount": 2,
         "priorProviderOrders": [
           1,
@@ -25803,7 +25824,7 @@
         "global": "CVContentCoreP145",
         "fromOrder": 124,
         "fromId": "canvio-lot145c",
-        "fromSha256": "7ad1fc270d72bbcb090d1c5ffe9ea024c12ddb7546e346536fa349c1a28138dd",
+        "fromSha256": "fae47b95617a2928b86016ead47249048468af24591674c773163c25919b4b18",
         "providerKind": "window-or-globalThis-assignment",
         "toOrder": 172,
         "toId": "canvio-lot145910",
