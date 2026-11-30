@@ -28,9 +28,16 @@ with sync_playwright() as p:
     page=context.new_page()
     page.on('pageerror',lambda e:errors.append(str(e)[:240]))
     page.on('request',lambda req:requests.append(req.url))
-    page.route('https://api.openverse.org/v1/images/**',lambda route:route.fulfill(status=200,content_type='application/json',headers={'access-control-allow-origin':'*'},body=json.dumps({'page':1,'page_count':1,'result_count':1,'results':[photo]})))
+    page.route('**/*',lambda route:route.continue_() if route.request.url.startswith((base,'https://api.openverse.org/','https://commons.wikimedia.org/','https://photo-fixture.test/','https://source-fixture.test/','https://creator.fixture.test/','blob:','data:')) else route.abort())
+    def openverse_route(route):
+        if 'fallback' in route.request.url:
+            route.fulfill(status=503,content_type='application/json',headers={'access-control-allow-origin':'*'},body='{}')
+        else:
+            route.fulfill(status=200,content_type='application/json',headers={'access-control-allow-origin':'*'},body=json.dumps({'page':1,'page_count':1,'result_count':1,'results':[photo]}))
+    commons={'query':{'pages':[{'pageid':88,'title':'File:Commons Business Team.jpg','imageinfo':[{'url':'https://photo-fixture.test/original.png','thumburl':'https://photo-fixture.test/thumb.png','descriptionurl':'https://commons.wikimedia.org/wiki/File:Commons_Business_Team.jpg','mime':'image/png','width':2,'height':2,'extmetadata':{'LicenseShortName':{'value':'CC BY 4.0'},'LicenseUrl':{'value':'https://creativecommons.org/licenses/by/4.0/'},'Artist':{'value':'<a href="https://creator.fixture.test/">Commons Photographer</a>'},'Credit':{'value':'Wikimedia Commons credit'},'ObjectName':{'value':'Commons Business Team'}}}]}]},'continue':{'gsroffset':20}}
+    page.route('https://api.openverse.org/v1/images/**',openverse_route)
+    page.route('https://commons.wikimedia.org/w/api.php**',lambda route:route.fulfill(status=200,content_type='application/json',headers={'access-control-allow-origin':'*'},body=json.dumps(commons)))
     page.route('https://photo-fixture.test/**',lambda route:route.fulfill(status=200,content_type='image/png',headers={'access-control-allow-origin':'*'},body=PNG))
-    page.route('**/*',lambda route:route.continue_() if route.request.url.startswith((base,'https://api.openverse.org/','https://photo-fixture.test/','https://source-fixture.test/','blob:','data:')) else route.abort())
     page.goto(base+'/index.html',wait_until='commit',timeout=60000)
     page.wait_for_function('!!(window.CV&&CV.go&&window.CVAssetHubP264&&window.CVPhotoLibraryP280&&window.CVFontLibraryP259)',timeout=90000,polling=200)
     page.evaluate("CV.go('assets')")
@@ -53,6 +60,13 @@ with sync_playwright() as p:
     page.wait_for_function("CV.assets.list().length==="+str(before+1),timeout=20000,polling=150)
     meta=page.evaluate("""()=>{const a=CV.assets.list()[0],m=JSON.parse(localStorage.getItem('canvio145:meta')||'{}')[a.id];return {name:a.name,license:m&&m.license,source:m&&m.source,author:m&&m.author,url:m&&m.url}}""")
     check('photo is saved in canonical CV.assets with P145 provenance',meta['license']=='cc0' and meta['source']=='Openverse' and meta['author']=='CANVIO Fixture Photographer' and meta['url']=='https://source-fixture.test/photo/01')
+    # If Openverse is unavailable, fall back to Wikimedia Commons with per-file license and credit.
+    page.fill('#cv280-query','fallback business team')
+    page.click('#cv280-search')
+    page.wait_for_selector('#cv280-grid .cv280-card',timeout=20000)
+    page.click('#cv280-grid .cv280-card')
+    page.wait_for_function("document.querySelector('#cv280-detail').hidden===false")
+    check('Wikimedia Commons fallback returns only an allowed license and attribution','Wikimedia Commons' in page.inner_text('#cv280-creditline') and 'Commons Photographer' in page.locator('#cv280-credit').input_value() and 'cc-by' in page.inner_text('#cv280-license').lower())
     # Search by image within local library, without network upload.
     page.set_input_files('#cv280-sim-file',{'name':'same-image.png','mimeType':'image/png','buffer':PNG})
     page.wait_for_selector('#cv280-sim-grid .cv280-card',timeout=20000)
@@ -68,6 +82,6 @@ with sync_playwright() as p:
     check('no uncaught browser errors',not errors)
     browser.close()
 server.shutdown()
-report={'suite':'CANVIO_P280_OPEN_PHOTO_AND_UNIFIED_ASSET_HUB','checks':checks,'pageErrors':errors,'openverseRequests':sum('api.openverse.org' in u for u in requests),'unexpectedExternalRequests':[u for u in requests if not u.startswith((base,'https://api.openverse.org/','https://photo-fixture.test/','https://source-fixture.test/','blob:','data:'))],'failed':[k for k,v in checks.items() if not v]}
+report={'suite':'CANVIO_P280_OPEN_PHOTO_AND_UNIFIED_ASSET_HUB','checks':checks,'pageErrors':errors,'openverseRequests':sum('api.openverse.org' in u for u in requests),'unexpectedExternalRequests':[u for u in requests if not u.startswith((base,'https://api.openverse.org/','https://photo-fixture.test/','https://source-fixture.test/','https://creator.fixture.test/','blob:','data:'))],'failed':[k for k,v in checks.items() if not v]}
 print(json.dumps(report,ensure_ascii=False,indent=2))
 sys.exit(1 if report['failed'] or errors or report['unexpectedExternalRequests'] else 0)
