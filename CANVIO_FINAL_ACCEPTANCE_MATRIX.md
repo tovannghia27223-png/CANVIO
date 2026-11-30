@@ -71,3 +71,6 @@
 
 
 | P280.2 Openverse + Wikimedia Commons fallback | Node verifies Commons metadata normalization, license allowlist and Openverse-failure fallback; Chromium simulates Openverse 503 then Commons CC BY search and provenance display | Exact-head hosted CI and live provider/CORS/rate limit checks; Safari/Firefox and physical devices. |
+
+
+| P280.3 unified image and PDM ledger | Chromium checks photo surface hides duplicate icon grid, own uploads populate same asset shelf; P145 PDM public reuse test, P257 PDM-1.0 pack validation, P268 PDM sidecar mapping | Exact-head full workflow, live photo-provider CORS/rate limit, Safari/Firefox and physical device. |
