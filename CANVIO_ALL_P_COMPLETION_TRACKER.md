@@ -473,3 +473,10 @@ The successful workflow also completed canonical index restoration, P143 parity/
 | P | Trạng thái | Đã sửa | Chờ nghiệm thu |
 |---|---|---|---|
 | P280.5 | Candidate · PR #130 | P268 maps SPDX CC-BY-SA-4.0 and normalized aliases to existing P145 cc-by-sa; local library regression includes BY-SA; P145 share-alike warning unchanged | Exact-head hosted workflow/P143; real-folder browser/device acceptance. |
+
+
+## P280.6 — Final photo pane string closure (candidate · 2026-11-30)
+
+| P | Trạng thái | Đã sửa | Chờ nghiệm thu |
+|---|---|---|---|
+| P280.6 | Candidate · PR #130 | Closes the final single-quoted My Photos HTML string; exact previous full workflow identified missing terminator | Exact-head Node VM, canonical syntax, P143, full Chromium and all inherited suites. |

@@ -4853,3 +4853,11 @@ Module `canvio-p250-studio-complete.js` (`CVStudioCompleteP250`, lot `canvio-lot
 - Thêm điều kiện regression `licenseSPDXMapped` trong `CVLocalLibraryP268.tests()` để kiểm tra CC0, PDM, Apache-2.0 và CC BY-SA.
 - Commit: `c0d0d8272823cbb0a3fd2ae83f640188179a5b8d`.
 - Trạng thái candidate; phải qua exact-head full workflow và P143. Không claim Safari/Firefox/thiết bị thật.
+
+
+## P280.6 — Hoàn tất đóng chuỗi HTML của tab ảnh (candidate · 2026-11-30)
+
+- Workflow #1250 xác nhận lỗi cú pháp thứ hai ở cuối `photoPane.innerHTML`: chuỗi của khối “Ảnh của tôi” thiếu dấu nháy đơn đóng. Sửa trực tiếp `canvio-p280-photo-library.js` bằng cách đóng literal trước dấu chấm phẩy.
+- Lỗi này độc lập với lỗi nối chuỗi giữa lưới dHash và khối ảnh riêng đã ghi ở P280.4. Không tắt test. Node VM parse và syntax check full-index là cổng bắt buộc.
+- Commit sửa chuỗi cuối: `ad1104f994e233ea630ec6bb1d272a94bb7a1627`.
+- Workflow #1250 trên head cũ `c7936ef` fail vì thiếu dấu nháy cuối. Cần exact-head workflow mới sau commit tài liệu này để xác nhận; không merge khi các bước P143/HTML/Chromium bị bỏ qua.

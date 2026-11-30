@@ -80,3 +80,6 @@
 
 
 | P280.5 P268 CC BY-SA metadata | P268 Node tests verify CC-BY-SA-4.0 and normalized aliases map to P145 cc-by-sa; P145 public-mode share-alike warning remains unchanged | Exact-head hosted CI/P143, real folder permission, Safari/Firefox and physical device remain open. |
+
+
+| P280.6 photo HTML syntax | Full workflow #1250 identified a missing final quote in P280 photo pane; source now closes string literal | Exact-head workflow must prove no parse errors; P143, complete HTML audit and Chromium still required. |

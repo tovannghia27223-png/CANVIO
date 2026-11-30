@@ -1929,3 +1929,9 @@ Còn dở (P240–P248 đã có trên `main` nhưng phần lớn mới một ph�
 - P268 trước đó chưa map `CC-BY-SA-4.0` từ license sidecar sang mã `cc-by-sa` đã có trong P145, làm một số ảnh/đồ họa hợp lệ hiện sai là “unknown”.
 - Đã map `CC-BY-SA-4.0`, `cc-by-sa` và `cc-by-sa-4.0`; regression của P268 đã được mở rộng. Quy tắc share-alike trong P145 vẫn giữ nguyên.
 - Cần full CI exact-head và P143 sau commit docs; Safari/Firefox và thiết bị thật vẫn đang mở.
+
+
+## P280.6 — Đóng dấu nháy cuối trong template ảnh (candidate · 2026-11-30)
+
+- Workflow #1250 bắt lỗi chuỗi HTML thứ hai: đoạn `Ảnh của tôi` thiếu dấu nháy đơn đóng trước dấu chấm phẩy. Đã sửa trong commit `ad1104f`.
+- Giữ nguyên toàn bộ Node/Chromium/HTML checks; cần full CI exact-head mới xác nhận. Không merge khi P143, audit HTML và browser suite bị skipped.

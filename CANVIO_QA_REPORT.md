@@ -1049,3 +1049,10 @@ Chạy CI thật trên GitHub cho PR #107; thử trên Chrome thật, bàn phím
 - P268 local folder sidecars accepted CC0/PDM/Apache but did not map SPDX `CC-BY-SA-4.0` to the existing P145 `cc-by-sa` license ID, which could mislabel a valid asset as unknown.
 - Added SPDX and normalized aliases for CC BY-SA in P268 and extended `CVLocalLibraryP268.tests().licenseSPDXMapped`. P145's share-alike warning remains intact for public derivatives.
 - Commit: `c0d0d82`. Exact-head full CI/P143 is required; no Safari, Firefox or physical-device pass is claimed.
+
+
+## P280.6 — Close the final photo-pane HTML literal (candidate · 2026-11-30)
+
+- Workflow #1250 found a second syntax defect at the end of `photoPane.innerHTML`: the “My Photos” segment did not close its final single-quoted string before the semicolon. The final literal is now closed.
+- This is separate from the earlier missing concatenation operator recorded in P280.4. No checks were disabled; the exact-head Node VM and full-index syntax audit must verify it.
+- Fix commit: `ad1104f`. Run #1250 failed on the earlier head because the final quote was missing. A new exact-head run after this documentation update is required before merge.

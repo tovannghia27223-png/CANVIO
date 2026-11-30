@@ -674,3 +674,10 @@ Nối tiếp P231–P236 (editor vừa khít màn hình). Người dùng muốn 
 - P268 now maps `CC-BY-SA-4.0`, `cc-by-sa` and `cc-by-sa-4.0` to the existing P145 `cc-by-sa` code. This avoids displaying a licensed local image as unknown after a folder scan.
 - `CVLocalLibraryP268.tests().licenseSPDXMapped` now covers CC0, PDM, Apache-2.0 and CC BY-SA.
 - Preserve P145's public derivative/share-alike warning. Re-run P268 Node, full exact-head workflow, P143, Chromium and canonical index. Manual folder permissions/device checks remain open.
+
+
+## P280.6 — Final photo pane parse repair
+
+- The latest previous workflow (#1250) exposed another missing quote at the end of `photoPane.innerHTML`. The string is closed before the semicolon in commit `ad1104f`.
+- This second defect is not resolved by the earlier concatenation-operator fix. Require the newest exact-head workflow to pass: P280 VM parse, integrated module syntax, P143 source/inline parity, complete index audit, all established suites and Chromium.
+- Do not merge while inherited steps are skipped. Manual live provider/CORS, source-license checks, Safari, Firefox and physical-device acceptance remain open.
