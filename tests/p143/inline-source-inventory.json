@@ -1,7 +1,7 @@
 {
   "format": "CANVIO_P143_INLINE_SOURCE_INVENTORY",
   "version": 1,
-  "generatedAt": "2026-11-30T05:55:21.822Z",
+  "generatedAt": "2026-11-30T06:58:04.043Z",
   "source": "restored canonical index.html after hosted workflow integration steps",
   "purpose": "Complete script-tag inventory in browser execution order; known global reference detection is heuristic, not a semantic dependency DAG.",
   "htmlBytes": 6840460,
