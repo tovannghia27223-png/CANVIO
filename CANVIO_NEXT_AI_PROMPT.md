@@ -627,3 +627,14 @@ Nối tiếp P231–P236 (editor vừa khít màn hình). Người dùng muốn 
 - Keep limits explicit: stored ZIP only, 250 MiB / 10,000 entries, 16 folder levels, 10,000 files, SHA cap 64 MiB, insert cap 25 MiB; no video/3D thumbnails or P268.1 encryption yet.
 - P257 PR #124 must first be merged/green, then rebase or sync P268 branch against latest main without dropping generated files. Do not squash away tested commits without rerunning CI.
 - After P268, only proceed to P268.1 after reviewing threat model and secret lifecycle; then P269–P283 in roadmap order. Preserve free-only and existing storage owners; no invented cloud sync. P70 stays blocked until its 14 manual gates have evidence.
+
+
+## Continuation — P280 real photo library and unified Asset Hub (candidate · 2026-11-30)
+- Branch: feat/p280-real-photo-library. Source: canvio-p280-photo-library.js; inline lot: canvio-lot280; public API: CVPhotoLibraryP280.
+- The P264 Asset Hub now hosts the P280 Photos pane and a new Typography tab backed by P259/P257. P259's duplicate standalone card is hidden. Do not create a second asset database; all imported photos/fonts must continue through CV.assets and P145 metadata.
+- Photo source is Openverse Images API. Search is explicit only; use HTTPS, photograph category, and the CC0/CC BY/CC BY-SA allowlist (or CC0-only). Always preserve creator, original work URL, license URL, provider and attribution. The catalog is not a legal guarantee; users must verify the source work's license. Do not add proprietary bank/company logos.
+- P280 imports original image first, with Openverse thumbnail fallback if CORS blocks the original. It accepts JPEG/PNG/WebP up to 20 MiB and then uses P264's 1600 px normalization. At most 200 items remain in the existing Asset Library.
+- P280 image matching is local dHash (64 bits) over at most 300 raster assets. It sends no reference image to a remote service; it is only near-duplicate/structural matching, not semantic image recognition or Internet reverse-image search.
+- Tests added: tests/p280/run-p280-tests.cjs and tests/p280/run-p280-browser.py. Run exact-head hosted CI, fix rather than skip failures, verify P143 source/inline parity, generated canonical index, manifest and docs. Do not merge before green hosted regressions.
+- Remaining manual: test real Openverse endpoints/provider CORS; confirm license details from each original source; Safari, Firefox, physical phone/laptop, offline/failure states and storage near the 200-item cap.
+- Still open: browser-native MP4/H.264 output where supported with a safe fallback; semantic reverse-image search if a truly free/local model is available; a separate icon-pack addition only if it adds a distinct, licensed stroke style not already represented by Tabler/Lucide/Phosphor/Bootstrap; P70's 14 manual release gates remain blocked.
