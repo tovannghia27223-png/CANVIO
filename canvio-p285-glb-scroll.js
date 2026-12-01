@@ -73,7 +73,7 @@ async function exportedRuntime(){
    camera.updateProjectionMatrix();if(mixer&&duration)mixer.setTime(p*duration);renderer.render(scene,camera);raf=requestAnimationFrame(()=>draw(T,camera,scene));
   }
   let canvas=null,camera=null,scene=null,radius=1;
-  function tick(){if(!started||!active||dead)return;draw(null,camera,scene);}
+  function tick(){if(!started||!active||dead)return;draw();}
   async function start(){
    if(starting||started||dead)return;starting=true;n.dataset.canvioGlbState='loading';
    try{
