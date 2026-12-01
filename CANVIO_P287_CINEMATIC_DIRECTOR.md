@@ -50,7 +50,7 @@ P287 implements a first local production lane for that visual language. Transpar
 ## Verification performed for this candidate
 
 - `node --check canvio-p287-cinematic-director.js`
-- `node tests/p287/run-p287-tests.cjs` — **17** source/contract tests are defined; rerun on the updated branch and confirm CI before claiming pass. The test harness mocks `MediaRecorder`, `AudioContext`, and the P252 TTS boundary; it is not proof of a real browser export.
+- `node tests/p287/run-p287-tests.cjs` — **17/17 PASS** on GitHub Actions run #6 using Node.js 24.22.3. The workflow completed successfully with no warning annotations. The test harness mocks `MediaRecorder`, `AudioContext`, and the P252 TTS boundary; it is not proof of a real browser export.
 - A local browser preview was attempted, but Chromium navigation was blocked by the execution environment (`ERR_BLOCKED_BY_ADMINISTRATOR`). No browser/hosted acceptance is claimed.
 
 ## Required before any later integration
