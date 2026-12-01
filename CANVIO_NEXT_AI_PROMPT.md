@@ -734,3 +734,10 @@ Nối tiếp P231–P236 (editor vừa khít màn hình). Người dùng muốn 
 - Các tab chính: All, Icons, Graphics (P264G), Charts (P260), Photos (P280), Typography (P259) và Manage (P257/P268). Giữ trạng thái một entry UI; không mở lại card P259 độc lập.
 - CI workflow #1284 SUCCESS; kiểm tra P257 19/19, Typography 20/20, P260 17 chart types, P264/Graphic Maker, P268, P280 và P143/canonical index. Run #1286 `action_required` không có job; không nhầm nó là test failure.
 - Việc tiếp theo chỉ là các cổng đời thực còn lại: live provider/CORS + xác minh license, Safari/Firefox, máy thật và 14 cổng P70. Không nói đã hoàn tất MP4/H.264, cloud sync hay tìm ảnh ngược toàn Internet.
+
+
+## P284/P285 follow-up — 2026-12-02
+
+1. Verify latest main commit contains canvio-lot284, canvio-lot285 and canvio-lot285-glb exactly once, and P143 pairs each standalone source.
+2. Check the canonical index-sync workflow result and run the full hosted Chromium suite on exact main head. Do not infer browser PASS from Node-only assertions.
+3. Review Safari/Firefox, physical mobile, production GLB payload/export deployment and live Website publish before closing remaining acceptance gates.

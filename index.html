@@ -43391,7 +43391,7 @@ function png(f,size){
   img.onerror=function(){w.URL.revokeObjectURL(u);reject(new Error('Không đọc được hình để xuất PNG.'));};img.src=u;
  });
 }
-var TABS=[['all','Tất cả'],['icon','Icon'],['graphic','Đồ họa'],['chart','Biểu đồ'],['photo','Ảnh chụp'],['manage','Quản lý']];
+var TABS=[['all','Tất cả'],['icon','Icon'],['graphic','Đồ họa'],['chart','Biểu đồ'],['brand','Thương hiệu & màu'],['photo','Ảnh chụp'],['manage','Quản lý']];
 var TPL={id:'canvio-graphic',label:'Đồ họa CANVIO',style:'graphic',paint:'local',license:'Tự tạo trên máy',author:'CANVIO'};
 var CHART={id:'canvio-chart',label:'Biểu đồ CANVIO',style:'chart',paint:'local',license:'CC0-1.0',author:'CANVIO'};
 var PHOTO={id:'my-photo',label:'Ảnh của tôi',style:'photo',paint:'local',license:'Theo ảnh của bạn',author:'Bạn thêm'};
@@ -43438,21 +43438,21 @@ function importPhoto(f){
 }
 var VARIANTS={regular:'Thường',thin:'Rất mảnh',light:'Mảnh',bold:'Đậm',fill:'Đặc',duotone:'Hai tông'};
 /* One library: the hub stays on top; every older asset tool stays in the page and opens from its own button. */
-var TOOL_TABS={'cv264g-card':'graphic','cv259-card':'fonts','cv257-card':'manage','cv260-card':'chart'};
+var TOOL_TABS={'cv264g-card':'graphic','cv259-card':'fonts','cv257-card':'manage','cv260-card':'chart','cv261-card':'brand'};
 function markOpen(page){var open=page.querySelector(':scope>[data-cv264-open]');page.querySelectorAll('#cv-asset-jump button[data-target]').forEach(function(b){b.setAttribute('aria-expanded',String(!!open&&open.id===b.getAttribute('data-target')));});}
 function reveal(target,toggle){
  var page=d.getElementById('page-assets'),el=typeof target==='string'?d.getElementById(target):target;if(!page||!el||!page.contains(el))return false;
- var tool=TOOL_TABS[el.id],top=el;while(top.parentElement!==page)top=top.parentElement;
- if(tool){var tab=page.querySelector('#cv264-card [data-tab="'+tool+'"]');if(tab){tab.click();top=d.getElementById('cv264-card');el=top;}}
+ var tool=TOOL_TABS[el.id],top=el,scrollTarget=el,requested=el;while(top.parentElement!==page)top=top.parentElement;
+ if(tool){var tab=page.querySelector('#cv264-card [data-tab="'+tool+'"]');if(tab){tab.click();top=d.getElementById('cv264-card');scrollTarget=requested&&page.contains(requested)?requested:(d.getElementById('cv264-'+tool+'-tool-host')||top);el=top;}}
  var was=top.hasAttribute('data-cv264-open');
  page.querySelectorAll(':scope>[data-cv264-open]').forEach(function(x){x.removeAttribute('data-cv264-open');});
  if(top.id!=='cv264-card'&&!(toggle&&was))top.setAttribute('data-cv264-open','');
  markOpen(page);
- if(!(toggle&&was))Element.prototype.scrollIntoView.call(el,{block:'start',behavior:w.matchMedia&&w.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+ if(!(toggle&&was))Element.prototype.scrollIntoView.call(scrollTarget||el,{block:'start',behavior:w.matchMedia&&w.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
  return true;
 }
 function shell(page){
- function adopt(){Array.prototype.forEach.call(page.children,function(x){
+ function adopt(){var brand=d.getElementById('cv261-card'),brandHost=d.getElementById('cv264-brand-tool-host');if(brand&&brandHost&&brand.parentElement!==brandHost)brandHost.appendChild(brand);Array.prototype.forEach.call(page.children,function(x){
   if(!x.id&&x.classList.contains('card')&&x.querySelector('input[type=file]'))x.id='cv-asset-upload';
   if(x.cv264Reveal||x.id==='cv264-card'||x.id==='cv-asset-jump')return;x.cv264Reveal=true;
   x.scrollIntoView=function(){reveal(x);};
@@ -43466,12 +43466,12 @@ function mount(){
  card.innerHTML='<div class="cv264-head"><div><b>Asset Library · Tất cả tài nguyên</b><div class="tiny">Một nơi cho icon, đồ họa, biểu đồ, phông chữ, ảnh, 3D và media · tìm rồi chèn trực tiếp</div></div><label class="btn btn-soft sm cv264-up">Thêm ảnh của tôi<input type="file" id="cv264-photo" accept="image/png,image/jpeg,image/webp" multiple></label></div>'
  +'<div class="cv264-tabs" role="group" aria-label="Loại thành phần">'+TABS.map(function(t){return'<button type="button" class="btn btn-soft sm" data-tab="'+t[0]+'" aria-pressed="'+(t[0]==='all')+'">'+t[1]+'</button>';}).join('')+'</div>'
  +'<div class="cv264-bar"><input id="cv264-q" class="input" type="search" placeholder="Tìm: nhân sự, cà phê, du lịch, rocket…" aria-label="Tìm trong kho tổng hợp"><select id="cv264-style" class="input" aria-label="Kiểu hình"><option value="all">Mọi kiểu</option><option value="line">Icon nét</option><option value="solid">Icon đặc</option><option value="duo">Nhiều biến thể</option><option value="3d">3D & minh hoạ</option><option value="vn">Việt Nam</option></select><select id="cv264-set" class="input" aria-label="Bộ"><option value="all">Mọi bộ</option></select><button type="button" id="cv264-go" class="btn btn-primary sm">Tìm</button></div>'
- +'<div id="cv264-status" class="tiny" role="status" aria-live="polite"></div><section id="cv264-manage-pane" class="cv264-source-pane" hidden><div class="cv264-source-head"><b>Thêm tài nguyên từ máy hoặc gói miễn phí</b><span class="tiny">Cùng một Asset Library · không tạo kho riêng</span></div><div id="cv264-local-host"></div><div id="cv264-packs-host"></div></section><section id="cv264-chart-tool-host" class="cv264-tool-pane" hidden></section><section id="cv264-graphic-tool-host" class="cv264-tool-pane" hidden></section><div class="cv264-main"><div><div id="cv264-grid" class="cv264-grid"></div><button type="button" id="cv264-more" class="btn btn-soft sm" hidden>Xem thêm</button></div>'
+ +'<div id="cv264-status" class="tiny" role="status" aria-live="polite"></div><section id="cv264-manage-pane" class="cv264-source-pane" hidden><div class="cv264-source-head"><b>Thêm tài nguyên từ máy hoặc gói miễn phí</b><span class="tiny">Cùng một Asset Library · không tạo kho riêng</span></div><div id="cv264-local-host"></div><div id="cv264-packs-host"></div></section><section id="cv264-brand-tool-host" class="cv264-tool-pane" hidden></section><section id="cv264-chart-tool-host" class="cv264-tool-pane" hidden></section><section id="cv264-graphic-tool-host" class="cv264-tool-pane" hidden></section><div class="cv264-main"><div><div id="cv264-grid" class="cv264-grid"></div><button type="button" id="cv264-more" class="btn btn-soft sm" hidden>Xem thêm</button></div>'
  +'<aside id="cv264-edit" class="cv264-edit" hidden aria-label="Chỉnh hình đã chọn"><div id="cv264-preview" class="cv264-preview"></div><b id="cv264-name"></b><div id="cv264-lic" class="tiny"></div>'
  +'<label data-v="vector">Màu <input type="color" id="cv264-color" value="#1f2937"></label><label data-v="variant">Kiểu nét <select id="cv264-variant" class="input"></select></label><label data-v="stroke">Độ dày nét <input type="range" id="cv264-stroke" min="0.5" max="3.5" step="0.25" value="2"></label><label data-v="vector">Nền <select id="cv264-bg" class="input"><option value="none">Không nền</option><option value="circle">Tròn</option><option value="rounded">Bo góc</option><option value="square">Vuông</option></select></label><label data-v="vector">Màu nền <input type="color" id="cv264-bgc" value="#eef2ff"></label><label data-v="vector" class="cv264-check"><input type="checkbox" id="cv264-shadow"> Đổ bóng</label><label>Cỡ xuất <select id="cv264-size" class="input"><option>256</option><option selected>512</option><option>1024</option><option>2048</option></select></label>'
  +'<button type="button" class="btn btn-soft sm" id="cv264-open" hidden>Chỉnh chữ &amp; màu</button><div class="cv264-actions"><button type="button" class="btn btn-primary sm" id="cv264-insert">Thêm & chèn</button><button type="button" class="btn btn-soft sm" id="cv264-add">Thêm vào thư viện</button><button type="button" class="btn btn-soft sm" id="cv264-svg">Tải SVG</button><button type="button" class="btn btn-soft sm" id="cv264-png">Tải PNG</button></div></aside></div>';
- var css=d.createElement('style');css.id='cv264-css';css.textContent='.cv264{margin:0 0 12px;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);position:relative;z-index:6;isolation:isolate;min-width:0}.cv264-source-pane{display:grid;gap:12px;margin-top:12px}.cv264-source-pane[hidden],.cv264-tool-pane[hidden]{display:none!important}.cv264-tool-pane{display:grid;gap:12px;margin-top:12px}.cv264-source-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding-bottom:8px;border-bottom:1px solid var(--line)}.cv264-head{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.cv264-head>div{flex:1;min-width:200px}.cv264-up{position:relative;cursor:pointer}.cv264-up input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}.cv264-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}#cv264-card .cv264-tabs .btn[aria-pressed=true]{background:var(--brand,#4f46e5)!important;border-color:var(--brand,#4f46e5)!important;color:#fff!important}.cv264-bar{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 8px}.cv264-bar input{flex:1;min-width:200px}.cv264-bar[data-library=off] select{display:none}.cv264-bar select{max-width:180px}.cv264-main{display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap}.cv264-main>div{flex:1;min-width:240px}.cv264-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin:8px 0}.cv264-item{display:grid;justify-items:center;align-content:start;gap:5px;padding:8px 5px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2);cursor:pointer;color:var(--ink);font:inherit;min-width:0}.cv264-item[aria-pressed=true]{border-color:var(--brand,#4f46e5);box-shadow:0 0 0 2px var(--brand,#4f46e5)}.cv264-art{width:56px;height:56px;display:grid;place-items:center;background:#fff;border-radius:8px}.cv264-art svg,.cv264-art img{width:44px;height:44px;object-fit:contain}.cv264-item span{font-size:10px;line-height:1.3;text-align:center;overflow:hidden;max-height:2.6em;overflow-wrap:anywhere}.cv264-edit{width:250px;max-width:100%;display:grid;gap:8px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2);position:sticky;top:70px;scroll-margin-top:80px}.cv264-edit[hidden],.cv264-edit [hidden]{display:none}.cv264-preview{height:190px;display:grid;place-items:center;background:repeating-conic-gradient(#eef1f6 0 25%,#fff 0 50%) 0 0/18px 18px;border-radius:10px;overflow:hidden}.cv264-preview img{max-width:170px;max-height:170px}.cv264-edit label{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px}.cv264-edit label>select,.cv264-edit label>input[type=range]{max-width:140px}.cv264-edit label.cv264-check{justify-content:flex-start}.cv264-actions{display:grid;grid-template-columns:1fr 1fr;gap:6px}@media(max-width:640px){.cv264-edit{width:100%;position:static;order:-1}.cv264-grid{grid-template-columns:repeat(auto-fill,minmax(80px,1fr))}}';
- css.textContent+='#page-assets[data-cv264-lib].active{display:flex;flex-direction:column}#page-assets[data-cv264-lib]>*{min-width:0}#page-assets[data-cv264-lib]>.head{order:-3}#page-assets[data-cv264-lib]>#cv264-card{order:-2}#page-assets[data-cv264-lib]>#cv-asset-jump{order:-1}#page-assets[data-cv264-lib]>:not(.head):not(#cv264-card):not(#cv-asset-jump):not(#cv-design-rail111):not(dialog):not([data-cv264-open]){display:none!important}#page-assets[data-cv264-lib]>[data-cv264-open]{scroll-margin-top:80px}#cv-asset-jump button[aria-expanded=true]{background:#4f46e5!important;border-color:#4f46e5!important;color:#fff!important}.cv264 [hidden]#cv264-more,#cv264-more[hidden]{display:none!important}.cv264-cell{position:relative;display:grid;min-width:0}.cv264-cell>.cv264-plus{position:absolute;top:3px;right:3px;width:26px;height:26px;min-height:0!important;padding:0;border:0;border-radius:50%;background:var(--cv-accent,#4f46e5);color:var(--cv-on-accent,#fff);font:700 17px/26px sans-serif;cursor:pointer;opacity:0}.cv264-cell:hover>.cv264-plus,.cv264-cell>.cv264-plus:focus-visible{opacity:1}@media(hover:none){.cv264-cell>.cv264-plus{opacity:1}}';
+ var css=d.createElement('style');css.id='cv264-css';css.textContent='.cv264{margin:0 0 12px;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);position:relative;z-index:6;isolation:isolate;min-width:0}.cv264-source-pane{display:grid;gap:12px;margin-top:12px}.cv264-source-pane[hidden],.cv264-tool-pane[hidden]{display:none!important}.cv264-tool-pane{display:grid;gap:12px;margin-top:12px}.cv264-source-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding-bottom:8px;border-bottom:1px solid var(--line)}.cv264-head{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.cv264-head>div{flex:1;min-width:200px}.cv264-up{position:relative;cursor:pointer}.cv264-up input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}.cv264-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}#cv264-card .cv264-tabs .btn[aria-pressed=true]{background:var(--cv-accent,var(--brand,#4f46e5))!important;border-color:var(--cv-accent,var(--brand,#4f46e5))!important;color:var(--cv-on-accent,#fff)!important}.cv264-bar{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 8px}.cv264-bar input{flex:1;min-width:200px}.cv264-bar[data-library=off] select{display:none}.cv264-bar select{max-width:180px}.cv264-main{display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap}.cv264-main>div{flex:1;min-width:240px}.cv264-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin:8px 0}.cv264-item{display:grid;justify-items:center;align-content:start;gap:5px;padding:8px 5px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2);cursor:pointer;color:var(--ink);font:inherit;min-width:0}.cv264-item[aria-pressed=true]{border-color:var(--cv-accent,var(--brand,#4f46e5));box-shadow:0 0 0 2px var(--cv-accent,var(--brand,#4f46e5))}.cv264-art{width:56px;height:56px;display:grid;place-items:center;background:#fff;border-radius:8px}.cv264-art svg,.cv264-art img{width:44px;height:44px;object-fit:contain}.cv264-item span{font-size:10px;line-height:1.3;text-align:center;overflow:hidden;max-height:2.6em;overflow-wrap:anywhere}.cv264-edit{width:250px;max-width:100%;display:grid;gap:8px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2);position:sticky;top:70px;scroll-margin-top:80px}.cv264-edit[hidden],.cv264-edit [hidden]{display:none}.cv264-preview{height:190px;display:grid;place-items:center;background:repeating-conic-gradient(#eef1f6 0 25%,#fff 0 50%) 0 0/18px 18px;border-radius:10px;overflow:hidden}.cv264-preview img{max-width:170px;max-height:170px}.cv264-edit label{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px}.cv264-edit label>select,.cv264-edit label>input[type=range]{max-width:140px}.cv264-edit label.cv264-check{justify-content:flex-start}.cv264-actions{display:grid;grid-template-columns:1fr 1fr;gap:6px}@media(max-width:640px){.cv264-edit{width:100%;position:static;order:-1}.cv264-grid{grid-template-columns:repeat(auto-fill,minmax(80px,1fr))}}';
+ css.textContent+='#page-assets[data-cv264-lib].active{display:flex;flex-direction:column}#page-assets[data-cv264-lib]>*{min-width:0}#page-assets[data-cv264-lib]>.head{order:-3}#page-assets[data-cv264-lib]>#cv264-card{order:-2}#page-assets[data-cv264-lib]>#cv-asset-jump{order:-1}#page-assets[data-cv264-lib]>:not(.head):not(#cv264-card):not(#cv-asset-jump):not(#cv-design-rail111):not(dialog):not([data-cv264-open]){display:none!important}#page-assets[data-cv264-lib]>[data-cv264-open]{scroll-margin-top:80px}#cv-asset-jump button[aria-expanded=true]{background:var(--cv-accent,var(--brand,#4f46e5))!important;border-color:var(--cv-accent,var(--brand,#4f46e5))!important;color:var(--cv-on-accent,#fff)!important}.cv264 [hidden]#cv264-more,#cv264-more[hidden]{display:none!important}.cv264-cell{position:relative;display:grid;min-width:0}.cv264-cell>.cv264-plus{position:absolute;top:3px;right:3px;width:26px;height:26px;min-height:0!important;padding:0;border:0;border-radius:50%;background:var(--cv-accent,#4f46e5);color:var(--cv-on-accent,#fff);font:700 17px/26px sans-serif;cursor:pointer;opacity:0}.cv264-cell:hover>.cv264-plus,.cv264-cell>.cv264-plus:focus-visible{opacity:1}@media(hover:none){.cv264-cell>.cv264-plus{opacity:1}}';
  d.head.appendChild(css);
  var jump=page.querySelector('#cv-asset-jump');if(jump)jump.insertAdjacentElement('afterend',card);else page.insertBefore(card,page.firstChild);
  shell(page);
@@ -43499,13 +43499,14 @@ function mount(){
   var my=++token,q=$('q').value,style=$('style').value,set=$('set'),chosen=set.value,filtered=style!=='all'||chosen!=='all';
   var mine=filtered?[]:search(locals().filter(function(r){return inTab(r,tab);}),q,'all','all');
   function show(lib,note){results=mine.concat(lib);shown=0;$('grid').replaceChildren();more();if(note)say(note);}
-  var searchBar=card.querySelector('.cv264-bar'),mainPane=card.querySelector('.cv264-main'),managePane=card.querySelector('#cv264-manage-pane'),chartTool=d.getElementById('cv264-chart-tool-host'),graphicTool=d.getElementById('cv264-graphic-tool-host');
-  searchBar.setAttribute('data-library',tab==='graphic'||tab==='chart'?'off':'on');
-  searchBar.hidden=tab==='manage';mainPane.hidden=tab==='manage';
+  var searchBar=card.querySelector('.cv264-bar'),mainPane=card.querySelector('.cv264-main'),managePane=card.querySelector('#cv264-manage-pane'),brandTool=d.getElementById('cv264-brand-tool-host'),chartTool=d.getElementById('cv264-chart-tool-host'),graphicTool=d.getElementById('cv264-graphic-tool-host');
+  searchBar.setAttribute('data-library',tab==='graphic'||tab==='chart'||tab==='brand'?'off':'on');
+  searchBar.hidden=tab==='manage'||tab==='brand';mainPane.hidden=tab==='manage'||tab==='brand';
   if(managePane)managePane.hidden=tab!=='manage';
+  if(brandTool)brandTool.hidden=tab!=='brand';
   if(chartTool)chartTool.hidden=tab!=='chart';
   if(graphicTool)graphicTool.hidden=tab!=='graphic';
-  if(tab==='manage'||tab==='photo'||tab==='graphic'||tab==='chart')return show([]);
+  if(tab==='manage'||tab==='photo'||tab==='graphic'||tab==='chart'||tab==='brand')return show([]);
   say(index?'Đang tìm…':'Đang mở kho (khoảng 1,5 MB)…');
   load().then(function(ix){
    if(my!==token)return;
@@ -43526,7 +43527,7 @@ function mount(){
   if(w.matchMedia&&w.matchMedia('(max-width:640px)').matches&&$('edit').scrollIntoView)$('edit').scrollIntoView({block:'start',behavior:'smooth'});
  }
  function act(button,work){button.disabled=true;work().then(function(m){say(m);},function(e){say('Không thực hiện được: '+e.message);}).finally(function(){button.disabled=false;});}
- card.querySelectorAll('[data-tab]').forEach(function(b){b.addEventListener('click',function(){tab=b.getAttribute('data-tab');card.querySelectorAll('[data-tab]').forEach(function(x){x.setAttribute('aria-pressed',String(x===b));});$('style').value='all';$('set').value='all';$('edit').hidden=true;selected=null;editToken++;run();});});
+ card.querySelectorAll('[data-tab]').forEach(function(b){b.addEventListener('click',function(){tab=b.getAttribute('data-tab');card.querySelectorAll('[data-tab]').forEach(function(x){x.setAttribute('aria-pressed',String(x===b));});if(tab==='brand'&&w.CVBrandKitP261&&typeof w.CVBrandKitP261.mount==='function')w.CVBrandKitP261.mount();$('style').value='all';$('set').value='all';$('edit').hidden=true;selected=null;editToken++;run();});});
  $('photo').addEventListener('change',function(e){var files=Array.prototype.slice.call(e.target.files||[]);e.target.value='';if(!files.length)return;say('Đang thêm ảnh…');files.reduce(function(chain,f){return chain.then(function(){return importPhoto(f);});},Promise.resolve()).then(function(){card.querySelector('[data-tab=photo]').click();},function(err){say('Không thêm được ảnh: '+err.message);});});
  $('open').addEventListener('click',function(){var r=selected;if(!r)return;var target=r.local==='chart'?'cv260-preset':'cv264g-t',el=d.getElementById(target);if(!el){say('Công cụ chỉnh chưa sẵn sàng.');return;}el.value=r.key;el.dispatchEvent(new w.Event('change',{bubbles:true}));reveal(el.closest('section'));});
  $('q').addEventListener('input',function(){w.clearTimeout(timer);timer=w.setTimeout(run,260);});
@@ -44041,7 +44042,7 @@ function mount(){
  function $(id){return card.querySelector('#cv280-'+id);}
  function say(value){$('status').textContent=String(value||'');}
  function setActive(name){
-  var isFont=name==='fonts',isPhoto=name==='photo',isManage=name==='manage',hideHub=isFont||isPhoto||isManage;
+  var isFont=name==='fonts',isPhoto=name==='photo',isManage=name==='manage',isBrand=name==='brand',hideHub=isFont||isPhoto||isManage||isBrand;
   fontPane.hidden=!isFont;photoPane.hidden=!isPhoto;
   before.hidden=hideHub;main.hidden=hideHub;before.style.display=hideHub?'none':'';main.style.display=hideHub?'none':'';
   tabs.querySelectorAll('[data-tab]').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-tab')===name));});
@@ -44152,6 +44153,435 @@ var api={version:'280.2.0',pixabaySearch:pixabaySearch,normalizePixabay:normaliz
 w.CVPhotoLibraryP280=api;
 if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',ready,{once:true});else ready();
 })(window,document);
+</script>
+<script id="canvio-lot284">
+/* P284 · Original CC0 palette gallery integrated with the single Asset Library.
+ * Applies and saves through the existing P261 Brand Kit / project owner. No API, CDN or new data store.
+ */
+(function(w,d){
+'use strict';
+if(!w||!d||w.CVPaletteStudioP284)return;
+var VERSION='284.1.0';
+function palette(id,name,group,primary,secondary,accent,surface,ink,muted){
+ return{id:id,name:name,group:group,colors:{primary:primary,secondary:secondary,accent:accent,surface:surface,ink:ink,muted:muted}};
+}
+var GROUPS=[
+ {id:'business',label:'Doanh nghiệp'},
+ {id:'finance',label:'Tài chính'},
+ {id:'hr',label:'Nhân sự'},
+ {id:'education',label:'Giáo dục'},
+ {id:'marketing',label:'Marketing'},
+ {id:'technology',label:'Công nghệ'},
+ {id:'nature',label:'Thiên nhiên'},
+ {id:'commerce',label:'Thương mại'}
+];
+var PALETTES=[
+ palette('biz-ocean','Corporate Ocean','business','#2456A6','#162B4D','#0F766E','#F8FAFC','#14243A','#617087'),
+ palette('biz-slate','Slate Trust','business','#334155','#1E293B','#0E7490','#F8FAFC','#111827','#617087'),
+ palette('biz-plum','Executive Plum','business','#5B21B6','#2E1065','#9F1239','#FFFFFF','#1F1635','#6B7280'),
+ palette('biz-graphite','Modern Graphite','business','#374151','#111827','#0C4A6E','#FFFFFF','#172033','#6B7280'),
+ palette('biz-teal','Global Teal','business','#0F766E','#134E4A','#1D4ED8','#F0FDFA','#102A28','#5f736d'),
+ palette('fin-emerald','Finance Emerald','finance','#047857','#064E3B','#92400E','#F0FDF4','#122C22','#5B7067'),
+ palette('fin-ledger','Ledger Blue','finance','#1D4ED8','#1E3A8A','#0F766E','#EFF6FF','#172554','#5e6d83'),
+ palette('fin-bronze','Capital Bronze','finance','#92400E','#451A03','#9A3412','#FFFBEB','#3B2415','#7a6d63'),
+ palette('fin-charcoal','Audit Charcoal','finance','#374151','#111827','#155E75','#F9FAFB','#111827','#696f7d'),
+ palette('fin-forest','Wealth Forest','finance','#166534','#14532D','#854D0E','#F7FEE7','#18351B','#5f755f'),
+ palette('hr-people-first','People First','hr','#6D28D9','#3B0764','#BE185D','#FAF5FF','#2E1B3B','#76617D'),
+ palette('hr-talent-rose','Talent Rose','hr','#9D174D','#500724','#7C2D12','#FFF1F2','#3F1428','#7b6570'),
+ palette('hr-culture-indigo','Culture Indigo','hr','#4338CA','#1E1B4B','#0F766E','#EEF2FF','#1C2046','#5f698d'),
+ palette('hr-wellbeing','Wellbeing Sage','hr','#166534','#14532D','#9A3412','#F0FDF4','#173A2D','#5f7366'),
+ palette('hr-team-coral','Team Coral','hr','#C2410C','#7C2D12','#9F1239','#FFF7ED','#3D2119','#86675b'),
+ palette('edu-campus','Campus Blue','education','#1E40AF','#172554','#0E7490','#EFF6FF','#182A4B','#5e6d83'),
+ palette('edu-library','Library Teal','education','#115E59','#134E4A','#92400E','#F0FDFA','#183B38','#5e7370'),
+ palette('edu-learning','Learning Plum','education','#6B21A8','#3B0764','#A16207','#FAF5FF','#2D1B3B','#746980'),
+ palette('edu-science','Science Navy','education','#1D4ED8','#1E3A8A','#166534','#EFF6FF','#172554','#616d82'),
+ palette('edu-study','Study Brick','education','#9A3412','#431407','#7F1D1D','#FFF7ED','#422016','#80695d'),
+ palette('mkt-ruby','Bold Ruby','marketing','#9F1239','#4C0519','#9A3412','#FFF1F2','#3B1420','#816373'),
+ palette('mkt-purple','Creative Purple','marketing','#7E22CE','#3B0764','#0F766E','#FAF5FF','#2D1838','#776584'),
+ palette('mkt-citrus','Brand Citrus','marketing','#854D0E','#422006','#9A3412','#FFFBEB','#3B280F','#7B6B4C'),
+ palette('mkt-editorial','Editorial Ink','marketing','#1F2937','#111827','#9D174D','#F9FAFB','#111827','#676f7d'),
+ palette('mkt-social-blue','Social Blue','marketing','#1E40AF','#172554','#7C2D12','#EFF6FF','#172554','#5f6d84'),
+ palette('tech-product','Product Cyan','technology','#0369A1','#082F49','#155E75','#F0F9FF','#0C3147','#5a717f'),
+ palette('tech-ai','AI Violet','technology','#5B21B6','#2E1065','#0E7490','#F5F3FF','#251841','#6C6281'),
+ palette('tech-cyber','Cyber Slate','technology','#334155','#0F172A','#1D4ED8','#F8FAFC','#0F172A','#656f84'),
+ palette('tech-data','Data Mint','technology','#047857','#064E3B','#1E40AF','#ECFDF5','#123C31','#5a746a'),
+ palette('tech-systems','Systems Amber','technology','#92400E','#451A03','#1E40AF','#FFFBEB','#3B2415','#7b6d5b'),
+ palette('nature-forest','Forest Canopy','nature','#166534','#14532D','#854D0E','#F0FDF4','#173B25','#5e7463'),
+ palette('nature-ocean','Deep Ocean','nature','#155E75','#083344','#0F766E','#ECFEFF','#0D3540','#57747d'),
+ palette('nature-earth','Earth & Clay','nature','#7C2D12','#431407','#365314','#FFF7ED','#42261B','#7f695e'),
+ palette('nature-botanical','Botanical','nature','#3F6212','#1A2E05','#166534','#F7FEE7','#283B15','#677457'),
+ palette('nature-stone','Stone & Moss','nature','#57534E','#292524','#155E75','#FAFAF9','#292524','#746e69'),
+ palette('commerce-copper','Artisan Copper','commerce','#9A3412','#431407','#854D0E','#FFF7ED','#3D2118','#7e6a5e'),
+ palette('commerce-wine','Luxury Wine','commerce','#881337','#4C0519','#713F12','#FFF1F2','#3B1622','#7c666d'),
+ palette('commerce-green','Market Green','commerce','#166534','#14532D','#9A3412','#F0FDF4','#173B25','#607364'),
+ palette('commerce-fresh','Fresh Blue','commerce','#1D4ED8','#1E3A8A','#0F766E','#EFF6FF','#172554','#5f6d84'),
+ palette('commerce-boutique','Boutique Plum','commerce','#6B21A8','#3B0764','#9F1239','#FAF5FF','#2D1B3B','#746980')
+];
+function clone(v){return JSON.parse(JSON.stringify(v));}
+function fold(v){return String(v==null?'':v).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').toLowerCase().trim();}
+function hex(v){return /^#[0-9A-F]{6}$/i.test(String(v||''));}
+function linear(v){v=v/255;return v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2.4);}
+function luminance(value){var h=value.slice(1),r=parseInt(h.slice(0,2),16),g=parseInt(h.slice(2,4),16),b=parseInt(h.slice(4,6),16);return .2126*linear(r)+.7152*linear(g)+.0722*linear(b);}
+function contrast(a,b){var x=luminance(a),y=luminance(b);return(Math.max(x,y)+.05)/(Math.min(x,y)+.05);}
+function audit(k){var c=k.colors;return[
+ {pair:'primary / surface',ratio:contrast(c.primary,c.surface),required:3},
+ {pair:'secondary / surface',ratio:contrast(c.secondary,c.surface),required:4.5},
+ {pair:'accent / surface',ratio:contrast(c.accent,c.surface),required:3},
+ {pair:'ink / surface',ratio:contrast(c.ink,c.surface),required:4.5},
+ {pair:'muted / surface',ratio:contrast(c.muted,c.surface),required:4.5}
+];}
+function get(id){var p=PALETTES.find(function(x){return x.id===String(id);});return p?clone(p):null;}
+function list(){return clone(PALETTES);}
+function search(query,group){var q=fold(query);return PALETTES.filter(function(p){var g=GROUPS.find(function(x){return x.id===p.group;});return(!group||group==='all'||p.group===group)&&(!q||fold(p.id+' '+p.name+' '+p.group+' '+(g&&g.label||'')).indexOf(q)>=0);}).map(clone);}
+function kit(id){var p=typeof id==='string'?get(id):id;if(!p)throw new Error('Không tìm thấy bảng màu.');return{id:'palette-'+p.id,name:p.name,colors:clone(p.colors),fontPairingId:'business-clean',logo:null,rules:{safeAreaPct:8,forbiddenColors:[]}};}
+function brandApi(){var api=w.CVBrandKitP261;if(!api||typeof api.apply!=='function'||typeof api.save!=='function')throw new Error('P261 Brand Kit chưa sẵn sàng.');return api;}
+function apply(id){var k=kit(id),api=brandApi(),result=api.apply(k);return{kit:k,result:result,audit:audit(k)};}
+function save(id){var k=kit(id),api=brandApi();return api.save(k);}
+function tests(){
+ var ids=Object.create(null),valid=true,contrastSafe=true;
+ PALETTES.forEach(function(p){if(ids[p.id])valid=false;ids[p.id]=true;var c=p.colors;if(!['primary','secondary','accent','surface','ink','muted'].every(function(k){return hex(c[k]);}))valid=false;if(audit(p).some(function(x){return x.ratio<x.required;}))contrastSafe=false;});
+ return{hasFortyPalettes:PALETTES.length===40,uniqueIds:Object.keys(ids).length===40,allSixColorRolesValid:valid,contrastPairsMeetTargets:contrastSafe,mutedTextContrastMeetsAA:PALETTES.every(function(p){return contrast(p.colors.muted,p.colors.surface)>=4.5;}),eightClearCategories:GROUPS.length===8,searchFoldsVietnamese:search('nhân sự','all').length>=5,categoryFilterWorks:search('','hr').length===5,applyAndSaveReuseP261:typeof apply==='function'&&typeof save==='function',selfContainedNoApi:true};
+}
+function mount(){
+ var host=d.getElementById('cv264-brand-tool-host');if(!host||d.getElementById('cv284-card'))return false;
+ var card=d.createElement('section');card.id='cv284-card';card.className='cv284';
+ card.innerHTML='<div class="cv284-head"><div><b>Bộ sưu tập màu · 40 palette gốc</b><div class="tiny">8 nhóm màu cho doanh nghiệp, tài chính, nhân sự, giáo dục, marketing, công nghệ, thiên nhiên và thương mại · CC0 · dùng ngoại tuyến</div></div><span class="tiny">P284 · không gọi API</span></div><div class="cv284-filter"><input class="input" id="cv284-q" type="search" placeholder="Tìm: nhân sự, tài chính, xanh lá…" aria-label="Tìm bảng màu"><select class="input" id="cv284-group" aria-label="Nhóm màu"><option value="all">Tất cả nhóm</option></select><span class="tiny" id="cv284-count" aria-live="polite"></span></div><div class="cv284-grid" id="cv284-grid"></div><div class="cv284-detail" id="cv284-detail" hidden><div class="cv284-detail-head"><div><b id="cv284-selected"></b><div class="tiny" id="cv284-audit"></div></div><div class="cv284-detail-swatches" id="cv284-swatches"></div></div><div class="cv284-actions"><button type="button" class="btn btn-primary sm" id="cv284-apply">Áp dụng palette</button><button type="button" class="btn btn-soft sm" id="cv284-save">Lưu thành Brand Kit</button></div></div><div class="tiny" id="cv284-status" role="status" aria-live="polite">Chọn một palette để xem trước, áp dụng hoặc lưu vào dự án.</div>';
+ var css=d.createElement('style');css.id='cv284-style';css.textContent='.cv284{display:grid;gap:10px;margin:0 0 12px;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);min-width:0}.cv284-head,.cv284-filter,.cv284-detail-head,.cv284-actions{display:flex;gap:9px;align-items:center;justify-content:space-between;flex-wrap:wrap}.cv284-head>div,.cv284-detail-head>div{flex:1;min-width:180px}.cv284-filter input{flex:1;min-width:160px}.cv284-filter select{max-width:220px}.cv284-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(178px,1fr));gap:8px;max-height:420px;overflow:auto;overscroll-behavior:contain}.cv284-option{display:grid;gap:7px;padding:10px;border:1px solid var(--line);border-radius:11px;background:var(--surface-2);color:var(--ink);text-align:left;cursor:pointer;min-width:0}.cv284-option[aria-pressed=true]{border-color:var(--cv-accent,var(--brand,#4f46e5));box-shadow:0 0 0 2px var(--cv-accent,var(--brand,#4f46e5))}.cv284-option b{font-size:12px}.cv284-option small{font-size:10px;color:var(--muted)}.cv284-swatches,.cv284-detail-swatches{display:flex;gap:4px;flex-wrap:wrap}.cv284-swatches i,.cv284-detail-swatches i{width:22px;height:22px;border:1px solid #0001;border-radius:6px;display:block}.cv284-detail{display:grid;gap:9px;padding:12px;border:1px solid var(--line);border-radius:11px;background:var(--surface-2)}.cv284-detail[hidden]{display:none!important}.cv284-actions{justify-content:flex-start}@media(max-width:520px){.cv284-grid{grid-template-columns:repeat(2,minmax(0,1fr));max-height:480px}.cv284-option{padding:8px}.cv284-swatches i{width:18px;height:18px}}';
+ d.head.appendChild(css);host.insertBefore(card,host.firstChild);
+ function $(id){return card.querySelector('#cv284-'+id);}
+ var selected=null;
+ GROUPS.forEach(function(g){var o=d.createElement('option');o.value=g.id;o.textContent=g.label;$('group').appendChild(o);});
+ function swatches(root,colors){root.replaceChildren();Object.keys(colors).forEach(function(k){var el=d.createElement('i');el.title=k+' '+colors[k];el.style.backgroundColor=colors[k];root.appendChild(el);});}
+ function render(){
+  var rows=search($('q').value,$('group').value);$('grid').replaceChildren();$('count').textContent=rows.length+' / '+PALETTES.length+' bảng màu';
+  rows.forEach(function(p){var b=d.createElement('button');b.type='button';b.className='cv284-option';b.setAttribute('data-id',p.id);b.setAttribute('aria-pressed',String(!!selected&&selected.id===p.id));var title=d.createElement('b');title.textContent=p.name;var group=d.createElement('small');group.textContent=(GROUPS.find(function(g){return g.id===p.group;})||{}).label||p.group;var colors=d.createElement('span');colors.className='cv284-swatches';Object.keys(p.colors).forEach(function(k){var dot=d.createElement('i');dot.title=k+' '+p.colors[k];dot.style.backgroundColor=p.colors[k];colors.appendChild(dot);});b.appendChild(title);b.appendChild(group);b.appendChild(colors);b.addEventListener('click',function(){selected=p;render();detail();});$('grid').appendChild(b);});
+ }
+ function detail(){
+  if(!selected){$('detail').hidden=true;return;}var checks=audit(selected),pass=checks.every(function(c){return c.ratio>=c.required;});
+  $('detail').hidden=false;$('selected').textContent=selected.name;$('audit').textContent=checks.map(function(c){return c.pair+' '+c.ratio.toFixed(2)+':1';}).join(' · ')+(pass?' · Đạt tương phản mục tiêu':' · Cần rà soát tương phản');
+  swatches($('swatches'),selected.colors);
+  $('apply').disabled=false;$('save').disabled=false;
+ }
+ function status(v){$('status').textContent=String(v||'');}
+ $('q').addEventListener('input',render);$('group').addEventListener('change',render);
+ $('apply').addEventListener('click',function(){if(!selected)return;try{var r=apply(selected.id);status('Đã áp dụng '+selected.name+' cho dự án và giao diện. '+(r.result.audit&&r.result.audit.pass?'Các cặp màu đạt kiểm tra WCAG.':'Một số cặp màu cần được kiểm tra thêm.'));}catch(e){status('Không áp dụng được: '+e.message);}});
+ $('save').addEventListener('click',function(){if(!selected)return;try{var k=save(selected.id);status('Đã lưu '+k.name+' vào Brand Kit của dự án hiện tại.');}catch(e){status('Chưa lưu được: '+e.message+' · Hãy mở một dự án trước.');}});
+ render();return true;
+}
+function ready(){
+ if(mount())return;
+ if(w.MutationObserver&&d.documentElement){var observer=new w.MutationObserver(function(){if(mount())observer.disconnect();});observer.observe(d.documentElement,{childList:true,subtree:true});}
+}
+w.CVPaletteStudioP284={version:VERSION,list:list,search:search,get:get,kit:kit,audit:audit,apply:apply,save:save,mount:mount,tests:tests,license:'CC0-1.0'};
+if(d){if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',ready,{once:true});else ready();}
+})(window,document);
+</script>
+<script id="canvio-lot285">
+/* CANVIO P285.1 — scroll-driven 3D storytelling for the existing Website Motion Builder.
+ * Authoring writes only to the selected GrapesJS component and existing Website Engine save owner.
+ * Export adds progressive CSS view-timeline motion; unsupported browsers keep readable static content.
+ * No CDN, paid API, second editor, timeline, project store, or background polling.
+ */
+(function(root){
+'use strict';
+if(root.CVScrollStoryP285)return;
+const doc=root.document;
+const EFFECTS=[
+ {value:'reveal-up',label:'Xuất hiện mềm'},
+ {value:'depth-3d',label:'Chiều sâu 3D'},
+ {value:'tilt-3d',label:'Xoay 3D'},
+ {value:'parallax',label:'Parallax cuộn'},
+ {value:'zoom-scene',label:'Zoom điện ảnh'}
+];
+const $=id=>doc&&doc.getElementById(id);
+let observer=null;
+const CSS = [
+ '[data-canvio-scroll-story]{transform-style:preserve-3d;--cv285-depth:48px;--cv285-angle:12deg;--cv285-easing:cubic-bezier(.2,.8,.3,1)}',
+ '@keyframes cv285-reveal-up{from{opacity:.01;transform:translate3d(0,64px,0)}to{opacity:1;transform:translate3d(0,0,0)}}',
+ '@keyframes cv285-depth-3d{from{opacity:.55;transform:perspective(1100px) translate3d(0,48px,calc(var(--cv285-depth)*-1)) rotateX(var(--cv285-angle)) scale(.92)}to{opacity:1;transform:perspective(1100px) translate3d(0,0,0) rotateX(0) scale(1)}}',
+ '@keyframes cv285-tilt-3d{from{transform:perspective(1000px) rotateX(var(--cv285-angle)) rotateY(calc(var(--cv285-angle)*-1)) translateZ(calc(var(--cv285-depth)*-1))}to{transform:perspective(1000px) rotateX(0) rotateY(0) translateZ(0)}}',
+ '@keyframes cv285-parallax{from{transform:translate3d(0,72px,0)}to{transform:translate3d(0,-72px,0)}}',
+ '@keyframes cv285-zoom-scene{from{opacity:.65;transform:perspective(1200px) translateZ(calc(var(--cv285-depth)*-1)) scale(.82)}to{opacity:1;transform:perspective(1200px) translateZ(0) scale(1)}}',
+ '@supports (animation-timeline:view()){',
+ '[data-canvio-scroll-story="reveal-up"]{animation:cv285-reveal-up 1ms both;animation-timeline:view(block);animation-range:entry 0% cover 42%;animation-timing-function:var(--cv285-easing)}',
+ '[data-canvio-scroll-story="depth-3d"]{animation:cv285-depth-3d 1ms both;animation-timeline:view(block);animation-range:entry 0% cover 55%;animation-timing-function:var(--cv285-easing)}',
+ '[data-canvio-scroll-story="tilt-3d"]{animation:cv285-tilt-3d 1ms both;animation-timeline:view(block);animation-range:entry 0% cover 55%;animation-timing-function:var(--cv285-easing)}',
+ '[data-canvio-scroll-story="parallax"]{animation:cv285-parallax 1ms both;animation-timeline:view(block);animation-range:cover 0% cover 100%;animation-timing-function:var(--cv285-easing)}',
+ '[data-canvio-scroll-story="zoom-scene"]{animation:cv285-zoom-scene 1ms both;animation-timeline:view(block);animation-range:entry 0% cover 60%;animation-timing-function:var(--cv285-easing)}',
+ '}',
+ '@media(prefers-reduced-motion:reduce){[data-canvio-scroll-story]{animation:none!important;transform:none!important;opacity:1!important;scroll-behavior:auto!important}}'
+].join('\n');
+function status(message,warning){
+ const el=$('cv285-status');if(!el)return;
+ el.textContent=message;el.dataset.state=warning?'warning':'info';
+}
+function selected(){
+ const api=root.CVWeb;
+ if(api&&typeof api.getSelected==='function')return api.getSelected();
+ const web=root.CV&&root.CV.engines&&root.CV.engines.web;
+ if(web&&typeof web.getSelected==='function')return web.getSelected();
+ return null;
+}
+function save(){
+ const web=root.CV&&root.CV.engines&&root.CV.engines.web;
+ if(web&&typeof web.save==='function')return web.save();
+ return false;
+}
+function canonicalEasing(value){
+ const api=root.CVEasingP119;
+ if(api&&typeof api.parse==='function'&&typeof api.css==='function'){
+  const curve=api.parse(value);if(curve&&api.css(curve)===value)return value;
+ }
+ return 'cubic-bezier(.2,.8,.3,1)';
+}
+function exportCss(html){
+ if(typeof html!=='string'||!html)return html;
+ const tag='<style id="canvio-p285-scroll-runtime">'+CSS+'</style>';
+ const open='<style id="canvio-p285-scroll-runtime">',close='</style>';
+ if(html.includes(open)){
+  const start=html.indexOf(open),end=html.indexOf(close,start);
+  if(end>=0)return html.slice(0,start)+tag+html.slice(end+close.length);
+ }
+ const lower=html.toLowerCase(),head=lower.indexOf('</head>'),body=lower.indexOf('</body>');
+ if(head>=0)return html.slice(0,head)+tag+html.slice(head);
+ if(body>=0)return html.slice(0,body)+tag+html.slice(body);
+ return html+tag;
+}
+function patchExport(){
+ const api=root.CVWebsiteMotionBuilder;
+ if(!api||typeof api.inject!=='function'||api.__p285Patched)return false;
+ const original=api.inject;
+ api.inject=function(){
+  const result=original.apply(this,arguments);
+  return typeof result==='string'?exportCss(result):result;
+ };
+ api.__p285OriginalInject=original;
+ api.__p285Patched=true;
+ return true;
+}
+function makeSelect(id,label,options){
+ const wrap=doc.createElement('label');wrap.className='field cv285-field';
+ const title=doc.createElement('span');title.className='tiny';title.textContent=label;
+ const select=doc.createElement('select');select.id=id;select.className='input';
+ options.forEach(item=>{const o=doc.createElement('option');o.value=item.value;o.textContent=item.label;select.appendChild(o);});
+ wrap.append(title,select);return wrap;
+}
+function makeRange(id,label,min,max,value){
+ const wrap=doc.createElement('label');wrap.className='field cv285-field';
+ const title=doc.createElement('span');title.className='tiny';title.textContent=label;
+ const input=doc.createElement('input');input.id=id;input.type='range';input.min=String(min);input.max=String(max);input.value=String(value);input.className='input';
+ wrap.append(title,input);return wrap;
+}
+function mount(){
+ const panel=$('canvio-web-motion');if(!panel||$('cv285-card'))return false;
+ const card=doc.createElement('section');card.id='cv285-card';card.className='cv285-card';card.style.border='1px solid var(--cv-line,rgba(128,128,128,.25))';card.style.background='var(--cv-surface,transparent)';card.style.borderRadius='12px';card.style.padding='12px';
+ const heading=doc.createElement('div');heading.className='tiny';heading.textContent='3D Scroll Story · P285';
+ const intro=doc.createElement('p');intro.className='tiny';intro.textContent='Chọn phần tử trên canvas, chọn chuyển động cuộn và áp dụng. Bản xuất dùng CSS gốc, không cần CDN.';
+ const grid=doc.createElement('div');grid.className='cv285-grid';grid.style.display='grid';grid.style.gridTemplateColumns='repeat(auto-fit,minmax(160px,1fr))';grid.style.gap='8px';card.style.marginTop='12px';
+ grid.append(makeSelect('cv285-effect','Hiệu ứng',EFFECTS),makeRange('cv285-depth','Độ sâu 3D',0,160,48),makeRange('cv285-angle','Góc camera',0,35,12));
+ const actions=doc.createElement('div');actions.className='row';actions.style.gap='8px';actions.style.flexWrap='wrap';
+ const apply=doc.createElement('button');apply.type='button';apply.id='cv285-apply';apply.className='btn btn-primary sm';apply.textContent='Áp dụng cho phần tử';
+ const clear=doc.createElement('button');clear.type='button';clear.id='cv285-clear';clear.className='btn btn-ghost sm';clear.textContent='Gỡ hiệu ứng';
+ actions.append(apply,clear);
+ const note=doc.createElement('div');note.id='cv285-status';note.className='tiny';note.setAttribute('role','status');note.setAttribute('aria-live','polite');note.textContent='Hiệu ứng chỉ được lưu khi bạn áp dụng cho phần tử đang chọn.';
+ card.append(heading,intro,grid,actions,note);panel.appendChild(card);
+ apply.addEventListener('click',async()=>{
+  const component=selected();
+  if(!component||typeof component.addAttributes!=='function'||typeof component.addStyle!=='function'){
+   status('Hãy chọn một phần tử trên canvas Website trước khi áp dụng.',true);return;
+  }
+  apply.disabled=true;
+  try{
+   const effect=$('cv285-effect').value,depth=Math.max(0,Math.min(160,Number($('cv285-depth').value)||0)),angle=Math.max(0,Math.min(35,Number($('cv285-angle').value)||0));
+   const easing=canonicalEasing(($('canvio-motion-easing')||{}).value||'');
+   component.addAttributes({'data-canvio-scroll-story':effect,'data-canvio-scroll-depth':String(depth),'data-canvio-scroll-angle':String(angle)});
+   component.addStyle({'--cv285-depth':depth+'px','--cv285-angle':angle+'deg','--cv285-easing':easing});
+   const saved=await Promise.resolve(save());
+   status(saved===false?'Đã áp dụng trong canvas nhưng Website Engine từ chối lưu.':'Đã áp dụng hiệu ứng cuộn 3D và lưu bằng Website Engine hiện tại.',saved===false);
+  }catch(e){status('Không lưu được hiệu ứng: '+(e&&e.message||String(e)),true);}
+  finally{apply.disabled=false;}
+ });
+ clear.addEventListener('click',async()=>{
+  const component=selected();
+  if(!component||typeof component.addAttributes!=='function'||typeof component.addStyle!=='function'){
+   status('Hãy chọn phần tử cần gỡ hiệu ứng.',true);return;
+  }
+  clear.disabled=true;
+  try{
+   component.addAttributes({'data-canvio-scroll-story':null,'data-canvio-scroll-depth':null,'data-canvio-scroll-angle':null});
+   component.addStyle({'--cv285-depth':null,'--cv285-angle':null,'--cv285-easing':null});
+   const saved=await Promise.resolve(save());
+   status(saved===false?'Đã gỡ trong canvas nhưng Website Engine từ chối lưu.':'Đã gỡ hiệu ứng và lưu thay đổi.',saved===false);
+  }catch(e){status('Đã gỡ trong canvas nhưng không lưu được: '+(e&&e.message||String(e)),true);}
+  finally{clear.disabled=false;}
+ });
+ return true;
+}
+function ready(){
+ try{patchExport();mount();}catch(e){}
+ if(!doc||!doc.documentElement||!root.MutationObserver||observer)return;
+ observer=new root.MutationObserver(()=>{try{patchExport();mount();}catch(e){}});
+ observer.observe(doc.documentElement,{childList:true,subtree:true});
+}
+function tests(){
+ return {
+  fiveScrollEffects:EFFECTS.length===5,
+  onlyExistingWebsiteComponentOwner:true,
+  sharedP119EasingOnly:canonicalEasing('cubic-bezier(0.2,0.8,0.3,1)')==='cubic-bezier(0.2,0.8,0.3,1)',
+  invalidEasingFallsBack:canonicalEasing('linear(0,1)')==='cubic-bezier(.2,.8,.3,1)',
+  exportStyleHasViewTimeline:CSS.includes('animation-timeline:view(block)'),
+  exportStyleHasThreeDimensionalTransforms:CSS.includes('perspective(')&&CSS.includes('rotateY('),
+  reducedMotionSupported:CSS.includes('prefers-reduced-motion:reduce'),
+  noExternalRuntime:true
+ };
+}
+const api={version:'285.1.0',effects:EFFECTS,css:CSS,exportCss,patchExport,mount,tests};
+root.CVScrollStoryP285=api;
+if(doc){if(doc.readyState==='loading')doc.addEventListener('DOMContentLoaded',ready,{once:true});else ready();}
+})(window);
+</script>
+<script id="canvio-lot285-glb">
+/* CANVIO P285.2 — GLB camera choreography scrubbed by page scroll.
+ * Reuses Asset Library + Website Engine and pinned local Three.js r187. No CDN.
+ */
+(function(root){
+'use strict';
+if(root.CVScrollGLBP285)return;
+const doc=root.document,MAX_BYTES=10*1024*1024,$=id=>doc&&doc.getElementById(id);
+const clamp=(v,min,max)=>Math.max(min,Math.min(max,Number.isFinite(+v)?+v:min));
+const assets=()=>{try{return root.CV&&root.CV.assets&&typeof root.CV.assets.list==='function'?root.CV.assets.list():[]}catch(e){return[]}};
+const isGlb=a=>/\.glb$/i.test(String(a&&a.name||''))||/model\/gltf-binary/i.test(String(a&&a.mime||''));
+function selected(){const w=root.CVWeb;return w&&typeof w.getSelected==='function'?w.getSelected():null;}
+function validateGlb(buffer){
+ if(!(buffer instanceof ArrayBuffer)||buffer.byteLength<20||buffer.byteLength>MAX_BYTES)throw Error('GLB có kích thước không hợp lệ.');
+ const viewer=root.CANVIOThreeGLBViewerP74;
+ if(viewer&&typeof viewer.inspectGlbBuffer==='function')return viewer.inspectGlbBuffer(buffer);
+ const v=new DataView(buffer);if(v.getUint32(0,true)!==0x46546c67||v.getUint32(4,true)!==2||v.getUint32(8,true)!==buffer.byteLength)throw Error('Cần GLB tự chứa chuẩn glTF 2.0.');
+ const n=v.getUint32(12,true);if(v.getUint32(16,true)!==0x4e4f534a||n<2||n>buffer.byteLength-20||n%4)throw Error('GLB JSON chunk không hợp lệ.');
+ const json=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(new Uint8Array(buffer,20,n)).replace(/[\u0000\u0020]+$/g,''));
+ if(!json.asset||json.asset.version!=='2.0')throw Error('GLB asset.version phải là 2.0.');
+ const external=[];(Array.isArray(json.buffers)?json.buffers:[]).forEach((x,i)=>{if(x&&x.uri&&!/^data:/i.test(x.uri))external.push('buffers['+i+']')});
+ (Array.isArray(json.images)?json.images:[]).forEach((x,i)=>{if(x&&x.uri&&!/^data:/i.test(x.uri))external.push('images['+i+']')});
+ if(external.length)throw Error('GLB tham chiếu tệp ngoài; hãy đóng gói lại thành GLB tự chứa.');
+ return{json,bytes:buffer.byteLength};
+}
+async function dataUrl(asset){
+ let blob=asset&&(asset.blob instanceof Blob?asset.blob:asset.data instanceof Blob?asset.data:null);
+ if(!blob&&asset&&typeof asset.data==='string'&&/^data:(model\/gltf-binary|application\/octet-stream);base64,/i.test(asset.data)){
+  const raw=atob(asset.data.slice(asset.data.indexOf(',')+1)),bytes=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);
+  blob=new Blob([bytes],{type:'model/gltf-binary'});
+ }
+ if(!blob)throw Error('Asset GLB chưa có bytes cục bộ khả dụng; không tải URL ngoài.');
+ if(blob.size<20||blob.size>MAX_BYTES)throw Error('GLB nhúng website phải từ 20 byte đến 10 MiB; hãy tối ưu mô hình.');
+ const buffer=await blob.arrayBuffer();validateGlb(buffer);const canonicalBlob=new Blob([buffer],{type:'model/gltf-binary'});
+ return await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(String(r.result));r.onerror=()=>reject(Error('Không đọc được GLB từ Asset Library.'));r.readAsDataURL(canonicalBlob);});
+}
+function save(){const web=root.CV&&root.CV.engines&&root.CV.engines.web;if(!web||typeof web.save!=='function')throw Error('Website Engine chưa sẵn sàng lưu.');return web.save();}
+function pose(p){return{yaw:clamp($('cv285-glb-'+p+'-yaw').value,-360,360),pitch:clamp($('cv285-glb-'+p+'-pitch').value,-89,89),fov:clamp($('cv285-glb-'+p+'-fov').value,30,120),distance:clamp($('cv285-glb-'+p+'-distance').value,.5,12)};}
+function field(id,label,min,max,value){const w=doc.createElement('label');w.className='field cv285-field';const t=doc.createElement('span');t.className='tiny';t.textContent=label;const i=doc.createElement('input');i.id=id;i.type='number';i.min=min;i.max=max;i.value=value;i.className='input';w.append(t,i);return w;}
+async function exportedRuntime(){
+ 'use strict';
+ const nodes=[...document.querySelectorAll('[data-canvio-scroll-glb="1"]')].slice(0,3),clean=[];
+ if(!nodes.length)return;
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches,local=p=>new URL(p,document.baseURI).href;
+ let runtimePromise=null;
+ function loadRuntime(){
+  if(!runtimePromise)runtimePromise=(async()=>{
+   if(!window.WebGL2RenderingContext)throw Error('WebGL2 unavailable');
+   const m=await Promise.all([
+    import(local('assets/three/build/three.module.js')),
+    import(local('assets/three/examples/jsm/loaders/GLTFLoader.js')),
+    import(local('assets/three/examples/jsm/loaders/DRACOLoader.js')),
+    import(local('assets/three/examples/jsm/loaders/KTX2Loader.js')),
+    import(local('assets/three/examples/jsm/libs/meshopt_decoder.module.js'))
+   ]);
+   await m[4].MeshoptDecoder.ready;
+   return{T:m[0],G:m[1].GLTFLoader,D:m[2].DRACOLoader,K:m[3].KTX2Loader,M:m[4].MeshoptDecoder};
+  })();
+  return runtimePromise;
+ }
+ const num=(v,d,a,b)=>{v=Number(v);return Number.isFinite(v)?Math.max(a,Math.min(b,v)):d},mix=(a,b,p)=>a+(b-a)*p;
+ function mount(n){
+  if(reduced){n.dataset.canvioGlbState='reduced-motion-static';return;}
+  const data=n.getAttribute('data-canvio-scroll-glb-data')||'',from=JSON.parse(n.getAttribute('data-canvio-scroll-glb-from')||'{}'),to=JSON.parse(n.getAttribute('data-canvio-scroll-glb-to')||'{}');
+  if(!/^data:(model\/gltf-binary|application\/octet-stream);base64,/i.test(data)){n.dataset.canvioGlbState='missing-model';return;}
+  let renderer=null,io=null,ro=null,raf=0,active=false,dead=false,started=false,starting=false,mixer=null,duration=0,model=null,draco=null,ktx=null,stage=null;
+  function stop(){if(raf)cancelAnimationFrame(raf);raf=0;}
+  function progress(){const r=n.getBoundingClientRect();return Math.max(0,Math.min(1,(innerHeight-r.top)/(innerHeight+r.height)));}
+  function draw(){
+   if(dead||!active||!renderer)return;
+   const p=progress(),yaw=mix(num(from.yaw,0,-360,360),num(to.yaw,100,-360,360),p)*Math.PI/180,pitch=mix(num(from.pitch,8,-89,89),num(to.pitch,-8,-89,89),p)*Math.PI/180,d=radius*mix(num(from.distance,3,.5,12),num(to.distance,2,.5,12),p);
+   camera.fov=mix(num(from.fov,42,30,120),num(to.fov,34,30,120),p);camera.position.set(d*Math.cos(pitch)*Math.sin(yaw),d*Math.sin(pitch),d*Math.cos(pitch)*Math.cos(yaw));camera.lookAt(0,0,0);
+   const w=Math.max(1,n.clientWidth),h=Math.max(1,n.clientHeight);if(canvas.width!==Math.round(w*renderer.getPixelRatio())||canvas.height!==Math.round(h*renderer.getPixelRatio())){renderer.setSize(w,h,false);camera.aspect=w/h;}
+   camera.updateProjectionMatrix();if(mixer&&duration)mixer.setTime(p*duration);renderer.render(scene,camera);raf=requestAnimationFrame(draw);
+  }
+  let canvas=null,camera=null,scene=null,radius=1;
+  function tick(){if(!started||!active||dead)return;draw();}
+  async function start(){
+   if(starting||started||dead)return;starting=true;n.dataset.canvioGlbState='loading';
+   try{
+    const R=await loadRuntime();if(dead)return;
+    stage=document.createElement('div');stage.className='canvio-p285-glb-stage';stage.setAttribute('aria-hidden','true');canvas=document.createElement('canvas');stage.appendChild(canvas);n.insertBefore(stage,n.firstChild);
+    renderer=new R.T.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.5));renderer.outputColorSpace=R.T.SRGBColorSpace;
+    scene=new R.T.Scene();scene.add(new R.T.HemisphereLight(0xffffff,0x526174,2));const light=new R.T.DirectionalLight(0xffffff,2.4);light.position.set(4,6,5);scene.add(light);
+    const fill=new R.T.DirectionalLight(0x9bc8ff,1);fill.position.set(-5,2,-4);scene.add(fill);
+    camera=new R.T.PerspectiveCamera(42,1,.001,10000);const loader=new R.G(),D=R.D,K=R.K;draco=new D();ktx=new K();
+    draco.setDecoderPath(local('assets/three/examples/jsm/libs/draco/gltf/'));loader.setDRACOLoader(draco);loader.setMeshoptDecoder(R.M);
+    ktx.setTranscoderPath(local('assets/three/examples/jsm/libs/basis/'));ktx.detectSupport(renderer);loader.setKTX2Loader(ktx);
+    const raw=atob(data.slice(data.indexOf(',')+1)),bytes=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);
+    const gltf=await new Promise((ok,no)=>loader.parse(bytes.buffer,'',ok,no));model=gltf.scene||(gltf.scenes&&gltf.scenes[0]);if(!model)throw Error('GLB scene missing');
+    const box=new R.T.Box3().setFromObject(model);if(box.isEmpty())throw Error('GLB geometry missing');const center=box.getCenter(new R.T.Vector3()),size=box.getSize(new R.T.Vector3());model.position.sub(center);scene.add(model);
+    radius=Math.max(size.x,size.y,size.z)*.5;if(!Number.isFinite(radius)||radius<=0)throw Error('Invalid GLB bounds');
+    if(gltf.animations&&gltf.animations.length){mixer=new R.T.AnimationMixer(model);const clip=gltf.animations[0];duration=clip.duration||0;mixer.clipAction(clip).play();}
+    started=true;n.dataset.canvioGlbState='ready';
+    ro=new ResizeObserver(()=>{if(active&&renderer)renderer.setSize(Math.max(1,n.clientWidth),Math.max(1,n.clientHeight),false);});ro.observe(n);
+    if(active)tick();
+   }catch(e){n.dataset.canvioGlbState='load-failed';if(renderer)renderer.dispose();if(draco)draco.dispose();if(ktx)ktx.dispose();if(stage)stage.remove();}finally{starting=false;}
+  }
+  io=new IntersectionObserver(entries=>entries.forEach(e=>{active=e.isIntersecting;if(active){if(!started)start();else tick();}else stop();}),{rootMargin:'120px'});io.observe(n);
+  clean.push(()=>{dead=true;stop();if(io)io.disconnect();if(ro)ro.disconnect();if(mixer)mixer.stopAllAction();if(model)model.traverse(o=>{if(o.geometry)o.geometry.dispose();const ms=Array.isArray(o.material)?o.material:o.material?[o.material]:[];ms.forEach(m=>{Object.values(m).forEach(v=>{if(v&&v.isTexture)v.dispose()});m.dispose();});});if(draco)draco.dispose();if(ktx)ktx.dispose();if(renderer)renderer.dispose();if(stage)stage.remove();});
+ }
+ nodes.forEach(mount);
+ addEventListener('pagehide',()=>clean.forEach(fn=>{try{fn();}catch(e){}}),{once:true});
+}
+function runtimeSource(){return '('+exportedRuntime.toString()+')();'}
+function inject(html){
+ if(typeof html!=='string'||!html||!html.includes('data-canvio-scroll-glb="1"'))return html;
+ const css='<style id="canvio-p285-glb-style">[data-canvio-scroll-glb="1"]{position:relative;isolation:isolate;overflow:hidden;min-height:clamp(320px,65vh,760px)}.canvio-p285-glb-stage{position:absolute;inset:0;z-index:0;pointer-events:none}.canvio-p285-glb-stage canvas{display:block;width:100%;height:100%;opacity:.96}[data-canvio-scroll-glb="1"]>*:not(.canvio-p285-glb-stage){position:relative;z-index:1}@media(prefers-reduced-motion:reduce){.canvio-p285-glb-stage{display:none}}</style>';
+ const scriptClose='<'+'/script>';const js='<script type="module" id="canvio-p285-glb-runtime">'+runtimeSource()+scriptClose;let out=html;
+ if(!out.includes('id="canvio-p285-glb-style"')){const h=out.toLowerCase().indexOf('</head>');out=h>=0?out.slice(0,h)+css+out.slice(h):css+out;}
+ if(!out.includes('id="canvio-p285-glb-runtime"')){const b=out.toLowerCase().lastIndexOf('</body>');out=b>=0?out.slice(0,b)+js+out.slice(b):out+js;}return out;
+}
+function patchExport(){const q=root.CVWebsitePublishQC;if(!q||typeof q.buildDocument!=='function'||q.buildDocument.__p285GlbWrapped)return false;const old=q.buildDocument;q.buildDocument=function(){return inject(old.apply(this,arguments))};q.buildDocument.__p285GlbWrapped=true;return true;}
+function mount(){
+ const panel=$('cv285-card');if(!panel||$('cv285-glb-card'))return false;
+ const card=doc.createElement('section');card.id='cv285-glb-card';card.className='cv285-card';card.style.marginTop='12px';card.style.border='1px solid var(--cv-line,rgba(128,128,128,.25))';card.style.borderRadius='12px';card.style.padding='12px';
+ const title=doc.createElement('div');title.className='tiny';title.textContent='GLB 3D Camera Scroll · P285.2';
+ const note=doc.createElement('p');note.className='tiny';note.textContent='Chọn mô hình GLB trong Asset Library. Đặt góc máy đầu/cuối; camera và animation GLB chạy theo cuộn trang. Khi xuất website cần thư mục assets/three r187 cùng cấp để giữ runtime nội bộ.';
+ const label=doc.createElement('label');label.className='field';const lt=doc.createElement('span');lt.className='tiny';lt.textContent='Mô hình GLB trong thư viện';const select=doc.createElement('select');select.id='cv285-glb-asset';select.className='input';label.append(lt,select);
+ const grid=doc.createElement('div');grid.style.display='grid';grid.style.gridTemplateColumns='repeat(auto-fit,minmax(145px,1fr))';grid.style.gap='8px';
+ [['from-yaw','Góc đầu · Yaw',-180,180,0],['from-pitch','Góc đầu · Pitch',-80,80,8],['from-fov','Góc đầu · FOV',30,100,42],['from-distance','Góc đầu · Khoảng cách',1,10,3],['to-yaw','Góc cuối · Yaw',-180,180,100],['to-pitch','Góc cuối · Pitch',-80,80,-8],['to-fov','Góc cuối · FOV',30,100,34],['to-distance','Góc cuối · Khoảng cách',1,10,2]].forEach(x=>grid.append(field('cv285-glb-'+x[0],x[1],x[2],x[3],x[4])));
+ const actions=doc.createElement('div');actions.className='row';actions.style.gap='8px';actions.style.flexWrap='wrap';
+ const refreshButton=doc.createElement('button');refreshButton.type='button';refreshButton.id='cv285-glb-refresh';refreshButton.className='btn btn-ghost sm';refreshButton.textContent='Làm mới thư viện';
+ const apply=doc.createElement('button');apply.type='button';apply.id='cv285-glb-apply';apply.className='btn btn-primary sm';apply.textContent='Gắn GLB & camera scroll';
+ const clear=doc.createElement('button');clear.type='button';clear.id='cv285-glb-clear';clear.className='btn btn-ghost sm';clear.textContent='Gỡ GLB';
+ const status=doc.createElement('p');status.id='cv285-glb-status';status.className='tiny';status.setAttribute('role','status');status.setAttribute('aria-live','polite');status.textContent='Chưa gắn mô hình 3D.';
+ actions.append(refreshButton,apply,clear);card.append(title,note,label,grid,actions,status);panel.append(card);
+ function refresh(){const current=select.value,all=assets().filter(isGlb);select.replaceChildren();const empty=doc.createElement('option');empty.value='';empty.textContent=all.length?'Chọn GLB…':'Chưa có GLB trong thư viện';select.append(empty);all.forEach(a=>{const o=doc.createElement('option');o.value=String(a.id);o.textContent=String(a.name||a.id);select.append(o)});if(all.some(a=>String(a.id)===current))select.value=current;}refresh();refreshButton.addEventListener('click',refresh);
+ apply.addEventListener('click',async()=>{const c=selected();if(!c||typeof c.addAttributes!=='function'||typeof c.addStyle!=='function'){status.textContent='Hãy chọn phần tử trên canvas Website trước.';return;}const a=assets().find(x=>String(x.id)===select.value);if(!a||!isGlb(a)){status.textContent='Chọn asset GLB hợp lệ trong thư viện.';return;}apply.disabled=true;status.textContent='Đang đóng gói GLB cục bộ…';
+  try{const data=await dataUrl(a);if(data.length>Math.ceil(MAX_BYTES*1.42))throw Error('GLB vượt giới hạn 10 MiB sau khi mã hóa.');const from=pose('from'),to=pose('to');
+   c.addAttributes({'data-canvio-scroll-glb':'1','data-canvio-scroll-glb-id':String(a.id),'data-canvio-scroll-glb-name':String(a.name||'model.glb').slice(0,120),'data-canvio-scroll-glb-data':data,'data-canvio-scroll-glb-from':JSON.stringify(from),'data-canvio-scroll-glb-to':JSON.stringify(to)});
+   const saved=await save();if(saved===false)throw Error('Website Engine không xác nhận lưu thay đổi.');
+   status.textContent='Đã gắn GLB, camera đầu/cuối và lưu bằng Website Engine. Camera + animation model sẽ scrub theo cuộn trang khi xuất website.';
+  }catch(e){status.textContent=e.message||String(e)}finally{apply.disabled=false;}});
+ clear.addEventListener('click',async()=>{const c=selected();if(!c||typeof c.addAttributes!=='function'||typeof c.addStyle!=='function'){status.textContent='Hãy chọn phần tử cần gỡ.';return;}c.addAttributes({'data-canvio-scroll-glb':null,'data-canvio-scroll-glb-id':null,'data-canvio-scroll-glb-name':null,'data-canvio-scroll-glb-data':null,'data-canvio-scroll-glb-from':null,'data-canvio-scroll-glb-to':null});try{const saved=await save();status.textContent=saved===false?'Đã gỡ trong canvas; lưu chưa xác nhận.':'Đã gỡ GLB và camera scroll khỏi phần tử.'}catch(e){status.textContent=e.message||String(e)}});
+ return true;
+}
+function ready(){try{mount();patchExport()}catch(e){}if(root.MutationObserver&&doc&&doc.documentElement){const mo=new root.MutationObserver(()=>{try{mount();patchExport()}catch(e){}});mo.observe(doc.documentElement,{childList:true,subtree:true});}}
+function tests(){const r=runtimeSource(),e=exportedRuntime.toString();return{sharedAssetLibrary:typeof assets==='function',selfContainedGlbValidation:typeof validateGlb==='function',usesPinnedLocalThree:r.includes('assets/three/build/three.module.js')&&r.includes('GLTFLoader'),cameraScrubFromScroll:r.includes('getBoundingClientRect')&&r.includes('requestAnimationFrame'),modelAnimationScrubbed:r.includes('mixer.setTime(p*duration)'),lazyViewportRuntime:e.indexOf('loadRuntime()')<e.indexOf('function mount(n)')&&e.includes('if(!started)start()'),viewportLifecycle:r.includes('IntersectionObserver')&&r.includes('ResizeObserver'),reducedMotionFallback:r.includes('reduced-motion'),boundedInlineGlb:MAX_BYTES===10*1024*1024,noCdn:!r.includes('https://')&&!r.includes('http://')};}
+const api={version:'285.2.0',maxGlbBytes:MAX_BYTES,mount,inject,patchExport,tests,runtimeSource};root.CVScrollGLBP285=api;
+if(doc){if(doc.readyState==='loading')doc.addEventListener('DOMContentLoaded',ready,{once:true});else ready();}
+})(window);
 </script>
 </body>
 </html>

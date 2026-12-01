@@ -4972,3 +4972,11 @@ For the full visual contract, see CANVIO_DESIGN_SYSTEM.md. Preserve preceding gu
 - Áp dụng palette gọi P261 để cập nhật Brand Kit/theme hiện có; lưu gọi P261 để lưu trong tài liệu dự án hiện tại. Không tạo cơ sở dữ liệu, IndexedDB namespace hay API mới.
 - Tab/icon/nút nhấn của Asset Hub chuyển sang token var(--cv-accent) và var(--cv-on-accent) thay vì màu xanh cố định để theo theme đang chọn.
 - Trạng thái ở commit ứng viên: chờ exact-head CI, P143, Node và Chromium; không được tuyên bố merge hoặc nghiệm thu trước kết quả.
+
+
+## P285 — Website Motion 3D Scroll and GLB Camera (merged source; browser gates pending)
+
+- P285.1 source: canvio-p285-scroll-story.js, canonical lot canvio-lot285, API CVScrollStoryP285. It reuses the existing Website Motion Builder, selected GrapesJS component, CV.engines.web.save() and P119 easing registry; it does not create a second editor, timeline or project store.
+- P285.2 source: canvio-p285-glb-scroll.js, canonical lot canvio-lot285-glb, API CVScrollGLBP285. It reads GLB from CV.assets, caps embedded GLB payload at 10 MiB, and uses the existing local Three.js r187 runtime. Exported HTML requires the assets/three/ runtime folder alongside the HTML; it is not a self-contained one-file export.
+- Both modules provide reduced-motion/static fallback and avoid CDN/paid API dependencies. Safari, Firefox, physical-device performance and production GLB visual review remain manual acceptance gates.
+- P284: canvio-p284-brand-color-studio.js / canvio-lot284, 40 original palettes across eight groups, reusing P261 Brand Kit and P264 Asset Library. Muted text roles are checked against AA contrast.

@@ -62,3 +62,8 @@
 | P124.4 selected component layouts | Node/Chromium selected Grid/Stack/Row/Split, responsive CSS, whitelisted variants, existing CSS Manager/save path, P143 parity | No structural tree conversion, nested variants, drag/resize, complex user-project or assistive-technology certification. |
 
 | P135.2 editable Pixel adjustment stack | Node PNG metadata/CRC/32-layer round-trip; hosted Chromium snapshot → reload → native restore and unchanged raster check; P143 standalone/embedded parity | Independent two-device/cloud sync, third-party PNG re-encoding, masks/local corrections, smart objects, clone/patch and liquify remain unverified/out of scope. |
+
+
+| P284/P285 | P284: 40 palettes, P261 apply/save, Asset Hub mobile navigation; P285.1: five scroll effects, existing Website Engine save, CSS export; P285.2: shared Asset Library GLB, 10 MiB cap, local Three.js runtime, reduced-motion fallback | Focused Node assertions; hosted Chromium exact-main run; Safari/Firefox/physical mobile/real GLB/live publish still required. |
+
+P284/P285

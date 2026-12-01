@@ -1117,3 +1117,11 @@ Chạy CI thật trên GitHub cho PR #107; thử trên Chrome thật, bàn phím
 - Đã chuẩn bị kiểm thử Node cho 40 palette, 8 nhóm, sáu mã màu, cặp tương phản theo WCAG và bridge apply/save tới P261.
 - Đã thêm Chromium acceptance cho tab Brand Kit hợp nhất, lọc/tìm tiếng Việt, áp dụng màu vào brand/theme owner hiện có, lưu project-scoped kit và mobile overflow.
 - Chưa chạy workflow exact-head tại thời điểm tạo candidate; không ghi nhận PASS/merge cho tới khi GitHub Actions trả kết quả. Safari/Firefox và máy thật chưa chạy.
+
+
+## P284/P285 mainline QA status — 2026-12-02
+
+- In-memory module assertions: P284 10/10; P285.1 8/8; P285.2 10/10. No failed assertions in these isolated source/API checks.
+- Mainline index-sync workflow runs node --check, P284 Node tests, P285.1 Node tests and P285.2 Node tests before committing index.html and P143 registry changes.
+- Hosted Chromium end-to-end is not certified by the in-memory assertions. The prior hosted runs stalled during Ubuntu package/browser setup or the long same-origin runtime suite; rerun and record exact-head results before claiming full acceptance.
+- Remaining manual gates: Safari, Firefox, physical mobile devices, production GLB visual quality, exported-site assets/three deployment, and real published-page review.

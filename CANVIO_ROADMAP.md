@@ -2020,3 +2020,11 @@ Còn dở (P240–P248 đã có trên `main` nhưng phần lớn mới một ph�
 - Áp dụng và lưu qua API P261 hiện có; dự án vẫn sở hữu Brand Kit, theme vẫn dùng token chung; không thêm API, remote asset fetch hay kho dữ liệu.
 - Active/selected controls của P264 dùng var(--cv-accent) / var(--cv-on-accent) để đồng bộ màu theme.
 - Nghiệm thu: candidate cho đến khi workflow exact-head chạy P143 + Node + Chromium. Safari/Firefox và máy thật vẫn là kiểm thử thủ công riêng.
+
+
+## P284/P285 — Mainline integration (2026-12-02)
+
+- P284 is merged: unified Asset Library brand tab, 40 reusable color palettes, Vietnamese search/category filtering, existing P261 apply/save bridge, and mobile Asset Hub navigation correction.
+- P285.1 adds five CSS view-timeline 3D scroll effects to the existing Website Motion Builder. P285.2 adds bounded GLB camera scroll choreography through the existing Asset Library, Website Engine and local Three.js r187 runtime.
+- Sources are embedded in canonical index.html and paired in the P143 source map by the mainline index-sync workflow.
+- Module/source assertions are checked by Node. Hosted Chromium acceptance is still pending where the GitHub Actions runner is stalled; Safari/Firefox/physical device and live publish remain manual gates.

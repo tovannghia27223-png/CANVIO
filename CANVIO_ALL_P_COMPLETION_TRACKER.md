@@ -529,3 +529,8 @@ The successful workflow also completed canonical index restoration, P143 parity/
 | P | Trạng thái | Đã hoàn thành | Còn mở |
 |---|---|---|---|
 | P280.13 | Merged · PR #130 · `a3fb787` | P264 gom Graphics/P260 Charts/P257 Packs/P268 Local Library/P280 Photos/P259 Typography vào một Asset Library; cùng owner `CV.assets`; 66 IconPark SVG; canonical index/P143 build và hosted Node/Chromium workflow #1284 SUCCESS | Live Openverse/Commons CORS và license review; Safari/Firefox/thiết bị thật; 14 manual P70 gates; không claim MP4/H.264, cloud sync hoặc reverse-image web search. |
+
+
+| P284/P285 | P284 brand palette tab and P285 3D scroll/GLB camera modules merged into mainline; canonical index/P143 sync and focused Node verification automated | Hosted Chromium and cross-browser/device gates remain pending; do not mark full acceptance until exact-main browser evidence is green. |
+
+P284/P285 mainline integration
