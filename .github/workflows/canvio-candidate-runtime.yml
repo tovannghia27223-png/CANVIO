@@ -608,10 +608,10 @@ jobs:
             command -v "$tool" >/dev/null 2>&1 || missing+=("$tool")
           done
           if (("${#missing[@]}" > 0)); then
-            if ! timeout 300 sudo apt-get install -y --no-install-recommends "${missing[@]}"; then
-              echo "Cached apt package index was insufficient; refreshing with bounded network retries."
-              timeout 180 sudo apt-get update -o Acquire::Retries=1 -o Acquire::http::Timeout=20 -o Acquire::https::Timeout=20
-              timeout 300 sudo apt-get install -y --no-install-recommends "${missing[@]}"
+            if ! timeout 75 sudo apt-get install -y --no-install-recommends "${missing[@]}"; then
+              echo "Cached apt package index was insufficient; refreshing with a strict 120-second ceiling."
+              timeout 120 sudo apt-get update -o Acquire::Retries=0 -o Acquire::http::Timeout=15 -o Acquire::https::Timeout=15
+              timeout 180 sudo apt-get install -y --no-install-recommends "${missing[@]}"
             fi
           fi
           command -v zip >/dev/null
