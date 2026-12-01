@@ -770,15 +770,15 @@ jobs:
           const file='index.html',source=fs.readFileSync('canvio-p285-scroll-story.js','utf8').trim();
           const id='canvio-lot285',open='<script id="'+id+'">',close='</script>';
           if(!source.includes("version:'285.1.0'")||!source.includes('CVScrollStoryP285'))throw new Error('P285 source contract/version missing');
-          let html=fs.readFileSync(file,'utf8'),tag=open+'\n'+source+'\n'+close,pos=html.indexOf(open);
-          if(pos>=0){const end=html.indexOf(close,pos);if(end<0)throw new Error('P285 embedded lot is not closed');html=html.slice(0,pos)+tag+html.slice(end+close.length);}
-          else{const at=html.lastIndexOf('</body>');if(at<0)throw new Error('P285 body close missing');html=html.slice(0,at)+tag+'\n'+html.slice(at);}
+          let html=fs.readFileSync(file,'utf8'),tag=open+'\n'+source+'\n'+close,embedAt=html.indexOf(open);
+          if(embedAt>=0){const end=html.indexOf(close,embedAt);if(end<0)throw new Error('P285 embedded lot is not closed');html=html.slice(0,embedAt)+tag+html.slice(end+close.length);}
+          else{const bodyAt=html.lastIndexOf('</body>');if(bodyAt<0)throw new Error('P285 body close missing');html=html.slice(0,bodyAt)+tag+'\n'+html.slice(bodyAt);}
           if((html.match(/id="canvio-lot285"/g)||[]).length!==1)throw new Error('P285 duplicate/missing inline lot');
           fs.writeFileSync(file,html,'utf8');
           const mapPath='tests/p143/source-module-map.json',map=JSON.parse(fs.readFileSync(mapPath,'utf8'));
           const item={source:'canvio-p285-scroll-story.js',scriptId:id};
-          const at=map.modules.findIndex(x=>x.source===item.source||x.scriptId===id);
-          if(at>=0)map.modules[at]=item;else map.modules.push(item);
+          const mapAt=map.modules.findIndex(x=>x.source===item.source||x.scriptId===id);
+          if(mapAt>=0)map.modules[mapAt]=item;else map.modules.push(item);
           map.totalModules=map.modules.length;
           map.description=String(map.description||'').replace(/\d+ standalone/g,map.totalModules+' standalone');
           const sources=map.modules.map(x=>x.source),ids=map.modules.map(x=>x.scriptId);
