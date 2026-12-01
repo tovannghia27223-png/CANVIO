@@ -1,0 +1,26 @@
+'use strict';
+const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
+const root=path.resolve(__dirname,'../..');
+const source=fs.readFileSync(path.join(root,'canvio-p285-scroll-story.js'),'utf8');
+const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
+const map=JSON.parse(fs.readFileSync(path.join(root,'tests/p143/source-module-map.json'),'utf8'));
+const document={readyState:'loading',addEventListener(){},getElementById(){return null;}};
+const context={console,Math,Number,String,Array,Object,JSON,document,MutationObserver:undefined};context.window=context;context.document=document;vm.createContext(context);
+vm.runInContext(source,context,{filename:'canvio-p285-scroll-story.js'});
+const api=context.CVScrollStoryP285;if(!api)throw new Error('P285 API missing');
+let count=0;function ck(name,value){if(!value)throw new Error('FAIL '+name);count++;console.log('PASS '+name);}
+const t=api.tests();
+Object.entries(t).forEach(([k,v])=>ck(k,v===true));
+const sample='<!doctype html><html><head></head><body><main data-canvio-scroll-story="depth-3d"></main></body></html>';
+const out=api.exportCss(sample);
+ck('export injects one scoped runtime style',out.includes('id="canvio-p285-scroll-runtime"')&&out.indexOf('id="canvio-p285-scroll-runtime"')===out.lastIndexOf('id="canvio-p285-scroll-runtime"'));
+ck('export does not add external script or CDN',!/<script[^>]+src=/i.test(out)&&!/(https?:)?\\/\\//i.test(out));
+ck('export idempotent',api.exportCss(out)===out);
+ck('export places stylesheet before head close',out.indexOf('canvio-p285-scroll-runtime')<out.indexOf('</head>'));
+ck('export leaves content visible without scroll timeline support',/prefers-reduced-motion:reduce/.test(out)&&/animation-timeline:view\\(block\\)/.test(out));
+const inline=(html.match(/<script\\b[^>]*id=["']canvio-lot285["'][^>]*>([\\s\\S]*?)<\\/script>/i)||[])[1]||'';
+ck('canonical P285 lot exists',!!inline);
+ck('standalone and embedded P285 sources match',inline.trim().replace(/\\r\\n/g,'\\n')===source.trim().replace(/\\r\\n/g,'\\n'));
+const pair=map.modules.filter(x=>x.source==='canvio-p285-scroll-story.js'&&x.scriptId==='canvio-lot285');
+ck('P143 registry has exactly one P285 pair',pair.length===1&&map.totalModules===map.modules.length&&new Set(map.modules.map(x=>x.source)).size===map.modules.length&&new Set(map.modules.map(x=>x.scriptId)).size===map.modules.length);
+console.log('P285 PASS: '+count+' assertions');
