@@ -30,8 +30,8 @@ async function dataUrl(asset){
  }
  if(!blob)throw Error('Asset GLB chưa có bytes cục bộ khả dụng; không tải URL ngoài.');
  if(blob.size<20||blob.size>MAX_BYTES)throw Error('GLB nhúng website phải từ 20 byte đến 10 MiB; hãy tối ưu mô hình.');
- validateGlb(await blob.arrayBuffer());
- return await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(String(r.result));r.onerror=()=>reject(Error('Không đọc được GLB từ Asset Library.'));r.readAsDataURL(blob);});
+ const buffer=await blob.arrayBuffer();validateGlb(buffer);const canonicalBlob=new Blob([buffer],{type:'model/gltf-binary'});
+ return await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(String(r.result));r.onerror=()=>reject(Error('Không đọc được GLB từ Asset Library.'));r.readAsDataURL(canonicalBlob);});
 }
 function save(){const w=root.CV&&root.CV.engines&&root.CV.engines.web;if(!w||typeof w.save!=='function')throw Error('Website Engine chưa sẵn sàng lưu.');return w.save();}
 function pose(p){return{yaw:clamp($('cv285-glb-'+p+'-yaw').value,-360,360),pitch:clamp($('cv285-glb-'+p+'-pitch').value,-89,89),fov:clamp($('cv285-glb-'+p+'-fov').value,30,120),distance:clamp($('cv285-glb-'+p+'-distance').value,.5,12)};}
