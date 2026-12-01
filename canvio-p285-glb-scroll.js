@@ -6,7 +6,7 @@
 if(root.CVScrollGLBP285)return;
 const doc=root.document,MAX_BYTES=10*1024*1024,$=id=>doc&&doc.getElementById(id);
 const clamp=(v,min,max)=>Math.max(min,Math.min(max,Number.isFinite(+v)?+v:min));
-const assets=()=>{try{return root.CV&&CV.assets&&typeof CV.assets.list==='function'?CV.assets.list():[]}catch(e){return[]}};
+const assets=()=>{try{return root.CV&&root.CV.assets&&typeof root.CV.assets.list==='function'?root.CV.assets.list():[]}catch(e){return[]}};
 const isGlb=a=>/\.glb$/i.test(String(a&&a.name||''))||/model\/gltf-binary/i.test(String(a&&a.mime||''));
 function selected(){const w=root.CVWeb;return w&&typeof w.getSelected==='function'?w.getSelected():null;}
 function validateGlb(buffer){
@@ -33,7 +33,7 @@ async function dataUrl(asset){
  const buffer=await blob.arrayBuffer();validateGlb(buffer);const canonicalBlob=new Blob([buffer],{type:'model/gltf-binary'});
  return await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(String(r.result));r.onerror=()=>reject(Error('Không đọc được GLB từ Asset Library.'));r.readAsDataURL(canonicalBlob);});
 }
-function save(){const w=root.CV&&root.CV.engines&&root.CV.engines.web;if(!w||typeof w.save!=='function')throw Error('Website Engine chưa sẵn sàng lưu.');return w.save();}
+function save(){const web=root.CV&&root.CV.engines&&root.CV.engines.web;if(!web||typeof web.save!=='function')throw Error('Website Engine chưa sẵn sàng lưu.');return web.save();}
 function pose(p){return{yaw:clamp($('cv285-glb-'+p+'-yaw').value,-360,360),pitch:clamp($('cv285-glb-'+p+'-pitch').value,-89,89),fov:clamp($('cv285-glb-'+p+'-fov').value,30,120),distance:clamp($('cv285-glb-'+p+'-distance').value,.5,12)};}
 function field(id,label,min,max,value){const w=doc.createElement('label');w.className='field cv285-field';const t=doc.createElement('span');t.className='tiny';t.textContent=label;const i=doc.createElement('input');i.id=id;i.type='number';i.min=min;i.max=max;i.value=value;i.className='input';w.append(t,i);return w;}
 async function exportedRuntime(){
