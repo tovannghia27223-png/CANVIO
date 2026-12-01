@@ -9,6 +9,8 @@ new vm.Script(source,{filename:'canvio-p285-glb-scroll.js'});
 new vm.Script(api.runtimeSource(),{filename:'canvio-p285-glb-runtime.mjs'});
 let count=0;function ck(name,v){if(!v)throw Error('FAIL '+name);count++;console.log('PASS '+name);}
 Object.entries(api.tests()).forEach(([k,v])=>ck(k,v===true));
+new vm.Script(source,{filename:'canvio-p285-glb-scroll.js'});
+new vm.Script(api.runtimeSource(),{filename:'canvio-p285-glb-runtime.mjs'});
 const sample='<!doctype html><html><head></head><body><section data-canvio-scroll-glb="1" data-canvio-scroll-glb-data="data:model/gltf-binary;base64,AAAA"></section></body></html>';
 const out=api.inject(sample);
 ck('GLB export adds scoped stage styles',out.includes('id="canvio-p285-glb-style"')&&out.includes('.canvio-p285-glb-stage'));
