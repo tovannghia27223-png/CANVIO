@@ -26,9 +26,10 @@ with sync_playwright() as p:
    getAttributes(){return Object.assign({},data)},getStyle(){return Object.assign({},data.style||{})}
   };
   window.__p285Component=component;window.CVWeb={getSelected:()=>component};
-  window.__p285Saves=0;CV.engines.web.save=()=>{window.__p285Saves++;return true;};
+  window.__p285Saves=0;CV.engines.web.save=()=>new Promise(resolve=>setTimeout(()=>{window.__p285Saves++;resolve(true)},20));
  }""")
  page.select_option('#cv285-effect','depth-3d');page.locator('#cv285-depth').evaluate("el=>{el.value='72';el.dispatchEvent(new Event('input',{bubbles:true}));}");page.locator('#cv285-angle').evaluate("el=>{el.value='18';el.dispatchEvent(new Event('input',{bubbles:true}));}");page.click('#cv285-apply')
+ page.wait_for_function("document.querySelector('#cv285-status').textContent.includes('lưu bằng Website Engine hiện tại')",timeout=5000)
  checks['selected_component_receives_3D_scroll_metadata']=page.evaluate("__p285Component.getAttributes()['data-canvio-scroll-story']==='depth-3d'&&__p285Component.getStyle()['--cv285-depth']==='72px'&&__p285Component.getStyle()['--cv285-angle']==='18deg'")
  checks['existing_Website_Engine_save_owner_used']=page.evaluate("__p285Saves===1")
  exported=page.evaluate("""()=>{
@@ -39,6 +40,7 @@ with sync_playwright() as p:
  checks['published_HTML_has_reduced_motion_fallback']='prefers-reduced-motion:reduce' in exported
  checks['published_HTML_has_no_external_dependency']='https://' not in exported and '<script src=' not in exported
  page.click('#cv285-clear')
+ page.wait_for_function("document.querySelector('#cv285-status').textContent.includes('đã gỡ hiệu ứng và lưu thay đổi')",timeout=5000)
  checks['clear_removes_scroll_story_metadata']=page.evaluate("!__p285Component.getAttributes()['data-canvio-scroll-story']&&!__p285Component.getStyle()['--cv285-depth']")
  checks['zero_page_errors']=len(errors)==0
  browser.close()
