@@ -28,7 +28,7 @@ with sync_playwright() as p:
     page=context.new_page()
     page.on('pageerror',lambda e:errors.append(str(e)[:240]))
     page.on('request',lambda req:requests.append(req.url))
-    page.route('**/*',lambda route:route.continue_() if route.request.url.startswith((base,'https://api.openverse.org/','https://commons.wikimedia.org/','https://photo-fixture.test/','https://source-fixture.test/','https://creator.fixture.test/','blob:','data:')) else route.abort())
+    page.route('**/*',lambda route:route.continue_() if route.request.url.startswith((base,'https://api.openverse.org/','https://commons.wikimedia.org/','https://pixabay.com/','https://photo-fixture.test/','https://source-fixture.test/','https://creator.fixture.test/','blob:','data:')) else route.abort())
     def openverse_route(route):
         if 'fallback' in route.request.url:
             route.fulfill(status=503,content_type='application/json',headers={'access-control-allow-origin':'*'},body='{}')
@@ -84,6 +84,32 @@ with sync_playwright() as p:
     page.set_input_files('#cv280-sim-file',{'name':'same-image.png','mimeType':'image/png','buffer':PNG})
     page.wait_for_selector('#cv280-sim-grid .cv280-card',timeout=20000)
     check('local image similarity finds the matching photo without network', '100%' in page.locator('#cv280-sim-grid').inner_text())
+    # Pixabay with the user's own key (mocked here; the key below is a fixture).
+    page.click('#cv264-card [data-tab=photo]')
+    fake='1234567-0123456789abcdef012345678'
+    pix=[]
+    def pix_route(route):
+        pix.append(route.request.url)
+        if '/api/' in route.request.url:
+            route.fulfill(status=200,content_type='application/json',headers={'access-control-allow-origin':'*'},body=json.dumps({'totalHits':1,'hits':[{'id':7,'tags':'ngan hang, tiet kiem','user':'Pix Author','pageURL':'https://pixabay.com/illustrations/bank-7/','webformatURL':'https://pixabay.com/get/a_640.png','largeImageURL':'https://pixabay.com/get/a_1280.png','imageWidth':2,'imageHeight':2,'type':'illustration'}]}))
+        else:
+            route.fulfill(status=200,content_type='image/png',headers={'access-control-allow-origin':'*'},body=PNG)
+    page.route('https://pixabay.com/**',pix_route)
+    page.select_option('#cv280-provider','pixabay')
+    page.fill('#cv280-query','ngân hàng');page.click('#cv280-search')
+    page.wait_for_function("document.querySelector('#cv280-status').textContent.includes('Chưa có khóa')")
+    check('Pixabay asks for the user key and sends nothing without it',not pix and page.locator('#cv280-key').is_visible() and page.locator('#cv280-license-filter').is_hidden())
+    page.fill('#cv280-key',fake);page.click('#cv280-key-save')
+    check('saved key is not left on screen',page.input_value('#cv280-key')=='' and page.locator('#cv280-key-clear').is_visible())
+    page.click('#cv280-search');page.wait_for_function("document.querySelector('#cv280-grid').textContent.includes('Pix Author')",timeout=20000)
+    page.click('#cv280-grid .cv280-card');n=page.evaluate("CV.assets.list().length");page.click('#cv280-add')
+    page.wait_for_function("CV.assets.list().length==="+str(n+1),timeout=20000,polling=150)
+    pm=page.evaluate("(()=>{const a=CV.assets.list()[0],m=JSON.parse(localStorage.getItem('canvio145:meta'))[a.id];return m})()")
+    check('Pixabay picture is stored locally with its source and licence',pm['provider']=='Pixabay' and pm['license']=='site-free' and pm['author']=='Pix Author' and page.evaluate("CV.assets.list()[0].data.startsWith('data:image/')"))
+    check('key never reaches backup-visible storage or metadata',page.evaluate("k=>Object.keys(localStorage).filter(n=>/^canvio/i.test(n)).every(n=>!String(localStorage.getItem(n)).includes(k))",fake))
+    page.click('#cv280-key-clear')
+    check('key can be removed',page.evaluate("localStorage.getItem('cv.local.pixabay.apikey')===null"))
+    page.select_option('#cv280-provider','open')
     # Font tab front-end is in this same hub; old P259 card is hidden.
     page.click('#cv264-card [data-tab=fonts]')
     page.wait_for_selector('#cv280-font-grid .cv280-font-item',timeout=15000)
@@ -95,6 +121,6 @@ with sync_playwright() as p:
     check('no uncaught browser errors',not errors)
     browser.close()
 server.shutdown()
-report={'suite':'CANVIO_P280_OPEN_PHOTO_AND_UNIFIED_ASSET_HUB','checks':checks,'pageErrors':errors,'openverseRequests':sum('api.openverse.org' in u for u in requests),'unexpectedExternalRequests':[u for u in requests if not u.startswith((base,'https://api.openverse.org/','https://commons.wikimedia.org/','https://photo-fixture.test/','https://source-fixture.test/','https://creator.fixture.test/','blob:','data:'))],'failed':[k for k,v in checks.items() if not v]}
+report={'suite':'CANVIO_P280_OPEN_PHOTO_AND_UNIFIED_ASSET_HUB','checks':checks,'pageErrors':errors,'openverseRequests':sum('api.openverse.org' in u for u in requests),'unexpectedExternalRequests':[u for u in requests if not u.startswith((base,'https://api.openverse.org/','https://commons.wikimedia.org/','https://pixabay.com/','https://photo-fixture.test/','https://source-fixture.test/','https://creator.fixture.test/','blob:','data:'))],'failed':[k for k,v in checks.items() if not v]}
 print(json.dumps(report,ensure_ascii=False,indent=2))
 sys.exit(1 if report['failed'] or errors or report['unexpectedExternalRequests'] else 0)

@@ -4958,3 +4958,9 @@ For the full visual contract, see CANVIO_DESIGN_SYSTEM.md. Preserve preceding gu
 - Thư viện (`#cv264-card`) nằm đầu trang Tài nguyên. Công cụ cũ giữ nguyên trong trang nhưng đóng sẵn; mỗi công cụ có một nút trong `#cv-asset-jump`, bấm để mở, bấm lại để đóng (`CVAssetHubP264.reveal`). Không xóa chức năng nào.
 - Thêm khối mới vào `#page-assets` phải thêm nút vào `JUMPS` (P258); test P264 báo lỗi nếu thiếu.
 - Mỗi ô trong thư viện có nút “+” để chèn ngay. `CV.assets.use` giữ đúng tỉ lệ ảnh.
+
+## P280.14 — Pixabay bằng khóa của người dùng (2026-12-01)
+
+- Tab Ảnh chụp có thêm nguồn Pixabay (ảnh, hình minh họa). Người dùng tự dán khóa; khóa lưu ở `cv.local.pixabay.apikey` (không có tiền tố `canvio` nên không vào backup/Cloud Sync), bị xóa khi xóa toàn bộ dữ liệu. Không đưa khóa vào mã nguồn, repo, test.
+- Chỉ gọi khi bấm Tìm; đệm kết quả 24 giờ; ảnh thêm vào được tải về `CV.assets` (giấy phép `site-free`), không hotlink lâu dài.
+- Chưa thử với Pixabay thật (CORS, khóa thật); test dùng dữ liệu giả lập.
