@@ -95,7 +95,7 @@ function makeRange(id,label,min,max,value){
 }
 function mount(){
  const panel=$('canvio-web-motion');if(!panel||$('cv285-card'))return false;
- const card=doc.createElement('section');card.id='cv285-card';card.className='card';
+ const card=doc.createElement('section');card.id='cv285-card';card.className='cv285-card';card.style.border='1px solid var(--cv-line,rgba(128,128,128,.25))';card.style.background='var(--cv-surface,transparent)';card.style.borderRadius='12px';card.style.padding='12px';
  const heading=doc.createElement('div');heading.className='tiny';heading.textContent='3D Scroll Story · P285';
  const intro=doc.createElement('p');intro.className='tiny';intro.textContent='Chọn phần tử trên canvas, chọn chuyển động cuộn và áp dụng. Bản xuất dùng CSS gốc, không cần CDN.';
  const grid=doc.createElement('div');grid.className='cv285-grid';grid.style.display='grid';grid.style.gridTemplateColumns='repeat(auto-fit,minmax(160px,1fr))';grid.style.gap='8px';card.style.marginTop='12px';
