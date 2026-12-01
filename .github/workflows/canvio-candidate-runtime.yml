@@ -600,6 +600,7 @@ jobs:
           NODE
 
       - name: Verify native test utilities
+        timeout-minutes: 15
         shell: bash
         run: |
           set -euo pipefail
@@ -1413,6 +1414,7 @@ jobs:
           node tests/hosted/p107-portable-roundtrip.cjs
 
       - name: Install Chromium and Playwright for hosted runtime acceptance
+        timeout-minutes: 20
         shell: bash
         run: |
           set -euo pipefail
