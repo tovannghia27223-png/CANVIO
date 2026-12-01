@@ -20,9 +20,9 @@ P287 implements a first local production lane for that visual language. Transpar
 
 1. Builds an editable six-scene storyboard from a product, service or business brief: hook, problem, reveal, features, proof and CTA.
 2. Supports 16:9 and 9:16, with a 15–60 second target duration.
-3. Renders a 30 fps Canvas2D composition locally with a product-phone mockup, animated interface panels, floating local images, layered cards, chart-style illustration, captions and motion accents.
-4. Accepts up to 10 local PNG/JPEG/WebP images (8 MiB each, 30 MiB total), plus optional local voice and music files.
-5. Can reuse the existing P252 on-device Vietnamese TTS when its model is installed. It synthesizes each scene separately, checks that narration fits its scene, and schedules the voice clips on the audio track. It does not create a second TTS engine.
+3. Renders a 30 fps Canvas2D composition locally with a product-phone mockup, animated interface panels, floating local images, layered cards, chart-style illustration, captions and motion accents. Scene boundaries can be quantized to a user-selected 60–180 BPM beat grid (default 120 BPM).
+4. Accepts up to 10 local PNG/JPEG/WebP images (8 MiB each, 30 MiB total), optional local voice and music, and up to six scene-ordered SFX files.
+5. Can reuse the existing P252 on-device Vietnamese TTS when its model is installed. It synthesizes each scene separately, checks that narration fits its scene, schedules voice clips on the audio track, and ducks the music bed during narration with a short recovery ramp. It does not create a second TTS engine.
 6. Records a WebM via the browser's `MediaRecorder`, then hands the resulting file to the existing `CV.assets.addBlob()` and `CV.engines.video.importFiles()` owners.
 
 ## Ownership and safety boundaries
@@ -39,6 +39,8 @@ P287 implements a first local production lane for that visual language. Transpar
 - P287 is a local motion-graphics renderer, **not** a generative text-to-video model and not a live AgentKit runtime.
 - Depth is a 2.5D illusion built from Canvas2D transforms, shadows and parallax; it is not a true 3D scene editor or physically based 3D renderer.
 - The output is WebM. This candidate does not claim MP4-with-audio export; audio MP4 muxing remains a separate engineering task.
+- Beat sync is a deterministic BPM grid for scene boundaries, not automatic beat detection or bar-splicing of the uploaded song. SFX files are assigned in scene order; no waveform editor or per-frame sound placement is provided.
+- Music ducking is a fixed local gain envelope around the known narration clip durations, not a loudness-measured broadcast mix.
 - Captions are scene-level overlays, not word-level forced-aligned captions.
 - Transparent cut-out quality depends on the user's source PNG/WebP; P287 does not run AI background removal itself.
 - Actual quality depends on the user's image/video assets and art direction. The six-scene draft still requires human editorial review.
@@ -48,7 +50,7 @@ P287 implements a first local production lane for that visual language. Transpar
 ## Verification performed for this candidate
 
 - `node --check canvio-p287-cinematic-director.js`
-- `node tests/p287/run-p287-tests.cjs` — **15/15** source/contract tests pass locally. The test harness mocks `MediaRecorder`, `AudioContext`, and the P252 TTS boundary; it is not proof of a real browser export.
+- `node tests/p287/run-p287-tests.cjs` — **17** source/contract tests are defined; rerun on the updated branch and confirm CI before claiming pass. The test harness mocks `MediaRecorder`, `AudioContext`, and the P252 TTS boundary; it is not proof of a real browser export.
 - A local browser preview was attempted, but Chromium navigation was blocked by the execution environment (`ERR_BLOCKED_BY_ADMINISTRATOR`). No browser/hosted acceptance is claimed.
 
 ## Required before any later integration
