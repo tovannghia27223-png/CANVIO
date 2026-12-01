@@ -17,7 +17,7 @@ with sync_playwright() as p:
  page.wait_for_function("!!(window.CV&&window.CVScrollGLBP285&&window.CVScrollStoryP285)",timeout=90000,polling=500)
  page.evaluate("""()=>{
   const json=JSON.stringify({asset:{version:'2.0'},scene:0,scenes:[{nodes:[]}],nodes:[]}),padded=json+' '.repeat((4-json.length%4)%4),chunk=new TextEncoder().encode(padded),buffer=new ArrayBuffer(20+chunk.length),view=new DataView(buffer);view.setUint32(0,0x46546c67,true);view.setUint32(4,2,true);view.setUint32(8,buffer.byteLength,true);view.setUint32(12,chunk.length,true);view.setUint32(16,0x4e4f534a,true);new Uint8Array(buffer,20).set(chunk);window.__p285glbAsset={id:'p285-test-glb',name:'scroll-smoke.glb',mime:'model/gltf-binary',blob:new Blob([buffer],{type:'model/gltf-binary'})};Object.defineProperty(CV,'assets',{configurable:true,writable:true,value:{list:()=>[window.__p285glbAsset]}});
-  const data={};window.__p285glbComponent={addAttributes(v){for(const [k,x] of Object.entries(v)){if(x===null)delete data[k];else data[k]=x;}},addStyle(v){data.style=data.style||{};for(const [k,x] of Object.entries(v)){if(x===null)delete data.style[k];else data.style[k]=x;}},getAttributes(){return data;},getStyle(){return data.style||{};}};
+  const data={style:{color:'#123456'}};window.__p285glbComponent={addAttributes(v){for(const [k,x] of Object.entries(v)){if(x===null)delete data[k];else data[k]=x;}},addStyle(v){data.style=data.style||{};for(const [k,x] of Object.entries(v)){if(x===null)delete data.style[k];else data.style[k]=x;}},getAttributes(){return data;},getStyle(){return data.style||{};}};
   window.CVWeb={getSelected:()=>window.__p285glbComponent};window.__p285glbSaves=0;CV.engines.web.save=()=>{window.__p285glbSaves++;return true;};
  }""")
  page.evaluate("CV.go('webEngine')")
@@ -26,7 +26,7 @@ with sync_playwright() as p:
  page.select_option('#cv285-glb-asset','p285-test-glb')
  page.click('#cv285-glb-apply')
  page.wait_for_function("!!window.__p285glbComponent.getAttributes()['data-canvio-scroll-glb-data']",timeout=15000)
- checks['selected_component_receives_embedded_local_GLb_and_camera_keyframes']=page.evaluate("""()=>{const a=__p285glbComponent.getAttributes();const f=JSON.parse(a['data-canvio-scroll-glb-from']);const t=JSON.parse(a['data-canvio-scroll-glb-to']);return a['data-canvio-scroll-glb']==='1'&&a['data-canvio-scroll-glb-id']==='p285-test-glb'&&a['data-canvio-scroll-glb-data'].startsWith('data:model/gltf-binary;base64,')&&f.yaw===0&&t.yaw===100&&__p285glbComponent.getStyle()['min-height']==='clamp(320px,65vh,760px)'}""")
+ checks['selected_component_receives_embedded_local_GLb_and_camera_keyframes']=page.evaluate("""()=>{const a=__p285glbComponent.getAttributes();const f=JSON.parse(a['data-canvio-scroll-glb-from']);const t=JSON.parse(a['data-canvio-scroll-glb-to']);return a['data-canvio-scroll-glb']==='1'&&a['data-canvio-scroll-glb-id']==='p285-test-glb'&&a['data-canvio-scroll-glb-data'].startsWith('data:model/gltf-binary;base64,')&&f.yaw===0&&t.yaw===100&&__p285glbComponent.getStyle().color==='#123456'}""")
  checks['existing_Website_Engine_save_owner_used']=page.evaluate("__p285glbSaves===1")
  exported=page.evaluate("""()=>CVScrollGLBP285.inject('<!doctype html><html><head></head><body><section data-canvio-scroll-glb="1"></section></body></html>')""")
  checks['export_contains_local_Three_r187_camera_runtime']='assets/three/build/three.module.js' in exported and 'GLTFLoader' in exported and 'type="module"' in exported
