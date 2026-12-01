@@ -7,7 +7,8 @@ const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
 const map=JSON.parse(fs.readFileSync(path.join(root,'tests/p143/source-module-map.json'),'utf8'));
 const document={readyState:'loading',addEventListener(){},getElementById(){return null;}};
 const context={console,Math,Number,String,Array,Object,JSON,document,MutationObserver:undefined};context.window=context;context.document=document;vm.createContext(context);
-vm.runInContext(p119,context,{filename:'canvio-p119-easing.js'});\nvm.runInContext(source,context,{filename:'canvio-p285-scroll-story.js'});
+vm.runInContext(p119,context,{filename:'canvio-p119-easing.js'});
+vm.runInContext(source,context,{filename:'canvio-p285-scroll-story.js'});
 const api=context.CVScrollStoryP285;if(!api)throw new Error('P285 API missing');
 let count=0;function ck(name,value){if(!value)throw new Error('FAIL '+name);count++;console.log('PASS '+name);}
 const t=api.tests();
