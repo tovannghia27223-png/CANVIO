@@ -1,10 +1,10 @@
 {
   "format": "CANVIO_P143_INLINE_SOURCE_INVENTORY",
   "version": 1,
-  "generatedAt": "2026-12-01T04:53:12.750Z",
+  "generatedAt": "2026-12-01T06:03:21.618Z",
   "source": "restored canonical index.html after hosted workflow integration steps",
   "purpose": "Complete script-tag inventory in browser execution order; known global reference detection is heuristic, not a semantic dependency DAG.",
-  "htmlBytes": 6984408,
+  "htmlBytes": 6989323,
   "scriptTagCount": 227,
   "inlineScriptCount": 227,
   "externalScriptCount": 0,
@@ -82,8 +82,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 401855,
-      "sha256": "6ffa6d5754afaa1d69e06b5c056b28d0739f32b2bcdeb88814c8e8138d783b68",
+      "bytes": 402387,
+      "sha256": "f96e9e72edbc6af132ede10896c9038a17099faf8b6aefaca3a28c8b6bbfccfc",
       "exportedGlobals": [
         "CV",
         "CV190PosterSamples",
@@ -149,14 +149,14 @@
             "name": "__canvio10Keys",
             "count": 1,
             "lines": [
-              3877
+              3888
             ]
           },
           {
             "name": "__cvImg",
             "count": 2,
             "lines": [
-              2870
+              2881
             ]
           },
           {
@@ -171,21 +171,21 @@
             "count": 2,
             "lines": [
               1057,
-              3886
+              3897
             ]
           },
           {
             "name": "AudioContext",
             "count": 1,
             "lines": [
-              3586
+              3597
             ]
           },
           {
             "name": "confirm",
             "count": 2,
             "lines": [
-              3424
+              3435
             ]
           },
           {
@@ -206,72 +206,72 @@
             "name": "CVAudioMix",
             "count": 1,
             "lines": [
-              3814
+              3825
             ]
           },
           {
             "name": "CVEasingP119",
             "count": 1,
             "lines": [
-              3477
+              3488
             ]
           },
           {
             "name": "CVHealth",
             "count": 1,
             "lines": [
-              3663
+              3674
             ]
           },
           {
             "name": "CVMediaOPFSP133",
             "count": 3,
             "lines": [
-              3442,
-              3468,
-              3469
+              3453,
+              3479,
+              3480
             ]
           },
           {
             "name": "CVPhotoTools",
             "count": 5,
             "lines": [
-              3506,
-              3510,
-              3512,
-              3519,
-              3524
+              3517,
+              3521,
+              3523,
+              3530,
+              3535
             ]
           },
           {
             "name": "CVWebsitePublishQC",
             "count": 1,
             "lines": [
-              3424
+              3435
             ]
           },
           {
             "name": "CVZip",
             "count": 1,
             "lines": [
-              2459
+              2470
             ]
           },
           {
             "name": "dispatchEvent",
             "count": 4,
             "lines": [
-              3873,
-              3897,
-              3899,
-              3910
+              3884,
+              3908,
+              3910,
+              3921
             ]
           },
           {
             "name": "grapesjs",
             "count": 1,
             "lines": [
-              3419
+              3430
             ]
           },
           {
@@ -285,8 +285,8 @@
             "name": "indexedDB",
             "count": 2,
             "lines": [
-              3238,
-              3441
+              3249,
+              3452
             ]
           },
           {
@@ -300,36 +300,36 @@
             "name": "Konva",
             "count": 3,
             "lines": [
-              3386,
-              3389,
-              3899
+              3397,
+              3400,
+              3910
             ]
           },
           {
             "name": "MediaRecorder",
             "count": 6,
             "lines": [
-              3290,
-              3767,
-              3776,
-              3777,
-              3816,
-              3933
+              3301,
+              3778,
+              3787,
+              3788,
+              3827,
+              3944
             ]
           },
           {
             "name": "OfflineAudioContext",
             "count": 2,
             "lines": [
-              3586,
-              3629
+              3597,
+              3640
             ]
           },
           {
             "name": "open",
             "count": 1,
             "lines": [
-              3004
+              3015
             ]
           },
           {
@@ -343,22 +343,22 @@
             "name": "webkitAudioContext",
             "count": 1,
             "lines": [
-              3586
+              3597
             ]
           },
           {
             "name": "webkitOfflineAudioContext",
             "count": 2,
             "lines": [
-              3586,
-              3629
+              3597,
+              3640
             ]
           },
           {
             "name": "Worker",
             "count": 1,
             "lines": [
-              3573
+              3584
             ]
           }
         ],
@@ -367,12 +367,12 @@
             "name": "CV",
             "count": 19,
             "lines": [
-              3412,
-              3413,
-              3414,
-              3415,
-              3418,
-              3639
+              3423,
+              3424,
+              3425,
+              3426,
+              3429,
+              3650
             ]
           },
           {
@@ -401,12 +401,12 @@
           },
           {
             "name": "__canvio10Keys",
-            "line": 3877,
+            "line": 3888,
             "kind": "window.property"
           },
           {
             "name": "CV",
-            "line": 3938,
+            "line": 3949,
             "kind": "window.property"
           }
         ],
@@ -19936,8 +19936,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 19243,
-      "sha256": "667c20526a49e883e8e7cdac587e318df5825d1c988c60532b4901604b0d4481",
+      "bytes": 19738,
+      "sha256": "b205b151f95faebc0ea59455037931df12a92c2f77523dc91afb98cc9acc0e89",
       "exportedGlobals": [],
       "globalDeclarations": [],
       "globalPropertyReads": [],
@@ -20066,8 +20066,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 35904,
-      "sha256": "175141be794e93085b0fc43bb6e815884b17de9ca589fb8f76a7cdd3c62eda96",
+      "bytes": 39792,
+      "sha256": "c4d721cfbc5d382b94e7e48503c0d41ce493564a0ca20b0e428efbc7ed3091f0",
       "exportedGlobals": [],
       "globalDeclarations": [],
       "globalPropertyReads": [],
