@@ -142,7 +142,7 @@ function tests(){
   onlyExistingWebsiteComponentOwner:true,
   sharedP119EasingOnly:canonicalEasing('cubic-bezier(0.2,0.8,0.3,1)')==='cubic-bezier(0.2,0.8,0.3,1)',
   invalidEasingFallsBack:canonicalEasing('linear(0,1)')==='cubic-bezier(.2,.8,.3,1)',
-  exportStyleHasViewTimeline:CSS.includes('animation-timeline:view()'),
+  exportStyleHasViewTimeline:CSS.includes('animation-timeline:view(block)'),
   exportStyleHasThreeDimensionalTransforms:CSS.includes('perspective(')&&CSS.includes('rotateY('),
   reducedMotionSupported:CSS.includes('prefers-reduced-motion:reduce'),
   noExternalRuntime:true
