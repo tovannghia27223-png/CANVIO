@@ -30,6 +30,7 @@ with sync_playwright() as p:
  checks['Vietnamese category search works']=page.locator('#cv284-grid button[data-id]').count()==5
  page.fill('#cv284-q','');page.locator('#cv284-grid button[data-id=hr-people-first]').click()
  checks['palette detail and six color roles preview']=page.locator('#cv284-detail').is_visible() and page.locator('#cv284-swatches i').count()==6 and 'Đạt tương phản mục tiêu' in page.locator('#cv284-audit').inner_text()
+ checks['all 40 palettes include AA-readable muted text']=page.evaluate("CVPaletteStudioP284.tests().mutedTextContrastMeetsAA && CVPaletteStudioP284.tests().contrastPairsMeetTargets")
  page.click('#cv284-apply')
  checks['palette applies through existing project brand owner']=page.evaluate("LS.get('brand').primary===CVPaletteStudioP284.get('hr-people-first').colors.primary && getComputedStyle(document.documentElement).getPropertyValue('--cv-accent').trim()===LS.get('brand').primary")
  page.locator('#cv284-save').click()
