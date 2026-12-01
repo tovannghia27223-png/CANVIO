@@ -7,7 +7,7 @@ if(root.CVScrollGLBP285)return;
 const doc=root.document,MAX_BYTES=10*1024*1024,$=id=>doc&&doc.getElementById(id);
 const clamp=(v,min,max)=>Math.max(min,Math.min(max,Number.isFinite(+v)?+v:min));
 const assets=()=>{try{return root.CV&&CV.assets&&typeof CV.assets.list==='function'?CV.assets.list():[]}catch(e){return[]}};
-const isGlb=a=>/\.glb$/i.test(String(a&&a.name||''))||/model\/gltf-binary|application\/octet-stream/i.test(String(a&&a.mime||''));
+const isGlb=a=>/\.glb$/i.test(String(a&&a.name||''))||/model\/gltf-binary/i.test(String(a&&a.mime||''));
 function selected(){const w=root.CVWeb;return w&&typeof w.getSelected==='function'?w.getSelected():null;}
 async function dataUrl(a){
  let b=a&&(a.blob instanceof Blob?a.blob:a.data instanceof Blob?a.data:null);
