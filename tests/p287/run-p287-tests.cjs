@@ -185,6 +185,39 @@ assert.ok(api, 'P287 API should load when Video Studio is not active');
     for (const [key, value] of Object.entries(api.tests())) assert.equal(value, true, key);
   });
 
+  await check('snaps scene cuts to the selected BPM beat grid', () => {
+    const board = api.buildStoryboard({ product: 'CANVIO', promise: 'motion theo nhịp', duration: 30, bpm: 120 });
+    let offset = 0;
+    for (const scene of board.scenes.slice(0, -1)) {
+      offset += scene.duration;
+      assert.ok(Math.abs(offset / 0.5 - Math.round(offset / 0.5)) < 0.001, 'scene boundary should land on a half-second beat');
+    }
+    assert.equal(board.bpm, 120);
+  });
+  await check('adds scene-positioned SFX and ducks music under voice-over', async () => {
+    const starts = [], automation = [];
+    class MixAudioContext {
+      constructor() { this.currentTime = 0.5; this.state = 'running'; }
+      createMediaStreamDestination() { return { stream: { getAudioTracks() { return []; } } }; }
+      createBufferSource() { return { connect() {}, start(at) { starts.push(at); }, stop() {} }; }
+      createGain() { return { gain: { value: 1, setValueAtTime(v,t) { automation.push(['set',v,t]); }, linearRampToValueAtTime(v,t) { automation.push(['ramp',v,t]); } }, connect() {} }; }
+      decodeAudioData() { return Promise.resolve({ duration: 1 }); }
+      close() { return Promise.resolve(); }
+      resume() { return Promise.resolve(); }
+    }
+    window.AudioContext = MixAudioContext;
+    const board = api.buildStoryboard({ product: 'CANVIO', promise: 'motion theo nhịp', duration: 15, bpm: 120 });
+    const voice = [{ file: new Blob(['voice'], { type: 'audio/wav' }), start: 0, duration: 1.2 }];
+    const music = new Blob(['music'], { type: 'audio/wav' });
+    const sfx = [new Blob(['whoosh'], { type: 'audio/wav' })];
+    const out = await api.renderWebM(board, [], voice, music, null, sfx);
+    assert.ok(out.blob.size > 0);
+    assert.equal(starts.length, 3, 'voice, music and one SFX should be scheduled');
+    assert.ok(automation.some(x => x[0] === 'ramp' && x[1] < 0.1), 'music should ramp down during narration');
+    assert.ok(automation.some(x => x[0] === 'ramp' && x[1] > 0.1), 'music should ramp back up after narration');
+    delete window.AudioContext;
+  });
+
   const failures = results.filter(x => !x.ok);
   for (const item of results) console.log((item.ok ? 'PASS ' : 'FAIL ') + item.name + (item.error ? ' — ' + item.error : ''));
   console.log((results.length - failures.length) + '/' + results.length + ' P287 checks passed');
