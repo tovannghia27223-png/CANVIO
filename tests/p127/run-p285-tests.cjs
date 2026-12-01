@@ -1,7 +1,8 @@
 'use strict';
 const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
 const root=path.resolve(__dirname,'../..');
-const source=fs.readFileSync(path.join(root,'canvio-p285-scroll-story.js'),'utf8');\nconst p119=fs.readFileSync(path.join(root,'canvio-p119-easing.js'),'utf8');
+const source=fs.readFileSync(path.join(root,'canvio-p285-scroll-story.js'),'utf8');
+const p119=fs.readFileSync(path.join(root,'canvio-p119-easing.js'),'utf8');
 const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
 const map=JSON.parse(fs.readFileSync(path.join(root,'tests/p143/source-module-map.json'),'utf8'));
 const document={readyState:'loading',addEventListener(){},getElementById(){return null;}};
