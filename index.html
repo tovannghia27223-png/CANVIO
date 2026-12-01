@@ -11279,7 +11279,7 @@ function buildLock(){if($('#sh-lock'))return;var d=document.createElement('div')
   $('#sh-lb').onclick=function(){location.reload()};
   $('#sh-lx').onclick=function(){if($('#sh-lw').value.trim().toUpperCase()!=='XOA')return;wipe()}});
  document.addEventListener('keydown',function(e){if(locked&&!(e.target.closest&&e.target.closest('#sh-lock'))){e.stopImmediatePropagation();e.preventDefault()}},true)}
-async function wipe(){try{Object.keys(localStorage).filter(function(k){return /^canvio/i.test(k)}).forEach(function(k){localStorage.removeItem(k)})}catch(e){}
+async function wipe(){try{Object.keys(localStorage).filter(function(k){return /^(canvio|cv\.local\.)/i.test(k)}).forEach(function(k){localStorage.removeItem(k)})}catch(e){}
  try{var dbs=indexedDB.databases?await indexedDB.databases():[{name:'canvio13'}];dbs.forEach(function(d){if(d.name&&/canvio/i.test(d.name))indexedDB.deleteDatabase(d.name)})}catch(e){}
  setTimeout(function(){location.reload()},500)}
 function lockMsg(m){var e=$('#sh-lm');if(e)e.textContent=m}
@@ -12587,7 +12587,7 @@ try{
  if(!window.LS)window.LS={key:function(k){return 'canvio5:'+k},get:function(k,fb){try{var r=localStorage.getItem('canvio5:'+k);return r?JSON.parse(r):fb}catch(e){return fb}},set:function(k,v){try{localStorage.setItem('canvio5:'+k,JSON.stringify(v));return true}catch(e){return false}},del:function(k){try{localStorage.removeItem('canvio5:'+k)}catch(e){}}};
  if(CV.util&&!CV.util.resetAll)CV.util.resetAll=function(){
   if(!window.confirm('Xoá toàn bộ dữ liệu CANVIO trên trình duyệt này (dự án, tài nguyên, cài đặt)? Không thể hoàn tác.'))return;
-  try{Object.keys(localStorage).filter(function(k){return /^canvio/i.test(k)}).forEach(function(k){localStorage.removeItem(k)})}catch(e){}
+  try{Object.keys(localStorage).filter(function(k){return /^(canvio|cv\.local\.)/i.test(k)}).forEach(function(k){localStorage.removeItem(k)})}catch(e){}
   try{if(indexedDB.databases)indexedDB.databases().then(function(a){a.forEach(function(d){if(d.name&&/canvio/i.test(d.name))indexedDB.deleteDatabase(d.name)})})}catch(e){}
   try{CV.toast('Đã xoá dữ liệu, đang tải lại…')}catch(e){}setTimeout(function(){location.reload()},700)};
 }catch(e){}
