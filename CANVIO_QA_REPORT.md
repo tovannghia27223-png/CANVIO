@@ -1111,3 +1111,9 @@ Chạy CI thật trên GitHub cho PR #107; thử trên Chrome thật, bàn phím
 - P280: Openverse → Commons fallback, whitelist CC0/PDM/BY/BY-SA, chặn NC/ND, yêu cầu creator/credit với BY/BY-SA, HTTPS safe URLs, P145 provenance, dHash cục bộ; chỉ fetch sau thao tác người dùng.
 - Run #1286 trên generated head `action_required`, không có job; không tính là pass hay fail. Kết quả test chính ghi theo run #1284, nơi candidate được build và audit trước commit d6f6209.
 - Manual gates vẫn mở: live provider/CORS, xác minh license trên trang tác phẩm, Safari/Firefox, máy thật và 14 cổng P70. Không có chứng nhận MP4/H.264, cloud sync, reverse-image web search hay stable release.
+
+
+## P284 — Brand Palette Studio (candidate · 2026-12-01)
+- Đã chuẩn bị kiểm thử Node cho 40 palette, 8 nhóm, sáu mã màu, cặp tương phản theo WCAG và bridge apply/save tới P261.
+- Đã thêm Chromium acceptance cho tab Brand Kit hợp nhất, lọc/tìm tiếng Việt, áp dụng màu vào brand/theme owner hiện có, lưu project-scoped kit và mobile overflow.
+- Chưa chạy workflow exact-head tại thời điểm tạo candidate; không ghi nhận PASS/merge cho tới khi GitHub Actions trả kết quả. Safari/Firefox và máy thật chưa chạy.

@@ -4964,3 +4964,11 @@ For the full visual contract, see CANVIO_DESIGN_SYSTEM.md. Preserve preceding gu
 - Tab Ảnh chụp có thêm nguồn Pixabay (ảnh, hình minh họa). Người dùng tự dán khóa; khóa lưu ở `cv.local.pixabay.apikey` (không có tiền tố `canvio` nên không vào backup/Cloud Sync), bị xóa khi xóa toàn bộ dữ liệu. Không đưa khóa vào mã nguồn, repo, test.
 - Chỉ gọi khi bấm Tìm; đệm kết quả 24 giờ; ảnh thêm vào được tải về `CV.assets` (giấy phép `site-free`), không hotlink lâu dài.
 - Chưa thử với Pixabay thật (CORS, khóa thật); test dùng dữ liệu giả lập.
+
+## P284 — Thư viện palette màu gốc, một chạm (candidate · 2026-12-01)
+
+- Asset Hub P264 có tab “Thương hiệu & màu”; Brand Kit P261 được đưa vào trong cùng một bề mặt, không còn thành khối rời ở cuối trang.
+- P284 cung cấp 40 palette gốc CC0 thuộc 8 nhóm: doanh nghiệp, tài chính, nhân sự, giáo dục, marketing, công nghệ, thiên nhiên và thương mại. Có tìm kiếm tiếng Việt, lọc nhóm, xem 6 vai trò màu và báo cáo tương phản.
+- Áp dụng palette gọi P261 để cập nhật Brand Kit/theme hiện có; lưu gọi P261 để lưu trong tài liệu dự án hiện tại. Không tạo cơ sở dữ liệu, IndexedDB namespace hay API mới.
+- Tab/icon/nút nhấn của Asset Hub chuyển sang token var(--cv-accent) và var(--cv-on-accent) thay vì màu xanh cố định để theo theme đang chọn.
+- Trạng thái ở commit ứng viên: chờ exact-head CI, P143, Node và Chromium; không được tuyên bố merge hoặc nghiệm thu trước kết quả.

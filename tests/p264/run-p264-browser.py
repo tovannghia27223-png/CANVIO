@@ -32,6 +32,10 @@ with sync_playwright() as p:
     check('Graphic Maker is nested in the unified Asset Library',page.locator('#cv264g-card').evaluate("el=>el.parentElement.id==='cv264-graphic-tool-host'"))
     wait("(()=>{const n=document.querySelector('#cv-asset-jump');return !!n&&n.textContent.includes('Kho thành phần')&&n.textContent.includes('Tạo đồ họa')})()")
     check('both tools are one tap away in the jump bar',True)
+    page.click('#cv-asset-jump button[data-target="cv261-card"]')
+    wait("(()=>{const t=document.querySelector('#cv264-card [data-tab=brand]'),c=document.querySelector('#cv264-brand-tool-host #cv261-card');return !!t&&t.getAttribute('aria-pressed')==='true'&&!!c})()")
+    check('Brand Kit opens inside the unified Asset Library',page.locator('#cv264-brand-tool-host #cv261-card').is_visible() and page.locator('#page-assets > #cv261-card').count()==0)
+    page.click('#cv264-card [data-tab=all]')
     page.wait_for_timeout(600)
     OPEN="[...document.querySelectorAll('#page-assets>*')].filter(e=>e.offsetParent&&!e.matches('.head,#cv264-card,#cv-asset-jump,nav')).map(e=>e.id)"
     check('library is the first block and older tools stay closed until asked',page.evaluate(OPEN)==[] and page.evaluate("document.querySelector('#cv264-card').getBoundingClientRect().top<document.querySelector('#cv-asset-jump').getBoundingClientRect().top"))
@@ -40,13 +44,13 @@ with sync_playwright() as p:
     check('every older tool has its own button',orphans==[])
     broken=[]
     for target in ids:
-        if target in ('cv264-card','cv264g-card','cv257-card','cv259-card','cv260-card'): continue
+        if target in ('cv264-card','cv264g-card','cv257-card','cv259-card','cv260-card','cv261-card'): continue
         page.click('#cv-asset-jump button[data-target="%s"]'%target)
         if page.evaluate(OPEN)!=[target] or not page.locator('#'+target).is_visible(): broken.append(target)
     check('each tool opens alone with one tap',broken==[])
     page.click('#cv-asset-jump button[data-target="%s"]'%target)
     check('tapping the open tool again closes it',page.evaluate(OPEN)==[])
-    for target,name in (('cv259-card','fonts'),('cv260-card','chart'),('cv264g-card','graphic')):
+    for target,name in (('cv259-card','fonts'),('cv260-card','chart'),('cv264g-card','graphic'),('cv261-card','brand')):
         page.click('#cv-asset-jump button[data-target="%s"]'%target)
         check('shortcut '+name+' switches the library tab',page.get_attribute('#cv264-card [data-tab=%s]'%name,'aria-pressed')=='true')
     page.click('#cv264-card [data-tab=graphic]')

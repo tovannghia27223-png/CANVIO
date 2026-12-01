@@ -2012,3 +2012,11 @@ Còn dở (P240–P248 đã có trên `main` nhưng phần lớn mới một ph�
 - **P262.3:** Video Studio toolbar actions now use 40px controls and 13px labels on desktop, with 44px touch targets on compact viewports. Timeline, preview renderer, project persistence and native handlers remain owned by P231/P233/Video Engine.
 - **Regression:** P230 Node test guards against fixed legacy hue values; P262 Node test guards toolbar dimensions; P262 Chromium test checks sticky chrome against the live Spatial surface across six themes and workspace changes.
 - **Status:** candidate only until the exact PR-head workflow finishes. Safari/Firefox/physical-device and real footage/audio checks remain open; do not claim stable release.
+
+
+## P284 — Brand Palette Studio (candidate · 2026-12-01)
+- Hợp nhất P261 Brand Kit thành tab của Asset Hub P264; mở Brand Kit từ thanh Kho tài nguyên sẽ chuyển đến đúng tab, không mở một workspace tài nguyên thứ hai.
+- 40 palette gốc do CANVIO tuyển chọn/tạo mới, CC0, 8 nhóm chủ đề; tìm tiếng Việt không dấu/có dấu, lọc nhóm, preview sáu vai trò màu, báo cáo tương phản.
+- Áp dụng và lưu qua API P261 hiện có; dự án vẫn sở hữu Brand Kit, theme vẫn dùng token chung; không thêm API, remote asset fetch hay kho dữ liệu.
+- Active/selected controls của P264 dùng var(--cv-accent) / var(--cv-on-accent) để đồng bộ màu theme.
+- Nghiệm thu: candidate cho đến khi workflow exact-head chạy P143 + Node + Chromium. Safari/Firefox và máy thật vẫn là kiểm thử thủ công riêng.
