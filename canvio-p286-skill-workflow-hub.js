@@ -59,6 +59,7 @@ function build(id,brief,context){
   '2. Kết quả có cấu trúc, có thể chuyển sang workspace CANVIO.',
   '3. Checklist chất lượng, accessibility, responsive và rủi ro phù hợp loại công việc.',
   '4. Phân biệt rõ phần đã xác minh, phần cần người dùng xác nhận và phần chưa thực hiện.',
+  '5. Không nói đã kết nối, chạy hoặc kiểm thử nếu chưa có bằng chứng thực tế.',
   '',
   'GIỚI HẠN TÍCH HỢP:',
   'Đây là workflow/prompt nội bộ CANVIO. Không giả lập kết nối '+item.provider+', không gọi API, không dùng credential và không thực hiện thao tác bên ngoài nếu chưa có tích hợp được xác thực riêng.'
@@ -129,14 +130,13 @@ function mount(){
  foot.appendChild(sourceLink);
  foot.appendChild(element('span','cv286-boundary','Prompt local · không kết nối dịch vụ ngoài'));
  detail.appendChild(foot);
- var status=element('p','cv286-status','Chọn một workflow, nhập brief rồi tạo prompt.');status.id='cv286-status';status.setAttribute('role','status');status.setAttribute('aria-live','polite');detail.appendChild(status);
+ var statusNode=element('p','cv286-status','Chọn một workflow, nhập brief rồi tạo prompt.');statusNode.id='cv286-status';statusNode.setAttribute('role','status');statusNode.setAttribute('aria-live','polite');detail.appendChild(statusNode);
  body.appendChild(detail);card.appendChild(body);page.appendChild(card);
  var style=element('style');style.id='cv286-style';
  style.textContent='.cv286{display:grid;gap:14px;margin:18px 0 16px;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--surface);color:var(--ink);min-width:0}.cv286-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.cv286-title-wrap{min-width:0}.cv286-eyebrow,.cv286-detail-kicker{font-size:10px;font-weight:700;letter-spacing:.09em;color:var(--muted)}.cv286-title{font-size:20px;font-weight:750;line-height:1.2;margin:4px 0}.cv286-subtitle{font-size:13px;line-height:1.5;color:var(--muted);margin:0;max-width:760px}.cv286-count{flex:none;border:1px solid var(--line);border-radius:999px;padding:5px 9px;font-size:11px;color:var(--muted)}.cv286-controls{display:grid;grid-template-columns:minmax(180px,1fr) minmax(180px,.55fr);gap:10px}.cv286-label{display:grid;gap:6px;font-size:12px;font-weight:650;color:var(--ink);min-width:0}.cv286-input,.cv286-textarea,.cv286-output{box-sizing:border-box;width:100%;min-width:0;border:1px solid var(--line);border-radius:10px;padding:9px 10px;background:var(--surface-2,var(--surface));color:var(--ink);font:inherit;font-size:13px;line-height:1.45}.cv286-textarea,.cv286-output{resize:vertical}.cv286-body{display:grid;grid-template-columns:minmax(220px,.92fr) minmax(0,1.35fr);gap:12px;align-items:start}.cv286-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-height:520px;overflow:auto;overscroll-behavior:contain}.cv286-option{display:grid;gap:5px;min-width:0;text-align:left;padding:11px;border:1px solid var(--line);border-radius:11px;background:var(--surface-2,var(--surface));color:var(--ink);cursor:pointer}.cv286-option[aria-pressed=true]{border-color:var(--cv-accent,var(--brand));box-shadow:0 0 0 1px var(--cv-accent,var(--brand))}.cv286-option-title{font-size:12px;font-weight:700;line-height:1.35}.cv286-option-meta{font-size:10px;color:var(--muted)}.cv286-option-summary{font-size:11px;line-height:1.4;color:var(--muted)}.cv286-detail{display:grid;gap:9px;padding:13px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2,var(--surface));min-width:0}.cv286-selected-title{font-size:16px;line-height:1.3;margin:0;font-weight:750}.cv286-selected-summary{font-size:12px;line-height:1.5;color:var(--muted);margin:0}.cv286-form{display:grid;gap:9px}.cv286-actions{display:flex;gap:7px;flex-wrap:wrap}.cv286-source{color:var(--brand,var(--cv-accent));font-size:11px;text-decoration:underline}.cv286-foot{display:flex;gap:9px;align-items:center;justify-content:space-between;flex-wrap:wrap}.cv286-boundary,.cv286-status{font-size:11px;color:var(--muted)}.cv286-status{margin:0;min-height:16px}.cv286-option:focus-visible,.cv286-input:focus-visible,.cv286-textarea:focus-visible,.cv286-actions button:focus-visible{outline:2px solid var(--cv-accent,var(--brand));outline-offset:2px}@media(max-width:760px){.cv286-body{grid-template-columns:1fr}.cv286-grid{grid-template-columns:repeat(2,minmax(0,1fr));max-height:360px}}@media(max-width:480px){.cv286{padding:12px}.cv286-controls{grid-template-columns:1fr}.cv286-grid{grid-template-columns:1fr}.cv286-actions button{min-height:44px;flex:1 1 120px}}@media(prefers-reduced-motion:reduce){.cv286 *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}';
  if(!d.getElementById('cv286-style'))d.head.appendChild(style);
  var selected=WORKFLOWS[0],generated='';
- function status(message){statusNode.textContent=String(message||'');}
- var statusNode=status;
+ function setStatus(message){statusNode.textContent=String(message||'');}
  function render(){
   var rows=search(searchInput.value,categorySelect.value);grid.replaceChildren();
   rows.forEach(function(item){
@@ -144,7 +144,7 @@ function mount(){
    button.appendChild(element('span','cv286-option-title',item.title));
    button.appendChild(element('span','cv286-option-meta',item.provider+' · '+(CATEGORIES.find(function(x){return x.id===item.category;})||{}).label));
    button.appendChild(element('span','cv286-option-summary',item.summary));
-   button.addEventListener('click',function(){selected=item;generated='';output.value='';copyButton.disabled=true;routeButton.disabled=false;routeButton.textContent='Mở '+item.routeLabel;selectedTitle.textContent=item.title;selectedSummary.textContent=item.summary;sourceLink.href=item.source;status('Đã chọn '+item.title+'. Nhập brief để tạo prompt.');render();});
+   button.addEventListener('click',function(){selected=item;generated='';output.value='';copyButton.disabled=true;routeButton.disabled=false;routeButton.textContent='Mở '+item.routeLabel;selectedTitle.textContent=item.title;selectedSummary.textContent=item.summary;sourceLink.href=item.source;setStatus('Đã chọn '+item.title+'. Nhập brief để tạo prompt.');render();});
    grid.appendChild(button);
   });
   count.textContent=WORKFLOWS.length+' workflows · '+rows.length+' kết quả';
