@@ -105,7 +105,7 @@ function runtimeSource(){return '('+exportedRuntime.toString()+')();'}
 function inject(html){
  if(typeof html!=='string'||!html||!html.includes('data-canvio-scroll-glb="1"'))return html;
  const css='<style id="canvio-p285-glb-style">[data-canvio-scroll-glb="1"]{position:relative;isolation:isolate;overflow:hidden;min-height:clamp(320px,65vh,760px)}.canvio-p285-glb-stage{position:absolute;inset:0;z-index:0;pointer-events:none}.canvio-p285-glb-stage canvas{display:block;width:100%;height:100%;opacity:.96}[data-canvio-scroll-glb="1"]>*:not(.canvio-p285-glb-stage){position:relative;z-index:1}@media(prefers-reduced-motion:reduce){.canvio-p285-glb-stage{display:none}}</style>';
- const js='<script type="module" id="canvio-p285-glb-runtime">'+runtimeSource().replace(/<\/script/gi,'<\\/script')+'</script>';let out=html;
+ const scriptClose='<'+'/script>';const js='<script type="module" id="canvio-p285-glb-runtime">'+runtimeSource()+scriptClose;let out=html;
  if(!out.includes('id="canvio-p285-glb-style"')){const h=out.toLowerCase().indexOf('</head>');out=h>=0?out.slice(0,h)+css+out.slice(h):css+out;}
  if(!out.includes('id="canvio-p285-glb-runtime"')){const b=out.toLowerCase().lastIndexOf('</body>');out=b>=0?out.slice(0,b)+js+out.slice(b):out+js;}return out;
 }
