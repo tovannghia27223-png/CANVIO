@@ -600,6 +600,7 @@ jobs:
           NODE
 
       - name: Verify native test utilities
+        timeout-minutes: 15
         shell: bash
         run: |
           set -euo pipefail
@@ -608,9 +609,12 @@ jobs:
             command -v "$tool" >/dev/null 2>&1 || missing+=("$tool")
           done
           if (("${#missing[@]}" > 0)); then
-            sudo apt-get update
-            sudo apt-get install -y --no-install-recommends "${missing[@]}"
+            echo "Installing hosted browser-test utilities with bounded apt retries."
+            timeout 180 sudo apt-get update -o Acquire::Retries=1 -o Acquire::http::Timeout=45 -o Acquire::https::Timeout=45
+            timeout 600 sudo apt-get install -y --no-install-recommends "${missing[@]}" -o Acquire::Retries=2 -o Acquire::http::Timeout=60 -o Acquire::https::Timeout=60
           fi
+          command -v zip >/dev/null
+          command -v ffmpeg >/dev/null
           zip -v | sed -n '1p'
 
       - name: Validate vendor provisioning scripts
@@ -1393,6 +1397,7 @@ jobs:
           node tests/hosted/p107-portable-roundtrip.cjs
 
       - name: Install Chromium and Playwright for hosted runtime acceptance
+        timeout-minutes: 20
         shell: bash
         run: |
           set -euo pipefail
