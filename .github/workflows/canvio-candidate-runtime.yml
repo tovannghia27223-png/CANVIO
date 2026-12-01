@@ -761,6 +761,32 @@ jobs:
           console.log('P119.4 uses the single P119 preset/curve registry in Website Motion Builder; P143 pairs:',map.totalModules);
           NODE
 
+      - name: Integrate P285 scroll-driven 3D story into canonical Website Motion
+        shell: bash
+        run: |
+          set -euo pipefail
+          node <<'NODE'
+          const fs=require('node:fs');
+          const file='index.html',source=fs.readFileSync('canvio-p285-scroll-story.js','utf8').trim();
+          const id='canvio-lot285',open='<script id="'+id+'">',close='</script>';
+          if(!source.includes("version:'285.1.0'")||!source.includes('CVScrollStoryP285'))throw new Error('P285 source contract/version missing');
+          let html=fs.readFileSync(file,'utf8'),tag=open+'\n'+source+'\n'+close,pos=html.indexOf(open);
+          if(pos>=0){const end=html.indexOf(close,pos);if(end<0)throw new Error('P285 embedded lot is not closed');html=html.slice(0,pos)+tag+html.slice(end+close.length);}
+          else{const at=html.lastIndexOf('</body>');if(at<0)throw new Error('P285 body close missing');html=html.slice(0,at)+tag+'\n'+html.slice(at);}
+          if((html.match(/id="canvio-lot285"/g)||[]).length!==1)throw new Error('P285 duplicate/missing inline lot');
+          fs.writeFileSync(file,html,'utf8');
+          const mapPath='tests/p143/source-module-map.json',map=JSON.parse(fs.readFileSync(mapPath,'utf8'));
+          const item={source:'canvio-p285-scroll-story.js',scriptId:id};
+          const at=map.modules.findIndex(x=>x.source===item.source||x.scriptId===id);
+          if(at>=0)map.modules[at]=item;else map.modules.push(item);
+          map.totalModules=map.modules.length;
+          map.description=String(map.description||'').replace(/\d+ standalone/g,map.totalModules+' standalone');
+          const sources=map.modules.map(x=>x.source),ids=map.modules.map(x=>x.scriptId);
+          if(map.totalModules!==map.modules.length||new Set(sources).size!==sources.length||new Set(ids).size!==ids.length)throw new Error('P285 P143 registry uniqueness/count failure');
+          fs.writeFileSync(mapPath,JSON.stringify(map,null,2)+'\n');
+          console.log('P285.1 scroll-driven 3D story embedded; P143 pairs:',map.totalModules);
+          NODE
+
       - name: Integrate P159 Scene Pack with canonical P153/P155 modules
         shell: bash
         run: |
@@ -1332,6 +1358,7 @@ jobs:
           node tests/p127/run-p119e-tests.cjs
           node tests/p127/run-p119v-tests.cjs
           node tests/p127/run-p119w-tests.cjs
+          node tests/p127/run-p285-tests.cjs
           node tests/p127/run-p118w-tests.cjs
           node tests/p127/run-p141f-tests.cjs
           node tests/p127/run-p128o-tests.cjs
@@ -1435,6 +1462,7 @@ jobs:
           /tmp/canvio-playwright/bin/python tests/p145/run-p119-browser.py
           /tmp/canvio-playwright/bin/python tests/p145/run-p119v-browser.py
           /tmp/canvio-playwright/bin/python tests/p145/run-p119w-browser.py
+          /tmp/canvio-playwright/bin/python tests/p145/run-p285-browser.py
           /tmp/canvio-playwright/bin/python tests/p145/run-p118-browser.py
           /tmp/canvio-playwright/bin/python tests/p145/run-p141-browser.py
           /tmp/canvio-playwright/bin/python tests/p145/run-p128-browser.py
@@ -2287,6 +2315,64 @@ jobs:
 
           | P135.2 editable Pixel adjustment stack | Node PNG metadata/CRC/32-layer round-trip; hosted Chromium snapshot → reload → native restore and unchanged raster check; P143 standalone/embedded parity | Independent two-device/cloud sync, third-party PNG re-encoding, masks/local corrections, smart objects, clone/patch and liquify remain unverified/out of scope. |
           MATRIX
+          fi
+
+      - name: Document P285 scroll-driven 3D storytelling and acceptance boundaries
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! grep -q 'P285.1 — Scroll-driven 3D Story' CANVIO_ROADMAP.md; then
+            cat >> CANVIO_ROADMAP.md <<'ROADMAP'
+
+          ## P285.1 — Scroll-driven 3D Story (2026-12-01 · candidate)
+          - Adds a compact 3D Scroll Story panel inside the existing Website Motion Builder. Users select a canvas element, choose reveal-up, depth-3D, tilt-3D, parallax or cinematic zoom, tune depth/camera angle, and apply through the existing GrapesJS component and Website Engine save owner.
+          - Website export injects a scoped CSS view-timeline runtime with perspective/3D transforms, shared P119 cubic-Bezier easing, static-content fallback and prefers-reduced-motion handling. No CDN, paid API, external font, second editor, timeline or project store.
+          - Automated acceptance: Node source/contract/export checks, hosted same-origin Chromium apply/save/clear/export checks, canonical inline parity and P143 registry uniqueness.
+          - This is CSS 3D scroll storytelling, not yet a full WebGL/Three.js scene composer or animated-GLB camera editor. Safari/Firefox/device support and real published-page review remain manual gates; keep P285 candidate-only until exact-head workflow succeeds.
+          ROADMAP
+          fi
+          if ! grep -q 'P285.1 — Scroll-driven 3D Story' CANVIO_AI_GUIDE.md; then
+            cat >> CANVIO_AI_GUIDE.md <<'GUIDE'
+
+          ## P285.1 — Scroll-driven 3D Story (2026-12-01 · candidate)
+          - UI owner: existing Website Motion Builder panel #canvio-web-motion; one P285 panel #cv285-card.
+          - Component owner: selected GrapesJS component via CVWeb.getSelected(), addAttributes() and addStyle(); save via existing CV.engines.web.save(). No new project data store or timeline.
+          - Persisted component metadata: data-canvio-scroll-story, data-canvio-scroll-depth, data-canvio-scroll-angle; CSS variables --cv285-depth, --cv285-angle, --cv285-easing.
+          - Export: CVWebsiteMotionBuilder.inject() is extended idempotently to add the scoped canvio-p285-scroll-runtime stylesheet. It uses CSS view timelines and perspective transforms; content stays visible where scroll timelines are unsupported and under reduced-motion preferences.
+          - Dependencies: none added. P119 remains the sole cubic-Bezier easing source. No CDN/network requests or paid AI APIs.
+          - Acceptance: exact-head workflow must pass P285 Node, Chromium and P143 parity. Safari, Firefox, touch-device behavior and live published-site review are not covered by headless CI.
+          - Scope boundary: P285.1 does not claim a full Three.js/WebGL scene editor, GLB animation authoring, camera keyframe track or cinematic scene sequencer; these require a separate tested extension to the existing Three.js/Website Engine owners.
+          GUIDE
+          fi
+          if ! grep -q 'P285.1 Scroll-driven 3D Story' CANVIO_QA_REPORT.md; then
+            cat >> CANVIO_QA_REPORT.md <<'QA'
+
+          ## P285.1 Scroll-driven 3D Story QA — candidate
+          - Node contract validates five effects, shared P119 easing, CSS view-timeline export, 3D perspective transforms, idempotent export injection, reduced-motion fallback, no external runtime and P143 source parity.
+          - Hosted Chromium validates panel mounting, selected-component metadata/style writes, existing Website Engine save path, exported stylesheet, reduced-motion rule, no external dependencies, clear action and zero page errors.
+          - Do not mark accepted until exact-head workflow results are green. Headless Chromium does not prove Safari/Firefox compatibility, real device performance, live publishing, or a complete WebGL/GLB scene composer.
+          QA
+          fi
+          if ! grep -q 'P285.1' CANVIO_ALL_P_COMPLETION_TRACKER.md; then
+            cat >> CANVIO_ALL_P_COMPLETION_TRACKER.md <<'TRACKER'
+
+          | P285.1 | CSS view-timeline 3D scroll storytelling inside existing Website Motion Builder; selected-component persistence and export stylesheet; Node + hosted Chromium + P143 acceptance added | Candidate pending exact-head CI; Safari/Firefox/device/live publish manual; not a full Three.js scene composer or animated GLB camera editor. |
+          TRACKER
+          fi
+          if ! grep -q 'P285.1 Scroll-driven 3D Story' CANVIO_FINAL_ACCEPTANCE_MATRIX.md; then
+            cat >> CANVIO_FINAL_ACCEPTANCE_MATRIX.md <<'MATRIX'
+
+          | P285.1 Scroll-driven 3D Story | Node effect/easing/export contracts; Chromium selected component apply/save/clear, export stylesheet, reduced motion and no page errors; P143 parity | Safari/Firefox, physical mobile, live published site, full WebGL/GLB camera scene authoring and frame-rate review remain manual/future scope. |
+          MATRIX
+          fi
+          if ! grep -q 'P285.1 Scroll-driven 3D Story' CANVIO_NEXT_AI_PROMPT.md; then
+            cat >> CANVIO_NEXT_AI_PROMPT.md <<'PROMPT'
+
+          ## P285.1 Scroll-driven 3D Story — 2026-12-01
+          - Verify exact-head Node/Chromium/P143 workflow and canonical index commit before merge.
+          - If green, continue P285.2 only after reviewing existing Three.js r187 GLB viewer and Website Engine export owners. Extend the same Website Motion Builder; do not create another timeline/store or load a remote runtime.
+          - Add optional true GLB scene/camera scroll control only with local assets, bounded renderer lifecycle, reduced-motion/static fallback, device performance checks and export safety. Safari/Firefox/mobile/live publish remain explicit manual gates.
+          PROMPT
           fi
 
       - name: Refresh delivery manifest after all QA documentation
