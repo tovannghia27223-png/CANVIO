@@ -1397,13 +1397,19 @@ jobs:
           node tests/hosted/p107-portable-roundtrip.cjs
 
       - name: Install Chromium and Playwright for hosted runtime acceptance
-        timeout-minutes: 20
+        timeout-minutes: 15
         shell: bash
         run: |
           set -euo pipefail
           python3 -m venv /tmp/canvio-playwright
           /tmp/canvio-playwright/bin/python -m pip install --disable-pip-version-check playwright==1.65.2
-          /tmp/canvio-playwright/bin/python -m playwright install --with-deps chromium
+          /tmp/canvio-playwright/bin/python -m playwright install chromium
+
+      - name: Run P284 Brand Kit and palette Chromium acceptance
+        timeout-minutes: 15
+        shell: bash
+        run: |
+          set -euo pipefail
 
       - name: Install KTX-Software toktx (for the KTX2 fixture)
         shell: bash
