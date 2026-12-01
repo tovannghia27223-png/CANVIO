@@ -152,25 +152,25 @@ function mount(){
  selectedTitle.textContent=selected.title;selectedSummary.textContent=selected.summary;sourceLink.href=selected.source;routeButton.disabled=false;routeButton.textContent='Mở '+selected.routeLabel;
  searchInput.addEventListener('input',render);categorySelect.addEventListener('change',render);
  buildButton.addEventListener('click',function(){
-  try{generated=build(selected.id,brief.value,context.value);output.value=generated;copyButton.disabled=false;status('Đã tạo prompt local cho '+selected.title+'. Chưa gọi dịch vụ ngoài.');}
-  catch(e){status('Không tạo được prompt: '+e.message);}
+  try{generated=build(selected.id,brief.value,context.value);output.value=generated;copyButton.disabled=false;setStatus('Đã tạo prompt local cho '+selected.title+'. Chưa gọi dịch vụ ngoài.');}
+  catch(e){setStatus('Không tạo được prompt: '+e.message);}
  });
  function copyFallback(value){
   var temp=element('textarea');temp.value=value;temp.setAttribute('readonly','');temp.style.position='fixed';temp.style.opacity='0';d.body.appendChild(temp);temp.select();
   var ok=false;try{ok=!!d.execCommand&&d.execCommand('copy');}catch(e){ok=false;}d.body.removeChild(temp);return ok;
  }
  copyButton.addEventListener('click',function(){
-  if(!generated){status('Hãy tạo prompt trước.');return;}
+  if(!generated){setStatus('Hãy tạo prompt trước.');return;}
   var clipboard=w.navigator&&w.navigator.clipboard;
   if(clipboard&&typeof clipboard.writeText==='function'){
-   clipboard.writeText(generated).then(function(){status('Đã sao chép prompt.');}).catch(function(){status(copyFallback(generated)?'Đã sao chép prompt.':'Trình duyệt không cho phép sao chép tự động; hãy chọn nội dung trong ô prompt.');});
-  }else status(copyFallback(generated)?'Đã sao chép prompt.':'Hãy chọn nội dung trong ô prompt để sao chép.');
+   clipboard.writeText(generated).then(function(){setStatus('Đã sao chép prompt.');}).catch(function(){setStatus(copyFallback(generated)?'Đã sao chép prompt.':'Trình duyệt không cho phép sao chép tự động; hãy chọn nội dung trong ô prompt.');});
+  }else setStatus(copyFallback(generated)?'Đã sao chép prompt.':'Hãy chọn nội dung trong ô prompt để sao chép.');
  });
  routeButton.addEventListener('click',function(){
-  if(!selected||!w.CV||typeof w.CV.go!=='function'){status('Workspace CANVIO chưa sẵn sàng.');return;}
-  if(!generated){status('Hãy tạo prompt trước; sau đó sao chép và dán vào workspace.');return;}
-  try{w.CV.go(selected.route);status('Đã mở '+selected.routeLabel+'. Prompt vẫn nằm trong Workflow Hub nếu trang còn giữ trạng thái; sao chép trước khi rời trang để an toàn.');}
-  catch(e){status('Không mở được workspace: '+e.message);}
+  if(!selected||!w.CV||typeof w.CV.go!=='function'){setStatus('Workspace CANVIO chưa sẵn sàng.');return;}
+  if(!generated){setStatus('Hãy tạo prompt trước; sau đó sao chép và dán vào workspace.');return;}
+  try{w.CV.go(selected.route);setStatus('Đã mở '+selected.routeLabel+'. Prompt vẫn nằm trong Workflow Hub nếu trang còn giữ trạng thái; sao chép trước khi rời trang để an toàn.');}
+  catch(e){setStatus('Không mở được workspace: '+e.message);}
  });
  render();return true;
 }
