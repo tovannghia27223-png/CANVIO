@@ -5,6 +5,8 @@ const document={readyState:'loading',addEventListener(){},getElementById(){retur
 const context={console,Math,Number,String,Array,Object,JSON,Blob,document,MutationObserver:undefined};context.window=context;context.document=document;vm.createContext(context);
 vm.runInContext(source,context,{filename:'canvio-p285-glb-scroll.js'});
 const api=context.CVScrollGLBP285;if(!api)throw Error('P285.2 API missing');
+new vm.Script(source,{filename:'canvio-p285-glb-scroll.js'});
+new vm.Script(api.runtimeSource(),{filename:'canvio-p285-glb-runtime.mjs'});
 let count=0;function ck(name,v){if(!v)throw Error('FAIL '+name);count++;console.log('PASS '+name);}
 Object.entries(api.tests()).forEach(([k,v])=>ck(k,v===true));
 const sample='<!doctype html><html><head></head><body><section data-canvio-scroll-glb="1" data-canvio-scroll-glb-data="data:model/gltf-binary;base64,AAAA"></section></body></html>';
