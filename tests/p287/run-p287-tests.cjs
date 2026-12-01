@@ -181,7 +181,7 @@ assert.ok(api, 'P287 API should load when Video Studio is not active');
     await assert.rejects(api.synthesizeVoiceover(board), /vượt thời lượng cảnh/);
     delete window.CVNarratedDeckP252;
   });
-  await check('all built-in contract tests return true', () => {
+  await check('all built-in contract tests return true including beat and audio mix paths', () => {
     for (const [key, value] of Object.entries(api.tests())) assert.equal(value, true, key);
   });
 
