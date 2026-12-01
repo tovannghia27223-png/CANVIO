@@ -9,12 +9,29 @@ const clamp=(v,min,max)=>Math.max(min,Math.min(max,Number.isFinite(+v)?+v:min));
 const assets=()=>{try{return root.CV&&CV.assets&&typeof CV.assets.list==='function'?CV.assets.list():[]}catch(e){return[]}};
 const isGlb=a=>/\.glb$/i.test(String(a&&a.name||''))||/model\/gltf-binary/i.test(String(a&&a.mime||''));
 function selected(){const w=root.CVWeb;return w&&typeof w.getSelected==='function'?w.getSelected():null;}
-async function dataUrl(a){
- let b=a&&(a.blob instanceof Blob?a.blob:a.data instanceof Blob?a.data:null);
- if(!b&&a&&typeof a.data==='string'&&/^data:(model\/gltf-binary|application\/octet-stream);base64,/i.test(a.data))return a.data;
- if(!b)throw Error('Asset GLB chưa có bytes cục bộ khả dụng.');
- if(b.size<20||b.size>MAX_BYTES)throw Error('GLB nhúng website phải từ 20 byte đến 10 MiB; hãy tối ưu mô hình.');
- return await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result));r.onerror=()=>no(Error('Không đọc được GLB từ Asset Library.'));r.readAsDataURL(b);});
+function validateGlb(buffer){
+ if(!(buffer instanceof ArrayBuffer)||buffer.byteLength<20||buffer.byteLength>MAX_BYTES)throw Error('GLB có kích thước không hợp lệ.');
+ const viewer=root.CANVIOThreeGLBViewerP74;
+ if(viewer&&typeof viewer.inspectGlbBuffer==='function')return viewer.inspectGlbBuffer(buffer);
+ const v=new DataView(buffer);if(v.getUint32(0,true)!==0x46546c67||v.getUint32(4,true)!==2||v.getUint32(8,true)!==buffer.byteLength)throw Error('Cần GLB tự chứa chuẩn glTF 2.0.');
+ const n=v.getUint32(12,true);if(v.getUint32(16,true)!==0x4e4f534a||n<2||n>buffer.byteLength-20||n%4)throw Error('GLB JSON chunk không hợp lệ.');
+ const json=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(new Uint8Array(buffer,20,n)).replace(/[\u0000\u0020]+$/g,''));
+ if(!json.asset||json.asset.version!=='2.0')throw Error('GLB asset.version phải là 2.0.');
+ const external=[];(Array.isArray(json.buffers)?json.buffers:[]).forEach((x,i)=>{if(x&&x.uri&&!/^data:/i.test(x.uri))external.push('buffers['+i+']')});
+ (Array.isArray(json.images)?json.images:[]).forEach((x,i)=>{if(x&&x.uri&&!/^data:/i.test(x.uri))external.push('images['+i+']')});
+ if(external.length)throw Error('GLB tham chiếu tệp ngoài; hãy đóng gói lại thành GLB tự chứa.');
+ return{json,bytes:buffer.byteLength};
+}
+async function dataUrl(asset){
+ let blob=asset&&(asset.blob instanceof Blob?asset.blob:asset.data instanceof Blob?asset.data:null);
+ if(!blob&&asset&&typeof asset.data==='string'&&/^data:(model\/gltf-binary|application\/octet-stream);base64,/i.test(asset.data)){
+  const raw=atob(asset.data.slice(asset.data.indexOf(',')+1)),bytes=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);
+  blob=new Blob([bytes],{type:'model/gltf-binary'});
+ }
+ if(!blob)throw Error('Asset GLB chưa có bytes cục bộ khả dụng; không tải URL ngoài.');
+ if(blob.size<20||blob.size>MAX_BYTES)throw Error('GLB nhúng website phải từ 20 byte đến 10 MiB; hãy tối ưu mô hình.');
+ validateGlb(await blob.arrayBuffer());
+ return await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(String(r.result));r.onerror=()=>reject(Error('Không đọc được GLB từ Asset Library.'));r.readAsDataURL(blob);});
 }
 function save(){const w=root.CV&&root.CV.engines&&root.CV.engines.web;if(!w||typeof w.save!=='function')throw Error('Website Engine chưa sẵn sàng lưu.');return w.save();}
 function pose(p){return{yaw:clamp($('cv285-glb-'+p+'-yaw').value,-360,360),pitch:clamp($('cv285-glb-'+p+'-pitch').value,-89,89),fov:clamp($('cv285-glb-'+p+'-fov').value,30,120),distance:clamp($('cv285-glb-'+p+'-distance').value,.5,12)};}
