@@ -16,7 +16,7 @@ with sync_playwright() as p:
     page = ctx.new_page(); page.on('pageerror', lambda e: errs.append(str(e)[:200]))
     page.goto(url, wait_until='commit', timeout=60000)
     page.wait_for_function('!!(window.CV && CV.go && window.CVChartsP140)', timeout=90000, polling=500)
-    page.evaluate("CV.go('assets')"); page.wait_for_timeout(1200)
+    page.evaluate("CV.go('assets')");page.click('#cv-asset-jump button[data-target="cv140-card"]'); page.wait_for_timeout(1200)
     c['mounted'] = page.evaluate("!!document.getElementById('cv140-card')")
     page.click('#cv140-run'); c['emptyMessage'] = page.evaluate("/Cần dòng tiêu đề/.test(document.getElementById('cv140-out').textContent)")
     page.fill('#cv140-csv', 'thang,Doanh thu,Chi phí\nT1,120,80\nT2,150,90\nT3,180,95\nT4,"1.200,5",110'); page.fill('#cv140-title', 'Doanh thu <Q1>')

@@ -36,7 +36,7 @@ with sync_playwright() as p:
     c['helpFocused'] = page.evaluate("document.activeElement.id==='cv144-x'")
     page.keyboard.press('Tab'); c['focusTrap'] = page.evaluate("document.activeElement.id==='cv144-x'")
     page.keyboard.press('Escape'); page.wait_for_timeout(150); c['escapeCloses'] = page.evaluate("!document.getElementById('cv144-help')")
-    page.evaluate("CV.go('assets')"); page.wait_for_timeout(1000)
+    page.evaluate("CV.go('assets')");page.click('#cv-asset-jump button[data-target="cv145-card"]'); page.wait_for_timeout(1000)
     page.focus('#cv145-src'); page.keyboard.press('Alt+Shift+V'); page.wait_for_timeout(500)
     c['altShiftStillWorksFromInput'] = page.evaluate("!!document.querySelector('#page-videoEngine.active')")
     page.evaluate("CV.go('assets')"); page.wait_for_timeout(800); page.focus('#cv145-src'); page.keyboard.type('f1?'); 

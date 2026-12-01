@@ -16,7 +16,7 @@ with sync_playwright() as p:
     page = ctx.new_page(); page.on('pageerror', lambda e: errs.append(str(e)[:200]))
     page.goto(url, wait_until='commit', timeout=60000)
     page.wait_for_function('!!(window.CV && CV.go && window.CVContentCoreP145)', timeout=90000, polling=500)
-    page.evaluate("CV.go('assets')"); page.wait_for_timeout(1200)
+    page.evaluate("CV.go('assets')");page.click('#cv-asset-jump button[data-target="cv145-card"]'); page.wait_for_timeout(1200)
     c['cardMounted'] = page.evaluate("!!document.getElementById('cv145-card')")
     page.fill('#cv145-mu-url', 'javascript:alert(1)'); page.click('#cv145-mu-add')
     c['badLinkRejected'] = page.evaluate("/không hợp lệ/.test(document.getElementById('cv145-out').textContent)")

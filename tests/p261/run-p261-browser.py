@@ -17,7 +17,7 @@ with sync_playwright() as p:
  page.on('request',lambda r:requests.append(r.url))
  page.goto(origin+'/index.html',wait_until='commit',timeout=60000)
  page.wait_for_function("!!(window.CV&&CV.go&&window.CVBrandKitP261&&window.CVFontLibraryP259)",timeout=90000,polling=500)
- page.evaluate("CV.go('assets');CVCreativeCore.create({name:'P261 Brand Kit QA'})")
+ page.evaluate("CV.go('assets');CVCreativeCore.create({name:'P261 Brand Kit QA'})");page.click('#cv-asset-jump button[data-target="cv261-card"]')
  page.wait_for_timeout(700)
  card=page.locator('#cv261-card')
  checks['P261 mounts without a project store of its own']=card.is_visible()

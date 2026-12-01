@@ -20,7 +20,7 @@ with sync_playwright() as p:
  page.route('https://www.youtube-nocookie.com/**',lambda route:route.fulfill(status=200,content_type='text/html',body='<!doctype html><meta charset="utf-8"><title>Provider embed fixture</title>'))
  page.goto(url,wait_until='commit',timeout=60000)
  page.wait_for_function('!!(window.CV && CV.go && window.CVMusicPreviewP1454B)',timeout=90000,polling=500)
- page.evaluate("CV.go('assets')");page.wait_for_timeout(1500)
+ page.evaluate("CV.go('assets')");page.click('#cv-asset-jump button[data-target="cv1454b-card"]');page.wait_for_timeout(1500)
  checks['panel mounts in Asset Library']=page.evaluate("!!document.getElementById('cv1454b-card')")
  checks['panel visible after canonical navigation']=page.locator('#cv1454b-card').is_visible()
  checks['unit API suite passes']=page.evaluate("Object.values(CVMusicPreviewP1454B.tests()).every(Boolean)")

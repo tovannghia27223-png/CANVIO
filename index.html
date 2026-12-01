@@ -4032,7 +4032,18 @@ var Assets = (function(){
     var w=Math.round(doc.w*0.5);
     var L=Designer.mkLayer({type:'image', src:a.data, x:M, y:M, w:w, h:Math.round(w*0.66)});
     doc.layers.push(L);
-    Poster.render(); Poster.select(L.id); Poster.history.push(); Project.autosave();
+    var settle=function(){ Poster.render(); Poster.select(L.id); Poster.history.push(); Project.autosave(); };
+    var probe=new Image();
+    probe.onload=function(){
+      /* keep the picture's own proportions and fit it inside the page */
+      if(probe.naturalWidth&&probe.naturalHeight&&doc.layers.indexOf(L)>=0){
+        var ratio=probe.naturalHeight/probe.naturalWidth, nw=Math.min(w, Math.round((doc.h-2*M)/ratio));
+        L.w=Math.max(1,nw); L.h=Math.max(1,Math.round(nw*ratio));
+      }
+      settle();
+    };
+    probe.onerror=settle; probe.src=a.data;
+    Poster.render(); Poster.select(L.id);
     go('poster');
     toast('Đã chèn “'+a.name+'”');
   }

@@ -16,7 +16,7 @@ with sync_playwright() as p:
     b=p.chromium.launch(executable_path=shutil.which('google-chrome'),headless=True,args=['--no-sandbox','--disable-gpu'])
     pg=b.new_page(viewport={'width':1400,'height':900}); pg.on('pageerror',lambda e:errs.append(str(e)))
     pg.goto(url,wait_until='load',timeout=90000); pg.add_style_tag(content='html,body,*{scroll-behavior:auto!important}'); pg.wait_for_function("!!window.CV&&!!window.CVBoardP153&&!!window.CVPanoramaP154&&!!window.CVScenePackP155",timeout=90000); pg.wait_for_timeout(1500)
-    pg.evaluate("CV.go('assets')"); pg.wait_for_selector('#cv153-card',timeout=15000)
+    pg.evaluate("CV.go('assets')");pg.click('#cv-asset-jump button[data-target="cv153-card"]'); pg.wait_for_selector('#cv153-card',timeout=15000)
     checks['boardMounted']=True
     put(pg,'#cv153-file','cam.png',400,300,'orange'); put(pg,'#cv153-file','xanh.png',400,300,'blue')
     pg.wait_for_function("document.querySelectorAll('#cv153-grid .card').length===2",timeout=15000)
@@ -27,7 +27,7 @@ with sync_playwright() as p:
     checks['filter_cam']=pg.evaluate("document.querySelectorAll('#cv153-grid .card').length")==1
     pg.click('#cv153-clear'); pg.fill('#cv153-link','example.com'); pg.click('#cv153-addlink'); pg.wait_for_function("document.querySelectorAll('#cv153-grid .card').length===3",timeout=5000)
     checks['link_added']=True
-    pg.reload(wait_until='load'); pg.wait_for_function("!!window.CVBoardP153",timeout=90000); pg.evaluate("CV.go('assets')"); pg.wait_for_function("document.querySelectorAll('#cv153-grid .card').length===3",timeout=15000)
+    pg.reload(wait_until='load'); pg.wait_for_function("!!window.CVBoardP153",timeout=90000); pg.evaluate("CV.go('assets')");pg.click('#cv-asset-jump button[data-target="cv153-card"]'); pg.wait_for_function("document.querySelectorAll('#cv153-grid .card').length===3",timeout=15000)
     checks['persist_reload']=pg.evaluate("document.querySelectorAll('#cv153-grid .card').length")==3
     full=pg.evaluate("CVBoardP153.list().filter(i=>i.type==='img')[0].id"); 
     checks['full_in_idb']=pg.evaluate("async id=>{const d=await CVSceneStoreP153.get(id);return typeof d==='string'&&d.indexOf('data:image')===0}",full)

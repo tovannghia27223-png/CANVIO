@@ -16,7 +16,7 @@ with sync_playwright() as p:
  page=ctx.new_page();page.on('pageerror',lambda e:errors.append(str(e)[:220]))
  page.goto(url,wait_until='commit',timeout=60000)
  page.wait_for_function('!!(window.CV&&CV.go&&window.CVTypographyPresetsP1457)',timeout=90000,polling=500)
- page.evaluate("CV.go('assets')");page.wait_for_timeout(800)
+ page.evaluate("CV.go('assets')");page.click('#cv-asset-jump button[data-target="cv1457-card"]');page.wait_for_timeout(800)
  checks['typography panel mounts']=page.locator('#cv1457-card').is_visible()
  checks['typography panel opts out of global card tilt and controls accept pointer events']=page.locator('#cv1457-card').evaluate("el=>!el.classList.contains('card')&&!el.hasAttribute('data-tilt')&&getComputedStyle(el).transform==='none'&&getComputedStyle(el).pointerEvents==='auto'&&Array.from(el.querySelectorAll('button,input,select')).every(x=>getComputedStyle(x).pointerEvents==='auto')")
  checks['six presets available']=page.locator('#cv1457-preset option').count()==6

@@ -4952,3 +4952,9 @@ For the full visual contract, see CANVIO_DESIGN_SYSTEM.md. Preserve preceding gu
 - Theo yêu cầu người dùng: màu giao diện phải đúng với chủ đề Spatial đang chọn. Neon Graffiti dùng hồng `#ff3d9a` chữ đen (khớp ô màu trong bộ chọn), không dùng tím làm màu chính. Midnight, Cyber, Neon Light giữ màu riêng; chữ trên nền accent dùng `--cv-on-accent`.
 - Sửa nền trắng của khung editor ở theme tối: token `--cv-ds-*` của P262 phải khai báo trên `:root,body` vì biến theme đặt trên `body`.
 - Shell mới dùng `var(--cv-accent)` và `var(--cv-on-accent,#fff)`, không viết màu cứng.
+
+## P264.3 — Một thư viện tài nguyên gọn (2026-12-01)
+
+- Thư viện (`#cv264-card`) nằm đầu trang Tài nguyên. Công cụ cũ giữ nguyên trong trang nhưng đóng sẵn; mỗi công cụ có một nút trong `#cv-asset-jump`, bấm để mở, bấm lại để đóng (`CVAssetHubP264.reveal`). Không xóa chức năng nào.
+- Thêm khối mới vào `#page-assets` phải thêm nút vào `JUMPS` (P258); test P264 báo lỗi nếu thiếu.
+- Mỗi ô trong thư viện có nút “+” để chèn ngay. `CV.assets.use` giữ đúng tỉ lệ ảnh.
