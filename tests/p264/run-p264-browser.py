@@ -32,6 +32,24 @@ with sync_playwright() as p:
     check('Graphic Maker is nested in the unified Asset Library',page.locator('#cv264g-card').evaluate("el=>el.parentElement.id==='cv264-graphic-tool-host'"))
     wait("(()=>{const n=document.querySelector('#cv-asset-jump');return !!n&&n.textContent.includes('Kho thành phần')&&n.textContent.includes('Tạo đồ họa')})()")
     check('both tools are one tap away in the jump bar',True)
+    page.wait_for_timeout(600)
+    OPEN="[...document.querySelectorAll('#page-assets>*')].filter(e=>e.offsetParent&&!e.matches('.head,#cv264-card,#cv-asset-jump,nav')).map(e=>e.id)"
+    check('library is the first block and older tools stay closed until asked',page.evaluate(OPEN)==[] and page.evaluate("document.querySelector('#cv264-card').getBoundingClientRect().top<document.querySelector('#cv-asset-jump').getBoundingClientRect().top"))
+    ids=page.evaluate("[...document.querySelectorAll('#cv-asset-jump button')].map(b=>b.dataset.target)")
+    orphans=page.evaluate("ids=>[...document.querySelectorAll('#page-assets>section[id],#page-assets>div[id]')].filter(e=>!['cv264-card','l48-tabs'].includes(e.id)&&!e.classList.contains('head')&&!ids.includes(e.id)).map(e=>e.id)",ids)
+    check('every older tool has its own button',orphans==[])
+    broken=[]
+    for target in ids:
+        if target in ('cv264-card','cv264g-card','cv257-card','cv259-card','cv260-card'): continue
+        page.click('#cv-asset-jump button[data-target="%s"]'%target)
+        if page.evaluate(OPEN)!=[target] or not page.locator('#'+target).is_visible(): broken.append(target)
+    check('each tool opens alone with one tap',broken==[])
+    page.click('#cv-asset-jump button[data-target="%s"]'%target)
+    check('tapping the open tool again closes it',page.evaluate(OPEN)==[])
+    for target,name in (('cv259-card','fonts'),('cv260-card','chart'),('cv264g-card','graphic')):
+        page.click('#cv-asset-jump button[data-target="%s"]'%target)
+        check('shortcut '+name+' switches the library tab',page.get_attribute('#cv264-card [data-tab=%s]'%name,'aria-pressed')=='true')
+    page.click('#cv264-card [data-tab=graphic]')
     page.wait_for_timeout(1200)
     check('library is not fetched before the user searches',not any('/packs/library/' in u for u in requests))
     def tab(name):
@@ -96,6 +114,13 @@ with sync_playwright() as p:
     page.locator('.cv264-item').first.click();wait("(()=>{const i=document.querySelector('#cv264-preview img');return !!i&&i.naturalWidth>0})()")
     n=count();page.click('#cv264-insert');wait('CV.assets.list().length===%d'%(n+1))
     check('3D art is hash-verified and inserted',True)
+    page.evaluate("CV.go('assets')");page.wait_for_selector('#cv264-card',state='visible');search('','3d')
+    page.set_input_files('#cv264-photo',{'name':'anh-ngang.jpg','mimeType':'image/jpeg','buffer':photo});wait("document.querySelector('#cv264-grid').textContent.includes('anh-ngang')");page.click('#cv264-card [data-tab=all]');search('anh-ngang')
+    tile=page.locator('.cv264-cell',has_text='anh-ngang').first;tile.hover();tile.locator('.cv264-plus').click()
+    wait("document.querySelector('#page-poster').classList.contains('active')",30000);page.wait_for_timeout(900)
+    page.wait_for_function("[...document.querySelectorAll('#page-poster input')].length>0")
+    size=page.evaluate("(()=>{const a=CV.assets.list().find(x=>x.name.startsWith('anh-ngang'));const L=(JSON.stringify(localStorage).length,CV.poster&&CV.poster.doc)||null;if(!L)return null;const l=L.layers.filter(l=>l.type==='image'&&l.src===a.data).pop();return l&&[l.w,l.h]})()")
+    check('plus button inserts at once and keeps the picture proportions',bool(size) and abs(size[0]/size[1]-2)<0.03)
     page.evaluate("CV.go('assets')");page.wait_for_selector('#cv264-card',state='visible');page.click('#cv264-card [data-tab=graphic]');page.wait_for_selector('#cv264g-card',state='visible')
     ids=page.evaluate("CVGraphicMakerP264.templates().map(t=>t.id)")
     bad=page.evaluate("""async()=>{const M=CVGraphicMakerP264,bad=[];for(const t of M.templates())for(const size of M.sizes){const u=URL.createObjectURL(new Blob([M.render(t.id,{size,title:'A & <B>',seed:4}).svg],{type:'image/svg+xml'}));await new Promise(r=>{const i=new Image();i.onload=r;i.onerror=()=>{bad.push(t.id+' '+size);r()};i.src=u});URL.revokeObjectURL(u)}return bad}""")

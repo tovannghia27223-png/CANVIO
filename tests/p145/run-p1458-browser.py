@@ -16,7 +16,7 @@ with sync_playwright() as p:
  page=ctx.new_page();page.on('pageerror',lambda e:errors.append(str(e)[:220]))
  page.goto(url,wait_until='commit',timeout=60000)
  page.wait_for_function('!!(window.CV&&CV.go&&window.CVOriginalVectorAssetsP1458)',timeout=90000,polling=500)
- page.evaluate("CV.go('assets')");page.wait_for_timeout(800)
+ page.evaluate("CV.go('assets')");page.click('#cv-asset-jump button[data-target="cv1458-card"]');page.wait_for_timeout(800)
  checks['vector pack mounts']=page.locator('#cv1458-card').is_visible()
  checks['eight original vector cards shown']=page.locator('#cv1458-grid button[data-cv1458-id]').count()==8
  checks['unit suite passes']=page.evaluate("Object.values(CVOriginalVectorAssetsP1458.tests()).every(Boolean)")

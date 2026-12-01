@@ -29,7 +29,7 @@ with sync_playwright() as p:
     a1:{license:'cc0',source:'Public domain reference'},a2:{license:'own'},a3:{license:'unknown'}
    }));
  }""")
- page.evaluate("CV.go('assets')");page.wait_for_timeout(1000)
+ page.evaluate("CV.go('assets')");page.click('#cv-asset-jump button[data-target="cv145910-card"]');page.wait_for_timeout(1000)
  panel=page.locator('#cv145910-card')
  checks['native live provider defaults to CV.assets.list']=live_owner_ok
  checks['search and gate panel mounts']=panel.is_visible()

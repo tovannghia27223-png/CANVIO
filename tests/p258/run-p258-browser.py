@@ -14,7 +14,7 @@ with sync_playwright() as p:
  page=b.new_page(viewport={'width':390,'height':844});page.on('pageerror',lambda e:errors.append(str(e)[:240]));requests=[];page.on('request',lambda r:requests.append(r.url))
  page.goto(origin+'/index.html',wait_until='commit',timeout=60000)
  page.wait_for_function("!!window.CVBusinessHrIconsP258&&!!window.CV.assets",timeout=90000)
- page.evaluate("CV.go('assets')");page.wait_for_selector('#cv258-card',timeout=30000)
+ page.evaluate("CV.go('assets')");page.click('#cv-asset-jump button[data-target="cv258-card"]');page.wait_for_selector('#cv258-card',timeout=30000)
  checks['panelMounted']=page.locator('#cv258-card').is_visible()
  checks['sixteenIconsShown']=page.locator('#cv258-grid > div').count()==16
  page.locator('#cv258-search').fill('so do')
@@ -32,7 +32,7 @@ with sync_playwright() as p:
  checks['jumpBarReachesToolInOneTapAt390']=page.evaluate("(()=>{const r=document.querySelector('#cv261-card').getBoundingClientRect();return r.top<innerHeight*.6&&r.bottom>0})()")
  checks['jumpBarExistsOnce']=page.evaluate("document.querySelectorAll('#cv-asset-jump').length===1&&document.querySelectorAll('#cv-asset-jump button').length>=5")
  checks['vietnamGalleryFetchesNothingBeforeOpen']=not any('/packs/' in u for u in requests)
- page.locator('#cv258vn-open').click();page.wait_for_function("document.querySelectorAll('#cv258vn-grid > div').length===48",timeout=30000)
+ page.locator('#cv-asset-jump button[data-target="cv258vn-card"]').click();page.locator('#cv258vn-open').click();page.wait_for_function("document.querySelectorAll('#cv258vn-grid > div').length===48",timeout=30000)
  checks['vietnamGalleryHas568']=page.evaluate("CVBusinessHrIconsP258.vietnam.load().then(l=>l.length===568&&l.filter(x=>x.group==='mon-an').length===72)")
  page.locator('#cv258vn-more').click();checks['showMoreAddsPage']=page.locator('#cv258vn-grid > div').count()==96
  checks['everyFileMatchesManifestHash']=page.evaluate("""(async()=>{const l=await CVBusinessHrIconsP258.vietnam.load();for(const x of l){const b=await (await fetch('packs/'+x.pack+'/'+x.path)).arrayBuffer();const h=[...new Uint8Array(await crypto.subtle.digest('SHA-256',b))].map(v=>v.toString(16).padStart(2,'0')).join('');if(h!==x.sha256)return false}return true})()""")
