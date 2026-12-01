@@ -608,9 +608,14 @@ jobs:
             command -v "$tool" >/dev/null 2>&1 || missing+=("$tool")
           done
           if (("${#missing[@]}" > 0)); then
-            sudo apt-get update
-            sudo apt-get install -y --no-install-recommends "${missing[@]}"
+            if ! timeout 300 sudo apt-get install -y --no-install-recommends "${missing[@]}"; then
+              echo "Cached apt package index was insufficient; refreshing with bounded network retries."
+              timeout 180 sudo apt-get update -o Acquire::Retries=1 -o Acquire::http::Timeout=20 -o Acquire::https::Timeout=20
+              timeout 300 sudo apt-get install -y --no-install-recommends "${missing[@]}"
+            fi
           fi
+          command -v zip >/dev/null
+          command -v ffmpeg >/dev/null
           zip -v | sed -n '1p'
 
       - name: Validate vendor provisioning scripts
