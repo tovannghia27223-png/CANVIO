@@ -21,4 +21,6 @@ assert.ok(prompt.includes('Không giả lập kết nối Remotion'));
 assert.throws(()=>api.build('missing','x','y'),/Không tìm thấy workflow/);
 assert.equal(api.mount(),false,'No page => no UI injection');
 assert.ok(!/\bfetch\s*\(|XMLHttpRequest|localStorage|sessionStorage|api[_-]?key|new Function|\beval\s*\(/i.test(source),'No network, credential, storage or dynamic-code execution');
+assert.ok(source.includes('function setStatus(message)'),'Status updates use a distinct setter');
+assert.ok(!source.includes("function status(message)"),'No status DOM/function name collision');
 console.log('P286 PASS: '+Object.keys(report).length+'/ '+Object.keys(report).length+' source/API checks; 9 local workflows, Vietnamese search, prompt assembly, route boundary, no network or credential path.');
