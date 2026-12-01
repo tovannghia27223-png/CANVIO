@@ -5004,7 +5004,7 @@ AgentKit's `ak:motion-video` is a production workflow built around HyperFrames/H
 
 ### Verification boundaries / remaining acceptance
 - Run `node --check canvio-p287-cinematic-director.js`.
-- Run `node tests/p287/run-p287-tests.cjs` (17 checks are defined after the beat/SFX additions; record actual result from CI).
+- GitHub Actions run #6 completed successfully on Node.js 24.22.3: syntax check PASS and **17/17 P287 contract tests PASS**, with no warning annotations.
 - The contract test harness uses mocked browser media APIs; it is not real browser render evidence.
 - Still required: hosted Chromium render, real P252 voice model, actual licensed music/SFX, real timeline import, save/reopen, Safari/Firefox and physical-device tests.
 - Output remains WebM; no MP4-with-audio acceptance is claimed. BPM sync is grid quantization, not automatic beat detection; SFX assignment is per scene, not waveform editing.
