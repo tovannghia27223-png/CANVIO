@@ -199,7 +199,7 @@ function mount(){
  function $(id){return card.querySelector('#cv280-'+id);}
  function say(value){$('status').textContent=String(value||'');}
  function setActive(name){
-  var isFont=name==='fonts',isPhoto=name==='photo',isManage=name==='manage',hideHub=isFont||isPhoto||isManage;
+  var isFont=name==='fonts',isPhoto=name==='photo',isManage=name==='manage',isBrand=name==='brand',hideHub=isFont||isPhoto||isManage||isBrand;
   fontPane.hidden=!isFont;photoPane.hidden=!isPhoto;
   before.hidden=hideHub;main.hidden=hideHub;before.style.display=hideHub?'none':'';main.style.display=hideHub?'none':'';
   tabs.querySelectorAll('[data-tab]').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-tab')===name));});
