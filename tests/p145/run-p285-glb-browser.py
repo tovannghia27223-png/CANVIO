@@ -23,7 +23,7 @@ with sync_playwright() as p:
   if(!row)throw new Error('Canonical Asset Library did not return the newly added GLB');
   window.__p285glbAssetId=String(row.id);
   const data={style:{color:'#123456'}};window.__p285glbComponent={addAttributes(v){for(const [k,x] of Object.entries(v)){if(x===null)delete data[k];else data[k]=x;}},addStyle(v){data.style=data.style||{};for(const [k,x] of Object.entries(v)){if(x===null)delete data.style[k];else data.style[k]=x;}},getAttributes(){return data;},getStyle(){return data.style||{};}};
- }")
+ }""")
  page.evaluate("CV.go('webEngine')")
  page.wait_for_selector('#cv285-glb-card',timeout=30000)
  page.evaluate("""()=>{window.CVWeb={getSelected:()=>window.__p285glbComponent};window.__p285glbSaves=0;window.CV.engines.web.save=()=>{window.__p285glbSaves++;return true;};}""")
