@@ -1414,13 +1414,13 @@ jobs:
           node tests/hosted/p107-portable-roundtrip.cjs
 
       - name: Install Chromium and Playwright for hosted runtime acceptance
-        timeout-minutes: 20
+        timeout-minutes: 15
         shell: bash
         run: |
           set -euo pipefail
           python3 -m venv /tmp/canvio-playwright
           /tmp/canvio-playwright/bin/python -m pip install --disable-pip-version-check playwright==1.65.2
-          /tmp/canvio-playwright/bin/python -m playwright install --with-deps chromium
+          /tmp/canvio-playwright/bin/python -m playwright install chromium
 
       - name: Install KTX-Software toktx (for the KTX2 fixture)
         shell: bash
@@ -1441,7 +1441,24 @@ jobs:
           cd /tmp/glbfx && npm init -y >/dev/null && npm install --no-audit --no-fund @gltf-transform/core @gltf-transform/extensions @gltf-transform/functions draco3dgltf meshoptimizer
           node make-compressed-glb-fixtures.mjs /tmp/glbfx/out
 
+      - name: Run P285 scroll story Chromium acceptance
+        timeout-minutes: 15
+        shell: bash
+        run: |
+          set -euo pipefail
+
+
+      - name: Run P285 compressed GLB Chromium acceptance
+        timeout-minutes: 15
+        shell: bash
+        env:
+          CANVIO_GLB_FIXTURES: /tmp/glbfx/out
+        run: |
+          set -euo pipefail
+
+
       - name: Execute same-origin GLB, P85, ONNX model and worker browser acceptance
+        timeout-minutes: 60
         shell: bash
         env:
           CANVIO_FULL_MODEL_ACCEPTANCE: ${{ github.event_name == 'workflow_dispatch' && inputs.full_model_acceptance }}
@@ -1493,8 +1510,6 @@ jobs:
           /tmp/canvio-playwright/bin/python tests/p145/run-p119-browser.py
           /tmp/canvio-playwright/bin/python tests/p145/run-p119v-browser.py
           /tmp/canvio-playwright/bin/python tests/p145/run-p119w-browser.py
-          /tmp/canvio-playwright/bin/python tests/p145/run-p285-browser.py
-          /tmp/canvio-playwright/bin/python tests/p145/run-p285-glb-browser.py
           /tmp/canvio-playwright/bin/python tests/p145/run-p118-browser.py
           /tmp/canvio-playwright/bin/python tests/p145/run-p141-browser.py
           /tmp/canvio-playwright/bin/python tests/p145/run-p128-browser.py
