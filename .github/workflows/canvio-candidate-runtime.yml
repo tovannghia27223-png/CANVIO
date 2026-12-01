@@ -1410,6 +1410,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          /tmp/canvio-playwright/bin/python tests/p284/run-p284-browser.py
 
       - name: Install KTX-Software toktx (for the KTX2 fixture)
         shell: bash
@@ -1453,7 +1454,6 @@ jobs:
           /tmp/canvio-playwright/bin/python tests/p259/run-p259-browser.py
           /tmp/canvio-playwright/bin/python tests/p260/run-p260-browser.py
           /tmp/canvio-playwright/bin/python tests/p261/run-p261-browser.py
-          /tmp/canvio-playwright/bin/python tests/p284/run-p284-browser.py
           /tmp/canvio-playwright/bin/python tests/p268/run-p268-browser.py
           /tmp/canvio-playwright/bin/python tests/p264/run-p264-browser.py
           /tmp/canvio-playwright/bin/python tests/p280/run-p280-browser.py
