@@ -180,8 +180,8 @@ var TOOL_TABS={'cv264g-card':'graphic','cv259-card':'fonts','cv257-card':'manage
 function markOpen(page){var open=page.querySelector(':scope>[data-cv264-open]');page.querySelectorAll('#cv-asset-jump button[data-target]').forEach(function(b){b.setAttribute('aria-expanded',String(!!open&&open.id===b.getAttribute('data-target')));});}
 function reveal(target,toggle){
  var page=d.getElementById('page-assets'),el=typeof target==='string'?d.getElementById(target):target;if(!page||!el||!page.contains(el))return false;
- var tool=TOOL_TABS[el.id],top=el,scrollTarget=el;while(top.parentElement!==page)top=top.parentElement;
- if(tool){var tab=page.querySelector('#cv264-card [data-tab="'+tool+'"]');if(tab){tab.click();top=d.getElementById('cv264-card');scrollTarget=d.getElementById('cv264-'+tool+'-tool-host')||top;el=top;}}
+ var tool=TOOL_TABS[el.id],top=el,scrollTarget=el,requested=el;while(top.parentElement!==page)top=top.parentElement;
+ if(tool){var tab=page.querySelector('#cv264-card [data-tab="'+tool+'"]');if(tab){tab.click();top=d.getElementById('cv264-card');scrollTarget=requested&&page.contains(requested)?requested:(d.getElementById('cv264-'+tool+'-tool-host')||top);el=top;}}
  var was=top.hasAttribute('data-cv264-open');
  page.querySelectorAll(':scope>[data-cv264-open]').forEach(function(x){x.removeAttribute('data-cv264-open');});
  if(top.id!=='cv264-card'&&!(toggle&&was))top.setAttribute('data-cv264-open','');
