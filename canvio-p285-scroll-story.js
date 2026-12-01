@@ -98,7 +98,7 @@ function mount(){
  const card=doc.createElement('section');card.id='cv285-card';card.className='card';
  const heading=doc.createElement('div');heading.className='tiny';heading.textContent='3D Scroll Story · P285';
  const intro=doc.createElement('p');intro.className='tiny';intro.textContent='Chọn phần tử trên canvas, chọn chuyển động cuộn và áp dụng. Bản xuất dùng CSS gốc, không cần CDN.';
- const grid=doc.createElement('div');grid.className='cv285-grid';
+ const grid=doc.createElement('div');grid.className='cv285-grid';grid.style.display='grid';grid.style.gridTemplateColumns='repeat(auto-fit,minmax(160px,1fr))';grid.style.gap='8px';card.style.marginTop='12px';
  grid.append(makeSelect('cv285-effect','Hiệu ứng',EFFECTS),makeRange('cv285-depth','Độ sâu 3D',0,160,48),makeRange('cv285-angle','Góc camera',0,35,12));
  const actions=doc.createElement('div');actions.className='row';actions.style.gap='8px';actions.style.flexWrap='wrap';
  const apply=doc.createElement('button');apply.type='button';apply.id='cv285-apply';apply.className='btn btn-primary sm';apply.textContent='Áp dụng cho phần tử';
