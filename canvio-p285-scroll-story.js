@@ -58,9 +58,14 @@ function canonicalEasing(value){
 function exportCss(html){
  if(typeof html!=='string'||!html)return html;
  const tag='<style id="canvio-p285-scroll-runtime">'+CSS+'</style>';
- if(html.includes('id="canvio-p285-scroll-runtime"'))return html.replace(/<style id="canvio-p285-scroll-runtime">[\\s\\S]*?<\\/style>/,tag);
- if(/<\\/head>/i.test(html))return html.replace(/<\\/head>/i,tag+'</head>');
- if(/<\\/body>/i.test(html))return html.replace(/<\\/body>/i,tag+'</body>');
+ const open='<style id="canvio-p285-scroll-runtime">',close='</style>';
+ if(html.includes(open)){
+  const start=html.indexOf(open),end=html.indexOf(close,start);
+  if(end>=0)return html.slice(0,start)+tag+html.slice(end+close.length);
+ }
+ const lower=html.toLowerCase(),head=lower.indexOf('</head>'),body=lower.indexOf('</body>');
+ if(head>=0)return html.slice(0,head)+tag+html.slice(head);
+ if(body>=0)return html.slice(0,body)+tag+html.slice(body);
  return html+tag;
 }
 function patchExport(){
