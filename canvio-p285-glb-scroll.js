@@ -65,12 +65,12 @@ async function exportedRuntime(){
   let renderer=null,io=null,ro=null,raf=0,active=false,dead=false,started=false,starting=false,mixer=null,duration=0,model=null,draco=null,ktx=null,stage=null;
   function stop(){if(raf)cancelAnimationFrame(raf);raf=0;}
   function progress(){const r=n.getBoundingClientRect();return Math.max(0,Math.min(1,(innerHeight-r.top)/(innerHeight+r.height)));}
-  function draw(T,camera,scene){
+  function draw(){
    if(dead||!active||!renderer)return;
-   const p=progress(),yaw=mix(num(from.yaw,0,-360,360),num(to.yaw,100,-360,360),p)*Math.PI/180,pitch=mix(num(from.pitch,8,-89,89),num(to.pitch,-8,-89,89),p)*Math.PI/180,d=window.__cv285Radius*mix(num(from.distance,3,.5,12),num(to.distance,2,.5,12),p);
+   const p=progress(),yaw=mix(num(from.yaw,0,-360,360),num(to.yaw,100,-360,360),p)*Math.PI/180,pitch=mix(num(from.pitch,8,-89,89),num(to.pitch,-8,-89,89),p)*Math.PI/180,d=radius*mix(num(from.distance,3,.5,12),num(to.distance,2,.5,12),p);
    camera.fov=mix(num(from.fov,42,30,120),num(to.fov,34,30,120),p);camera.position.set(d*Math.cos(pitch)*Math.sin(yaw),d*Math.sin(pitch),d*Math.cos(pitch)*Math.cos(yaw));camera.lookAt(0,0,0);
    const w=Math.max(1,n.clientWidth),h=Math.max(1,n.clientHeight);if(canvas.width!==Math.round(w*renderer.getPixelRatio())||canvas.height!==Math.round(h*renderer.getPixelRatio())){renderer.setSize(w,h,false);camera.aspect=w/h;}
-   camera.updateProjectionMatrix();if(mixer&&duration)mixer.setTime(p*duration);renderer.render(scene,camera);raf=requestAnimationFrame(()=>draw(T,camera,scene));
+   camera.updateProjectionMatrix();if(mixer&&duration)mixer.setTime(p*duration);renderer.render(scene,camera);raf=requestAnimationFrame(draw);
   }
   let canvas=null,camera=null,scene=null,radius=1;
   function tick(){if(!started||!active||dead)return;draw();}
