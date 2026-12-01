@@ -4924,3 +4924,31 @@ Module `canvio-p250-studio-complete.js` (`CVStudioCompleteP250`, lot `canvio-lot
 - **Canonical build:** trong workflow #1284, module được build vào `index.html`, sau đó chạy P143/inventory/HTML audits; workflow commit generated candidate `d6f620978a97fee36d8e56aab4d3a602d3197c82`. Đây là head được PR #130 squash-merge thành `a3fb7879115b7b7491f75e5f013638ebfbaf9550`.
 - **Lượt chạy follow-up:** run #1286 trên generated head được GitHub ghi `action_required` và không tạo job; không tính nó là một lượt test pass hay fail. Kết quả nghiệm thu runtime được ghi theo job #1284 đã build/audit candidate trong cùng workspace trước khi commit.
 - **Cổng còn mở:** Openverse/Commons live CORS và license thực tế cần thử với mạng thật; Safari, Firefox và thiết bị vật lý chưa nghiệm thu; 14 cổng P70 vẫn pending. Không tuyên bố MP4/H.264 export, reverse-image search Internet, cloud sync hoặc stable release đã hoàn tất. Manifest vẫn giữ `releaseCertified:false` cho tới khi có đủ bằng chứng đời thực.
+
+---
+
+## 23.3.113 · Spatial Theme & UI/UX Convergence (2026-12-01)
+
+- Root cause identified: P230 previously pinned --brand / --cv-accent to neon pink with !important. P230.2 removes the forced pink palette and keeps active theme values live through --brand, --brand-ink, --brand-soft and --brand-line. The six Spatial theme options remain owned by the existing theme manager.
+- Semantic color policy: primary actions, selected navigation and focus states follow the selected Spatial accent; secondary controls use neutral surfaces; semantic success/warning/danger/chart colors are no longer overwritten as one generic accent.
+- P262.2 design tokens: normalized UI typography scale (12/13/14/16/20/24–30px), 4/8 spacing rhythm, shared 120/180/240ms motion tokens, reduced-motion handling, theme-aware surfaces, consistent control typography and 44px touch targets on touch-sized viewports.
+- Video UI polish: standardizes the P233 toolbar/editor control sizing and preview surface while preserving the existing P231 shell, canonical Video Engine timeline, media and project owners.
+- Reference methodology: adapts UI/UX Pro Max principles relevant to CANVIO: SaaS/productivity and editor hierarchy, accessible contrast/focus, touch spacing, readable type, responsive layouts, semantic color and meaningful/reduced motion. No new runtime dependency, remote font or paid API was added.
+- Tests added: P230 source tests assert absence of fixed pink values and verify accent inheritance. P262 tests assert typography, spacing, motion and touch tokens. Existing P230/P262 Chromium suites exercise six themes and desktop/mobile workspace flows.
+- Evidence status: source and hosted workflow results are pending at the time this guide entry is prepared. Do not mark the update accepted until the PR's generated canonical index, Node tests, Chromium runs, parity audit and workflow jobs all pass. Safari/Firefox and physical-device acceptance remain separate checks.
+
+For the full visual contract, see CANVIO_DESIGN_SYSTEM.md. Preserve preceding guide sections.
+
+
+### 23.3.113 follow-up — P230.3 / P262.3 theme and Video toolbar QA (2026-12-01)
+
+- P230.3 removes the remaining fixed black-to-purple gradient from the sticky top chrome. The bar now inherits the active Spatial `--surface` token and keeps only a thin active-accent edge; CV229 remains the sole theme owner.
+- P262.3 normalizes Video Studio toolbar actions to 40px / 13px on desktop and retains 44px touch sizing on compact viewports. The existing P231/P233 shell and Video Engine handlers/timeline are unchanged.
+- Regression coverage: P230 source contract rejects the old fixed hue; P262 source contract verifies the Video toolbar dimensions; P262 Chromium acceptance compares the sticky bar to the current theme surface while switching the six palettes and workspaces.
+- Acceptance remains candidate-only until the exact-head hosted workflow completes. Safari, Firefox and physical-device testing remain separate manual gates.
+
+## P230.5 — Mỗi chủ đề Spatial hiện đúng bảng màu của nó (2026-12-01)
+
+- Theo yêu cầu người dùng: màu giao diện phải đúng với chủ đề Spatial đang chọn. Neon Graffiti dùng hồng `#ff3d9a` chữ đen (khớp ô màu trong bộ chọn), không dùng tím làm màu chính. Midnight, Cyber, Neon Light giữ màu riêng; chữ trên nền accent dùng `--cv-on-accent`.
+- Sửa nền trắng của khung editor ở theme tối: token `--cv-ds-*` của P262 phải khai báo trên `:root,body` vì biến theme đặt trên `body`.
+- Shell mới dùng `var(--cv-accent)` và `var(--cv-on-accent,#fff)`, không viết màu cứng.

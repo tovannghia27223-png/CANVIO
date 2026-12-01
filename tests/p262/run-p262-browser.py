@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Chromium acceptance for P262 computed styles across P230 skins and workspaces."""
+import re
 import functools, http.server, json, os, shutil, socketserver, sys, threading
 from playwright.sync_api import sync_playwright
 
@@ -44,16 +45,32 @@ SNAPSHOT = """() => {
     activeBorder: activeStyle && normalize(activeStyle.borderColor),
     activeShadow: activeStyle && activeStyle.boxShadow,
     expectedActiveBackground: resolve('var(--cv-accent, var(--brand, #4f46e5))'),
-    expectedActiveColor: normalize('#fff'),
+    expectedActiveColor: resolve('var(--cv-on-accent, #fff)'),
+    primaryColor: normalize(primaryStyle.color),
+    accentRaw: getComputedStyle(document.body).getPropertyValue('--cv-accent').trim().toLowerCase(),
+    panelRaw: [...document.querySelectorAll('.cv231-shell .cv231-slot')].filter(e=>e.offsetParent).map(e=>normalize(getComputedStyle(e).backgroundColor)),
+    expectedPanel: resolve('var(--surface)'),
     expectedActiveBorder: resolve('var(--cv-accent, var(--brand, #4f46e5))'),
     primaryBackground: normalize(primaryStyle.backgroundColor),
     expectedPrimaryBackground: resolve('var(--cv-accent, var(--brand, #4f46e5))'),
     secondaryBackground: normalize(secondaryStyle.backgroundColor),
-    expectedSecondaryBackground: resolve('var(--surface-3, #f3f6fc)')
+    expectedSecondaryBackground: resolve('var(--surface-3, #f3f6fc)'),
+    topbarFound: !!document.querySelector('#cv-top.cv189-sticky'),
+    topbarBackground: document.querySelector('#cv-top.cv189-sticky') && normalize(getComputedStyle(document.querySelector('#cv-top.cv189-sticky')).backgroundColor),
+    expectedTopbarBackground: resolve('var(--surface)')
   };
   probe.remove();
   return result;
 }"""
+
+def contrast(a, b):
+    def lum(color):
+        nums = [int(color[i:i + 2], 16) for i in (1, 3, 5)] if color.startswith('#') else re.findall(r'[\d.]+', color)[:3]
+        vals = [float(v) / 255 for v in nums]
+        vals = [v / 12.92 if v <= .03928 else ((v + .055) / 1.055) ** 2.4 for v in vals]
+        return .2126 * vals[0] + .7152 * vals[1] + .0722 * vals[2]
+    hi, lo = sorted((lum(a), lum(b)), reverse=True)
+    return (hi + .05) / (lo + .05)
 
 try:
     with sync_playwright() as p:
@@ -118,6 +135,15 @@ try:
                     check(suffix + ': secondary action uses neutral surface',
                           state['secondaryBackground'] == state['expectedSecondaryBackground'] and
                           state['secondaryBackground'] != state['expectedActiveBackground'])
+                    if theme == 'graffiti':
+                        check(suffix + ': Neon Graffiti accent is its own pink, never purple',
+                              state['accentRaw'] == '#ff3d9a')
+                    check(suffix + ': text on the primary action stays readable',
+                          contrast(state['primaryColor'], state['primaryBackground']) >= 3)
+                    check(suffix + ': editor panels use the theme surface',
+                          all(c == state['expectedPanel'] for c in state['panelRaw']))
+                    check(suffix + ': sticky header inherits Spatial surface',
+                          not state['topbarFound'] or state['topbarBackground'] == state['expectedTopbarBackground'])
 
                 page.locator('#p262-secondary').hover()
                 page.wait_for_timeout(400)
