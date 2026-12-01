@@ -4946,3 +4946,9 @@ For the full visual contract, see CANVIO_DESIGN_SYSTEM.md. Preserve preceding gu
 - P262.3 normalizes Video Studio toolbar actions to 40px / 13px on desktop and retains 44px touch sizing on compact viewports. The existing P231/P233 shell and Video Engine handlers/timeline are unchanged.
 - Regression coverage: P230 source contract rejects the old fixed hue; P262 source contract verifies the Video toolbar dimensions; P262 Chromium acceptance compares the sticky bar to the current theme surface while switching the six palettes and workspaces.
 - Acceptance remains candidate-only until the exact-head hosted workflow completes. Safari, Firefox and physical-device testing remain separate manual gates.
+
+## P230.5 — Mỗi chủ đề Spatial hiện đúng bảng màu của nó (2026-12-01)
+
+- Theo yêu cầu người dùng: màu giao diện phải đúng với chủ đề Spatial đang chọn. Neon Graffiti dùng hồng `#ff3d9a` chữ đen (khớp ô màu trong bộ chọn), không dùng tím làm màu chính. Midnight, Cyber, Neon Light giữ màu riêng; chữ trên nền accent dùng `--cv-on-accent`.
+- Sửa nền trắng của khung editor ở theme tối: token `--cv-ds-*` của P262 phải khai báo trên `:root,body` vì biến theme đặt trên `body`.
+- Shell mới dùng `var(--cv-accent)` và `var(--cv-on-accent,#fff)`, không viết màu cứng.
