@@ -40,7 +40,7 @@ with sync_playwright() as p:
  checks['published_HTML_has_reduced_motion_fallback']='prefers-reduced-motion:reduce' in exported
  checks['published_HTML_has_no_external_dependency']='https://' not in exported and '<script src=' not in exported
  page.click('#cv285-clear')
- page.wait_for_function("document.querySelector('#cv285-status').textContent.includes('đã gỡ hiệu ứng và lưu thay đổi')",timeout=5000)
+ page.wait_for_function("document.querySelector('#cv285-status').textContent.includes('Đã gỡ hiệu ứng và lưu thay đổi')",timeout=5000)
  checks['clear_removes_scroll_story_metadata']=page.evaluate("!__p285Component.getAttributes()['data-canvio-scroll-story']&&!__p285Component.getStyle()['--cv285-depth']")
  checks['zero_page_errors']=len(errors)==0
  browser.close()
