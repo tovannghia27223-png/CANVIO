@@ -21,7 +21,7 @@ ck('export has reduced-motion fallback and scroll timeline',out.includes('prefer
 const open='<script id="canvio-lot285">',close='</script>',start=html.indexOf(open),end=start>=0?html.indexOf(close,start):-1;
 const inline=start>=0&&end>=0?html.slice(start+open.length,end):'';
 ck('canonical P285 lot exists',!!inline);
-ck('standalone and embedded P285 sources match',inline.trim().replace(/\\r\\n/g,'\\n')===source.trim().replace(/\\r\\n/g,'\\n'));
+ck('standalone and embedded P285 sources match',inline.trim().replaceAll('\r\n','\n')===source.trim().replaceAll('\r\n','\n'));
 const pair=map.modules.filter(x=>x.source==='canvio-p285-scroll-story.js'&&x.scriptId==='canvio-lot285');
 ck('P143 registry has exactly one P285 pair',pair.length===1&&map.totalModules===map.modules.length&&new Set(map.modules.map(x=>x.source)).size===map.modules.length&&new Set(map.modules.map(x=>x.scriptId)).size===map.modules.length);
 console.log('P285 PASS: '+count+' assertions');
