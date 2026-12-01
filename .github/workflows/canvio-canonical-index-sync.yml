@@ -40,7 +40,8 @@ jobs:
             ['canvio-lot280', 'canvio-p280-photo-library.js', true],
             ['canvio-lot284', 'canvio-p284-brand-color-studio.js', false],
             ['canvio-lot285', 'canvio-p285-scroll-story.js', false],
-            ['canvio-lot285-glb', 'canvio-p285-glb-scroll.js', false]
+            ['canvio-lot285-glb', 'canvio-p285-glb-scroll.js', false],
+            ['canvio-lot286', 'canvio-p286-skill-workflow-hub.js', false]
           ];
           let html = fs.readFileSync('index.html', 'utf8');
           function sync(id, path, required) {
@@ -73,7 +74,8 @@ jobs:
           for (const [source, scriptId] of [
             ['canvio-p284-brand-color-studio.js', 'canvio-lot284'],
             ['canvio-p285-scroll-story.js', 'canvio-lot285'],
-            ['canvio-p285-glb-scroll.js', 'canvio-lot285-glb']
+            ['canvio-p285-glb-scroll.js', 'canvio-lot285-glb'],
+            ['canvio-p286-skill-workflow-hub.js', 'canvio-lot286']
           ]) {
             const item = { source, scriptId };
             const index = map.modules.findIndex(x => x.source === source || x.scriptId === scriptId);
@@ -93,12 +95,13 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          for file in canvio-p264-asset-hub.js canvio-p280-photo-library.js canvio-p284-brand-color-studio.js canvio-p285-scroll-story.js canvio-p285-glb-scroll.js; do
+          for file in canvio-p264-asset-hub.js canvio-p280-photo-library.js canvio-p284-brand-color-studio.js canvio-p285-scroll-story.js canvio-p285-glb-scroll.js canvio-p286-skill-workflow-hub.js; do
             node --check "$file"
           done
           node tests/p284/run-p284-tests.cjs
           node tests/p127/run-p285-tests.cjs
           node tests/p127/run-p285-glb-tests.cjs
+          node tests/p286/run-p286-tests.cjs
 
       - name: Record P284 and P285 handoff and acceptance boundaries
         shell: bash
@@ -135,6 +138,31 @@ jobs:
           1. Verify latest main commit contains canvio-lot284, canvio-lot285 and canvio-lot285-glb exactly once, and P143 pairs each standalone source.
           2. Check the canonical index-sync workflow result and run the full hosted Chromium suite on exact main head. Do not infer browser PASS from Node-only assertions.
           3. Review Safari/Firefox, physical mobile, production GLB payload/export deployment and live Website publish before closing remaining acceptance gates.
+          `);
+          append('CANVIO_AI_GUIDE.md', '## P286 — Codex-inspired Skill & Workflow Hub (candidate integration)', `
+          - Source: canvio-p286-skill-workflow-hub.js; canonical inline lot: canvio-lot286; public API: CVWorkflowHubP286.
+          - Adds nine local workflow templates in the existing Prompt Forge route: Figma design-to-code, design-system rules, Adobe creative production, web app build, data visualization, Remotion-style storyboard, Shopify product launch, Business/HR campaign and engineering release QA.
+          - These are newly authored CANVIO prompts based on public capability summaries. No Codex runtime, MCP server, vendor skill payload, external API, credential or new data store is embedded.
+          - Data flow: user brief/context → CVWorkflowHubP286.build() → prompt output/copy → user-selected existing CANVIO workspace through CV.go(). It does not modify a connected Figma/Adobe/Shopify/GitHub account.
+          - Search supports Vietnamese normalization; theme styling uses existing Spatial tokens. Node checks cover the local catalog/API and explicit integration boundaries. Hosted browser and live vendor account acceptance are separate.
+          `);
+          append('CANVIO_ROADMAP.md', '## P286 — Codex-inspired Skill & Workflow Hub (candidate)', `
+          - Adds a local workflow library in Prompt Forge with nine skill-inspired, CANVIO-authored prompt recipes and links to the official OpenAI plugin references.
+          - Reuses existing Design Engine, Website Builder, Video Engine, Asset Library, Poster Studio and Project Command Center routes; does not create another editor, project store, or timeline.
+          - No remote API/MCP/authentication/credential storage is included. Figma, Adobe, Shopify, Remotion and GitHub actions remain external/manual; the UI explicitly labels prompt-only behavior.
+          - Merge gate: Node source contract, P143 standalone/inline parity, canonical index sync and hosted browser acceptance. No claim of vendor account execution.
+          `);
+          append('CANVIO_QA_REPORT.md', '## P286 candidate QA', `
+          - Required checks: node --check, tests/p286/run-p286-tests.cjs, P143 parity after canonical index sync, and hosted Chromium route/UI smoke.
+          - Test scope includes nine unique workflows, required metadata, Vietnamese search, prompt construction, route labels, and no fetch/XHR/storage/API-key/dynamic-code path.
+          - Node/API checks do not certify the rendered UI in Chrome/Safari/Firefox, nor do they prove Figma/Adobe/Shopify/GitHub/Remotion account operations.
+          `);
+          append('CANVIO_ALL_P_COMPLETION_TRACKER.md', '| P286 | Local Prompt Forge Skill & Workflow Hub; nine original prompts mapped to existing CANVIO workspaces; no remote credentials or APIs | Pending exact-head Node/CI, P143, Chromium UI and accessibility verification; external vendor operations are not part of P286. |', 'P286 workflow hub');
+          append('CANVIO_FINAL_ACCEPTANCE_MATRIX.md', '| P286 | Prompt Forge workflow catalog; Vietnamese search; prompt generation/copy; workspace handoff; theme-aware responsive UI; no network or credential path | Node source contract + P143 parity + hosted Chromium desktop/mobile + keyboard/focus/reduced-motion; no real vendor execution claimed. |', 'P286');
+          append('CANVIO_NEXT_AI_PROMPT.md', '## P286 follow-up', `
+          1. Confirm the exact main head contains canvio-lot286 once and P143 pairs canvio-p286-skill-workflow-hub.js.
+          2. Run the focused P286 Node suite and full hosted Chromium UI smoke on the exact head.
+          3. Review keyboard navigation, all six Spatial themes, narrow mobile viewports and real user tasks. Keep vendor account integrations explicitly out of scope until separately authorized and documented.
           `);
           NODE
 
