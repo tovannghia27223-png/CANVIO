@@ -19,46 +19,46 @@ var GROUPS=[
  {id:'commerce',label:'Thương mại'}
 ];
 var PALETTES=[
- palette('biz-ocean','Corporate Ocean','business','#2456A6','#162B4D','#0F766E','#F8FAFC','#14243A','#64748B'),
- palette('biz-slate','Slate Trust','business','#334155','#1E293B','#0E7490','#F8FAFC','#111827','#64748B'),
+ palette('biz-ocean','Corporate Ocean','business','#2456A6','#162B4D','#0F766E','#F8FAFC','#14243A','#617087'),
+ palette('biz-slate','Slate Trust','business','#334155','#1E293B','#0E7490','#F8FAFC','#111827','#617087'),
  palette('biz-plum','Executive Plum','business','#5B21B6','#2E1065','#9F1239','#FFFFFF','#1F1635','#6B7280'),
  palette('biz-graphite','Modern Graphite','business','#374151','#111827','#0C4A6E','#FFFFFF','#172033','#6B7280'),
- palette('biz-teal','Global Teal','business','#0F766E','#134E4A','#1D4ED8','#F0FDFA','#102A28','#5F746E'),
+ palette('biz-teal','Global Teal','business','#0F766E','#134E4A','#1D4ED8','#F0FDFA','#102A28','#5f736d'),
  palette('fin-emerald','Finance Emerald','finance','#047857','#064E3B','#92400E','#F0FDF4','#122C22','#5B7067'),
- palette('fin-ledger','Ledger Blue','finance','#1D4ED8','#1E3A8A','#0F766E','#EFF6FF','#172554','#64748B'),
- palette('fin-bronze','Capital Bronze','finance','#92400E','#451A03','#9A3412','#FFFBEB','#3B2415','#7C6F64'),
- palette('fin-charcoal','Audit Charcoal','finance','#374151','#111827','#155E75','#F9FAFB','#111827','#6B7280'),
- palette('fin-forest','Wealth Forest','finance','#166534','#14532D','#854D0E','#F7FEE7','#18351B','#657D65'),
+ palette('fin-ledger','Ledger Blue','finance','#1D4ED8','#1E3A8A','#0F766E','#EFF6FF','#172554','#5e6d83'),
+ palette('fin-bronze','Capital Bronze','finance','#92400E','#451A03','#9A3412','#FFFBEB','#3B2415','#7a6d63'),
+ palette('fin-charcoal','Audit Charcoal','finance','#374151','#111827','#155E75','#F9FAFB','#111827','#696f7d'),
+ palette('fin-forest','Wealth Forest','finance','#166534','#14532D','#854D0E','#F7FEE7','#18351B','#5f755f'),
  palette('hr-people-first','People First','hr','#6D28D9','#3B0764','#BE185D','#FAF5FF','#2E1B3B','#76617D'),
- palette('hr-talent-rose','Talent Rose','hr','#9D174D','#500724','#7C2D12','#FFF1F2','#3F1428','#816A75'),
- palette('hr-culture-indigo','Culture Indigo','hr','#4338CA','#1E1B4B','#0F766E','#EEF2FF','#1C2046','#68739A'),
- palette('hr-wellbeing','Wellbeing Sage','hr','#166534','#14532D','#9A3412','#F0FDF4','#173A2D','#667C6E'),
- palette('hr-team-coral','Team Coral','hr','#C2410C','#7C2D12','#9F1239','#FFF7ED','#3D2119','#8A6A5D'),
- palette('edu-campus','Campus Blue','education','#1E40AF','#172554','#0E7490','#EFF6FF','#182A4B','#64748B'),
- palette('edu-library','Library Teal','education','#115E59','#134E4A','#92400E','#F0FDFA','#183B38','#657C78'),
- palette('edu-learning','Learning Plum','education','#6B21A8','#3B0764','#A16207','#FAF5FF','#2D1B3B','#776B83'),
- palette('edu-science','Science Navy','education','#1D4ED8','#1E3A8A','#166534','#EFF6FF','#172554','#67748A'),
- palette('edu-study','Study Brick','education','#9A3412','#431407','#7F1D1D','#FFF7ED','#422016','#816A5D'),
- palette('mkt-ruby','Bold Ruby','marketing','#9F1239','#4C0519','#9A3412','#FFF1F2','#3B1420','#876878'),
+ palette('hr-talent-rose','Talent Rose','hr','#9D174D','#500724','#7C2D12','#FFF1F2','#3F1428','#7b6570'),
+ palette('hr-culture-indigo','Culture Indigo','hr','#4338CA','#1E1B4B','#0F766E','#EEF2FF','#1C2046','#5f698d'),
+ palette('hr-wellbeing','Wellbeing Sage','hr','#166534','#14532D','#9A3412','#F0FDF4','#173A2D','#5f7366'),
+ palette('hr-team-coral','Team Coral','hr','#C2410C','#7C2D12','#9F1239','#FFF7ED','#3D2119','#86675b'),
+ palette('edu-campus','Campus Blue','education','#1E40AF','#172554','#0E7490','#EFF6FF','#182A4B','#5e6d83'),
+ palette('edu-library','Library Teal','education','#115E59','#134E4A','#92400E','#F0FDFA','#183B38','#5e7370'),
+ palette('edu-learning','Learning Plum','education','#6B21A8','#3B0764','#A16207','#FAF5FF','#2D1B3B','#746980'),
+ palette('edu-science','Science Navy','education','#1D4ED8','#1E3A8A','#166534','#EFF6FF','#172554','#616d82'),
+ palette('edu-study','Study Brick','education','#9A3412','#431407','#7F1D1D','#FFF7ED','#422016','#80695d'),
+ palette('mkt-ruby','Bold Ruby','marketing','#9F1239','#4C0519','#9A3412','#FFF1F2','#3B1420','#816373'),
  palette('mkt-purple','Creative Purple','marketing','#7E22CE','#3B0764','#0F766E','#FAF5FF','#2D1838','#776584'),
  palette('mkt-citrus','Brand Citrus','marketing','#854D0E','#422006','#9A3412','#FFFBEB','#3B280F','#7B6B4C'),
- palette('mkt-editorial','Editorial Ink','marketing','#1F2937','#111827','#9D174D','#F9FAFB','#111827','#68707E'),
- palette('mkt-social-blue','Social Blue','marketing','#1E40AF','#172554','#7C2D12','#EFF6FF','#172554','#63728A'),
- palette('tech-product','Product Cyan','technology','#0369A1','#082F49','#155E75','#F0F9FF','#0C3147','#637D8C'),
+ palette('mkt-editorial','Editorial Ink','marketing','#1F2937','#111827','#9D174D','#F9FAFB','#111827','#676f7d'),
+ palette('mkt-social-blue','Social Blue','marketing','#1E40AF','#172554','#7C2D12','#EFF6FF','#172554','#5f6d84'),
+ palette('tech-product','Product Cyan','technology','#0369A1','#082F49','#155E75','#F0F9FF','#0C3147','#5a717f'),
  palette('tech-ai','AI Violet','technology','#5B21B6','#2E1065','#0E7490','#F5F3FF','#251841','#6C6281'),
- palette('tech-cyber','Cyber Slate','technology','#334155','#0F172A','#1D4ED8','#F8FAFC','#0F172A','#667085'),
- palette('tech-data','Data Mint','technology','#047857','#064E3B','#1E40AF','#ECFDF5','#123C31','#5A756B'),
- palette('tech-systems','Systems Amber','technology','#92400E','#451A03','#1E40AF','#FFFBEB','#3B2415','#7D6F5C'),
- palette('nature-forest','Forest Canopy','nature','#166534','#14532D','#854D0E','#F0FDF4','#173B25','#657D6A'),
- palette('nature-ocean','Deep Ocean','nature','#155E75','#083344','#0F766E','#ECFEFF','#0D3540','#62828C'),
- palette('nature-earth','Earth & Clay','nature','#7C2D12','#431407','#365314','#FFF7ED','#42261B','#826C60'),
- palette('nature-botanical','Botanical','nature','#3F6212','#1A2E05','#166534','#F7FEE7','#283B15','#6F7D5D'),
- palette('nature-stone','Stone & Moss','nature','#57534E','#292524','#155E75','#FAFAF9','#292524','#78716C'),
- palette('commerce-copper','Artisan Copper','commerce','#9A3412','#431407','#854D0E','#FFF7ED','#3D2118','#816D60'),
- palette('commerce-wine','Luxury Wine','commerce','#881337','#4C0519','#713F12','#FFF1F2','#3B1622','#806A71'),
- palette('commerce-green','Market Green','commerce','#166534','#14532D','#9A3412','#F0FDF4','#173B25','#667B6B'),
- palette('commerce-fresh','Fresh Blue','commerce','#1D4ED8','#1E3A8A','#0F766E','#EFF6FF','#172554','#66758D'),
- palette('commerce-boutique','Boutique Plum','commerce','#6B21A8','#3B0764','#9F1239','#FAF5FF','#2D1B3B','#766A82')
+ palette('tech-cyber','Cyber Slate','technology','#334155','#0F172A','#1D4ED8','#F8FAFC','#0F172A','#656f84'),
+ palette('tech-data','Data Mint','technology','#047857','#064E3B','#1E40AF','#ECFDF5','#123C31','#5a746a'),
+ palette('tech-systems','Systems Amber','technology','#92400E','#451A03','#1E40AF','#FFFBEB','#3B2415','#7b6d5b'),
+ palette('nature-forest','Forest Canopy','nature','#166534','#14532D','#854D0E','#F0FDF4','#173B25','#5e7463'),
+ palette('nature-ocean','Deep Ocean','nature','#155E75','#083344','#0F766E','#ECFEFF','#0D3540','#57747d'),
+ palette('nature-earth','Earth & Clay','nature','#7C2D12','#431407','#365314','#FFF7ED','#42261B','#7f695e'),
+ palette('nature-botanical','Botanical','nature','#3F6212','#1A2E05','#166534','#F7FEE7','#283B15','#677457'),
+ palette('nature-stone','Stone & Moss','nature','#57534E','#292524','#155E75','#FAFAF9','#292524','#746e69'),
+ palette('commerce-copper','Artisan Copper','commerce','#9A3412','#431407','#854D0E','#FFF7ED','#3D2118','#7e6a5e'),
+ palette('commerce-wine','Luxury Wine','commerce','#881337','#4C0519','#713F12','#FFF1F2','#3B1622','#7c666d'),
+ palette('commerce-green','Market Green','commerce','#166534','#14532D','#9A3412','#F0FDF4','#173B25','#607364'),
+ palette('commerce-fresh','Fresh Blue','commerce','#1D4ED8','#1E3A8A','#0F766E','#EFF6FF','#172554','#5f6d84'),
+ palette('commerce-boutique','Boutique Plum','commerce','#6B21A8','#3B0764','#9F1239','#FAF5FF','#2D1B3B','#746980')
 ];
 function clone(v){return JSON.parse(JSON.stringify(v));}
 function fold(v){return String(v==null?'':v).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').toLowerCase().trim();}
@@ -70,7 +70,8 @@ function audit(k){var c=k.colors;return[
  {pair:'primary / surface',ratio:contrast(c.primary,c.surface),required:3},
  {pair:'secondary / surface',ratio:contrast(c.secondary,c.surface),required:4.5},
  {pair:'accent / surface',ratio:contrast(c.accent,c.surface),required:3},
- {pair:'ink / surface',ratio:contrast(c.ink,c.surface),required:4.5}
+ {pair:'ink / surface',ratio:contrast(c.ink,c.surface),required:4.5},
+ {pair:'muted / surface',ratio:contrast(c.muted,c.surface),required:4.5}
 ];}
 function get(id){var p=PALETTES.find(function(x){return x.id===String(id);});return p?clone(p):null;}
 function list(){return clone(PALETTES);}
@@ -82,7 +83,7 @@ function save(id){var k=kit(id),api=brandApi();return api.save(k);}
 function tests(){
  var ids=Object.create(null),valid=true,contrastSafe=true;
  PALETTES.forEach(function(p){if(ids[p.id])valid=false;ids[p.id]=true;var c=p.colors;if(!['primary','secondary','accent','surface','ink','muted'].every(function(k){return hex(c[k]);}))valid=false;if(audit(p).some(function(x){return x.ratio<x.required;}))contrastSafe=false;});
- return{hasFortyPalettes:PALETTES.length===40,uniqueIds:Object.keys(ids).length===40,allSixColorRolesValid:valid,contrastPairsMeetTargets:contrastSafe,eightClearCategories:GROUPS.length===8,searchFoldsVietnamese:search('nhân sự','all').length>=5,categoryFilterWorks:search('','hr').length===5,applyAndSaveReuseP261:typeof apply==='function'&&typeof save==='function',selfContainedNoApi:true};
+ return{hasFortyPalettes:PALETTES.length===40,uniqueIds:Object.keys(ids).length===40,allSixColorRolesValid:valid,contrastPairsMeetTargets:contrastSafe,mutedTextContrastMeetsAA:PALETTES.every(function(p){return contrast(p.colors.muted,p.colors.surface)>=4.5;}),eightClearCategories:GROUPS.length===8,searchFoldsVietnamese:search('nhân sự','all').length>=5,categoryFilterWorks:search('','hr').length===5,applyAndSaveReuseP261:typeof apply==='function'&&typeof save==='function',selfContainedNoApi:true};
 }
 function mount(){
  var host=d.getElementById('cv264-brand-tool-host');if(!host||d.getElementById('cv284-card'))return false;
