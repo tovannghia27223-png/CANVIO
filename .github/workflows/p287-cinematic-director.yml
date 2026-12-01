@@ -1,0 +1,30 @@
+name: P287 Cinematic Video Director
+
+on:
+  push:
+    branches:
+      - feat/p287-cinematic-video-director
+    paths:
+      - 'canvio-p287-cinematic-director.js'
+      - 'tests/p287/**'
+      - '.github/workflows/p287-cinematic-director.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  p287-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout isolated feature branch
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20.x'
+      - name: Syntax check
+        run: node --check canvio-p287-cinematic-director.js
+      - name: P287 contract tests
+        run: node tests/p287/run-p287-tests.cjs
+
