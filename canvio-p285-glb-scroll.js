@@ -36,41 +36,72 @@ async function dataUrl(asset){
 function save(){const w=root.CV&&root.CV.engines&&root.CV.engines.web;if(!w||typeof w.save!=='function')throw Error('Website Engine chưa sẵn sàng lưu.');return w.save();}
 function pose(p){return{yaw:clamp($('cv285-glb-'+p+'-yaw').value,-360,360),pitch:clamp($('cv285-glb-'+p+'-pitch').value,-89,89),fov:clamp($('cv285-glb-'+p+'-fov').value,30,120),distance:clamp($('cv285-glb-'+p+'-distance').value,.5,12)};}
 function field(id,label,min,max,value){const w=doc.createElement('label');w.className='field cv285-field';const t=doc.createElement('span');t.className='tiny';t.textContent=label;const i=doc.createElement('input');i.id=id;i.type='number';i.min=min;i.max=max;i.value=value;i.className='input';w.append(t,i);return w;}
-function runtimeSource(){return String.raw`(async()=>{'use strict';
+async function exportedRuntime(){
+ 'use strict';
  const nodes=[...document.querySelectorAll('[data-canvio-scroll-glb="1"]')].slice(0,3),clean=[];
- if(!nodes.length)return;const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches,local=p=>new URL(p,document.baseURI).href;
- let T,G,D,K,M;try{if(!window.WebGL2RenderingContext)throw Error('WebGL2 unavailable');
- [T,G,D,K,M]=await Promise.all([import(local('assets/three/build/three.module.js')),import(local('assets/three/examples/jsm/loaders/GLTFLoader.js')),import(local('assets/three/examples/jsm/loaders/DRACOLoader.js')),import(local('assets/three/examples/jsm/loaders/KTX2Loader.js')),import(local('assets/three/examples/jsm/libs/meshopt_decoder.module.js'))]);await M.MeshoptDecoder.ready;
- }catch(e){nodes.forEach(n=>n.dataset.canvioGlbState='runtime-unavailable');return;}
- const num=(v,d,a,b)=>{v=Number(v);return Number.isFinite(v)?Math.max(a,Math.min(b,v)):d},mix=(a,b,p)=>a+(b-a)*p;
- for(const n of nodes){if(reduced){n.dataset.canvioGlbState='reduced-motion-static';continue;}
-  const data=n.getAttribute('data-canvio-scroll-glb-data')||'',a=JSON.parse(n.getAttribute('data-canvio-scroll-glb-from')||'{}'),b=JSON.parse(n.getAttribute('data-canvio-scroll-glb-to')||'{}');
-  if(!/^data:(model\/gltf-binary|application\/octet-stream);base64,/i.test(data)){n.dataset.canvioGlbState='missing-model';continue;}
-  const stage=document.createElement('div');stage.className='canvio-p285-glb-stage';stage.setAttribute('aria-hidden','true');const canvas=document.createElement('canvas');stage.append(canvas);n.insertBefore(stage,n.firstChild);
-  let renderer=null,io=null,ro=null,raf=0,active=false,dead=false,mixer=null,duration=0;
-  try{
-   renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.5));renderer.outputColorSpace=T.SRGBColorSpace;
-   const scene=new T.Scene();scene.add(new T.HemisphereLight(0xffffff,0x526174,2));const light=new T.DirectionalLight(0xffffff,2.4);light.position.set(4,6,5);scene.add(light);
-   const camera=new T.PerspectiveCamera(42,1,.001,10000),loader=new G.GLTFLoader(),draco=new D.DRACOLoader(),ktx=new K.KTX2Loader();
-   draco.setDecoderPath(local('assets/three/examples/jsm/libs/draco/gltf/'));loader.setDRACOLoader(draco);loader.setMeshoptDecoder(M.MeshoptDecoder);
-   ktx.setTranscoderPath(local('assets/three/examples/jsm/libs/basis/'));ktx.detectSupport(renderer);loader.setKTX2Loader(ktx);
-   const raw=atob(data.slice(data.indexOf(',')+1)),bytes=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);
-   const gltf=await new Promise((ok,no)=>loader.parse(bytes.buffer,'',ok,no)),model=gltf.scene||(gltf.scenes&&gltf.scenes[0]);if(!model)throw Error('GLB scene missing');
-   const box=new T.Box3().setFromObject(model);if(box.isEmpty())throw Error('GLB geometry missing');const center=box.getCenter(new T.Vector3()),size=box.getSize(new T.Vector3());model.position.sub(center);scene.add(model);
-   const radius=Math.max(size.x,size.y,size.z)*.5;if(!Number.isFinite(radius)||radius<=0)throw Error('Invalid GLB bounds');
-   if(gltf.animations&&gltf.animations.length){mixer=new T.AnimationMixer(model);const clip=gltf.animations[0];duration=clip.duration||0;mixer.clipAction(clip).play();}
-   function progress(){const r=n.getBoundingClientRect();return Math.max(0,Math.min(1,(innerHeight-r.top)/(innerHeight+r.height)));}
-   function draw(){if(dead||!active)return;const p=progress(),yaw=mix(num(a.yaw,0,-360,360),num(b.yaw,100,-360,360),p)*Math.PI/180,pitch=mix(num(a.pitch,8,-89,89),num(b.pitch,-8,-89,89),p)*Math.PI/180,d=radius*mix(num(a.distance,3,.5,12),num(b.distance,2,.5,12),p);
-    camera.fov=mix(num(a.fov,42,30,120),num(b.fov,34,30,120),p);camera.position.set(d*Math.cos(pitch)*Math.sin(yaw),d*Math.sin(pitch),d*Math.cos(pitch)*Math.cos(yaw));camera.lookAt(0,0,0);
-    const w=Math.max(1,n.clientWidth),h=Math.max(1,n.clientHeight);if(canvas.width!==Math.round(w*renderer.getPixelRatio())||canvas.height!==Math.round(h*renderer.getPixelRatio())){renderer.setSize(w,h,false);camera.aspect=w/h;}camera.updateProjectionMatrix();if(mixer&&duration)mixer.setTime(p*duration);renderer.render(scene,camera);raf=requestAnimationFrame(draw);}
-   function visible(v){active=v;if(raf)cancelAnimationFrame(raf);raf=0;if(v)raf=requestAnimationFrame(draw);}
-   io=new IntersectionObserver(es=>es.forEach(e=>visible(e.isIntersecting)),{rootMargin:'120px'});io.observe(n);ro=new ResizeObserver(()=>{if(active)renderer.setSize(Math.max(1,n.clientWidth),Math.max(1,n.clientHeight),false)});ro.observe(n);n.dataset.canvioGlbState='ready';
-   clean.push(()=>{dead=true;visible(false);if(io)io.disconnect();if(ro)ro.disconnect();if(mixer)mixer.stopAllAction();model.traverse(o=>{if(o.geometry)o.geometry.dispose();const ms=Array.isArray(o.material)?o.material:o.material?[o.material]:[];ms.forEach(m=>{Object.values(m).forEach(v=>{if(v&&v.isTexture)v.dispose()});m.dispose()})});draco.dispose();ktx.dispose();renderer.dispose();stage.remove();});
-  }catch(e){n.dataset.canvioGlbState='load-failed';if(renderer)renderer.dispose();stage.remove();}
+ if(!nodes.length)return;
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches,local=p=>new URL(p,document.baseURI).href;
+ let runtimePromise=null;
+ function loadRuntime(){
+  if(!runtimePromise)runtimePromise=(async()=>{
+   if(!window.WebGL2RenderingContext)throw Error('WebGL2 unavailable');
+   const m=await Promise.all([
+    import(local('assets/three/build/three.module.js')),
+    import(local('assets/three/examples/jsm/loaders/GLTFLoader.js')),
+    import(local('assets/three/examples/jsm/loaders/DRACOLoader.js')),
+    import(local('assets/three/examples/jsm/loaders/KTX2Loader.js')),
+    import(local('assets/three/examples/jsm/libs/meshopt_decoder.module.js'))
+   ]);
+   await m[4].MeshoptDecoder.ready;
+   return{T:m[0],G:m[1].GLTFLoader,D:m[2].DRACOLoader,K:m[3].KTX2Loader,M:m[4].MeshoptDecoder};
+  })();
+  return runtimePromise;
  }
- addEventListener('pagehide',()=>clean.forEach(f=>{try{f()}catch(e){}}),{once:true});
-})().catch(()=>{});
-`;}
+ const num=(v,d,a,b)=>{v=Number(v);return Number.isFinite(v)?Math.max(a,Math.min(b,v)):d},mix=(a,b,p)=>a+(b-a)*p;
+ function mount(n){
+  if(reduced){n.dataset.canvioGlbState='reduced-motion-static';return;}
+  const data=n.getAttribute('data-canvio-scroll-glb-data')||'',from=JSON.parse(n.getAttribute('data-canvio-scroll-glb-from')||'{}'),to=JSON.parse(n.getAttribute('data-canvio-scroll-glb-to')||'{}');
+  if(!/^data:(model\/gltf-binary|application\/octet-stream);base64,/i.test(data)){n.dataset.canvioGlbState='missing-model';return;}
+  let renderer=null,io=null,ro=null,raf=0,active=false,dead=false,started=false,starting=false,mixer=null,duration=0,model=null,draco=null,ktx=null,stage=null;
+  function stop(){if(raf)cancelAnimationFrame(raf);raf=0;}
+  function progress(){const r=n.getBoundingClientRect();return Math.max(0,Math.min(1,(innerHeight-r.top)/(innerHeight+r.height)));}
+  function draw(T,camera,scene){
+   if(dead||!active||!renderer)return;
+   const p=progress(),yaw=mix(num(from.yaw,0,-360,360),num(to.yaw,100,-360,360),p)*Math.PI/180,pitch=mix(num(from.pitch,8,-89,89),num(to.pitch,-8,-89,89),p)*Math.PI/180,d=window.__cv285Radius*mix(num(from.distance,3,.5,12),num(to.distance,2,.5,12),p);
+   camera.fov=mix(num(from.fov,42,30,120),num(to.fov,34,30,120),p);camera.position.set(d*Math.cos(pitch)*Math.sin(yaw),d*Math.sin(pitch),d*Math.cos(pitch)*Math.cos(yaw));camera.lookAt(0,0,0);
+   const w=Math.max(1,n.clientWidth),h=Math.max(1,n.clientHeight);if(canvas.width!==Math.round(w*renderer.getPixelRatio())||canvas.height!==Math.round(h*renderer.getPixelRatio())){renderer.setSize(w,h,false);camera.aspect=w/h;}
+   camera.updateProjectionMatrix();if(mixer&&duration)mixer.setTime(p*duration);renderer.render(scene,camera);raf=requestAnimationFrame(()=>draw(T,camera,scene));
+  }
+  let canvas=null,camera=null,scene=null,radius=1;
+  function tick(){if(!started||!active||dead)return;draw(null,camera,scene);}
+  async function start(){
+   if(starting||started||dead)return;starting=true;n.dataset.canvioGlbState='loading';
+   try{
+    const R=await loadRuntime();if(dead)return;
+    stage=document.createElement('div');stage.className='canvio-p285-glb-stage';stage.setAttribute('aria-hidden','true');canvas=document.createElement('canvas');stage.appendChild(canvas);n.insertBefore(stage,n.firstChild);
+    renderer=new R.T.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.5));renderer.outputColorSpace=R.T.SRGBColorSpace;
+    scene=new R.T.Scene();scene.add(new R.T.HemisphereLight(0xffffff,0x526174,2));const light=new R.T.DirectionalLight(0xffffff,2.4);light.position.set(4,6,5);scene.add(light);
+    const fill=new R.T.DirectionalLight(0x9bc8ff,1);fill.position.set(-5,2,-4);scene.add(fill);
+    camera=new R.T.PerspectiveCamera(42,1,.001,10000);const loader=new R.G(),D=R.D,K=R.K;draco=new D();ktx=new K();
+    draco.setDecoderPath(local('assets/three/examples/jsm/libs/draco/gltf/'));loader.setDRACOLoader(draco);loader.setMeshoptDecoder(R.M);
+    ktx.setTranscoderPath(local('assets/three/examples/jsm/libs/basis/'));ktx.detectSupport(renderer);loader.setKTX2Loader(ktx);
+    const raw=atob(data.slice(data.indexOf(',')+1)),bytes=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);
+    const gltf=await new Promise((ok,no)=>loader.parse(bytes.buffer,'',ok,no));model=gltf.scene||(gltf.scenes&&gltf.scenes[0]);if(!model)throw Error('GLB scene missing');
+    const box=new R.T.Box3().setFromObject(model);if(box.isEmpty())throw Error('GLB geometry missing');const center=box.getCenter(new R.T.Vector3()),size=box.getSize(new R.T.Vector3());model.position.sub(center);scene.add(model);
+    radius=Math.max(size.x,size.y,size.z)*.5;if(!Number.isFinite(radius)||radius<=0)throw Error('Invalid GLB bounds');
+    if(gltf.animations&&gltf.animations.length){mixer=new R.T.AnimationMixer(model);const clip=gltf.animations[0];duration=clip.duration||0;mixer.clipAction(clip).play();}
+    started=true;n.dataset.canvioGlbState='ready';
+    ro=new ResizeObserver(()=>{if(active&&renderer)renderer.setSize(Math.max(1,n.clientWidth),Math.max(1,n.clientHeight),false);});ro.observe(n);
+    if(active)tick();
+   }catch(e){n.dataset.canvioGlbState='load-failed';if(renderer)renderer.dispose();if(draco)draco.dispose();if(ktx)ktx.dispose();if(stage)stage.remove();}finally{starting=false;}
+  }
+  io=new IntersectionObserver(entries=>entries.forEach(e=>{active=e.isIntersecting;if(active){if(!started)start();else tick();}else stop();}),{rootMargin:'120px'});io.observe(n);
+  clean.push(()=>{dead=true;stop();if(io)io.disconnect();if(ro)ro.disconnect();if(mixer)mixer.stopAllAction();if(model)model.traverse(o=>{if(o.geometry)o.geometry.dispose();const ms=Array.isArray(o.material)?o.material:o.material?[o.material]:[];ms.forEach(m=>{Object.values(m).forEach(v=>{if(v&&v.isTexture)v.dispose()});m.dispose();});});if(draco)draco.dispose();if(ktx)ktx.dispose();if(renderer)renderer.dispose();if(stage)stage.remove();});
+ }
+ nodes.forEach(mount);
+ addEventListener('pagehide',()=>clean.forEach(fn=>{try{fn();}catch(e){}}),{once:true});
+}
+function runtimeSource(){return '('+exportedRuntime.toString()+')();'}
 function inject(html){
  if(typeof html!=='string'||!html||!html.includes('data-canvio-scroll-glb="1"'))return html;
  const css='<style id="canvio-p285-glb-style">[data-canvio-scroll-glb="1"]{position:relative;isolation:isolate;overflow:hidden;min-height:clamp(320px,65vh,760px)}.canvio-p285-glb-stage{position:absolute;inset:0;z-index:0;pointer-events:none}.canvio-p285-glb-stage canvas{display:block;width:100%;height:100%;opacity:.96}[data-canvio-scroll-glb="1"]>*:not(.canvio-p285-glb-stage){position:relative;z-index:1}@media(prefers-reduced-motion:reduce){.canvio-p285-glb-stage{display:none}}</style>';
@@ -103,7 +134,7 @@ function mount(){
  return true;
 }
 function ready(){try{mount();patchExport()}catch(e){}if(root.MutationObserver&&doc&&doc.documentElement){const mo=new root.MutationObserver(()=>{try{mount();patchExport()}catch(e){}});mo.observe(doc.documentElement,{childList:true,subtree:true});}}
-function tests(){const r=runtimeSource();return{sharedAssetLibrary:typeof assets==='function',usesPinnedLocalThree:r.includes('assets/three/build/three.module.js')&&r.includes('GLTFLoader'),cameraScrubFromScroll:r.includes('getBoundingClientRect')&&r.includes('requestAnimationFrame'),modelAnimationScrubbed:r.includes('mixer.setTime(p*duration)'),lazyViewportLifecycle:r.includes('IntersectionObserver')&&r.includes('ResizeObserver'),reducedMotionFallback:r.includes('reduced-motion'),boundedInlineGlb:MAX_BYTES===10*1024*1024,noCdn:!r.includes('https://')&&!r.includes('http://')};}
+function tests(){const r=runtimeSource(),e=exportedRuntime.toString();return{sharedAssetLibrary:typeof assets==='function',selfContainedGlbValidation:typeof validateGlb==='function',usesPinnedLocalThree:r.includes('assets/three/build/three.module.js')&&r.includes('GLTFLoader'),cameraScrubFromScroll:r.includes('getBoundingClientRect')&&r.includes('requestAnimationFrame'),modelAnimationScrubbed:r.includes('mixer.setTime(p*duration)'),lazyViewportRuntime:e.indexOf('loadRuntime()')<e.indexOf('function mount(n)')&&e.includes('if(!started)start()'),viewportLifecycle:r.includes('IntersectionObserver')&&r.includes('ResizeObserver'),reducedMotionFallback:r.includes('reduced-motion'),boundedInlineGlb:MAX_BYTES===10*1024*1024,noCdn:!r.includes('https://')&&!r.includes('http://')};}
 const api={version:'285.2.0',maxGlbBytes:MAX_BYTES,mount,inject,patchExport,tests,runtimeSource};root.CVScrollGLBP285=api;
 if(doc){if(doc.readyState==='loading')doc.addEventListener('DOMContentLoaded',ready,{once:true});else ready();}
 })(window);
