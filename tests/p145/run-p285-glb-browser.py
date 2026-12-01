@@ -28,7 +28,8 @@ with sync_playwright() as p:
  page.evaluate("CV.go('webEngine')")
  page.wait_for_selector('#cv285-glb-card',timeout=30000)
  checks['GLB_scroll_controls_mount_inside_existing_motion_builder']=page.locator('#cv285-glb-card').count()==1
- page.wait_for_function("document.querySelector('#cv285-glb-asset option[value=\\\"'+window.__p285glbAssetId+'\\\"]')!==null",timeout=15000)\n page.select_option('#cv285-glb-asset',page.evaluate('window.__p285glbAssetId'))
+ page.wait_for_function("window.__p285glbAssetId && Array.from(document.querySelectorAll('#cv285-glb-asset option')).some(o=>o.value===window.__p285glbAssetId)",timeout=15000)
+ page.select_option('#cv285-glb-asset',page.evaluate('window.__p285glbAssetId'))
  page.click('#cv285-glb-apply')
  page.wait_for_function("!!window.__p285glbComponent.getAttributes()['data-canvio-scroll-glb-data']",timeout=15000)
  checks['selected_component_receives_embedded_local_GLb_and_camera_keyframes']=page.evaluate("""()=>{const a=__p285glbComponent.getAttributes();const f=JSON.parse(a['data-canvio-scroll-glb-from']);const t=JSON.parse(a['data-canvio-scroll-glb-to']);return a['data-canvio-scroll-glb']==='1'&&a['data-canvio-scroll-glb-id']===window.__p285glbAssetId&&a['data-canvio-scroll-glb-data'].startsWith('data:model/gltf-binary;base64,')&&f.yaw===0&&t.yaw===100&&__p285glbComponent.getStyle().color==='#123456'}""")
