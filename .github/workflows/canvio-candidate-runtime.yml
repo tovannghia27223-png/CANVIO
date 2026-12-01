@@ -1446,6 +1446,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          /tmp/canvio-playwright/bin/python tests/p145/run-p285-browser.py
 
 
       - name: Run P285 compressed GLB Chromium acceptance
@@ -1455,6 +1456,7 @@ jobs:
           CANVIO_GLB_FIXTURES: /tmp/glbfx/out
         run: |
           set -euo pipefail
+          /tmp/canvio-playwright/bin/python tests/p145/run-p285-glb-browser.py
 
 
       - name: Execute same-origin GLB, P85, ONNX model and worker browser acceptance
