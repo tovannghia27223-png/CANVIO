@@ -106,27 +106,35 @@ function mount(){
  actions.append(apply,clear);
  const note=doc.createElement('div');note.id='cv285-status';note.className='tiny';note.setAttribute('role','status');note.setAttribute('aria-live','polite');note.textContent='Hiệu ứng chỉ được lưu khi bạn áp dụng cho phần tử đang chọn.';
  card.append(heading,intro,grid,actions,note);panel.appendChild(card);
- apply.addEventListener('click',()=>{
+ apply.addEventListener('click',async()=>{
   const component=selected();
   if(!component||typeof component.addAttributes!=='function'||typeof component.addStyle!=='function'){
    status('Hãy chọn một phần tử trên canvas Website trước khi áp dụng.',true);return;
   }
-  const effect=$('cv285-effect').value,depth=Math.max(0,Math.min(160,Number($('cv285-depth').value)||0)),angle=Math.max(0,Math.min(35,Number($('cv285-angle').value)||0));
-  const easing=canonicalEasing(($('canvio-motion-easing')||{}).value||'');
-  component.addAttributes({'data-canvio-scroll-story':effect,'data-canvio-scroll-depth':String(depth),'data-canvio-scroll-angle':String(angle)});
-  component.addStyle({'--cv285-depth':depth+'px','--cv285-angle':angle+'deg','--cv285-easing':easing});
-  const saved=save();
-  status(saved===false?'Đã áp dụng trong canvas; Website Engine chưa xác nhận lưu.':'Đã áp dụng hiệu ứng cuộn 3D và lưu bằng Website Engine hiện tại.');
+  apply.disabled=true;
+  try{
+   const effect=$('cv285-effect').value,depth=Math.max(0,Math.min(160,Number($('cv285-depth').value)||0)),angle=Math.max(0,Math.min(35,Number($('cv285-angle').value)||0));
+   const easing=canonicalEasing(($('canvio-motion-easing')||{}).value||'');
+   component.addAttributes({'data-canvio-scroll-story':effect,'data-canvio-scroll-depth':String(depth),'data-canvio-scroll-angle':String(angle)});
+   component.addStyle({'--cv285-depth':depth+'px','--cv285-angle':angle+'deg','--cv285-easing':easing});
+   const saved=await Promise.resolve(save());
+   status(saved===false?'Đã áp dụng trong canvas nhưng Website Engine từ chối lưu.':'Đã áp dụng hiệu ứng cuộn 3D và lưu bằng Website Engine hiện tại.',saved===false);
+  }catch(e){status('Không lưu được hiệu ứng: '+(e&&e.message||String(e)),true);}
+  finally{apply.disabled=false;}
  });
- clear.addEventListener('click',()=>{
+ clear.addEventListener('click',async()=>{
   const component=selected();
   if(!component||typeof component.addAttributes!=='function'||typeof component.addStyle!=='function'){
    status('Hãy chọn phần tử cần gỡ hiệu ứng.',true);return;
   }
-  component.addAttributes({'data-canvio-scroll-story':null,'data-canvio-scroll-depth':null,'data-canvio-scroll-angle':null});
-  component.addStyle({'--cv285-depth':null,'--cv285-angle':null,'--cv285-easing':null});
-  const saved=save();
-  status(saved===false?'Đã gỡ trong canvas; Website Engine chưa xác nhận lưu.':'Đã gỡ hiệu ứng và lưu thay đổi.');
+  clear.disabled=true;
+  try{
+   component.addAttributes({'data-canvio-scroll-story':null,'data-canvio-scroll-depth':null,'data-canvio-scroll-angle':null});
+   component.addStyle({'--cv285-depth':null,'--cv285-angle':null,'--cv285-easing':null});
+   const saved=await Promise.resolve(save());
+   status(saved===false?'Đã gỡ trong canvas nhưng Website Engine từ chối lưu.':'Đã gỡ hiệu ứng và lưu thay đổi.',saved===false);
+  }catch(e){status('Đã gỡ trong canvas nhưng không lưu được: '+(e&&e.message||String(e)),true);}
+  finally{clear.disabled=false;}
  });
  return true;
 }
