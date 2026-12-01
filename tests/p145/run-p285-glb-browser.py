@@ -1,0 +1,41 @@
+#!/usr/bin/env python3
+"""P285.2 browser acceptance: Asset Library GLB -> selected Website component -> exported scroll runtime."""
+import os,sys,json,threading,http.server,socketserver,functools,shutil
+from playwright.sync_api import sync_playwright
+ROOT=os.path.abspath(os.path.join(os.path.dirname(__file__),'../..'))
+CHROME=os.environ.get('CHROME_BIN') or shutil.which('google-chrome') or shutil.which('chromium')
+class Quiet(http.server.SimpleHTTPRequestHandler):
+ def log_message(self,*args): pass
+server=socketserver.ThreadingTCPServer(('127.0.0.1',0),functools.partial(Quiet,directory=ROOT));server.daemon_threads=True
+threading.Thread(target=server.serve_forever,daemon=True).start()
+checks={};errors=[]
+with sync_playwright() as p:
+ browser=p.chromium.launch(executable_path=CHROME,headless=True,args=['--no-sandbox','--disable-dev-shm-usage','--disable-gpu','--host-resolver-rules=MAP * ~NOTFOUND , EXCLUDE 127.0.0.1'])
+ page=browser.new_page(viewport={'width':1280,'height':900},reduced_motion='reduce')
+ page.on('pageerror',lambda e:errors.append(str(e)[:240]))
+ page.goto('http://127.0.0.1:%d/index.html'%server.server_address[1],wait_until='commit',timeout=60000)
+ page.wait_for_function("!!(window.CV&&window.CVScrollGLBP285&&window.CVScrollStoryP285)",timeout=90000,polling=500)
+ page.evaluate("""()=>{
+  CV.assets=CV.assets||{};CV.assets.list=()=>[{id:'p285-test-glb',name:'scroll-smoke.glb',mime:'model/gltf-binary',blob:new Blob([new Uint8Array(24)],{type:'model/gltf-binary'})}];
+  const data={};window.__p285glbComponent={addAttributes(v){for(const [k,x] of Object.entries(v)){if(x===null)delete data[k];else data[k]=x;}},addStyle(v){data.style=data.style||{};for(const [k,x] of Object.entries(v)){if(x===null)delete data.style[k];else data.style[k]=x;}},getAttributes(){return data;},getStyle(){return data.style||{};}};
+  window.CVWeb={getSelected:()=>window.__p285glbComponent};window.__p285glbSaves=0;CV.engines.web.save=()=>{window.__p285glbSaves++;return true;};
+ }""")
+ page.evaluate("CV.go('webEngine')")
+ page.wait_for_selector('#cv285-glb-card',timeout=30000)
+ checks['GLB_scroll_controls_mount_inside_existing_motion_builder']=page.locator('#cv285-glb-card').count()==1
+ page.select_option('#cv285-glb-asset','p285-test-glb')
+ page.click('#cv285-glb-apply')
+ page.wait_for_function("!!window.__p285glbComponent.getAttributes()['data-canvio-scroll-glb-data']",timeout=15000)
+ checks['selected_component_receives_embedded_local_GLb_and_camera_keyframes']=page.evaluate("""()=>{const a=__p285glbComponent.getAttributes();const f=JSON.parse(a['data-canvio-scroll-glb-from']);const t=JSON.parse(a['data-canvio-scroll-glb-to']);return a['data-canvio-scroll-glb']==='1'&&a['data-canvio-scroll-glb-id']==='p285-test-glb'&&a['data-canvio-scroll-glb-data'].startsWith('data:model/gltf-binary;base64,')&&f.yaw===0&&t.yaw===100&&__p285glbComponent.getStyle()['min-height']==='clamp(320px,65vh,760px)'}""")
+ checks['existing_Website_Engine_save_owner_used']=page.evaluate("__p285glbSaves===1")
+ exported=page.evaluate("""()=>CVScrollGLBP285.inject('<!doctype html><html><head></head><body><section data-canvio-scroll-glb="1"></section></body></html>')""")
+ checks['export_contains_local_Three_r187_camera_runtime']='assets/three/build/three.module.js' in exported and 'GLTFLoader' in exported and 'type="module"' in exported
+ checks['export_scrubs_camera_and_model_animation_from_scroll']='getBoundingClientRect' in exported and 'mixer.setTime(p*duration)' in exported
+ checks['export_has_no_remote_runtime']='https://' not in exported and '<script src=' not in exported
+ page.click('#cv285-glb-clear')
+ checks['clear_removes_GLb_payload_and_camera_metadata']=page.evaluate("!__p285glbComponent.getAttributes()['data-canvio-scroll-glb']&&!__p285glbComponent.getAttributes()['data-canvio-scroll-glb-data']")
+ checks['zero_uncaught_page_errors']=len(errors)==0
+ browser.close()
+server.shutdown()
+result={'suite':'CANVIO_P285_2_GLB_SCROLL_CHROMIUM','checks':checks,'pageErrors':errors,'failed':[k for k,v in checks.items() if not v]}
+print(json.dumps(result,ensure_ascii=False,indent=2));sys.exit(1 if result['failed'] else 0)
