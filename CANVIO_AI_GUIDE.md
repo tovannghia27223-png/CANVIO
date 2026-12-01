@@ -4980,3 +4980,33 @@ For the full visual contract, see CANVIO_DESIGN_SYSTEM.md. Preserve preceding gu
 - P285.2 source: canvio-p285-glb-scroll.js, canonical lot canvio-lot285-glb, API CVScrollGLBP285. It reads GLB from CV.assets, caps embedded GLB payload at 10 MiB, and uses the existing local Three.js r187 runtime. Exported HTML requires the assets/three/ runtime folder alongside the HTML; it is not a self-contained one-file export.
 - Both modules provide reduced-motion/static fallback and avoid CDN/paid API dependencies. Safari, Firefox, physical-device performance and production GLB visual review remain manual acceptance gates.
 - P284: canvio-p284-brand-color-studio.js / canvio-lot284, 40 original palettes across eight groups, reusing P261 Brand Kit and P264 Asset Library. Muted text roles are checked against AA contrast.
+
+
+---
+
+## P287 — Cinematic Director / AgentKit-style motion-video workflow (2026-12-02)
+
+**Delivery branch:** `feat/p287-cinematic-video-director`  
+**Base:** `main` at `cb2878d99074cb7a6183fd92085e8336bcfe291a`  
+**Owner boundaries:** `CV.assets` remains the Asset Library; `CV.engines.video` remains the sole timeline; P252 remains the local Vietnamese TTS owner. Do not create a second project store, timeline, asset database, or network AI provider.
+
+### What this branch implements
+- P287 six-scene editable storyboard (hook/problem/reveal/feature/proof/CTA), 16:9 and 9:16, 15–60 seconds.
+- Local Canvas2D motion render at 30 fps with product-device mockups, floating UI cards, captions and supplied image assets.
+- User-selectable BPM (60–180, default 120) to quantize scene boundaries to a beat grid.
+- Optional voice and music, with a local gain duck envelope during known narration intervals and a recovery ramp.
+- Up to six optional SFX files assigned in scene order.
+- WebM export through browser MediaRecorder and import through existing Asset Library + Video Engine APIs.
+- No paid AI API or runtime network request in P287 itself; P252 model download remains explicit user action.
+
+### Important distinction from AgentKit
+AgentKit's `ak:motion-video` is a production workflow built around HyperFrames/HTML+GSAP and includes source-grounded scripting, forced alignment, beat analysis, bar-spliced music, lint/check, render/remux and social encodes. CANVIO P287 is an independently implemented local workflow inspired by the production discipline and motion direction; it does **not** bundle AgentKit, claim to execute its proprietary skills, or yet implement full HyperFrames, automatic song beat detection, forced alignment, MP4 remux, or social encodes. See the official workflow reference: https://docs.agentkit.best/en/stable/kits/marketing/skills/motion-video
+
+### Verification boundaries / remaining acceptance
+- Run `node --check canvio-p287-cinematic-director.js`.
+- Run `node tests/p287/run-p287-tests.cjs` (17 checks are defined after the beat/SFX additions; record actual result from CI).
+- The contract test harness uses mocked browser media APIs; it is not real browser render evidence.
+- Still required: hosted Chromium render, real P252 voice model, actual licensed music/SFX, real timeline import, save/reopen, Safari/Firefox and physical-device tests.
+- Output remains WebM; no MP4-with-audio acceptance is claimed. BPM sync is grid quantization, not automatic beat detection; SFX assignment is per scene, not waveform editing.
+- Do not merge to `main`, embed into canonical `index.html`, or deploy until the other active main work is complete and the user explicitly authorizes integration.
+
