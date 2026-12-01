@@ -787,6 +787,31 @@ jobs:
           console.log('P285.1 scroll-driven 3D story embedded; P143 pairs:',map.totalModules);
           NODE
 
+      - name: Integrate P285.2 GLB camera scroll into canonical Website Motion
+        shell: bash
+        run: |
+          set -euo pipefail
+          node <<'NODE'
+          const fs=require('node:fs');
+          const file='index.html',source=fs.readFileSync('canvio-p285-glb-scroll.js','utf8').trim();
+          const id='canvio-lot285-glb',open='<script id="'+id+'">',close='</script>';
+          if(!source.includes("version:'285.2.0'")||!source.includes('CVScrollGLBP285'))throw new Error('P285.2 source contract/version missing');
+          let html=fs.readFileSync(file,'utf8'),tag=open+'\n'+source+'\n'+close,embedPos=html.indexOf(open);
+          if(embedPos>=0){const end=html.indexOf(close,embedPos);if(end<0)throw new Error('P285.2 embedded lot is not closed');html=html.slice(0,embedPos)+tag+html.slice(end+close.length);}
+          else{const bodyPos=html.lastIndexOf('</body>');if(bodyPos<0)throw new Error('P285.2 body close missing');html=html.slice(0,bodyPos)+tag+'\n'+html.slice(bodyPos);}
+          if((html.match(/id="canvio-lot285-glb"/g)||[]).length!==1)throw new Error('P285.2 duplicate/missing inline lot');
+          fs.writeFileSync(file,html,'utf8');
+          const mapPath='tests/p143/source-module-map.json',map=JSON.parse(fs.readFileSync(mapPath,'utf8'));
+          const item={source:'canvio-p285-glb-scroll.js',scriptId:id};
+          const mapIndex=map.modules.findIndex(x=>x.source===item.source||x.scriptId===id);
+          if(mapIndex>=0)map.modules[mapIndex]=item;else map.modules.push(item);
+          map.totalModules=map.modules.length;map.description=String(map.description||'').replace(/\d+ standalone/g,map.totalModules+' standalone');
+          const sources=map.modules.map(x=>x.source),ids=map.modules.map(x=>x.scriptId);
+          if(map.totalModules!==map.modules.length||new Set(sources).size!==sources.length||new Set(ids).size!==ids.length)throw new Error('P285.2 P143 registry uniqueness/count failure');
+          fs.writeFileSync(mapPath,JSON.stringify(map,null,2)+'\n');
+          console.log('P285.2 GLB scroll story embedded; P143 pairs:',map.totalModules);
+          NODE
+
       - name: Integrate P159 Scene Pack with canonical P153/P155 modules
         shell: bash
         run: |
@@ -1359,6 +1384,7 @@ jobs:
           node tests/p127/run-p119v-tests.cjs
           node tests/p127/run-p119w-tests.cjs
           node tests/p127/run-p285-tests.cjs
+          node tests/p127/run-p285-glb-tests.cjs
           node tests/p127/run-p118w-tests.cjs
           node tests/p127/run-p141f-tests.cjs
           node tests/p127/run-p128o-tests.cjs
@@ -1463,6 +1489,7 @@ jobs:
           /tmp/canvio-playwright/bin/python tests/p145/run-p119v-browser.py
           /tmp/canvio-playwright/bin/python tests/p145/run-p119w-browser.py
           /tmp/canvio-playwright/bin/python tests/p145/run-p285-browser.py
+          /tmp/canvio-playwright/bin/python tests/p145/run-p285-glb-browser.py
           /tmp/canvio-playwright/bin/python tests/p145/run-p118-browser.py
           /tmp/canvio-playwright/bin/python tests/p145/run-p141-browser.py
           /tmp/canvio-playwright/bin/python tests/p145/run-p128-browser.py
@@ -2372,6 +2399,64 @@ jobs:
           - Verify exact-head Node/Chromium/P143 workflow and canonical index commit before merge.
           - If green, continue P285.2 only after reviewing existing Three.js r187 GLB viewer and Website Engine export owners. Extend the same Website Motion Builder; do not create another timeline/store or load a remote runtime.
           - Add optional true GLB scene/camera scroll control only with local assets, bounded renderer lifecycle, reduced-motion/static fallback, device performance checks and export safety. Safari/Firefox/mobile/live publish remain explicit manual gates.
+          PROMPT
+          fi
+
+      - name: Document P285.2 GLB camera scroll acceptance and package boundary
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! grep -q 'P285.2 — GLB Camera Scroll' CANVIO_ROADMAP.md; then
+            cat >> CANVIO_ROADMAP.md <<'ROADMAP'
+
+          ## P285.2 — GLB Camera Scroll (2026-12-01 · candidate)
+          - Adds a second capability inside the existing Website Motion Builder: select a GLB from the shared Asset Library, define camera start/end yaw, pitch, FOV and distance, then apply to the selected GrapesJS component.
+          - Embeds the chosen GLB bytes in the component HTML only after explicit Apply, capped at 10 MiB. Camera movement and the first GLB animation clip are scrubbed by the element's scroll progress using the existing local Three.js r187 runtime and Draco/Meshopt/KTX2 loaders.
+          - Runtime is lazy-loaded only when the scene enters the viewport, capped at three scenes per page, pauses outside the viewport, disposes renderer/decoder resources on pagehide and honors prefers-reduced-motion. No CDN or remote GLB fetch.
+          - Export requires the pinned assets/three/ runtime directory alongside the exported website. This is not a standalone one-file/offline bundle yet; larger than 10 MiB GLBs are rejected rather than silently bloating HTML.
+          - Automated acceptance: Node runtime/export contract, Chromium Asset Library → selected component → save/clear/export checks, P143 source parity. Real production GLB visual review, Safari/Firefox and physical GPU/mobile performance remain manual gates.
+          ROADMAP
+          fi
+          if ! grep -q 'P285.2 — GLB Camera Scroll' CANVIO_AI_GUIDE.md; then
+            cat >> CANVIO_AI_GUIDE.md <<'GUIDE'
+
+          ## P285.2 — GLB Camera Scroll (2026-12-01 · candidate)
+          - UI remains inside the P285 panel in the existing Website Motion Builder; asset source is CV.assets.list() and the selected component remains the only authoring owner.
+          - Persisted component attributes: data-canvio-scroll-glb, data-canvio-scroll-glb-id, data-canvio-scroll-glb-name, data-canvio-scroll-glb-data, data-canvio-scroll-glb-from, data-canvio-scroll-glb-to. Camera fields are yaw/pitch/FOV/distance at scroll start and end.
+          - GLB binary is read from the existing Asset Library Blob/data URI on explicit Apply, limited to 10 MiB before base64 expansion. Save goes through CV.engines.web.save(); no second asset/project store.
+          - Export wrapper: CVWebsitePublishQC.buildDocument adds scoped stage CSS and one module runtime. Runtime imports only pinned same-origin assets/three/ modules (Three.js r187, GLTFLoader, Draco, KTX2, Meshopt), animates camera and first GLB clip from scroll progress, uses IntersectionObserver/ResizeObserver and pagehide disposal.
+          - Export deployment requirement: copy the repository assets/three/ folder beside the exported HTML. Not a self-contained single-file package; external/CDN runtime is deliberately not used.
+          - Reduced motion disables the WebGL scene and keeps the static component; WebGL/runtime/model errors leave the underlying page content available. Safari/Firefox/real-device/real-project GLB checks remain manual.
+          GUIDE
+          fi
+          if ! grep -q 'P285.2 GLB Camera Scroll QA' CANVIO_QA_REPORT.md; then
+            cat >> CANVIO_QA_REPORT.md <<'QA'
+
+          ## P285.2 GLB Camera Scroll QA — candidate
+          - Node checks local Three.js imports, GLTFLoader, camera scroll progress, GLB animation scrubbing, viewport lifecycle, reduced motion, 10 MiB bound, no CDN and export injection idempotency.
+          - Chromium checks panel mounting, shared Asset Library selection, embedded GLB payload + camera endpoints written to the selected component, Website Engine save, exported module runtime, no external runtime and clear action.
+          - Acceptance does not prove visual quality with arbitrary production GLBs, exported-site asset-folder deployment, Safari/Firefox behavior, physical GPU frame rate or mobile thermals. Keep candidate-only until exact-head CI and manual review.
+          QA
+          fi
+          if ! grep -q 'P285.2 GLB camera choreography' CANVIO_ALL_P_COMPLETION_TRACKER.md; then
+            cat >> CANVIO_ALL_P_COMPLETION_TRACKER.md <<'TRACKER'
+
+          | P285.2 | Shared Asset Library GLB → Website Motion component; scroll-scrubbed Three.js r187 camera and first GLB animation clip; export module runtime and 10 MiB embedded-GLB bound | Candidate pending exact-head CI; exported page requires local assets/three/; real production GLB/Safari/Firefox/device GPU review manual. |
+          TRACKER
+          fi
+          if ! grep -q 'P285.2 GLB Camera Scroll' CANVIO_FINAL_ACCEPTANCE_MATRIX.md; then
+            cat >> CANVIO_FINAL_ACCEPTANCE_MATRIX.md <<'MATRIX'
+
+          | P285.2 GLB Camera Scroll | Node local-runtime/export contracts; Chromium Asset Library selection, GLB data embedding, camera endpoints, Website Engine save, module export, clear and no external requests; P143 parity | Real GLB visual quality, deployment of assets/three/, Safari/Firefox, physical GPU/mobile performance and standalone/offline package remain manual/future scope. |
+          MATRIX
+          fi
+          if ! grep -q 'P285.2 GLB Camera Scroll' CANVIO_NEXT_AI_PROMPT.md; then
+            cat >> CANVIO_NEXT_AI_PROMPT.md <<'PROMPT'
+
+          ## P285.2 GLB Camera Scroll — 2026-12-01
+          - Verify exact-head Node + Chromium + P143 workflow. Inspect output HTML and ensure the local assets/three/ folder is included in any website deployment package.
+          - Test at least one textured GLB and one animated GLB with Draco/Meshopt/KTX2 on real Chromium; confirm camera and first animation clip scrub smoothly, and cleanup occurs when leaving the page.
+          - Test Safari/Firefox, Android/iOS physical devices, GPU performance and reduced-motion. Do not claim one-file/offline export until runtime packaging is implemented and verified.
           PROMPT
           fi
 
