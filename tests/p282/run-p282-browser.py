@@ -38,6 +38,9 @@ with sync_playwright() as p:
             pg.goto(BASE+'/index.html',wait_until='commit');pg.wait_for_function('!!(window.CV&&window.CVTypeStandardP281&&window.CVAccentStandardP282&&window.CV229)',timeout=90000);pg.wait_for_timeout(3000)
             pg.evaluate('t=>CV229.setTheme(t)',theme);pg.add_style_tag(content='*,*::before,*::after{transition:none!important;animation:none!important}');pg.wait_for_timeout(700)
             check('%d %s theme applied'%(width,theme),pg.evaluate('document.body.className').find(theme)>=0 or theme=='indigo',pg.evaluate('document.body.className'))
+            if theme=='neonlight':
+                hue=pg.evaluate("()=>{const i=document.createElement('i');document.body.appendChild(i);i.style.color='var(--cv-accent)';const m=getComputedStyle(i).color.match(/\\d+/g).map(Number);i.remove();const[r,g,b]=m.map(x=>x/255),M=Math.max(r,g,b),n=Math.min(r,g,b),d=M-n;const h=M==r?(g-b)/d+(g<b?6:0):M==g?(b-r)/d+2:(r-g)/d+4;return h*60}")
+                check('%d neonlight accent is the Spatial blue, not teal'%width,200<=hue<=225,hue)
             names=pg.evaluate("[...document.querySelectorAll('[id^=page-]')].map(e=>e.id.slice(5))");seen=0
             for n in names:
                 pg.evaluate('n=>CV.go(n)',n);pg.wait_for_timeout(150)

@@ -22,7 +22,9 @@ function family(c,kind){
 var G=':not(#cv282a#cv282b)';
 function css(){
   var P=PRIMARY.join(',');
-  var out='html body[class] [data-cva~="fg"]'+G+'{color:var(--cv-accent)!important}'+
+  /* Neon Light used a teal accent next to blue buttons; it now uses the same Spatial blue as Glass Titanium */
+  var out='html body.cv229-theme-neonlight[class]{--brand:#0b7fd6;--brand-ink:#075fa8;--brand-soft:#e6f4ff;--brand-line:#c4e3fb;--neon-a:#0b7fd6;--neon-b:#0b7fd6;--cv-accent-2:#0b7fd6;--neon-glow:0 0 0 1px rgba(11,127,214,.45),0 6px 22px rgba(11,127,214,.18)}'+
+  'html body[class] [data-cva~="fg"]'+G+'{color:var(--cv-accent)!important}'+
   'html body[class] [data-cva~="bg"]'+G+'{background-color:var(--cv-accent)!important;background-image:none!important}'+
   'html body[class] [data-cva~="bd"]'+G+'{border-color:var(--cv-accent)!important}'+
   'html body[class] [data-cva~="soft"]'+G+'{background-color:var(--cv-accent-soft)!important;background-image:none!important}'+
