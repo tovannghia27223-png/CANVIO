@@ -5004,3 +5004,10 @@ For the full visual contract, see CANVIO_DESIGN_SYSTEM.md. Preserve preceding gu
 - Export wrapper: CVWebsitePublishQC.buildDocument adds scoped stage CSS and one module runtime. Runtime imports only pinned same-origin assets/three/ modules (Three.js r187, GLTFLoader, Draco, KTX2, Meshopt), animates camera and first GLB clip from scroll progress, uses IntersectionObserver/ResizeObserver and pagehide disposal.
 - Export deployment requirement: copy the repository assets/three/ folder beside the exported HTML. Not a self-contained single-file package; external/CDN runtime is deliberately not used.
 - Reduced motion disables the WebGL scene and keeps the static component; WebGL/runtime/model errors leave the underlying page content available. Safari/Firefox/real-device/real-project GLB checks remain manual.
+
+## P282 — Chuẩn màu nhấn toàn giao diện (2026-12-02)
+
+- Một màu nhấn duy nhất cho toàn UI: màu của Spatial (`--cv-accent`, đổi theo theme Spatial đang chọn). Nút chính là màu đặc `--cv-accent` (không gradient hai tông), mục đang chọn/chữ nhấn/viền nhấn/nền nhạt đều theo `--cv-accent`, `--cv-accent-ink`, `--cv-accent-soft`, `--cv-accent-line`.
+- Module `canvio-p282-accent-standard.js` (`CVAccentStandardP282`) quét giao diện, đánh dấu `data-cva` các màu xanh/chàm/ngọc cứng còn sót và quét luật CSS trạng thái (hover, focus, on, active, current...) để phản chiếu bằng màu nhấn. Không đụng vùng thiết kế của người dùng (stage, xem trước, tài liệu, canvas, SVG, iframe, ô màu mẫu `.l50p`...).
+- Test: `tests/p282/run-p282-browser.py` (mọi trang, nhiều theme, 1366 và 390). Không làm yếu assertion; thêm màu mới cho giao diện phải dùng biến `--cv-accent*`, không viết mã hex xanh cứng.
+- Đi cùng P281 (chữ): chữ do P281, màu do P282.

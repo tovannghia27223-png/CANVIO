@@ -1,0 +1,116 @@
+/* CANVIO P282 - one accent colour for the whole application interface.
+   The standard is the Spatial accent (--cv-accent, set by the active Spatial theme). Primary buttons are solid accent,
+   selected items use accent, accent text/borders/tints follow it. Decorative category tiles, swatches and every
+   user design area (stage, previews, documents, canvas, SVG, iframes) are never touched. */
+(function(root){'use strict';
+if(root.CVAccentStandardP282)return;
+var doc=root.document;if(!doc)return;
+var P281=function(){return root.CVTypeStandardP281&&root.CVTypeStandardP281.contentSelector||'';};
+/* decorative colour-coded tiles and pickers keep their own colour */
+var KEEP='.l50p,[data-cv-swatch],.swatch,.sw,.cv-swatch,.palette,.gjs-editor,.cs-icon>i,i.ico,i[class*="tile"]';
+var PRIMARY=['.btn-primary','.btn.btn-primary','.sh-b.pri','.mkBtn','#mkBtn','#ws-export','#ws-jgo','button[data-variant="primary"]','button[data-tone="primary"]'];
+function rgb(v){var m=String(v).match(/rgba?\(([\d.]+),\s*([\d.]+),\s*([\d.]+)(?:,\s*([\d.]+))?/);return m?[+m[1],+m[2],+m[3],m[4]===undefined?1:+m[4]]:null;}
+function hsl(c){var r=c[0]/255,g=c[1]/255,b=c[2]/255,M=Math.max(r,g,b),m=Math.min(r,g,b),l=(M+m)/2;if(M===m)return[0,0,l];
+  var d=M-m,s=l>.5?d/(2-M-m):d/(M+m),h=M===r?(g-b)/d+(g<b?6:0):M===g?(b-r)/d+2:(r-g)/d+4;return[h*60,s,l];}
+/* the blue / indigo / teal / cyan family that used to be hard-coded in many places */
+function family(c,kind){
+  if(!c||c[3]<.6)return false;var x=hsl(c);
+  if(x[0]<165||x[0]>265||x[1]<.35)return false;
+  if(kind==='soft')return x[2]>.88&&x[2]<.985&&x[1]>.5;
+  return x[2]>.25&&x[2]<.72;
+}
+var G=':not(#cv282a#cv282b)';
+function css(){
+  var P=PRIMARY.join(',');
+  var out='html body[class] [data-cva~="fg"]'+G+'{color:var(--cv-accent)!important}'+
+  'html body[class] [data-cva~="bg"]'+G+'{background-color:var(--cv-accent)!important;background-image:none!important}'+
+  'html body[class] [data-cva~="bd"]'+G+'{border-color:var(--cv-accent)!important}'+
+  'html body[class] [data-cva~="soft"]'+G+'{background-color:var(--cv-accent-soft)!important;background-image:none!important}'+
+  /* primary buttons: solid accent, never a second hue in a gradient */
+  'html body[class] :is('+P+')'+G+',html body[class][class] :is('+P+')'+G+'{background-color:var(--cv-accent)!important;background-image:none!important;border-color:var(--cv-accent)!important;color:var(--cv-on-accent,#fff)!important}'+
+  'html body[class] :is('+P+'):is(:hover,:focus-visible)'+G+'{background-color:var(--cv-accent)!important;background-image:none!important;filter:none!important}'+
+  'html body[class] :is(.ws-ic,.cc-dock-mark)'+G+'{background:var(--cv-accent)!important;color:var(--cv-on-accent,#fff)!important}'+
+  'html body[class] .eyebrow::before'+G+'{background:var(--cv-accent)!important}';
+  var st=doc.getElementById('cv282-accent-standard');if(!st){st=doc.createElement('style');st.id='cv282-accent-standard';(doc.head||doc.documentElement).appendChild(st);}
+  st.textContent=out+'\n'+(api.stateRules=stateCss());
+}
+
+/* state rules (hover, focus, selected, current ...) that still hard-code the old blue family are mirrored with the accent */
+var STATE=/:hover|:focus|:active|\.on(?![\w-])|\.active(?![\w-])|\.current(?![\w-])|\.sel(?:ected)?(?![\w-])|\.is-active|\[aria-(?:selected|pressed|current|expanded)/;
+function hex(v){
+  var m=String(v).trim().match(/^#([0-9a-f]{3}|[0-9a-f]{6})$/i);
+  if(m){var h=m[1];if(h.length===3)h=h.replace(/./g,function(x){return x+x;});return[parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16),1];}
+  return rgb(v);
+}
+function skipSelector(sel){
+  if(/::|:not\(#cv282/.test(sel))return true;
+  var tokens=(P281()+','+KEEP).split(',');
+  for(var i=0;i<tokens.length;i++){var t=tokens[i].trim();if(t&&!/[\[:*>\s]/.test(t)&&sel.indexOf(t)>=0)return true;}
+  return /svg|canvas|iframe|preview|swatch/i.test(sel);
+}
+function stateCss(){
+  var out=[],seen={};
+  function map(prop,val){
+    var c=hex(val);if(!c||c[3]<.6||/gradient|url\(/.test(val))return null;
+    if(prop==='color')return family(c)?'var(--cv-accent)':null;
+    if(prop==='background-color'||prop==='background')return family(c)?'var(--cv-accent)':family(c,'soft')?'var(--cv-accent-soft)':null;
+    return family(c)?'var(--cv-accent)':null;
+  }
+  function walk(rules){
+    for(var i=0;i<rules.length;i++){
+      var r=rules[i];
+      if(r.cssRules&&!r.selectorText){try{walk(r.cssRules);}catch(e){}continue;}
+      if(!r.selectorText||!r.style||!STATE.test(r.selectorText))continue;
+      var decl=[];
+      ['color','background-color','background','border-color'].forEach(function(prop){
+        var v=r.style.getPropertyValue(prop);if(!v)return;
+        var m=map(prop,v);if(m)decl.push((prop==='background'?'background-color':prop)+':'+m+'!important');
+      });
+      var bd=r.style.getPropertyValue('border');
+      if(bd){var hx=bd.match(/#[0-9a-f]{3,6}\b|rgba?\([^)]*\)/i);if(hx&&map('border-color',hx[0]))decl.push('border-color:var(--cv-accent)!important');}
+      if(!decl.length)continue;
+      var sels=r.selectorText.split(',').map(function(x){return x.trim();}).filter(function(x){return x&&!/^(html|body)(?![\w-])/.test(x)&&!skipSelector(x);});
+      sels.forEach(function(x){var key=x+'|'+decl.join(';');if(seen[key])return;seen[key]=1;out.push('html body[class] '+x.replace(/^html\s+/,'').replace(/^body(\[class\])?\s*/,'')+G+'{'+decl.join(';')+'}');});
+    }
+  }
+  Array.prototype.forEach.call(doc.styleSheets,function(sh){
+    if(sh.ownerNode&&sh.ownerNode.id==='cv282-accent-standard')return;
+    try{walk(sh.cssRules);}catch(e){}
+  });
+  return out.join('\n');
+}
+function eligible(el){
+  if(el.nodeType!==1||el.matches('script,style,template,noscript,svg,canvas,iframe,option'))return false;
+  var c=P281();if(c&&el.closest(c))return false;
+  return !el.closest('#stage,[data-cv-content],svg,canvas,iframe,'+KEEP);
+}
+function apply(scope){
+  var list=[scope].concat(Array.prototype.slice.call(scope.querySelectorAll?scope.querySelectorAll('*'):[])),plan=[];
+  list.forEach(function(el){
+    if(!eligible(el))return;
+    var cs=root.getComputedStyle(el),flags=[],bg=rgb(cs.backgroundColor),fg=rgb(cs.color),bd=rgb(cs.borderTopColor);
+    if(family(bg)&&cs.backgroundImage==='none'&&!el.matches('i,.dot,.bar'))flags.push('bg');
+    else if(family(bg,'soft')&&cs.backgroundImage==='none')flags.push('soft');
+    if(fg&&family(fg)&&(ownText(el)||el.matches('button,a,.btn,[role="button"],[role="tab"],input,select,summary,label')))flags.push('fg');
+    if(bd&&parseFloat(cs.borderTopWidth)>0&&family(bd))flags.push('bd');
+    if(flags.length)plan.push([el,flags.join(' ')]);
+  });
+  plan.forEach(function(p){p[0].setAttribute('data-cva',p[1]);});
+  return plan.length;
+}
+function ownText(el){var n=el.firstChild;for(;n;n=n.nextSibling)if(n.nodeType===3&&n.nodeValue.trim())return true;return false;}
+var queue=[],pending=0;
+function flush(){pending=0;var q=queue.splice(0);q.forEach(function(n){if(n.isConnected)apply(n);});}
+function schedule(n){if(queue.indexOf(n)<0)queue.push(n);if(!pending)pending=root.setTimeout(flush,80);}
+var api={version:'282.0.0',apply:apply,flush:flush,keepSelector:KEEP,primarySelector:PRIMARY.join(',')};
+function start(){
+  css();apply(doc.body);
+  new root.MutationObserver(function(muts){muts.forEach(function(m){
+    if(m.type==='attributes'){if(m.target.nodeType===1&&m.target!==doc.body)schedule(m.target);return;}
+    Array.prototype.forEach.call(m.addedNodes,function(n){if(n.nodeType===1)schedule(n);});
+  });}).observe(doc.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class','hidden']});
+  root.setTimeout(function(){css();apply(doc.body);},1500);root.setTimeout(function(){css();apply(doc.body);},4000);
+}
+root.CVAccentStandardP282=api;
+if(doc.readyState==='loading')doc.addEventListener('DOMContentLoaded',start);else start();
+})(typeof window!=='undefined'?window:globalThis);
