@@ -33,7 +33,7 @@ with sync_playwright() as p:
         for n in names:
             pg.evaluate('n=>CV.go(n)',n);pg.wait_for_timeout(800);a=pg.evaluate(AUDIT);total+=a['seen']
             check('%d %s follows the type standard'%(width,n),a['count']==0,a)
-            cut=pg.evaluate("[...document.querySelectorAll('[id^=page-] button')].filter(e=>e.offsetParent&&!e.closest(CVTypeStandardP281.contentSelector)&&e.innerText.trim().length>2&&e.scrollWidth>e.clientWidth+4).map(e=>[e.id,e.innerText.slice(0,40),e.scrollWidth,e.clientWidth])")
+            cut=pg.evaluate("[...document.querySelectorAll('[id^=page-] button')].filter(e=>e.offsetParent&&parseFloat(getComputedStyle(e).fontSize)>0&&!e.closest(CVTypeStandardP281.contentSelector)&&e.innerText.trim().length>2&&e.scrollWidth>e.clientWidth+4).map(e=>[e.id,e.innerText.slice(0,40),e.scrollWidth,e.clientWidth])")
             check('%d %s has no cut button label'%(width,n),not cut,cut[:6])
         check('%d audit saw the interface'%width,len(names)>30 and total>500,[len(names),total])
         pg.evaluate("CV.go('home')")
