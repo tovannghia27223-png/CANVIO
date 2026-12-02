@@ -44,7 +44,7 @@ function css(){
   out+='.ne-hero-actions,.ne-inline,.ne-presets{flex-wrap:wrap!important}:is(.ne-hero-actions,.ne-inline,.ne-presets) button[data-cvf]{min-width:max-content!important}';
   out+=':is(#page-creativeHub .row,.ne-toolbar) button[data-cvf]{white-space:normal!important;height:auto!important}';
   /* A label is never cut: it wraps inside its button, whatever fallback font the device uses. */
-  out+='button[data-cvt]'+guard+',.btn[data-cvt]'+guard+'{white-space:normal!important;height:auto!important;min-height:30px;line-height:1.25!important;padding-top:5px;padding-bottom:5px;overflow-wrap:anywhere;max-width:100%}.btn.sm[data-cvt]'+guard+',button.sm[data-cvt]'+guard+'{min-height:26px}';
+  out+='button[data-cvt]'+guard+',.btn[data-cvt]'+guard+'{white-space:normal!important;height:auto!important;min-height:30px;line-height:1.25!important;padding-top:5px;padding-bottom:5px;overflow-wrap:normal;min-width:min-content;max-width:none}.btn.sm[data-cvt]'+guard+',button.sm[data-cvt]'+guard+'{min-height:26px}';
   var st=doc.createElement('style');st.id='cv281-type-standard';st.textContent=out;(doc.head||doc.documentElement).appendChild(st);
 }
 function eligible(el){
