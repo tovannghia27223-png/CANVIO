@@ -35,8 +35,10 @@ with sync_playwright() as p:
     page.click('#cv-asset-jump button[data-target="cv261-card"]')
     wait("(()=>{const t=document.querySelector('#cv264-card [data-tab=brand]'),c=document.querySelector('#cv264-brand-tool-host #cv261-card');return !!t&&t.getAttribute('aria-pressed')==='true'&&!!c})()")
     check('Brand Kit opens inside the unified Asset Library',page.locator('#cv264-brand-tool-host #cv261-card').is_visible() and page.locator('#page-assets > #cv261-card').count()==0)
+    check('opening the library and its tools downloads nothing',not any('/packs/library/' in u for u in requests))
     page.click('#cv264-card [data-tab=all]')
     page.wait_for_timeout(600)
+    del requests[:]  # choosing the All tab is a user action that may load the index; later checks start from here
     OPEN="[...document.querySelectorAll('#page-assets>*')].filter(e=>e.offsetParent&&!e.matches('.head,#cv264-card,#cv-asset-jump,nav')).map(e=>e.id)"
     check('library is the first block and older tools stay closed until asked',page.evaluate(OPEN)==[] and page.evaluate("document.querySelector('#cv264-card').getBoundingClientRect().top<document.querySelector('#cv-asset-jump').getBoundingClientRect().top"))
     ids=page.evaluate("[...document.querySelectorAll('#cv-asset-jump button')].map(b=>b.dataset.target)")

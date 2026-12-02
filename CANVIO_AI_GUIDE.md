@@ -4980,3 +4980,10 @@ For the full visual contract, see CANVIO_DESIGN_SYSTEM.md. Preserve preceding gu
 - P285.2 source: canvio-p285-glb-scroll.js, canonical lot canvio-lot285-glb, API CVScrollGLBP285. It reads GLB from CV.assets, caps embedded GLB payload at 10 MiB, and uses the existing local Three.js r187 runtime. Exported HTML requires the assets/three/ runtime folder alongside the HTML; it is not a self-contained one-file export.
 - Both modules provide reduced-motion/static fallback and avoid CDN/paid API dependencies. Safari, Firefox, physical-device performance and production GLB visual review remain manual acceptance gates.
 - P284: canvio-p284-brand-color-studio.js / canvio-lot284, 40 original palettes across eight groups, reusing P261 Brand Kit and P264 Asset Library. Muted text roles are checked against AA contrast.
+
+## P281 — Chuẩn chữ toàn giao diện (2026-12-02)
+
+- Một phông giao diện (`--cv-ui-font`, Segoe UI trước, rồi font hệ thống) và một thang cỡ chữ: 12 / 13 / 14 / 16 / 20 / 24 / 32 px; độ đậm 400 / 600 / 700. Chú thích 12, nút và ô nhập 13, nội dung 14, tiêu đề mục 16.
+- `canvio-p281-type-standard.js` gán thuộc tính `data-cvt/cvw/cvf` cho chữ của giao diện (kể cả phần chèn sau) và ép bằng CSS. Không đụng vào thiết kế của người dùng: sân khấu/canvas/SVG/iframe, xem trước mẫu, xem trước phông; vùng mới thêm `data-cv-content` hoặc vào `CONTENT`.
+- Ràng buộc: `tests/p281/run-p281-tests.cjs` chặn module mới (không nằm trong `legacy-modules.json`) khai báo cỡ chữ ngoài thang hoặc tự chọn phông; `run-p281-browser.py` đo mọi trang ở 1366px và 390px. Không sửa danh sách `legacy-modules.json` để lách.
+- `run-p264-browser.py`: kiểm tra "mở thư viện không tải gì" được đặt trước lần bấm tab Tất cả (tab này được phép tải chỉ mục).
