@@ -16,7 +16,7 @@ document.querySelectorAll('body *').forEach(el=>{
  const r=el.getBoundingClientRect(),c=getComputedStyle(el);if(!r.width||!r.height||c.visibility==='hidden')return;seen++;
  const icon=!field&&T.isIcon(t),size=parseFloat(c.fontSize),mono=el.getAttribute('data-cvf')==='mono';
  if(!size)return;
- if((!icon&&!T.scale.includes(size))||(!mono&&!c.fontFamily.startsWith('"Segoe UI"'))||!T.weights.includes(Number(c.fontWeight)))
+ if((!icon&&!T.scale.includes(size))||(!mono&&!c.fontFamily.startsWith('Inter'))||!T.weights.includes(Number(c.fontWeight)))
   bad.push([el.tagName,el.id,String(el.getAttribute('class')||'').slice(0,40),size,c.fontWeight,c.fontFamily.slice(0,24),t.slice(0,30)]);
 });return{seen,bad:bad.slice(0,15),count:bad.length}}'''
 results={'checks':[],'failed':[]}
@@ -41,7 +41,7 @@ with sync_playwright() as p:
           const s=document.createElement('div');s.id='p281design';s.setAttribute('data-cv-content','1');s.innerHTML='<p style="font:300 9px serif">Chữ trong thiết kế</p>';document.querySelector('#page-home').prepend(s)}''')
         pg.wait_for_timeout(400)
         got=pg.evaluate("['#p281design p','#p281probe button','#p281probe .tiny'].map(q=>{const c=getComputedStyle(document.querySelector(q));return [c.fontSize,c.fontWeight,c.fontFamily.split(',')[0]]})")
-        check('%d later content is normalised'%width,got[1][0]=='13px' and got[2][0]=='12px' and got[1][2]=='"Segoe UI"' and got[2][2]=='"Segoe UI"' and got[1][1] in('400','600','700') and got[2][1] in('400','600','700'),got)
+        check('%d later content is normalised'%width,got[1][0]=='13px' and got[2][0]=='12px' and got[1][2]=='Inter' and got[2][2]=='Inter' and got[1][1] in('400','600','700') and got[2][1] in('400','600','700'),got)
         check('%d user design text is untouched'%width,got[0]==['9px','300','serif'],got)
         check('%d poster stage is untouched'%width,pg.evaluate("document.querySelectorAll('#stage [data-cvf],#stage[data-cvf]').length")==0)
         pg.evaluate("CV.go('assets')");pg.wait_for_timeout(300)

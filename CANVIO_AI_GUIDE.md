@@ -4983,7 +4983,7 @@ For the full visual contract, see CANVIO_DESIGN_SYSTEM.md. Preserve preceding gu
 
 ## P281 — Chuẩn chữ toàn giao diện (2026-12-02)
 
-- Một phông giao diện (`--cv-ui-font`, Segoe UI trước, rồi font hệ thống) và một thang cỡ chữ: 12 / 13 / 14 / 16 / 20 / 24 / 32 px; độ đậm 400 / 600 / 700. Chú thích 12, nút và ô nhập 13, nội dung 14, tiêu đề mục 16.
+- Một phông giao diện (`--cv-ui-font`, Inter trước như ứng dụng đã dùng, rồi Segoe UI và font hệ thống) và một thang cỡ chữ: 12 / 13 / 14 / 16 / 20 / 24 / 32 px; độ đậm 400 / 600 / 700. Chú thích 12, nút và ô nhập 13, nội dung 14, tiêu đề mục 16.
 - `canvio-p281-type-standard.js` gán thuộc tính `data-cvt/cvw/cvf` cho chữ của giao diện (kể cả phần chèn sau) và ép bằng CSS. Không đụng vào thiết kế của người dùng: sân khấu/canvas/SVG/iframe, xem trước mẫu, xem trước phông; vùng mới thêm `data-cv-content` hoặc vào `CONTENT`.
 - Ràng buộc: `tests/p281/run-p281-tests.cjs` chặn module mới (không nằm trong `legacy-modules.json`) khai báo cỡ chữ ngoài thang hoặc tự chọn phông; `run-p281-browser.py` đo mọi trang ở 1366px và 390px. Không sửa danh sách `legacy-modules.json` để lách.
 - `run-p264-browser.py`: kiểm tra "mở thư viện không tải gì" được đặt trước lần bấm tab Tất cả (tab này được phép tải chỉ mục).

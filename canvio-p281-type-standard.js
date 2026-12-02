@@ -3,7 +3,7 @@
    weights 400 / 600 / 700. User designs (stages, previews, documents, canvas, SVG, iframes) are never touched. */
 (function(root){'use strict';
 if(root.CVTypeStandardP281)return;
-var FONT='"Segoe UI",system-ui,-apple-system,Roboto,"Noto Sans",Arial,sans-serif';
+var FONT='"Inter","Segoe UI",system-ui,-apple-system,Roboto,"Noto Sans",Arial,sans-serif';
 var SCALE=[12,13,14,16,20,24,32],WEIGHTS=[400,600,700];
 /* Containers that hold the user's own design or a rendered preview of it. */
 var CONTENT=['#stage','#stageScale','#canvasWrap','.ne-stage','#lfDoc','#konvaStage','.gjs-cv-canvas','#motionStage','#cvStage','#videoPreview','#pfPreview','#ac-preview','#brandPreview','#tplGrid','#cv259-preview','.cv280-font-preview','.cv280-font-sample','[id^=cv1457-preview]','#respGrid','#studioResults','.cv75-variant-preview','.cv190-template-preview','.cv264-preview','#cv264-preview','[contenteditable="true"]','[data-cv-content]','#cv1457-preview','#cv259-preview','#cv259-grid','.cv280-font-preview','#cv280-font-grid','#cv280-font-pairings','.cc-brandpreview','.cv97-preview','.ds-preview','.cv230-preview-stage','.cv230-preview-screen',
