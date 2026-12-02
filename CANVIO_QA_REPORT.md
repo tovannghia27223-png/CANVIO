@@ -1125,3 +1125,13 @@ Chạy CI thật trên GitHub cho PR #107; thử trên Chrome thật, bàn phím
 - Mainline index-sync workflow runs node --check, P284 Node tests, P285.1 Node tests and P285.2 Node tests before committing index.html and P143 registry changes.
 - Hosted Chromium end-to-end is not certified by the in-memory assertions. The prior hosted runs stalled during Ubuntu package/browser setup or the long same-origin runtime suite; rerun and record exact-head results before claiming full acceptance.
 - Remaining manual gates: Safari, Firefox, physical mobile devices, production GLB visual quality, exported-site assets/three deployment, and real published-page review.
+
+## P285.1 Scroll-driven 3D Story QA — candidate
+- Node contract validates five effects, shared P119 easing, CSS view-timeline export, 3D perspective transforms, idempotent export injection, reduced-motion fallback, no external runtime and P143 source parity.
+- Hosted Chromium validates panel mounting, selected-component metadata/style writes, existing Website Engine save path, exported stylesheet, reduced-motion rule, no external dependencies, clear action and zero page errors.
+- Do not mark accepted until exact-head workflow results are green. Headless Chromium does not prove Safari/Firefox compatibility, real device performance, live publishing, or a complete WebGL/GLB scene composer.
+
+## P285.2 GLB Camera Scroll QA — candidate
+- Node checks local Three.js imports, GLTFLoader, camera scroll progress, GLB animation scrubbing, viewport lifecycle, reduced motion, 10 MiB bound, no CDN and export injection idempotency.
+- Chromium checks panel mounting, shared Asset Library selection, embedded GLB payload + camera endpoints written to the selected component, Website Engine save, exported module runtime, no external runtime and clear action.
+- Acceptance does not prove visual quality with arbitrary production GLBs, exported-site asset-folder deployment, Safari/Firefox behavior, physical GPU frame rate or mobile thermals. Keep candidate-only until exact-head CI and manual review.

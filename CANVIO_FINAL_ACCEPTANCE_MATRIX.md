@@ -63,7 +63,6 @@
 
 | P135.2 editable Pixel adjustment stack | Node PNG metadata/CRC/32-layer round-trip; hosted Chromium snapshot → reload → native restore and unchanged raster check; P143 standalone/embedded parity | Independent two-device/cloud sync, third-party PNG re-encoding, masks/local corrections, smart objects, clone/patch and liquify remain unverified/out of scope. |
 
+| P285.1 Scroll-driven 3D Story | Node effect/easing/export contracts; Chromium selected component apply/save/clear, export stylesheet, reduced motion and no page errors; P143 parity | Safari/Firefox, physical mobile, live published site, full WebGL/GLB camera scene authoring and frame-rate review remain manual/future scope. |
 
-| P284/P285 | P284: 40 palettes, P261 apply/save, Asset Hub mobile navigation; P285.1: five scroll effects, existing Website Engine save, CSS export; P285.2: shared Asset Library GLB, 10 MiB cap, local Three.js runtime, reduced-motion fallback | Focused Node assertions; hosted Chromium exact-main run; Safari/Firefox/physical mobile/real GLB/live publish still required. |
-
-P284/P285
+| P285.2 GLB Camera Scroll | Node local-runtime/export contracts; Chromium Asset Library selection, GLB data embedding, camera endpoints, Website Engine save, module export, clear and no external requests; P143 parity | Real GLB visual quality, deployment of assets/three/, Safari/Firefox, physical GPU/mobile performance and standalone/offline package remain manual/future scope. |

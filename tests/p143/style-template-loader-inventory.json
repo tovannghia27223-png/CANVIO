@@ -1,14 +1,14 @@
 {
   "format": "CANVIO_P143_STYLE_TEMPLATE_LOADER_INVENTORY",
   "version": 1,
-  "generatedAt": "2026-12-01T09:55:48.581Z",
+  "generatedAt": "2026-12-02T07:38:04.297Z",
   "source": "restored canonical index.html after all workflow-managed module integration steps",
   "purpose": "Inventory inline styles, template elements, dynamic resource-loader call sites and lexical global-reference ordering candidates. Global references are not a human-reviewed semantic boot-order or runtime data-flow graph.",
-  "htmlBytes": 6996603,
+  "htmlBytes": 7048014,
   "styles": {
-    "blockCount": 125,
+    "blockCount": 128,
     "inlineStyleAttributeCount": 1793,
-    "totalStyleBytes": 453307,
+    "totalStyleBytes": 453759,
     "blocks": [
       {
         "order": 0,
@@ -4316,6 +4316,41 @@
         "sha256": "ca8d23dc9c26d1362b9870d890d18e79bce2a241842cbcae36ffbd665510b93d",
         "selectorCount": 0,
         "selectors": []
+      },
+      {
+        "order": 125,
+        "id": "canvio-p285-scroll-runtime",
+        "media": null,
+        "type": "text/css",
+        "bytes": 7,
+        "sha256": "a5ff1e7a06f890165eab751772953ff17eb1cc0ffa2150a07daa8c6269c9eb26",
+        "selectorCount": 0,
+        "selectors": []
+      },
+      {
+        "order": 126,
+        "id": "canvio-p285-scroll-runtime",
+        "media": null,
+        "type": "text/css",
+        "bytes": 9,
+        "sha256": "3831316511b6829c16f316d95aa4c5d5cd81dfae03cc85aa0bd32b0d36ca159e",
+        "selectorCount": 0,
+        "selectors": []
+      },
+      {
+        "order": 127,
+        "id": "canvio-p285-glb-style",
+        "media": null,
+        "type": "text/css",
+        "bytes": 436,
+        "sha256": "7d2914ddf08652452ac8c00a561fbf6898451c94acf064c6343d0e5f31fc628e",
+        "selectorCount": 4,
+        "selectors": [
+          "[data-canvio-scroll-glb=\"1\"]",
+          ".canvio-p285-glb-stage",
+          ".canvio-p285-glb-stage canvas",
+          "[data-canvio-scroll-glb=\"1\"]>*:not(.canvio-p285-glb-stage)"
+        ]
       }
     ],
     "inlineAttributes": [
@@ -15084,14 +15119,14 @@
     "blocks": []
   },
   "dynamicLoaders": {
-    "count": 103,
+    "count": 108,
     "countsByKind": {
       "dynamic-script-element": 4,
       "dedicated-worker": 6,
       "dynamic-fetch": 73,
       "document-write": 3,
       "script-src-assignment": 4,
-      "dynamic-import": 13
+      "dynamic-import": 18
     },
     "sites": [
       {
@@ -15814,6 +15849,41 @@
         "scriptId": "canvio-lot280",
         "offset": 13672,
         "excerpt": "Error('Địa chỉ ảnh không an toàn.')); function read(url){ return w.fetch(url,{method:'GET',mode:'cors',credentials:'omit'}).then(function(r){ if(!r.ok)throw new Error('Không tải được tệp ảnh ('+r.status+'"
+      },
+      {
+        "kind": "dynamic-import",
+        "scriptOrder": 229,
+        "scriptId": "canvio-lot285-glb",
+        "offset": 4251,
+        "excerpt": "throw Error('WebGL2 unavailable'); const m=await Promise.all([ import(local('assets/three/build/three.module.js')), import(local('assets/three/examples/jsm/loaders/GLTFLoader.js')), import(local("
+      },
+      {
+        "kind": "dynamic-import",
+        "scriptOrder": 229,
+        "scriptId": "canvio-lot285-glb",
+        "offset": 4308,
+        "excerpt": "se.all([ import(local('assets/three/build/three.module.js')), import(local('assets/three/examples/jsm/loaders/GLTFLoader.js')), import(local('assets/three/examples/jsm/loaders/DRACOLoader.js')),"
+      },
+      {
+        "kind": "dynamic-import",
+        "scriptOrder": 229,
+        "scriptId": "canvio-lot285-glb",
+        "offset": 4378,
+        "excerpt": "import(local('assets/three/examples/jsm/loaders/GLTFLoader.js')), import(local('assets/three/examples/jsm/loaders/DRACOLoader.js')), import(local('assets/three/examples/jsm/loaders/KTX2Loader.js')),"
+      },
+      {
+        "kind": "dynamic-import",
+        "scriptOrder": 229,
+        "scriptId": "canvio-lot285-glb",
+        "offset": 4449,
+        "excerpt": "mport(local('assets/three/examples/jsm/loaders/DRACOLoader.js')), import(local('assets/three/examples/jsm/loaders/KTX2Loader.js')), import(local('assets/three/examples/jsm/libs/meshopt_decoder.module.js"
+      },
+      {
+        "kind": "dynamic-import",
+        "scriptOrder": 229,
+        "scriptId": "canvio-lot285-glb",
+        "offset": 4519,
+        "excerpt": "import(local('assets/three/examples/jsm/loaders/KTX2Loader.js')), import(local('assets/three/examples/jsm/libs/meshopt_decoder.module.js')) ]); await m[4].MeshoptDecoder.ready; return{T:m[0],G:m[1]"
       }
     ]
   },

@@ -4987,3 +4987,20 @@ For the full visual contract, see CANVIO_DESIGN_SYSTEM.md. Preserve preceding gu
 - `canvio-p281-type-standard.js` gán thuộc tính `data-cvt/cvw/cvf` cho chữ của giao diện (kể cả phần chèn sau) và ép bằng CSS. Không đụng vào thiết kế của người dùng: sân khấu/canvas/SVG/iframe, xem trước mẫu, xem trước phông; vùng mới thêm `data-cv-content` hoặc vào `CONTENT`.
 - Ràng buộc: `tests/p281/run-p281-tests.cjs` chặn module mới (không nằm trong `legacy-modules.json`) khai báo cỡ chữ ngoài thang hoặc tự chọn phông; `run-p281-browser.py` đo mọi trang ở 1366px và 390px. Không sửa danh sách `legacy-modules.json` để lách.
 - `run-p264-browser.py`: kiểm tra "mở thư viện không tải gì" được đặt trước lần bấm tab Tất cả (tab này được phép tải chỉ mục).
+
+## P285.1 — Scroll-driven 3D Story (2026-12-01 · candidate)
+- UI owner: existing Website Motion Builder panel #canvio-web-motion; one P285 panel #cv285-card.
+- Component owner: selected GrapesJS component via CVWeb.getSelected(), addAttributes() and addStyle(); save via existing CV.engines.web.save(). No new project data store or timeline.
+- Persisted component metadata: data-canvio-scroll-story, data-canvio-scroll-depth, data-canvio-scroll-angle; CSS variables --cv285-depth, --cv285-angle, --cv285-easing.
+- Export: CVWebsiteMotionBuilder.inject() is extended idempotently to add the scoped canvio-p285-scroll-runtime stylesheet. It uses CSS view timelines and perspective transforms; content stays visible where scroll timelines are unsupported and under reduced-motion preferences.
+- Dependencies: none added. P119 remains the sole cubic-Bezier easing source. No CDN/network requests or paid AI APIs.
+- Acceptance: exact-head workflow must pass P285 Node, Chromium and P143 parity. Safari, Firefox, touch-device behavior and live published-site review are not covered by headless CI.
+- Scope boundary: P285.1 does not claim a full Three.js/WebGL scene editor, GLB animation authoring, camera keyframe track or cinematic scene sequencer; these require a separate tested extension to the existing Three.js/Website Engine owners.
+
+## P285.2 — GLB Camera Scroll (2026-12-01 · candidate)
+- UI remains inside the P285 panel in the existing Website Motion Builder; asset source is CV.assets.list() and the selected component remains the only authoring owner.
+- Persisted component attributes: data-canvio-scroll-glb, data-canvio-scroll-glb-id, data-canvio-scroll-glb-name, data-canvio-scroll-glb-data, data-canvio-scroll-glb-from, data-canvio-scroll-glb-to. Camera fields are yaw/pitch/FOV/distance at scroll start and end.
+- GLB binary is read from the existing Asset Library Blob/data URI on explicit Apply, limited to 10 MiB before base64 expansion. Save goes through CV.engines.web.save(); no second asset/project store.
+- Export wrapper: CVWebsitePublishQC.buildDocument adds scoped stage CSS and one module runtime. Runtime imports only pinned same-origin assets/three/ modules (Three.js r187, GLTFLoader, Draco, KTX2, Meshopt), animates camera and first GLB clip from scroll progress, uses IntersectionObserver/ResizeObserver and pagehide disposal.
+- Export deployment requirement: copy the repository assets/three/ folder beside the exported HTML. Not a self-contained single-file package; external/CDN runtime is deliberately not used.
+- Reduced motion disables the WebGL scene and keeps the static component; WebGL/runtime/model errors leave the underlying page content available. Safari/Firefox/real-device/real-project GLB checks remain manual.
