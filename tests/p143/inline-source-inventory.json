@@ -1,17 +1,17 @@
 {
   "format": "CANVIO_P143_INLINE_SOURCE_INVENTORY",
   "version": 1,
-  "generatedAt": "2026-12-01T09:55:48.365Z",
+  "generatedAt": "2026-12-02T07:38:03.859Z",
   "source": "restored canonical index.html after hosted workflow integration steps",
   "purpose": "Complete script-tag inventory in browser execution order; known global reference detection is heuristic, not a semantic dependency DAG.",
-  "htmlBytes": 6996603,
-  "scriptTagCount": 227,
-  "inlineScriptCount": 227,
+  "htmlBytes": 7048014,
+  "scriptTagCount": 231,
+  "inlineScriptCount": 231,
   "externalScriptCount": 0,
   "moduleScriptCount": 0,
   "asyncScriptCount": 0,
   "deferScriptCount": 0,
-  "uniqueScriptIds": 224,
+  "uniqueScriptIds": 228,
   "duplicateScriptIds": [],
   "modules": [
     {
@@ -20066,8 +20066,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 39792,
-      "sha256": "c4d721cfbc5d382b94e7e48503c0d41ce493564a0ca20b0e428efbc7ed3091f0",
+      "bytes": 40685,
+      "sha256": "715bc06b62652af056a3e1e357d35e120b3846d85921b8dab9a5497bee865a16",
       "exportedGlobals": [],
       "globalDeclarations": [],
       "globalPropertyReads": [],
@@ -20144,8 +20144,122 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 42415,
-      "sha256": "9b357c8d07dabcb03bad70a43b862a7eab3aa45e02b7c077588ce79ab3600d63",
+      "bytes": 42447,
+      "sha256": "b13792b546431ad6ee490ce201b2931fff56b3015318a1a14bbe9b4f4c89f1d6",
+      "exportedGlobals": [],
+      "globalDeclarations": [],
+      "globalPropertyReads": [],
+      "knownGlobalReads": [],
+      "globalReferenceEvidence": {
+        "propertyReads": [],
+        "knownReads": [],
+        "writes": [],
+        "scannerLimitations": [
+          "Template literal bodies and interpolation expressions are skipped as one lexical region.",
+          "Destructured globals, alias flow, computed property names, eval and dynamically assembled identifiers are not resolved.",
+          "Top-level bindings are detected only for simple var/let/const/function/class declarations.",
+          "This scanner is lexical evidence, not a JavaScript AST or proof of runtime data flow."
+        ]
+      }
+    },
+    {
+      "order": 227,
+      "id": "canvio-lot284",
+      "type": "classic",
+      "src": null,
+      "async": false,
+      "defer": false,
+      "noModule": false,
+      "bytes": 14706,
+      "sha256": "d83f84486b55f5c83167014a79e79b12d63c979cbe23d58a82f8515c3af3f2e0",
+      "exportedGlobals": [],
+      "globalDeclarations": [],
+      "globalPropertyReads": [],
+      "knownGlobalReads": [],
+      "globalReferenceEvidence": {
+        "propertyReads": [],
+        "knownReads": [],
+        "writes": [],
+        "scannerLimitations": [
+          "Template literal bodies and interpolation expressions are skipped as one lexical region.",
+          "Destructured globals, alias flow, computed property names, eval and dynamically assembled identifiers are not resolved.",
+          "Top-level bindings are detected only for simple var/let/const/function/class declarations.",
+          "This scanner is lexical evidence, not a JavaScript AST or proof of runtime data flow."
+        ]
+      }
+    },
+    {
+      "order": 228,
+      "id": "canvio-lot285",
+      "type": "classic",
+      "src": null,
+      "async": false,
+      "defer": false,
+      "noModule": false,
+      "bytes": 10708,
+      "sha256": "52cd2c9330ee451f31c0593eac5c328e4072f8455dd72ec2365a2d3514032bd9",
+      "exportedGlobals": [],
+      "globalDeclarations": [],
+      "globalPropertyReads": [],
+      "knownGlobalReads": [],
+      "globalReferenceEvidence": {
+        "propertyReads": [],
+        "knownReads": [],
+        "writes": [],
+        "scannerLimitations": [
+          "Template literal bodies and interpolation expressions are skipped as one lexical region.",
+          "Destructured globals, alias flow, computed property names, eval and dynamically assembled identifiers are not resolved.",
+          "Top-level bindings are detected only for simple var/let/const/function/class declarations.",
+          "This scanner is lexical evidence, not a JavaScript AST or proof of runtime data flow."
+        ]
+      }
+    },
+    {
+      "order": 229,
+      "id": "canvio-lot285-glb",
+      "type": "classic",
+      "src": null,
+      "async": false,
+      "defer": false,
+      "noModule": false,
+      "bytes": 17726,
+      "sha256": "5861883e17712ec81228af7078c3bbefcde1e0f7c5982270fbc552acccad2c82",
+      "exportedGlobals": [],
+      "globalDeclarations": [],
+      "globalPropertyReads": [
+        "WebGL2RenderingContext"
+      ],
+      "knownGlobalReads": [],
+      "globalReferenceEvidence": {
+        "propertyReads": [
+          {
+            "name": "WebGL2RenderingContext",
+            "count": 1,
+            "lines": [
+              48
+            ]
+          }
+        ],
+        "knownReads": [],
+        "writes": [],
+        "scannerLimitations": [
+          "Template literal bodies and interpolation expressions are skipped as one lexical region.",
+          "Destructured globals, alias flow, computed property names, eval and dynamically assembled identifiers are not resolved.",
+          "Top-level bindings are detected only for simple var/let/const/function/class declarations.",
+          "This scanner is lexical evidence, not a JavaScript AST or proof of runtime data flow."
+        ]
+      }
+    },
+    {
+      "order": 230,
+      "id": "canvio-lot281",
+      "type": "classic",
+      "src": null,
+      "async": false,
+      "defer": false,
+      "noModule": false,
+      "bytes": 7194,
+      "sha256": "3361742d86afbd44407d527bd92325de96b3a2793a2e70811f8a897dec310554",
       "exportedGlobals": [],
       "globalDeclarations": [],
       "globalPropertyReads": [],

@@ -741,3 +741,13 @@ Nối tiếp P231–P236 (editor vừa khít màn hình). Người dùng muốn 
 1. Verify latest main commit contains canvio-lot284, canvio-lot285 and canvio-lot285-glb exactly once, and P143 pairs each standalone source.
 2. Check the canonical index-sync workflow result and run the full hosted Chromium suite on exact main head. Do not infer browser PASS from Node-only assertions.
 3. Review Safari/Firefox, physical mobile, production GLB payload/export deployment and live Website publish before closing remaining acceptance gates.
+
+## P285.1 Scroll-driven 3D Story — 2026-12-01
+- Verify exact-head Node/Chromium/P143 workflow and canonical index commit before merge.
+- If green, continue P285.2 only after reviewing existing Three.js r187 GLB viewer and Website Engine export owners. Extend the same Website Motion Builder; do not create another timeline/store or load a remote runtime.
+- Add optional true GLB scene/camera scroll control only with local assets, bounded renderer lifecycle, reduced-motion/static fallback, device performance checks and export safety. Safari/Firefox/mobile/live publish remain explicit manual gates.
+
+## P285.2 GLB Camera Scroll — 2026-12-01
+- Verify exact-head Node + Chromium + P143 workflow. Inspect output HTML and ensure the local assets/three/ folder is included in any website deployment package.
+- Test at least one textured GLB and one animated GLB with Draco/Meshopt/KTX2 on real Chromium; confirm camera and first animation clip scrub smoothly, and cleanup occurs when leaving the page.
+- Test Safari/Firefox, Android/iOS physical devices, GPU performance and reduced-motion. Do not claim one-file/offline export until runtime packaging is implemented and verified.

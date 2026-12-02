@@ -2028,3 +2028,16 @@ Còn dở (P240–P248 đã có trên `main` nhưng phần lớn mới một ph�
 - P285.1 adds five CSS view-timeline 3D scroll effects to the existing Website Motion Builder. P285.2 adds bounded GLB camera scroll choreography through the existing Asset Library, Website Engine and local Three.js r187 runtime.
 - Sources are embedded in canonical index.html and paired in the P143 source map by the mainline index-sync workflow.
 - Module/source assertions are checked by Node. Hosted Chromium acceptance is still pending where the GitHub Actions runner is stalled; Safari/Firefox/physical device and live publish remain manual gates.
+
+## P285.1 — Scroll-driven 3D Story (2026-12-01 · candidate)
+- Adds a compact 3D Scroll Story panel inside the existing Website Motion Builder. Users select a canvas element, choose reveal-up, depth-3D, tilt-3D, parallax or cinematic zoom, tune depth/camera angle, and apply through the existing GrapesJS component and Website Engine save owner.
+- Website export injects a scoped CSS view-timeline runtime with perspective/3D transforms, shared P119 cubic-Bezier easing, static-content fallback and prefers-reduced-motion handling. No CDN, paid API, external font, second editor, timeline or project store.
+- Automated acceptance: Node source/contract/export checks, hosted same-origin Chromium apply/save/clear/export checks, canonical inline parity and P143 registry uniqueness.
+- This is CSS 3D scroll storytelling, not yet a full WebGL/Three.js scene composer or animated-GLB camera editor. Safari/Firefox/device support and real published-page review remain manual gates; keep P285 candidate-only until exact-head workflow succeeds.
+
+## P285.2 — GLB Camera Scroll (2026-12-01 · candidate)
+- Adds a second capability inside the existing Website Motion Builder: select a GLB from the shared Asset Library, define camera start/end yaw, pitch, FOV and distance, then apply to the selected GrapesJS component.
+- Embeds the chosen GLB bytes in the component HTML only after explicit Apply, capped at 10 MiB. Camera movement and the first GLB animation clip are scrubbed by the element's scroll progress using the existing local Three.js r187 runtime and Draco/Meshopt/KTX2 loaders.
+- Runtime is lazy-loaded only when the scene enters the viewport, capped at three scenes per page, pauses outside the viewport, disposes renderer/decoder resources on pagehide and honors prefers-reduced-motion. No CDN or remote GLB fetch.
+- Export requires the pinned assets/three/ runtime directory alongside the exported website. This is not a standalone one-file/offline bundle yet; larger than 10 MiB GLBs are rejected rather than silently bloating HTML.
+- Automated acceptance: Node runtime/export contract, Chromium Asset Library → selected component → save/clear/export checks, P143 source parity. Real production GLB visual review, Safari/Firefox and physical GPU/mobile performance remain manual gates.
