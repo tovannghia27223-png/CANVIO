@@ -45,6 +45,8 @@ function css(){
   out+=':is(#page-creativeHub .row,.ne-toolbar) button[data-cvf]{white-space:normal!important;height:auto!important}';
   /* A label is never cut: it wraps inside its button, whatever fallback font the device uses. */
   out+='button[data-cvt]'+guard+',.btn[data-cvt]'+guard+'{white-space:normal!important;height:auto!important;min-height:30px;line-height:1.25!important;padding-top:5px;padding-bottom:5px;overflow-wrap:normal;min-width:min-content;max-width:none}.btn.sm[data-cvt]'+guard+',button.sm[data-cvt]'+guard+'{min-height:26px}';
+  /* The phone top bar has no spare width: it uses the smallest size step so its last button stays on screen. */
+  out+='@media(max-width:480px){.topRight [data-cvt]'+guard+'{font-size:12px!important;font-weight:600!important}}';
   var st=doc.createElement('style');st.id='cv281-type-standard';st.textContent=out;(doc.head||doc.documentElement).appendChild(st);
 }
 function eligible(el){
