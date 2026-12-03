@@ -2,10 +2,10 @@
   "format": "CANVIO_DELIVERY_MANIFEST",
   "schemaVersion": 2,
   "candidate": "23.3.112-p239-p248-studio-pro",
-  "generatedAt": "2026-12-03T03:42:08.376Z",
+  "generatedAt": "2026-12-03T04:36:54.086Z",
   "hashAlgorithm": "SHA-256",
-  "indexSha256": "d11953d4be8c0b7d4a4ae24bee44587bd7b62f3e5b50f6e400fbee5a6f2ea128",
-  "indexBytes": 7058926,
+  "indexSha256": "d1a27dfef7ab67a06b0c54f30746a121a83c268732fb2edde071483656947294",
+  "indexBytes": 7059678,
   "fileCount": 3040,
   "releaseCertified": false,
   "releaseStatus": "BLOCKED_PENDING_REAL_WORLD_ACCEPTANCE",
@@ -1422,8 +1422,8 @@
     },
     {
       "path": "CANVIO_ALL_P_COMPLETION_TRACKER.md",
-      "bytes": 65502,
-      "sha256": "f5e61993060f5bd6711e9207ffe40524ebeca6423943457a5d4b01432356062d"
+      "bytes": 65830,
+      "sha256": "68dcd00cd3d4070ba5c1c0baf51be9ffad5714438664670cda3094902a20a318"
     },
     {
       "path": "CANVIO_BASELINE_AUDIT.md",
@@ -1502,8 +1502,8 @@
     },
     {
       "path": "CANVIO_SESSION_SUMMARY_2026-11-21.md",
-      "bytes": 59401,
-      "sha256": "12ff77a856bbde554332d0d43c0c2547ad41f8ea3f256cdbac9490f1f82fe05e"
+      "bytes": 59874,
+      "sha256": "f8c745c0b36603c0f6a457e1e6a67ed1acf9880add34de6277e3bf43414e6044"
     },
     {
       "path": "canvio-home-creative-flow.js",
@@ -2057,8 +2057,8 @@
     },
     {
       "path": "canvio-p282-accent-standard.js",
-      "bytes": 10602,
-      "sha256": "0e0beed11bf93a2c32f7b3a7f9e022539fea6579deddc3cc34b2d662845b00d5"
+      "bytes": 11354,
+      "sha256": "89d313ca025785c892ec784f406e4e3c346d5b54f7d490504a64dcd4cc6ff154"
     },
     {
       "path": "canvio-p284-brand-color-studio.js",
@@ -2137,8 +2137,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 7058926,
-      "sha256": "d11953d4be8c0b7d4a4ae24bee44587bd7b62f3e5b50f6e400fbee5a6f2ea128"
+      "bytes": 7059678,
+      "sha256": "d1a27dfef7ab67a06b0c54f30746a121a83c268732fb2edde071483656947294"
     },
     {
       "path": "packs/canvio-font-vietnamese/fonts/archivo-vietnamese-400-normal.woff2",
@@ -14103,7 +14103,7 @@
     {
       "path": "tests/hosted/hosted-runtime-report.json",
       "bytes": 18368,
-      "sha256": "3b4c6693b7ba9ac2df6e28c80ab891b40578128e73f402cfab491601a6c9291f"
+      "sha256": "9c5e9214872315853385b930f102345da416ff53fa1634d1d1171c25605cd81a"
     },
     {
       "path": "tests/hosted/integrated-source-contracts.cjs",
@@ -14463,7 +14463,7 @@
     {
       "path": "tests/p143/inline-source-inventory.json",
       "bytes": 513897,
-      "sha256": "fa95c6249175e84a2046460956e7ef58300f40c62c1fc80da9affd6a1c4827fe"
+      "sha256": "8b4fcf401763aaae94f9dd12556c4ccc2fa0f7d095fd96710afbcbe35fcd19af"
     },
     {
       "path": "tests/p143/js-global-scanner.cjs",
@@ -14488,7 +14488,7 @@
     {
       "path": "tests/p143/style-template-loader-inventory.json",
       "bytes": 944963,
-      "sha256": "df2d788a7a70fd8bb56d4e5dadfce4f76db9a82db875cf1fa6039a916127152c"
+      "sha256": "3ac7fa6e2ea17f3935d697e5a1a335283de0cd2417c84b88117f62fe6ff2f6a8"
     },
     {
       "path": "tests/p143/verify-style-template-inventory.cjs",
