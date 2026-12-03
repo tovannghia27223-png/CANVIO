@@ -44775,6 +44775,8 @@ function tokenSet(){
 }
 function judge(el,tok){
   if(!eligible(el))return '';
+  /* a colour caught half-way through a transition is not the real colour: look again when it has settled */
+  if(el.getAnimations&&el.getAnimations().length)return null;
   var cs=root.getComputedStyle(el),flags=[],bg=rgb(cs.backgroundColor),fg=rgb(cs.color),bd=rgb(cs.borderTopColor);
   if(!tok[cs.backgroundColor]&&family(bg)&&cs.backgroundImage==='none'&&!el.matches('i,.dot,.bar'))flags.push('bg');
   else if(!tok[cs.backgroundColor]&&family(bg,'soft')&&cs.backgroundImage==='none')flags.push('soft');
@@ -44783,10 +44785,11 @@ function judge(el,tok){
   return flags.join(' ');
 }
 /* judge a batch: lift the old marks, read every colour, then write the new marks */
-function batch(list,tok){
+function batch(list,tok,round){
   list.forEach(function(el){if(el.nodeType===1&&el.hasAttribute('data-cva'))el.removeAttribute('data-cva');});
-  var plan=[];list.forEach(function(el){var f=judge(el,tok);if(f)plan.push([el,f]);});
+  var plan=[],later=[];list.forEach(function(el){var f=judge(el,tok);if(f===null)later.push(el);else if(f)plan.push([el,f]);});
   plan.forEach(function(p){p[0].setAttribute('data-cva',p[1]);});
+  if(later.length&&(round||0)<4)root.setTimeout(function(){batch(later.filter(function(e){return e.isConnected;}),tokenSet(),(round||0)+1);},450);
   return plan.length;
 }
 function apply(scope,small){
