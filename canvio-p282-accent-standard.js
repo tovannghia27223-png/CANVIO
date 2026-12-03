@@ -121,12 +121,17 @@ function schedule(n){if(queue.indexOf(n)<0)queue.push(n);if(!pending)pending=roo
 var api={version:'282.0.0',apply:apply,flush:flush,keepSelector:KEEP,primarySelector:PRIMARY.join(',')};
 function start(){
   css();apply(doc.body);
-  new root.MutationObserver(function(muts){muts.forEach(function(m){
-    Array.prototype.forEach.call(m.addedNodes,function(n){if(n.nodeType===1)schedule(n);});
-  });}).observe(doc.body,{childList:true,subtree:true});
-  /* a control that changes state on a click is judged again a moment later (cheaper than watching every class change) */
+  /* no MutationObserver: a light timer notices new content or a theme change (the page keeps its observer budget) */
+  var count=doc.body.getElementsByTagName('*').length,theme=doc.body.className+'|'+doc.documentElement.getAttribute('data-skin');
+  root.setInterval(function(){
+    if(doc.hidden)return;
+    var t=doc.body.className+'|'+doc.documentElement.getAttribute('data-skin');
+    if(t!==theme){theme=t;count=doc.body.getElementsByTagName('*').length;root.clearTimeout(themeT);themeT=root.setTimeout(function(){css();apply(doc.body);},300);return;}
+    var n=doc.body.getElementsByTagName('*').length;
+    if(n!==count){count=n;apply(doc.body);}
+  },1500);
+  /* a control that changes state on a click is judged again a moment later */
   doc.addEventListener('click',function(e){var t=e.target;if(t&&t.nodeType===1)settle(t.closest('button,a,[role=tab],.btn,.chip,.tab')||t);},true);
-  new root.MutationObserver(function(){root.clearTimeout(themeT);themeT=root.setTimeout(function(){css();apply(doc.body);},900);}).observe(doc.body,{attributes:true,attributeFilter:['class']});
   root.setTimeout(function(){css();apply(doc.body);},1500);root.setTimeout(function(){css();apply(doc.body);},4000);
 }
 root.CVAccentStandardP282=api;
