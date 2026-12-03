@@ -1143,3 +1143,11 @@ Chạy CI thật trên GitHub cho PR #107; thử trên Chrome thật, bàn phím
 - Restyled the P35 PIN dialog using active Spatial CSS variables. Theme changes flow through inherited tokens; no standalone theme setting was introduced.
 - PIN logic and storage owners were not modified.
 - Source contract: tests/p283/run-p283-source.cjs. Browser/device acceptance remains outstanding until this exact source is exercised in hosted Chromium and physical browsers.
+
+
+## 2026-12-04 — P283.1 typography scale correction
+
+- The P283 mainline integration introduced three source-level type sizes outside the P281 scale. Initial hosted verification run 1403 stopped at P287 with exactly those three declarations.
+- Applied the existing P287 normalizer to canonical index.html. It changed exactly 3 declarations: sidebar icon 17→16px, PIN lock icon 30→32px, mobile PIN heading 23→24px.
+- Added three P283 source assertions. Hosted correction run 47169530870: P287 PASS; P283 source contract PASS; commit 62a867b1b123b63f926f9579ee913e952923da91.
+- This is source-level verification only. No claim of physical-browser, Safari/Firefox, assistive-tech or production acceptance. The correction is on a review branch pending merge; the manifest/production deployment must be refreshed by the canonical hosted workflow after merge.
