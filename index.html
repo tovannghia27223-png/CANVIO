@@ -28129,8 +28129,8 @@ function pageLabelFor(id){
   for(var j=0;j<pages.length;j++){var item=pages[j];if(item&&item[0]===id&&item[1])return String(item[1]);}
  }
  var page=$('.page#page-'+id);
- if(page){var heading=$('.head h1, .head h2, h1, h2',page);if(heading&&heading.textContent.trim())return heading.textContent.trim().replace(/\\s+/g,' ').slice(0,48);}
- var crumb=$('#crumb');if(crumb&&crumb.textContent.trim())return crumb.textContent.trim().replace(/\\s+/g,' ').slice(0,48);
+ if(page){var heading=$('.head h1, .head h2, h1, h2',page);if(heading&&heading.textContent.trim())return heading.textContent.trim().replace(/\s+/g,' ').slice(0,48);}
+ var crumb=$('#crumb');if(crumb&&crumb.textContent.trim())return crumb.textContent.trim().replace(/\s+/g,' ').slice(0,48);
  return labelFor(routeForPage(id));
 }
 function refresh(id){

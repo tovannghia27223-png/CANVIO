@@ -9,6 +9,7 @@ const checks={
   singleP283Module:(html.match(/id="canvio-p283-classic-polish"/g)||[]).length===1,
   p109ReadsWorkspaceRegistry:p109.includes('function pageLabelFor(id)')&&p109.includes('window.CVWS.spaces'),
   p109NoHardcodedStudioLabel:!p109.includes("trigger.innerHTML='Studio "),
+  p109WhitespaceNormalizationCorrect:p109.includes("replace(/\\s+")&&!p109.includes("replace(/\\\\s+"),
   switcherHasDynamicText:p109.includes("trigger.textContent=''")&&p109.includes('titleNode.textContent=title'),
   sidebarLayoutIsGrid:css.includes('grid-template-columns:32px minmax(0,1fr)'),
   sidebarLabelsCanWrap:css.includes('overflow-wrap:anywhere'),
