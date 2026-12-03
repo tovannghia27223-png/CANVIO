@@ -1135,3 +1135,11 @@ Chạy CI thật trên GitHub cho PR #107; thử trên Chrome thật, bàn phím
 - Node checks local Three.js imports, GLTFLoader, camera scroll progress, GLB animation scrubbing, viewport lifecycle, reduced motion, 10 MiB bound, no CDN and export injection idempotency.
 - Chromium checks panel mounting, shared Asset Library selection, embedded GLB payload + camera endpoints written to the selected component, Website Engine save, exported module runtime, no external runtime and clear action.
 - Acceptance does not prove visual quality with arbitrary production GLBs, exported-site asset-folder deployment, Safari/Firefox behavior, physical GPU frame rate or mobile thermals. Keep candidate-only until exact-head CI and manual review.
+
+## P283 — Classic shell typography, workspace label and PIN theme sync (2026-12-04)
+
+- Added a page-aware title to the P109 top-bar switcher. Labels are resolved from the existing CVWS registry; heading and breadcrumb are fallbacks.
+- Added CSS-only layout fixes for classic sidebar / Spatial Workspace / Workspace HR card, preserving P281 typography as the shared type owner.
+- Restyled the P35 PIN dialog using active Spatial CSS variables. Theme changes flow through inherited tokens; no standalone theme setting was introduced.
+- PIN logic and storage owners were not modified.
+- Source contract: tests/p283/run-p283-source.cjs. Browser/device acceptance remains outstanding until this exact source is exercised in hosted Chromium and physical browsers.

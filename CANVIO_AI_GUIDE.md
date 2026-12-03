@@ -5018,3 +5018,11 @@ For the full visual contract, see CANVIO_DESIGN_SYSTEM.md. Preserve preceding gu
 - Chỉ viết lại luật CSS có tiền tố riêng của module (`#cvNNN-...`, `.cvux-...`, `.ws-...`). Lớp dùng chung (`.btn`, `.card`, `.listRow`...) chỉ được sửa trong CSS lõi của `index.html`. Không đụng: thẻ trần (`h1`, `p`), icon, vùng thiết kế/xem trước/mẫu/demo.
 - Kiểm chứng: so cỡ chữ tính toán của mọi phần tử trên mọi trang (1366 và 390) trước/sau; vùng thiết kế lệch 0 phần tử.
 - Module mới: viết cỡ chữ UI bằng 12/13/14/16/20/24/32; `node tests/p287/run-p287-tests.cjs` (CI) báo đỏ nếu lệch. Sửa nhanh: `node scripts/p287-type-snap.cjs --write`.
+
+## P283 — Classic shell polish + Spatial-synced PIN experience (2026-12-04)
+
+- **Font / layout:** keep P281 as the typography owner; add an icon + two-line layout for the Spatial Workspace sidebar card, and repair flex/min-width/line-height/wrapping for the Workspace HR card and inspector heading so Vietnamese text does not collide at narrow widths.
+- **Workspace switcher:** keep the existing P109 and router owners (CVWS.open / CV.go). pageLabelFor() reads page labels from CVWS.spaces[].p, then uses the page heading or breadcrumb as fallback; the top-bar button shows the actual page name instead of the fixed “Studio” string.
+- **PIN overlay:** change presentation only for #sh-lock / #sh-lf; use live tokens owned by CV229/P230/P282 (--cv-accent, --cv-accent-soft, --surface, --line, --ink). The overlay inherits the active theme and changes with Spatial; no second theme state/store or reload.
+- **Preserved:** P35 PIN hashing, rate-limit/backoff, forgot-PIN confirmation/wipe flow, Shield settings, local storage and IndexedDB owners. No new dependency/API/network request.
+- **Source check:** add tests/p283/run-p283-source.cjs. This is source-level validation; it does not replace browser interaction on physical devices, Safari or Firefox.
