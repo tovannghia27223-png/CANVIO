@@ -22,7 +22,8 @@ ok('every snapped size is on the scale',[7,8.5,9.5,10.8,11.5,12.4,15,17,19,23,27
 /* design and generic rules are never rewritten */
 ok('a design preview rule is left alone',snap.decide('#cv259-preview .cv259-sample',10,false)===null);
 ok('a bare tag rule is left alone',snap.decide('h1',22,false)===null);
-ok('a shared class rule is left alone',snap.decide('.btn-soft',10,true)===null);
+ok('a shared class rule is rewritten only in the core stylesheet',snap.decide('.btn-soft',10,true)===13&&snap.decide('.btn-soft',10,false)===null);
+ok('an icon tile rule is left alone',snap.decide('.stat .si',17,true)===null);
 ok('an icon rule is left alone',snap.decide('.cv999-ic',17,false)===null);
 ok('a module panel rule is rewritten',snap.decide('#cv135-panel p',11,false)===12);
 ok('a module button rule uses the control step',snap.decide('#cv135-panel button',11,false)===13);

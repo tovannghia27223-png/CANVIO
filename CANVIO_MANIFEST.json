@@ -2,10 +2,10 @@
   "format": "CANVIO_DELIVERY_MANIFEST",
   "schemaVersion": 2,
   "candidate": "23.3.112-p239-p248-studio-pro",
-  "generatedAt": "2026-12-03T08:08:20.996Z",
+  "generatedAt": "2026-12-03T12:15:30.884Z",
   "hashAlgorithm": "SHA-256",
-  "indexSha256": "d533926a233d63cc12b79a0762267e042dffe9dc0fba8cdc2ddbf842c6d4bf12",
-  "indexBytes": 7059936,
+  "indexSha256": "775e289f26fae8046aec6d79242c5edd7642ef042f989bf5c6ca82e78d65ce73",
+  "indexBytes": 7059753,
   "fileCount": 3042,
   "releaseCertified": false,
   "releaseStatus": "BLOCKED_PENDING_REAL_WORLD_ACCEPTANCE",
@@ -1417,13 +1417,13 @@
     },
     {
       "path": "CANVIO_AI_GUIDE.md",
-      "bytes": 583514,
-      "sha256": "bba93424f161d1f18a4d8610293a5e955abdc4eb45db452c9b9d4f1a619919e0"
+      "bytes": 583503,
+      "sha256": "6664508b6f13ed326ed2869495213f39655dba23c826e0e61036aca45c343e19"
     },
     {
       "path": "CANVIO_ALL_P_COMPLETION_TRACKER.md",
-      "bytes": 66486,
-      "sha256": "10442cee1f17c8b45e311b348d01bc3be7d4187abc69dd892d463f649cbda369"
+      "bytes": 66814,
+      "sha256": "4f88a2c5701602209e38160dc11fb74e8de41e1b2f4a879013a24de5d4d68faa"
     },
     {
       "path": "CANVIO_BASELINE_AUDIT.md",
@@ -1502,8 +1502,8 @@
     },
     {
       "path": "CANVIO_SESSION_SUMMARY_2026-11-21.md",
-      "bytes": 60820,
-      "sha256": "67b5eddfad22941178d2dbab56aced1da966aa35560c269a9f2ce5d7ba63113f"
+      "bytes": 61293,
+      "sha256": "3fe9df0b55cf66b1fdab822792a0bc96e3485d0092c3ba3ea2a7d850be798fa6"
     },
     {
       "path": "canvio-home-creative-flow.js",
@@ -1757,8 +1757,8 @@
     },
     {
       "path": "canvio-p150-home-sky.js",
-      "bytes": 66797,
-      "sha256": "d9c8a3416ff1cbf0181b8096ec5df52ad40fc0695a1e9d9fbd2e8e45a384df78"
+      "bytes": 66791,
+      "sha256": "6b72ff39e273dcbe2ccd5cc086338598910f5b8e42e9d2514f9604e030b592b2"
     },
     {
       "path": "canvio-p151-contrast-guard.js",
@@ -2022,8 +2022,8 @@
     },
     {
       "path": "canvio-p262-premium-design-system.js",
-      "bytes": 12178,
-      "sha256": "4cf95061331e558099d97f39871e0d4757e3ad6589fab7531f6314e848aa826c"
+      "bytes": 12179,
+      "sha256": "24682dfde9ad7c51d0dd61a2834f6c57f3224f56df8fe98ba54edb12e416af15"
     },
     {
       "path": "canvio-p264-asset-hub.js",
@@ -2137,8 +2137,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 7059936,
-      "sha256": "d533926a233d63cc12b79a0762267e042dffe9dc0fba8cdc2ddbf842c6d4bf12"
+      "bytes": 7059753,
+      "sha256": "775e289f26fae8046aec6d79242c5edd7642ef042f989bf5c6ca82e78d65ce73"
     },
     {
       "path": "packs/canvio-font-vietnamese/fonts/archivo-vietnamese-400-normal.woff2",
@@ -14057,8 +14057,8 @@
     },
     {
       "path": "scripts/p287-type-snap.cjs",
-      "bytes": 5422,
-      "sha256": "f01b5fd3a13e31bb1ecf2392122391ed668fc7784115960acab3cbc2a5667ef4"
+      "bytes": 6015,
+      "sha256": "8503042320321c9d2c0517a55eb0abf5a08e357836715f80657b76f87f159c21"
     },
     {
       "path": "scripts/p85-opencv.entry.mjs",
@@ -14108,7 +14108,7 @@
     {
       "path": "tests/hosted/hosted-runtime-report.json",
       "bytes": 18368,
-      "sha256": "e37e896ea07bd67450a71e69300446b1e692985856466465c1f708ef8d57c34f"
+      "sha256": "76f0e4c0f78dc1456a425e2e9a118cca137abe8a9ca94bb2a9e1aaafbffade21"
     },
     {
       "path": "tests/hosted/integrated-source-contracts.cjs",
@@ -14468,7 +14468,7 @@
     {
       "path": "tests/p143/inline-source-inventory.json",
       "bytes": 513897,
-      "sha256": "f7f70fb60e4a1ac3e7f563868712cd067856dd958e13a66cc11441cdc442bc31"
+      "sha256": "81fdd81aaf18c5ed19f02f7c16db4e043f340bb163fd1616b058012fd0ad7c09"
     },
     {
       "path": "tests/p143/js-global-scanner.cjs",
@@ -14493,7 +14493,7 @@
     {
       "path": "tests/p143/style-template-loader-inventory.json",
       "bytes": 944963,
-      "sha256": "9ec7be89734c9bd3bf3cef4529b8dbaba293e7047a4fc6228afb846a8891c545"
+      "sha256": "44bbd17d01a5cae89fe7e8783aa5c7da015c3c8b19cae29b48e375fb29ac9197"
     },
     {
       "path": "tests/p143/verify-style-template-inventory.cjs",
@@ -15022,8 +15022,8 @@
     },
     {
       "path": "tests/p281/run-p281-browser.py",
-      "bytes": 4930,
-      "sha256": "37f91585ab39faafcb4615af6b30ec63c574165222f532d5486ac5ad00080c0e"
+      "bytes": 5279,
+      "sha256": "3ab7a891d89e373ea9696e4f6eefe8b1363b027a7e742ba0367aeb0596773670"
     },
     {
       "path": "tests/p281/run-p281-tests.cjs",
@@ -15047,8 +15047,8 @@
     },
     {
       "path": "tests/p287/run-p287-tests.cjs",
-      "bytes": 2513,
-      "sha256": "57a01be39d361247d2129f587588a354f3f89268f01bce2da2649bd55bb774db"
+      "bytes": 2659,
+      "sha256": "86e5eb8f8a54451a5adb452579b75f68ed58a8e235390e6dc2e4f60cb48e0a25"
     },
     {
       "path": "tests/p47/fixtures/restore-fixture-corrupt.zip",

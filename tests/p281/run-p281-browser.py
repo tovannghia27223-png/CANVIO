@@ -39,7 +39,10 @@ with sync_playwright() as p:
         pg.evaluate("CV.go('home')")
         pg.evaluate('''()=>{const d=document.createElement('div');d.id='p281probe';d.innerHTML='<button style="font-size:9px">Nút mới</button><div class="tiny" style="font:500 8px serif">chú thích</div>';document.querySelector('#page-home').prepend(d);
           const s=document.createElement('div');s.id='p281design';s.setAttribute('data-cv-content','1');s.innerHTML='<p style="font:300 9px serif">Chữ trong thiết kế</p>';document.querySelector('#page-home').prepend(s)}''')
-        pg.wait_for_timeout(400)
+        try:  # the probe is judged once the page has had time to react; a busy runner gets up to 8 s, the assertion is unchanged
+            pg.wait_for_function("getComputedStyle(document.querySelector('#p281probe button')).fontSize==='13px'&&getComputedStyle(document.querySelector('#p281probe .tiny')).fontSize==='12px'",timeout=8000)
+        except Exception:
+            pass
         got=pg.evaluate("['#p281design p','#p281probe button','#p281probe .tiny'].map(q=>{const c=getComputedStyle(document.querySelector(q));return [c.fontSize,c.fontWeight,c.fontFamily.split(',')[0]]})")
         check('%d later content is normalised'%width,got[1][0]=='13px' and got[2][0]=='12px' and got[1][2]=='Inter' and got[2][2]=='Inter' and got[1][1] in('400','600','700') and got[2][1] in('400','600','700'),got)
         check('%d user design text is untouched'%width,got[0]==['9px','300','serif'],got)
