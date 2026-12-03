@@ -44773,23 +44773,39 @@ function tokenSet(){
   ['--cv-accent','--cv-accent-ink','--cv-accent-soft','--cv-accent-line','--surface','--surface-2','--surface-3','--bg'].forEach(function(v){p.style.color='var('+v+')';set[root.getComputedStyle(p).color]=1;});
   p.remove();return set;
 }
+function judge(el,tok){
+  if(!eligible(el))return '';
+  var cs=root.getComputedStyle(el),flags=[],bg=rgb(cs.backgroundColor),fg=rgb(cs.color),bd=rgb(cs.borderTopColor);
+  if(!tok[cs.backgroundColor]&&family(bg)&&cs.backgroundImage==='none'&&!el.matches('i,.dot,.bar'))flags.push('bg');
+  else if(!tok[cs.backgroundColor]&&family(bg,'soft')&&cs.backgroundImage==='none')flags.push('soft');
+  if(fg&&!tok[cs.color]&&family(fg)&&(ownText(el)||el.matches('button,a,.btn,[role="button"],[role="tab"],input,select,summary,label')))flags.push('fg');
+  if(bd&&!tok[cs.borderTopColor]&&parseFloat(cs.borderTopWidth)>0&&family(bd))flags.push('bd');
+  return flags.join(' ');
+}
+/* judge a batch: lift the old marks, read every colour, then write the new marks */
+function batch(list,tok){
+  list.forEach(function(el){if(el.nodeType===1&&el.hasAttribute('data-cva'))el.removeAttribute('data-cva');});
+  var plan=[];list.forEach(function(el){var f=judge(el,tok);if(f)plan.push([el,f]);});
+  plan.forEach(function(p){p[0].setAttribute('data-cva',p[1]);});
+  return plan.length;
+}
 function apply(scope,small){
   var tok=tokenSet(),kids=scope.querySelectorAll?scope.querySelectorAll('*'):[];
   /* a class toggled on one control only restyles that control and its few children */
   if(small&&kids.length>40)kids=[];
-  var list=[scope].concat(Array.prototype.slice.call(kids)),plan=[];
-  list.forEach(function(el){if(el.nodeType===1&&el.hasAttribute('data-cva'))el.removeAttribute('data-cva');});
-  list.forEach(function(el){
-    if(!eligible(el))return;
-    var cs=root.getComputedStyle(el),flags=[],bg=rgb(cs.backgroundColor),fg=rgb(cs.color),bd=rgb(cs.borderTopColor);
-    if(!tok[cs.backgroundColor]&&family(bg)&&cs.backgroundImage==='none'&&!el.matches('i,.dot,.bar'))flags.push('bg');
-    else if(!tok[cs.backgroundColor]&&family(bg,'soft')&&cs.backgroundImage==='none')flags.push('soft');
-    if(fg&&!tok[cs.color]&&family(fg)&&(ownText(el)||el.matches('button,a,.btn,[role="button"],[role="tab"],input,select,summary,label')))flags.push('fg');
-    if(bd&&!tok[cs.borderTopColor]&&parseFloat(cs.borderTopWidth)>0&&family(bd))flags.push('bd');
-    if(flags.length)plan.push([el,flags.join(' ')]);
-  });
-  plan.forEach(function(p){p[0].setAttribute('data-cva',p[1]);});
-  return plan.length;
+  return batch([scope].concat(Array.prototype.slice.call(kids)),tok);
+}
+/* a whole-page pass runs in short slices so the page (and P281) stay responsive on slow devices */
+var runId=0;
+function applyAsync(scope){
+  var id=++runId,tok=tokenSet(),list=[scope].concat(Array.prototype.slice.call(scope.querySelectorAll('*'))),i=0;
+  (function step(){
+    if(id!==runId)return;
+    var t0=root.performance.now(),chunk=[];
+    while(i<list.length&&root.performance.now()-t0<6){chunk.push(list[i++]);if(chunk.length>=120)break;}
+    batch(chunk.filter(function(e){return e.isConnected;}),tok);
+    if(i<list.length)root.setTimeout(step,0);
+  })();
 }
 function ownText(el){var n=el.firstChild;for(;n;n=n.nextSibling)if(n.nodeType===3&&n.nodeValue.trim())return true;return false;}
 var queue=[],pending=0,themeT=0;
@@ -44799,19 +44815,19 @@ function settle(n){if(settling.indexOf(n)>=0)return;settling.push(n);root.setTim
 function schedule(n){if(queue.indexOf(n)<0)queue.push(n);if(!pending)pending=root.setTimeout(flush,80);}
 var api={version:'282.0.0',apply:apply,flush:flush,keepSelector:KEEP,primarySelector:PRIMARY.join(',')};
 function start(){
-  css();apply(doc.body);
+  css();applyAsync(doc.body);
   /* no MutationObserver: a light timer notices new content or a theme change (the page keeps its observer budget) */
   var count=doc.body.getElementsByTagName('*').length,theme=doc.body.className+'|'+doc.documentElement.getAttribute('data-skin');
   root.setInterval(function(){
     if(doc.hidden)return;
     var t=doc.body.className+'|'+doc.documentElement.getAttribute('data-skin');
-    if(t!==theme){theme=t;count=doc.body.getElementsByTagName('*').length;root.clearTimeout(themeT);themeT=root.setTimeout(function(){css();apply(doc.body);},300);return;}
+    if(t!==theme){theme=t;count=doc.body.getElementsByTagName('*').length;root.clearTimeout(themeT);themeT=root.setTimeout(function(){css();applyAsync(doc.body);},300);return;}
     var n=doc.body.getElementsByTagName('*').length;
-    if(n!==count){count=n;apply(doc.body);}
+    if(n!==count){count=n;applyAsync(doc.body);}
   },1500);
   /* a control that changes state on a click is judged again a moment later */
   doc.addEventListener('click',function(e){var t=e.target;if(t&&t.nodeType===1)settle(t.closest('button,a,[role=tab],.btn,.chip,.tab')||t);},true);
-  root.setTimeout(function(){css();apply(doc.body);},1500);root.setTimeout(function(){css();apply(doc.body);},4000);
+  root.setTimeout(function(){css();applyAsync(doc.body);},1500);root.setTimeout(function(){css();applyAsync(doc.body);},4000);
 }
 root.CVAccentStandardP282=api;
 if(doc.readyState==='loading')doc.addEventListener('DOMContentLoaded',start);else start();
