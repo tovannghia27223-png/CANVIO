@@ -1,22 +1,22 @@
 {
   "format": "CANVIO_P143_STYLE_TEMPLATE_LOADER_INVENTORY",
   "version": 1,
-  "generatedAt": "2026-12-03T05:08:32.178Z",
+  "generatedAt": "2026-12-03T07:38:40.789Z",
   "source": "restored canonical index.html after all workflow-managed module integration steps",
   "purpose": "Inventory inline styles, template elements, dynamic resource-loader call sites and lexical global-reference ordering candidates. Global references are not a human-reviewed semantic boot-order or runtime data-flow graph.",
-  "htmlBytes": 7060043,
+  "htmlBytes": 7059936,
   "styles": {
     "blockCount": 128,
     "inlineStyleAttributeCount": 1793,
-    "totalStyleBytes": 453759,
+    "totalStyleBytes": 453668,
     "blocks": [
       {
         "order": 0,
         "id": null,
         "media": null,
         "type": "text/css",
-        "bytes": 38632,
-        "sha256": "f8eb4ecd7f10ab170fa760b33c3805f424a0294277ec2a6dfe7447cd34ddd14e",
+        "bytes": 38626,
+        "sha256": "2c7144b3d6e96ecbd7394a8762b436c326d5242238539bdc76986953b284cc22",
         "selectorCount": 351,
         "selectors": [
           ":root",
@@ -510,7 +510,7 @@
         "media": null,
         "type": "text/css",
         "bytes": 5437,
-        "sha256": "9b0f74d12937e8b56d2be360d0c55d44399c1013e318cde020131b8f0b582ea8",
+        "sha256": "e005b45b4ca641e20e6e9bf829e0a643722b93a846b694451259e66ff351365e",
         "selectorCount": 33,
         "selectors": [
           "html",
@@ -663,8 +663,8 @@
         "id": "canvio102-skin",
         "media": null,
         "type": "text/css",
-        "bytes": 18884,
-        "sha256": "382e6997351b96a7b3e166dd98d3a569d7e5a7b53e97cbf7fdf6a0af976e4369",
+        "bytes": 18874,
+        "sha256": "f9a7343a3f699dc3bc155d2ff134cdc637d324c622016a8c67891e24fc3e26ea",
         "selectorCount": 169,
         "selectors": [
           ":root",
@@ -1182,8 +1182,8 @@
         "id": "canvio-lot28-css",
         "media": null,
         "type": "text/css",
-        "bytes": 4847,
-        "sha256": "05444c3a2d92bc92f621d70fd382abe007c723e8dd66904b1c93419e9a685a6f",
+        "bytes": 4841,
+        "sha256": "a70ae3b6a4af3d32e9275c3d9527713fd43486ff276e1abb91924bc40c87abe4",
         "selectorCount": 35,
         "selectors": [
           ".navgroup.ws-hide",
@@ -1228,8 +1228,8 @@
         "id": "canvio-lot29-css",
         "media": null,
         "type": "text/css",
-        "bytes": 4137,
-        "sha256": "268a7dcfba2bd04a909c407e6320d0522bf8b516c8e2fa983910cba0929ab528",
+        "bytes": 4135,
+        "sha256": "bf810211a60574f6944f08d4ac17501fd5da041c524e229da695626a21af5777",
         "selectorCount": 33,
         "selectors": [
           "#ws-src",
@@ -1272,8 +1272,8 @@
         "id": "canvio-lot30-css",
         "media": null,
         "type": "text/css",
-        "bytes": 1768,
-        "sha256": "80396b47a56a5e3d32a9ac7bb78da42b69a740263e0af31ca18e745f69500f4c",
+        "bytes": 1766,
+        "sha256": "6b5af653e21a2d81489fa710ade40f620176d41ff0cc26bea069e68ee840aad9",
         "selectorCount": 13,
         "selectors": [
           "#ws-export",
@@ -1296,8 +1296,8 @@
         "id": "canvio-lot31-css",
         "media": null,
         "type": "text/css",
-        "bytes": 2961,
-        "sha256": "acd55521e32ed08825369acd8f7800ebc262682c14128ae0013d5fb015f6121f",
+        "bytes": 2951,
+        "sha256": "5360e922a8372a4980f46db83f530be2da823f2d75488426350133fb5dba3cb4",
         "selectorCount": 20,
         "selectors": [
           "#ws-cmdbtn",
@@ -1327,8 +1327,8 @@
         "id": "canvio-lot32-css",
         "media": null,
         "type": "text/css",
-        "bytes": 3306,
-        "sha256": "578e1b4e0596d5689e05d1bd38d1655c1f7eb5e3db712b4b997c25efd01b4af2",
+        "bytes": 3296,
+        "sha256": "548d7e12da4d4f0f5ec6646d4b83a93bea5da074d0c548348ae99fbbe34e7fe3",
         "selectorCount": 30,
         "selectors": [
           "#ws-jobs",
@@ -1429,8 +1429,8 @@
         "id": "canvio-lot34-css",
         "media": null,
         "type": "text/css",
-        "bytes": 2860,
-        "sha256": "2543b040a47db31b5b719e15a55a3d0e2efff8f13745f64cf5584020b2691da8",
+        "bytes": 2852,
+        "sha256": "1c91f36a371ee2984739f1059be0658c7f9fbac1f608449cd89e07a39098a08c",
         "selectorCount": 29,
         "selectors": [
           "#mg-bn",
@@ -1469,8 +1469,8 @@
         "id": "canvio-lot35-css",
         "media": null,
         "type": "text/css",
-        "bytes": 5502,
-        "sha256": "bf37b2b18ab4c7d530666c46a67cd4553c18c5c7d80132bb63eae66d9c0d4605",
+        "bytes": 5492,
+        "sha256": "e2e221e9b5da1048aa48a32f4f435df7ebbb462f15fc68d7c8981b1c5834d3be",
         "selectorCount": 64,
         "selectors": [
           "#page-shield",
@@ -1561,8 +1561,8 @@
         "id": "canvio-lot36-css",
         "media": null,
         "type": "text/css",
-        "bytes": 9162,
-        "sha256": "aaa5e21b1faa3f38be4f68fd03aeb45641753677e24e2101bdf1b84e8683fc62",
+        "bytes": 9158,
+        "sha256": "0b0bcb1f218b97dcad54a1b4099b5d63e463fea82ec83baca4b5da52df652e60",
         "selectorCount": 78,
         "selectors": [
           ":root",
@@ -1651,7 +1651,7 @@
         "media": null,
         "type": "text/css",
         "bytes": 4774,
-        "sha256": "fe077c9115b6f1a55636096e2cf283c94989525567eb2247eb86728c2247a574",
+        "sha256": "1b687522ef7e5c9c6405404ff00c0878dbf79dabf0833b01243344c957afeff3",
         "selectorCount": 37,
         "selectors": [
           ":root[data-theme=dark]",
@@ -1699,7 +1699,7 @@
         "media": null,
         "type": "text/css",
         "bytes": 3981,
-        "sha256": "68f9e7083c8d63ed45af987441ab0399bd53b4155757d4ec19053e9a5f51526e",
+        "sha256": "4cf1849a8620215890df8e06858d53d7a54f1171121f42786ccfe9145a78ef1c",
         "selectorCount": 42,
         "selectors": [
           ":root[data-theme=dark] .pvThumb",
@@ -1786,7 +1786,7 @@
         "media": null,
         "type": "text/css",
         "bytes": 3684,
-        "sha256": "f731eba039d28d2d1bb4490246adb39e0be5c4d3da100ee8ab528ab8b0c292c9",
+        "sha256": "af9ff25c5981877148573b9eb84b4005ed72668cd528162779ab3f5f07fb6254",
         "selectorCount": 31,
         "selectors": [
           "#l42-more",
@@ -1827,8 +1827,8 @@
         "id": "canvio-lot43-css",
         "media": null,
         "type": "text/css",
-        "bytes": 1943,
-        "sha256": "6c41b15c79c4726b66777adfc4212dbf73e1d0c514ebbb2efc09d7d19f4a8632",
+        "bytes": 1941,
+        "sha256": "2bea00ba1b1f1c1cab9234e7322b4a738f7a971d2875fa177bc2879c5b51f765",
         "selectorCount": 17,
         "selectors": [
           "#l43-recent,#l43-more,#l43-srcbtn",
@@ -1900,7 +1900,7 @@
         "media": null,
         "type": "text/css",
         "bytes": 890,
-        "sha256": "b03fdb3b2b9d5cf00e15300ad94a9581856dd9536583cd5154d782a8fcda5fba",
+        "sha256": "c1a15fbb9fe56cf445455ead727fdbc7924d9e7410613d36377e233fc342a0eb",
         "selectorCount": 6,
         "selectors": [
           "#l46-upd",
@@ -1963,7 +1963,7 @@
         "media": null,
         "type": "text/css",
         "bytes": 2513,
-        "sha256": "d74a08c7f609e15f6199a7023763aaca7ce64096d5241ec8cb441866f0951f2f",
+        "sha256": "e528db646b15d2a22058ea48f5aebca44dee338557ed84934cbc00e7c53560ac",
         "selectorCount": 14,
         "selectors": [
           "html[data-skin=holo]",
@@ -2163,8 +2163,8 @@
         "id": "canvio17-shared-core-css",
         "media": null,
         "type": "text/css",
-        "bytes": 4698,
-        "sha256": "cbaa7ebdef615435017a596cbef99bf22a3b158f8af2e29f7ab41df57c99253a",
+        "bytes": 4693,
+        "sha256": "913524491e377fe6a39ac364aea09b1484e314a8326be5e6d893814e1f9140a9",
         "selectorCount": 49,
         "selectors": [
           ".cc-hero",
@@ -2223,8 +2223,8 @@
         "id": "canvio18-native-engines-css",
         "media": null,
         "type": "text/css",
-        "bytes": 7415,
-        "sha256": "05156e1777c5887f907a54f6a656316c0ac3cf2bf248045c06b9f5cfd43b949a",
+        "bytes": 7411,
+        "sha256": "1134e46b3ffb588d9f2f872aee9cd17f0f9efe528f975cbcc49bc0f1bdffe008",
         "selectorCount": 80,
         "selectors": [
           ".ne-hero",
@@ -2350,8 +2350,8 @@
         "id": "canvio185-design-system-css",
         "media": null,
         "type": "text/css",
-        "bytes": 4296,
-        "sha256": "b3e4157c446fe8a42a99f4bd7f194959a03dc7aae9a013f284c17d2cc8c890fd",
+        "bytes": 4297,
+        "sha256": "a1ebcbc2c02012cc7d8ab442446a9f270db4a86d295cda135443dbc8e3a75125",
         "selectorCount": 46,
         "selectors": [
           ".ds-hero",
@@ -2461,8 +2461,8 @@
         "id": "canvio188-context-sticky-style",
         "media": null,
         "type": "text/css",
-        "bytes": 6919,
-        "sha256": "0f7fadf1f9d76d37e55d7890f69b46a6576fa11951ca0d4f22de2da4355f69da",
+        "bytes": 6921,
+        "sha256": "9362924a6e67361c9d9c5866a4bbacaf8b911f9983476197595e28d4a73a57e7",
         "selectorCount": 42,
         "selectors": [
           "#cvg-globalbar,#cvg-design-globalbar",
@@ -2514,8 +2514,8 @@
         "id": "canvio190-library-styles",
         "media": null,
         "type": "text/css",
-        "bytes": 6034,
-        "sha256": "17a4029e30ec7186939ca616cede31f2c436662ea115937eecb25c738eddf5ba",
+        "bytes": 6026,
+        "sha256": "2cd1839af688a443546fd3610cdc360a8306f86f4a6003b2ffdd747db12cf0b2",
         "selectorCount": 52,
         "selectors": [
           ".cv190-intro",
@@ -2752,8 +2752,8 @@
         "id": null,
         "media": null,
         "type": "text/css",
-        "bytes": 54290,
-        "sha256": "769c4f7d1c362409072b09daf76d1d3bf6fc665e7ca22ddf2452469bbab25790",
+        "bytes": 54289,
+        "sha256": "a30085be6c8b7aeaf8e7551c331ba0dcb2cbfa9219359d732ae91925cd3b23ca",
         "selectorCount": 256,
         "selectors": [
           ":root",
@@ -3019,8 +3019,8 @@
         "id": null,
         "media": null,
         "type": "text/css",
-        "bytes": 7113,
-        "sha256": "7137213c6ac64d82c503e4415a324ad01f9f3b74775df2dc69f9dde0f1d29627",
+        "bytes": 7111,
+        "sha256": "7e348a489418779d8e9d81747a724c058c0e13e7009f714f530060607890e732",
         "selectorCount": 44,
         "selectors": [
           ".cv229-inspector.float,.cv229-inspector.docked-right,.cv229-inspector.docked-left",
@@ -3074,8 +3074,8 @@
         "id": null,
         "media": null,
         "type": "text/css",
-        "bytes": 39325,
-        "sha256": "aa344e32afbaef01792e3b0c2fc1016851da3978f76999725f60baad0bcef9e0",
+        "bytes": 39319,
+        "sha256": "9f5ed280ba4b08b06d2b7ba9ae0702c8184d811a98765c8cf7ba3de3eaeeb2d5",
         "selectorCount": 250,
         "selectors": [
           ":root",
@@ -3598,7 +3598,7 @@
         "media": null,
         "type": "text/css",
         "bytes": 379,
-        "sha256": "b16f063b4783ea62aae5357baeac03f0d10df047d902133d3eccff2470e6dddf",
+        "sha256": "6d6234f636c30647b9469f2fe77a5661de3c2ad72b48e716bcfb07f91e534ba5",
         "selectorCount": 2,
         "selectors": [
           ".navgroup.l48g",
@@ -3610,8 +3610,8 @@
         "id": null,
         "media": null,
         "type": "text/css",
-        "bytes": 16013,
-        "sha256": "1ca3d3fac263c75db3b91e84435a828f8f2f8c7d2bebcc27079493eb6a5039b8",
+        "bytes": 16019,
+        "sha256": "efd2601d76348ca66d8e9e6c1c5477b989ac14e7fb6d8bfb76b39f3c1283becf",
         "selectorCount": 105,
         "selectors": [
           ":root",
@@ -3726,8 +3726,8 @@
         "id": "cv239-render-queue-style",
         "media": null,
         "type": "text/css",
-        "bytes": 2006,
-        "sha256": "b6e79a9efcc31c3869e65c202b2640716ed022c5d828448c9e2e2e4282bd12b0",
+        "bytes": 2005,
+        "sha256": "60ae169aa7188002a451c4eb07ef0a417e5b50301e8cd8880a3c014a45e3a619",
         "selectorCount": 17,
         "selectors": [
           "#cv239-render-queue",
@@ -3919,7 +3919,7 @@
         "media": null,
         "type": "text/css",
         "bytes": 899,
-        "sha256": "4aabafd19b51562d4a6cc755261935a713292c97ea8e92c6ca0ad203f637b8ff",
+        "sha256": "a6c6725a5b9b42abc678cb7bba1b61a34aa6c20482f81e6558fc9b62ce09f2d5",
         "selectorCount": 9,
         "selectors": [
           "#canvio-p85-studio .p85-grid",
@@ -3939,7 +3939,7 @@
         "media": null,
         "type": "text/css",
         "bytes": 2527,
-        "sha256": "8ddadd8434257776a358d20539f8c0b099b8a4306ed10722dd48b8d5ecbafe06",
+        "sha256": "4aa6938286eea8f10213415b7bc3a6ffe567ffc787df0f8a1da442a7564bf293",
         "selectorCount": 14,
         "selectors": [
           "#cv-studio-switch",
@@ -3964,7 +3964,7 @@
         "media": null,
         "type": "text/css",
         "bytes": 5732,
-        "sha256": "b1673e9e97e20457aefd28c2bd92dd620e5637e0d4bc5abf1ba0f7f0505e36de",
+        "sha256": "6df1043eab40f6832399d17071521bb799be57a698bbcc7539866827b16fdcf5",
         "selectorCount": 45,
         "selectors": [
           "#cv-hub110",
@@ -4019,8 +4019,8 @@
         "id": "canvio-lot111-css",
         "media": null,
         "type": "text/css",
-        "bytes": 1834,
-        "sha256": "2755e227795d4801067d1f9121a8a99e3872cb0183b3f08d3f115e03a665fac0",
+        "bytes": 1835,
+        "sha256": "a2ab65b3fa0cbbb6d364a4fa45abc4d3beb0170f5933be67c16360595278ea7a",
         "selectorCount": 11,
         "selectors": [
           ".cv111-has-rail",
@@ -4064,7 +4064,7 @@
         "media": null,
         "type": "text/css",
         "bytes": 1017,
-        "sha256": "da7b104df73e9001beaf4e28d69f93e8b1f5988aafcce250752b02ec6a435477",
+        "sha256": "ba03f650b987013abb0098b8f4848cb68477e3b6500866776d0e59ae7c1a50d5",
         "selectorCount": 8,
         "selectors": [
           ".cv115-offline-state",
@@ -4200,8 +4200,8 @@
         "id": "canvio-lot131-css",
         "media": null,
         "type": "text/css",
-        "bytes": 2026,
-        "sha256": "bdd00fc8098f3c95d354a90513b8aa0d3b3ec3ab331ccefe52ecd846090be8a5",
+        "bytes": 2022,
+        "sha256": "ac136a9b47a2ed5abf4bbccafcd2814f29aaeca6dcda180397e28aed0572f1b9",
         "selectorCount": 19,
         "selectors": [
           ".cv131-overlay",
@@ -4241,7 +4241,7 @@
         "media": null,
         "type": "text/css",
         "bytes": 383,
-        "sha256": "ab3a35e64ee38464bb63438265daa71a80a98c9772e19256791b4ea957b813ae",
+        "sha256": "fa1c6408ee0626744bdac11e0548d108ea7a8dd2f8119eded5d102af8282be76",
         "selectorCount": 4,
         "selectors": [
           ".cv1222-controls",
@@ -20266,7 +20266,7 @@
         "providerKind": "window-or-globalThis-assignment",
         "toOrder": 91,
         "toId": "canvio-p90-p96-main",
-        "toSha256": "039e4287e372a1ead6ed4c3a1b0431ee7984149b98344098c141a7548074a8f9",
+        "toSha256": "9d3e125dd1485884aa6d4ca19ec8cb0a9100cc3bc679ce7074af8c9f45df7c2e",
         "priorProviderCount": 1,
         "priorProviderOrders": [
           22
@@ -20418,7 +20418,7 @@
         "providerKind": "window-or-globalThis-assignment",
         "toOrder": 91,
         "toId": "canvio-p90-p96-main",
-        "toSha256": "039e4287e372a1ead6ed4c3a1b0431ee7984149b98344098c141a7548074a8f9",
+        "toSha256": "9d3e125dd1485884aa6d4ca19ec8cb0a9100cc3bc679ce7074af8c9f45df7c2e",
         "priorProviderCount": 1,
         "priorProviderOrders": [
           24
@@ -20924,7 +20924,7 @@
         "providerKind": "window-or-globalThis-assignment",
         "toOrder": 139,
         "toId": "canvio-lot150h",
-        "toSha256": "b76c7d9927c05bf91d44749026c18e5cf7e53fdcda9ff7846743cf9951f4f57d",
+        "toSha256": "fc591def423a5da3c3a7cc8a44f9d930ce6d151c19e68d4d45c985f93c1c7218",
         "priorProviderCount": 1,
         "priorProviderOrders": [
           30
@@ -21311,7 +21311,7 @@
         "providerKind": "window-or-globalThis-assignment",
         "toOrder": 89,
         "toId": "canvio-p63-p67-main",
-        "toSha256": "fd08903fc503099977b872bf70e9c91abf5fb498a2da332cad56e2e2afaee0f0",
+        "toSha256": "14b140d7c0f76910718e51ab1e3f30082d3094fd18f45af650b7fb40ccda7089",
         "priorProviderCount": 2,
         "priorProviderOrders": [
           1,
@@ -21332,7 +21332,7 @@
         "providerKind": "window-or-globalThis-assignment",
         "toOrder": 91,
         "toId": "canvio-p90-p96-main",
-        "toSha256": "039e4287e372a1ead6ed4c3a1b0431ee7984149b98344098c141a7548074a8f9",
+        "toSha256": "9d3e125dd1485884aa6d4ca19ec8cb0a9100cc3bc679ce7074af8c9f45df7c2e",
         "priorProviderCount": 2,
         "priorProviderOrders": [
           1,
@@ -21860,7 +21860,7 @@
         "providerKind": "window-or-globalThis-assignment",
         "toOrder": 89,
         "toId": "canvio-p63-p67-main",
-        "toSha256": "fd08903fc503099977b872bf70e9c91abf5fb498a2da332cad56e2e2afaee0f0",
+        "toSha256": "14b140d7c0f76910718e51ab1e3f30082d3094fd18f45af650b7fb40ccda7089",
         "priorProviderCount": 1,
         "priorProviderOrders": [
           56
@@ -22107,7 +22107,7 @@
         "providerKind": "window-or-globalThis-assignment",
         "toOrder": 182,
         "toId": "canvio-lot146",
-        "toSha256": "c8d839dce9bc61feadbd3e16400794898a7a804d830ebeaad6d05829a0cfade2",
+        "toSha256": "6d9fef64e72de3654326febf11551faa2cc02b91478a87ba55b7417446f67489",
         "priorProviderCount": 1,
         "priorProviderOrders": [
           56
@@ -22380,7 +22380,7 @@
         "providerKind": "window-or-globalThis-assignment",
         "toOrder": 89,
         "toId": "canvio-p63-p67-main",
-        "toSha256": "fd08903fc503099977b872bf70e9c91abf5fb498a2da332cad56e2e2afaee0f0",
+        "toSha256": "14b140d7c0f76910718e51ab1e3f30082d3094fd18f45af650b7fb40ccda7089",
         "priorProviderCount": 1,
         "priorProviderOrders": [
           57
@@ -23404,7 +23404,7 @@
         "providerKind": "window-or-globalThis-assignment",
         "toOrder": 89,
         "toId": "canvio-p63-p67-main",
-        "toSha256": "fd08903fc503099977b872bf70e9c91abf5fb498a2da332cad56e2e2afaee0f0",
+        "toSha256": "14b140d7c0f76910718e51ab1e3f30082d3094fd18f45af650b7fb40ccda7089",
         "priorProviderCount": 1,
         "priorProviderOrders": [
           75
@@ -23544,7 +23544,7 @@
         "providerKind": "window-or-globalThis-assignment",
         "toOrder": 89,
         "toId": "canvio-p63-p67-main",
-        "toSha256": "fd08903fc503099977b872bf70e9c91abf5fb498a2da332cad56e2e2afaee0f0",
+        "toSha256": "14b140d7c0f76910718e51ab1e3f30082d3094fd18f45af650b7fb40ccda7089",
         "priorProviderCount": 2,
         "priorProviderOrders": [
           1,
@@ -23565,7 +23565,7 @@
         "providerKind": "window-or-globalThis-assignment",
         "toOrder": 91,
         "toId": "canvio-p90-p96-main",
-        "toSha256": "039e4287e372a1ead6ed4c3a1b0431ee7984149b98344098c141a7548074a8f9",
+        "toSha256": "9d3e125dd1485884aa6d4ca19ec8cb0a9100cc3bc679ce7074af8c9f45df7c2e",
         "priorProviderCount": 2,
         "priorProviderOrders": [
           1,
@@ -23585,7 +23585,7 @@
         "providerKind": "window-or-globalThis-assignment",
         "toOrder": 92,
         "toId": null,
-        "toSha256": "51418fef0f5ada20e69301ff902b7f9711a938b1e640f851ffd1fcd6bf0b66a1",
+        "toSha256": "27e9de70ff42c03c8036ac54f66effbcef43d708149fa1c7dea2c0358843181b",
         "priorProviderCount": 2,
         "priorProviderOrders": [
           1,
@@ -23606,7 +23606,7 @@
         "providerKind": "window-or-globalThis-assignment",
         "toOrder": 93,
         "toId": "canvio-p104-module",
-        "toSha256": "667bf4a399d883cc2ca91ff8f1cd3172fa8667ec62a9f9c8b3742aac91b4e995",
+        "toSha256": "327d00ee23b975817ad9cde9ad807e64393cd2c7c7b9914986858fdf69a7a106",
         "priorProviderCount": 2,
         "priorProviderOrders": [
           1,
@@ -23879,7 +23879,7 @@
         "providerKind": "window-or-globalThis-assignment",
         "toOrder": 110,
         "toId": "canvio-p85-module",
-        "toSha256": "4a6a72f314468cfc17d722b2ad5c11d862866fefefff36e510686f8c2c0c1b43",
+        "toSha256": "2e802e29a6a380105692797ad0e06a5f9b64e561c033566d714c0faff48fbea0",
         "priorProviderCount": 2,
         "priorProviderOrders": [
           1,
@@ -24840,7 +24840,7 @@
         "providerKind": "window-or-globalThis-assignment",
         "toOrder": 182,
         "toId": "canvio-lot146",
-        "toSha256": "c8d839dce9bc61feadbd3e16400794898a7a804d830ebeaad6d05829a0cfade2",
+        "toSha256": "6d9fef64e72de3654326febf11551faa2cc02b91478a87ba55b7417446f67489",
         "priorProviderCount": 2,
         "priorProviderOrders": [
           1,
@@ -24902,7 +24902,7 @@
         "providerKind": "window-or-globalThis-assignment",
         "toOrder": 188,
         "toId": "canvio-lot231",
-        "toSha256": "d3f88030467cc2335f50f1105feb0eb820090a6f743250d75f520144bca42e89",
+        "toSha256": "3316b900a00d63c49c3219964dc2ca80821e616a428cda7dc49fcc470e299bd6",
         "priorProviderCount": 2,
         "priorProviderOrders": [
           1,
@@ -25294,7 +25294,7 @@
         "providerKind": "window-or-globalThis-assignment",
         "toOrder": 89,
         "toId": "canvio-p63-p67-main",
-        "toSha256": "fd08903fc503099977b872bf70e9c91abf5fb498a2da332cad56e2e2afaee0f0",
+        "toSha256": "14b140d7c0f76910718e51ab1e3f30082d3094fd18f45af650b7fb40ccda7089",
         "priorProviderCount": 1,
         "priorProviderOrders": [
           79
@@ -25313,7 +25313,7 @@
         "providerKind": "window-or-globalThis-assignment",
         "toOrder": 90,
         "toId": "canvio-p68-p70-main",
-        "toSha256": "4d31fad6d26f033f2de68f0017ca022495e73e3cd55154304441c0a0ef5a3786",
+        "toSha256": "e93ef6108976694452af2f9380e1ccecb1a5226a0b6397690203f10fe40f5ed9",
         "priorProviderCount": 1,
         "priorProviderOrders": [
           79
@@ -25658,7 +25658,7 @@
         "providerKind": "window-or-globalThis-assignment",
         "toOrder": 90,
         "toId": "canvio-p68-p70-main",
-        "toSha256": "4d31fad6d26f033f2de68f0017ca022495e73e3cd55154304441c0a0ef5a3786",
+        "toSha256": "e93ef6108976694452af2f9380e1ccecb1a5226a0b6397690203f10fe40f5ed9",
         "priorProviderCount": 1,
         "priorProviderOrders": [
           87
@@ -25673,11 +25673,11 @@
         "global": "CANVIOPhase2",
         "fromOrder": 89,
         "fromId": "canvio-p63-p67-main",
-        "fromSha256": "fd08903fc503099977b872bf70e9c91abf5fb498a2da332cad56e2e2afaee0f0",
+        "fromSha256": "14b140d7c0f76910718e51ab1e3f30082d3094fd18f45af650b7fb40ccda7089",
         "providerKind": "window-or-globalThis-assignment",
         "toOrder": 90,
         "toId": "canvio-p68-p70-main",
-        "toSha256": "4d31fad6d26f033f2de68f0017ca022495e73e3cd55154304441c0a0ef5a3786",
+        "toSha256": "e93ef6108976694452af2f9380e1ccecb1a5226a0b6397690203f10fe40f5ed9",
         "priorProviderCount": 1,
         "priorProviderOrders": [
           89
@@ -25692,11 +25692,11 @@
         "global": "CANVIOAdvancedTimeline",
         "fromOrder": 89,
         "fromId": "canvio-p63-p67-main",
-        "fromSha256": "fd08903fc503099977b872bf70e9c91abf5fb498a2da332cad56e2e2afaee0f0",
+        "fromSha256": "14b140d7c0f76910718e51ab1e3f30082d3094fd18f45af650b7fb40ccda7089",
         "providerKind": "window-or-globalThis-assignment",
         "toOrder": 92,
         "toId": null,
-        "toSha256": "51418fef0f5ada20e69301ff902b7f9711a938b1e640f851ffd1fcd6bf0b66a1",
+        "toSha256": "27e9de70ff42c03c8036ac54f66effbcef43d708149fa1c7dea2c0358843181b",
         "priorProviderCount": 1,
         "priorProviderOrders": [
           89
