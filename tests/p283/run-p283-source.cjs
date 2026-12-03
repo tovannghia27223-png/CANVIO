@@ -4,7 +4,13 @@ const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
 const p109=(html.match(/<script id="canvio-lot109">([\s\S]*?)<\/script>/)||[])[1]||'';
 const p35=(html.match(/<script id="canvio-lot35">([\s\S]*?)<\/script>/)||[])[1]||'';
 const css=(html.match(/<style id="canvio-p283-classic-fix">([\s\S]*?)<\/style>/)||[])[1]||'';
+const sideIcon=(css.match(/#side \.cv229-side-launch>span\{([^}]*)\}/)||[])[1]||'';
+const pinIcon=(css.match(/#sh-lf \.sh-lk\{([^}]*)\}/)||[])[1]||'';
+const pinHeading=(css.match(/#sh-lf h2\{([^}]*)\}/)||[])[1]||'';
 const checks={
+  p283SidebarIconUsesP281Scale:/font-size:16px/.test(sideIcon),
+  p283PinIconUsesP281Scale:/font-size:32px/.test(pinIcon),
+  p283PinHeadingUsesP281Scale:/font-size:24px/.test(pinHeading),
   singleP283Style:(html.match(/id="canvio-p283-classic-fix"/g)||[]).length===1,
   singleP283Module:(html.match(/id="canvio-p283-classic-polish"/g)||[]).length===1,
   p109ReadsWorkspaceRegistry:p109.includes('function pageLabelFor(id)')&&p109.includes('window.CVWS.spaces'),
