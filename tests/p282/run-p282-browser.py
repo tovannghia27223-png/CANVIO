@@ -1,5 +1,5 @@
 """P282: one accent colour (the Spatial accent) for all interface chrome, in every theme; design areas stay untouched."""
-import functools,http.server,json,socketserver,sys,threading
+import re,functools,http.server,json,socketserver,sys,threading
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[2]
@@ -47,7 +47,7 @@ with sync_playwright() as p:
                 a=pg.evaluate(AUDIT,[CHROME,pg.evaluate('CVAccentStandardP282.keepSelector')]);seen+=a['seen']
                 check('%d %s %s chrome uses only the Spatial accent'%(width,theme,n),a['count']==0,a)
                 prim=pg.evaluate(PRIM)
-                check('%d %s %s primary buttons are solid accent'%(width,theme,n),all(o[1] and o[2]=='none' for o in prim['out']),prim)
+                check('%d %s %s primary buttons are solid accent'%(width,theme,n),all(o[1] and (o[2]=='none' or (o[2].startswith('linear-gradient') and set(re.findall(r'rgb\([^)]*\)',o[2]))=={prim['acc']})) for o in prim['out']),prim)
             check('%d %s audit saw the interface'%(width,theme),len(names)>30 and seen>300,[len(names),seen])
             check('%d %s no page errors'%(width,theme),not errors,errors[:3])
             pg.close()

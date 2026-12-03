@@ -7,7 +7,7 @@ if(root.CVAccentStandardP282)return;
 var doc=root.document;if(!doc)return;
 var P281=function(){return root.CVTypeStandardP281&&root.CVTypeStandardP281.contentSelector||'';};
 /* decorative colour-coded tiles and pickers keep their own colour */
-var KEEP='.l50p,[data-cv-swatch],.swatch,.sw,.cv-swatch,.palette,.gjs-editor,.cs-icon>i,i.ico,i[class*="tile"]';
+var KEEP='.l50p,[data-cv-swatch],.swatch,.sw,.cv-swatch,.palette,.gjs-editor,.cs-icon>i,i.ico,i[class*="tile"],.side :is(a,button),#ws-nav button,.wsn button,[data-ws],.cv229-route,[data-cv229-theme],[data-cv229-dock],[data-cv229-action]';
 var PRIMARY=['.btn-primary','.btn.btn-primary','.sh-b.pri','.mkBtn','#mkBtn','#ws-export','#ws-jgo','button[data-variant="primary"]','button[data-tone="primary"]'];
 function rgb(v){var m=String(v).match(/rgba?\(([\d.]+),\s*([\d.]+),\s*([\d.]+)(?:,\s*([\d.]+))?/);return m?[+m[1],+m[2],+m[3],m[4]===undefined?1:+m[4]]:null;}
 function hsl(c){var r=c[0]/255,g=c[1]/255,b=c[2]/255,M=Math.max(r,g,b),m=Math.min(r,g,b),l=(M+m)/2;if(M===m)return[0,0,l];
@@ -31,6 +31,8 @@ function css(){
   /* primary buttons: solid accent, never a second hue in a gradient */
   'html body[class] :is('+P+')'+G+',html body[class][class] :is('+P+')'+G+'{background-color:var(--cv-accent)!important;background-image:none!important;border-color:var(--cv-accent)!important;color:var(--cv-on-accent,#fff)!important}'+
   'html body[class] :is('+P+'):is(:hover,:focus-visible)'+G+'{background-color:var(--cv-accent)!important;background-image:none!important;filter:none!important}'+
+  /* the Holographic skin keeps its gradient layer, in the one accent colour only */
+  'html[data-skin="holo"] body[class][class] #ws-export'+G+'{background-image:linear-gradient(135deg,var(--cv-accent),var(--cv-accent))!important}'+
   'html body[class] :is(.ws-ic,.cc-dock-mark)'+G+'{background:var(--cv-accent)!important;color:var(--cv-on-accent,#fff)!important}'+
   'html body[class] .eyebrow::before'+G+'{background:var(--cv-accent)!important}';
   var st=doc.getElementById('cv282-accent-standard');if(!st){st=doc.createElement('style');st.id='cv282-accent-standard';(doc.head||doc.documentElement).appendChild(st);}
@@ -48,7 +50,8 @@ function skipSelector(sel){
   if(/::|:not\(#cv282/.test(sel))return true;
   var tokens=(P281()+','+KEEP).split(',');
   for(var i=0;i<tokens.length;i++){var t=tokens[i].trim();if(t&&!/[\[:*>\s]/.test(t)&&sel.indexOf(t)>=0)return true;}
-  return /svg|canvas|iframe|preview|swatch/i.test(sel);
+  /* navigation, theme pickers and buttons are owned by the P230 accent system */
+  return /svg|canvas|iframe|preview|swatch|\.side(?![\w-])|\.nav(?![\w-])|\.fam(?![\w-])|#ws-|\.wsn|cv229|\[data-ws\]|cv-pwf|btn-primary|btn-soft|btn-ghost|\.sh-b/i.test(sel);
 }
 function stateCss(){
   var out=[],seen={};
@@ -63,10 +66,10 @@ function stateCss(){
       var r=rules[i];
       if(r.cssRules&&!r.selectorText){try{walk(r.cssRules);}catch(e){}continue;}
       if(!r.selectorText||!r.style||!STATE.test(r.selectorText))continue;
-      var decl=[];
+      var decl=[],bgv=r.style.getPropertyValue('background-color')||r.style.getPropertyValue('background'),solidBg=!!bgv&&!/gradient/.test(bgv)&&!!map('background-color',bgv)&&map('background-color',bgv)==='var(--cv-accent)';
       ['color','background-color','background','border-color'].forEach(function(prop){
         var v=r.style.getPropertyValue(prop);if(!v)return;
-        var m=map(prop,v);if(m)decl.push((prop==='background'?'background-color':prop)+':'+m+'!important');
+        var m=map(prop,v);if(m&&prop==='color'){if(solidBg)return;m='var(--cv-accent-ink)';}if(m)decl.push((prop==='background'?'background-color':prop)+':'+m+'!important');
       });
       var bd=r.style.getPropertyValue('border');
       if(bd){var hx=bd.match(/#[0-9a-f]{3,6}\b|rgba?\([^)]*\)/i);if(hx&&map('border-color',hx[0]))decl.push('border-color:var(--cv-accent)!important');}
@@ -86,31 +89,44 @@ function eligible(el){
   var c=P281();if(c&&el.closest(c))return false;
   return !el.closest('#stage,[data-cv-content],svg,canvas,iframe,'+KEEP);
 }
-function apply(scope){
-  var list=[scope].concat(Array.prototype.slice.call(scope.querySelectorAll?scope.querySelectorAll('*'):[])),plan=[];
+function tokenSet(){
+  var set={},p=doc.createElement('i');p.style.cssText='position:absolute;width:0;height:0;visibility:hidden';doc.body.appendChild(p);
+  ['--cv-accent','--cv-accent-ink','--cv-accent-soft','--cv-accent-line','--surface','--surface-2','--surface-3','--bg'].forEach(function(v){p.style.color='var('+v+')';set[root.getComputedStyle(p).color]=1;});
+  p.remove();return set;
+}
+function apply(scope,small){
+  var tok=tokenSet(),kids=scope.querySelectorAll?scope.querySelectorAll('*'):[];
+  /* a class toggled on one control only restyles that control and its few children */
+  if(small&&kids.length>40)kids=[];
+  var list=[scope].concat(Array.prototype.slice.call(kids)),plan=[];
+  list.forEach(function(el){if(el.nodeType===1&&el.hasAttribute('data-cva'))el.removeAttribute('data-cva');});
   list.forEach(function(el){
     if(!eligible(el))return;
     var cs=root.getComputedStyle(el),flags=[],bg=rgb(cs.backgroundColor),fg=rgb(cs.color),bd=rgb(cs.borderTopColor);
-    if(family(bg)&&cs.backgroundImage==='none'&&!el.matches('i,.dot,.bar'))flags.push('bg');
-    else if(family(bg,'soft')&&cs.backgroundImage==='none')flags.push('soft');
-    if(fg&&family(fg)&&(ownText(el)||el.matches('button,a,.btn,[role="button"],[role="tab"],input,select,summary,label')))flags.push('fg');
-    if(bd&&parseFloat(cs.borderTopWidth)>0&&family(bd))flags.push('bd');
+    if(!tok[cs.backgroundColor]&&family(bg)&&cs.backgroundImage==='none'&&!el.matches('i,.dot,.bar'))flags.push('bg');
+    else if(!tok[cs.backgroundColor]&&family(bg,'soft')&&cs.backgroundImage==='none')flags.push('soft');
+    if(fg&&!tok[cs.color]&&family(fg)&&(ownText(el)||el.matches('button,a,.btn,[role="button"],[role="tab"],input,select,summary,label')))flags.push('fg');
+    if(bd&&!tok[cs.borderTopColor]&&parseFloat(cs.borderTopWidth)>0&&family(bd))flags.push('bd');
     if(flags.length)plan.push([el,flags.join(' ')]);
   });
   plan.forEach(function(p){p[0].setAttribute('data-cva',p[1]);});
   return plan.length;
 }
 function ownText(el){var n=el.firstChild;for(;n;n=n.nextSibling)if(n.nodeType===3&&n.nodeValue.trim())return true;return false;}
-var queue=[],pending=0;
+var queue=[],pending=0,themeT=0;
 function flush(){pending=0;var q=queue.splice(0);q.forEach(function(n){if(n.isConnected)apply(n);});}
+var settling=[];
+function settle(n){if(settling.indexOf(n)>=0)return;settling.push(n);root.setTimeout(function(){var i=settling.indexOf(n);if(i>=0)settling.splice(i,1);if(n.isConnected)apply(n,true);},360);}
 function schedule(n){if(queue.indexOf(n)<0)queue.push(n);if(!pending)pending=root.setTimeout(flush,80);}
 var api={version:'282.0.0',apply:apply,flush:flush,keepSelector:KEEP,primarySelector:PRIMARY.join(',')};
 function start(){
   css();apply(doc.body);
   new root.MutationObserver(function(muts){muts.forEach(function(m){
-    if(m.type==='attributes'){if(m.target.nodeType===1&&m.target!==doc.body)schedule(m.target);return;}
     Array.prototype.forEach.call(m.addedNodes,function(n){if(n.nodeType===1)schedule(n);});
-  });}).observe(doc.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class','hidden']});
+  });}).observe(doc.body,{childList:true,subtree:true});
+  /* a control that changes state on a click is judged again a moment later (cheaper than watching every class change) */
+  doc.addEventListener('click',function(e){var t=e.target;if(t&&t.nodeType===1)settle(t.closest('button,a,[role=tab],.btn,.chip,.tab')||t);},true);
+  new root.MutationObserver(function(){root.clearTimeout(themeT);themeT=root.setTimeout(function(){css();apply(doc.body);},900);}).observe(doc.body,{attributes:true,attributeFilter:['class']});
   root.setTimeout(function(){css();apply(doc.body);},1500);root.setTimeout(function(){css();apply(doc.body);},4000);
 }
 root.CVAccentStandardP282=api;
