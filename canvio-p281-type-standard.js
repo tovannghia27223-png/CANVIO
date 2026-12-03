@@ -36,6 +36,8 @@ function css(){
   var guard=':not(#cv281a#cv281b)',out=':root{--cv-ui-font:'+FONT+'}';
   SCALE.forEach(function(s){out+='[data-cvt="'+s+'"]'+guard+'{font-size:'+s+'px!important}';});
   WEIGHTS.forEach(function(w){out+='[data-cvw="'+w+'"]'+guard+'{font-weight:'+w+'!important}';});
+  /* the standard size and weight appear at once: no control animates its type size or weight */
+  out+='[data-cvt]'+guard+',[data-cvw]'+guard+'{transition-property:color,background-color,border-color,box-shadow,opacity,transform,filter,text-decoration-color!important}';
   out+='[data-cvf="ui"]'+guard+'{font-family:var(--cv-ui-font)!important}[data-cvf="ui"]'+guard+'::placeholder{font-family:var(--cv-ui-font)!important}';
   /* layout allowances for the larger standard sizes: tighter toolbar padding, wrapping where a label would be cut */
   out+=':is(.cv231-actions,.cv189-sticky) :is(button,.btn)[data-cvf]{padding-left:9px!important;padding-right:9px!important}';
