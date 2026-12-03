@@ -6,7 +6,7 @@ const p35=(html.match(/<script id="canvio-lot35">([\s\S]*?)<\/script>/)||[])[1]|
 const css=(html.match(/<style id="canvio-p283-classic-fix">([\s\S]*?)<\/style>/)||[])[1]||'';
 const sideIcon=(css.match(/#side \.cv229-side-launch>span\{([^}]*)\}/)||[])[1]||'';
 const pinIcon=(css.match(/#sh-lf \.sh-lk\{([^}]*)\}/)||[])[1]||'';
-const pinHeading=(css.match(/#sh-lf h2\{([^}]*)\}/)||[])[1]||'';
+const pinHeading=(css.match(/@media\(max-width:480px\)[\s\S]*?#sh-lf h2\{([^}]*)\}/)||[])[1]||'';
 const checks={
   p283SidebarIconUsesP281Scale:/font-size:16px/.test(sideIcon),
   p283PinIconUsesP281Scale:/font-size:32px/.test(pinIcon),
