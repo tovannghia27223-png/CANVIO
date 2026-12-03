@@ -446,14 +446,14 @@
     '#cv238[hidden]{display:none}',
     '#cv238 header{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line,#ddd)}',
     '#cv238 header strong{flex:1;font-size:14px}',
-    '#cv238 button{font:inherit;cursor:pointer;border-radius:9px;border:1px solid var(--line,#ddd);background:var(--surface-2,#f6f6f8);color:inherit;padding:6px 10px;font-size:12px}',
+    '#cv238 button{font:inherit;cursor:pointer;border-radius:9px;border:1px solid var(--line,#ddd);background:var(--surface-2,#f6f6f8);color:inherit;padding:6px 10px;font-size:13px}',
     '#cv238 button:focus-visible,#cv238 textarea:focus-visible{outline:2px solid var(--cv-accent,#F83E9F);outline-offset:1px}',
     '#cv238 button.go{background:var(--cv-accent-ink,#C91F7A)!important;border-color:var(--cv-accent-ink,#C91F7A)!important;color:#fff!important;-webkit-text-fill-color:#fff;font-weight:800}',
     '#cv238 button:disabled{opacity:.5;cursor:default}',
     '#cv238 .ctx{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:8px 12px;font-size:12px;border-bottom:1px solid var(--line,#ddd)}',
     '#cv238 .ctx b{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}',
     '#cv238 i{display:inline-block;width:14px;height:14px;border-radius:50%;border:1px solid var(--line,#ccc);vertical-align:-2px}',
-    '#cv238 .log{flex:1;min-height:60px;overflow:auto;padding:10px 12px;display:flex;flex-direction:column;gap:8px;font-size:12.5px}',
+    '#cv238 .log{flex:1;min-height:60px;overflow:auto;padding:10px 12px;display:flex;flex-direction:column;gap:8px;font-size:13px}',
     '#cv238 .msg{max-width:92%;padding:8px 10px;border-radius:12px;background:var(--surface-2,#f4f4f6);overflow-wrap:anywhere}',
     '#cv238 .msg.me{align-self:flex-end;background:var(--cv-accent-soft,#ffe3f2)}',
     '#cv238 .msg.plan{max-width:100%;border:1px solid var(--cv-accent,#F83E9F)}',
@@ -465,7 +465,7 @@
     '#cv238 .chips button{white-space:nowrap;flex:none}',
     '#cv238 form{display:flex;gap:6px;padding:8px 12px;align-items:flex-end}',
     '#cv238 textarea{flex:1;min-width:0;resize:none;font:inherit;font-size:13px;border:1px solid var(--line,#ddd);border-radius:10px;padding:7px 9px;background:var(--surface,#fff);color:inherit}',
-    '#cv238 label{display:flex;gap:6px;align-items:center;padding:0 12px 10px;font-size:11.5px;opacity:.8}',
+    '#cv238 label{display:flex;gap:6px;align-items:center;padding:0 12px 10px;font-size:12px;opacity:.8}',
     '@media(max-width:700px){#cv238{left:8px;right:8px;width:auto}}'
   ].join('');
   var CHIPS = {
