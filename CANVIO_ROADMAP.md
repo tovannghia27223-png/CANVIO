@@ -2041,3 +2041,11 @@ Còn dở (P240–P248 đã có trên `main` nhưng phần lớn mới một ph�
 - Runtime is lazy-loaded only when the scene enters the viewport, capped at three scenes per page, pauses outside the viewport, disposes renderer/decoder resources on pagehide and honors prefers-reduced-motion. No CDN or remote GLB fetch.
 - Export requires the pinned assets/three/ runtime directory alongside the exported website. This is not a standalone one-file/offline bundle yet; larger than 10 MiB GLBs are rejected rather than silently bloating HTML.
 - Automated acceptance: Node runtime/export contract, Chromium Asset Library → selected component → save/clear/export checks, P143 source parity. Real production GLB visual review, Safari/Firefox and physical GPU/mobile performance remain manual gates.
+
+## P283 — Classic shell / Workspace switcher / Spatial PIN visual sync (2026-12-04 · mainline patch)
+
+- P109 switcher trigger is now page-aware: label comes from the existing CVWS workspace page registry, with page heading and breadcrumb fallback. Navigation still flows through CVWS.open and CV.go; no route or state store added.
+- P283 repairs classic sidebar typography/layout using the P281 type scale and active Spatial semantic tokens. The Spatial card is a two-row grid so the icon and labels cannot collide; Workspace HR metadata wraps instead of overflowing.
+- P35 PIN overlay is visually refreshed with a restrained glass surface and a theme-derived backdrop/button/icon. CSS inherits the active CV229/P230/P282 tokens (--cv-accent, --cv-accent-soft, --surface, --line, --ink), so all six Spatial palettes flow into the lock screen without a second theme state or reload.
+- PIN verification, PBKDF2/hash parameters, failure backoff, forgotten-PIN wipe confirmation, and existing data owners are unchanged.
+- Validation scope: source contract script tests/p283/run-p283-source.cjs; this does not certify physical-device, Safari/Firefox, assistive-tech or full production runtime behavior.
