@@ -21,12 +21,13 @@ function snapText(px){
 function snapControl(px){return px>=18.5?20:13;}
 const CONTROL=/(^|[\s>+~,(])(button|input|select|textarea)\b|\.btn\b|\[role="?(button|tab)"?\]/i;
 /* anything that belongs to a user design, a rendered preview, an export or a canvas keeps its own sizes */
-const DESIGN=/stage|preview|poster|canvas|\btpl|template|slide|resume|\bcv-doc|lfdoc|\bne-doc|gjs|konva|motion-?stage|brandpreview|\bsample\b|font-?preview|ac-preview|printable|print\b|export-?doc|storyboard|thumb|mockup|device|hero-?demo|demo-?card|swatch|icon|(^|[\s>.#:\[])i\b|[.#][\w-]*-ic\b|\.ic\b|\.ei\b|::before|::after|demo|cvg-|cvbadge|cvstat|cvstage|\.cvl\b/i;
+const DESIGN=/stage|preview|poster|canvas|\btpl|template|slide|resume|\bcv-doc|lfdoc|\bne-doc|gjs|konva|motion-?stage|brandpreview|\bsample\b|font-?preview|ac-preview|printable|print\b|export-?doc|storyboard|thumb|mockup|device|hero-?demo|demo-?card|swatch|icon|(^|[\s>.#:\[])i\b|[.#][\w-]*-ic\b|\.ic\b|\.ei\b|::before|::after|\.si\b|demo|cvg-|cvbadge|cvstat|cvstage|\.cvl\b/i;
 const PRE='(?:(?:html|body|header)(?:\\.[\\w-]+)?(?:\\[[^\\]]*\\])*\\s+|\\.topRight\\s+)*';
 /* a module may only restyle its own interface: ids and classes carrying its prefix */
 const OWN_MODULE=new RegExp('^'+PRE+'(?:[#.](?:cv|canvio|cvux|cvh|cc-|ws-|wsn|ne-|p\\d|l\\d|ds-|gd-|sh-)|:root)','i');
 /* the core stylesheet also owns the shared interface classes */
-const OWN_CORE=OWN_MODULE;
+/* the core stylesheet also owns the shared interface classes (they are the interface chrome of every page) */
+const OWN_CORE=new RegExp('^'+PRE+'(?:(?:[#.](?:cv|canvio|cvux|cvh|cc-|ws-|wsn|ne-|p\\d|l\\d|ds-|gd-|sh-|nav|side|top|btn|card|chip|tab|badge|pill|hint|muted|eyebrow|field|row|page|panel|modal|toast|dock|kit|lib|asset|quick|list|tag|sub|kicker|lbl|meta|empty|status|stat|help|note|logo|crumb|save|ver|avatar|head|tiny|tagline|mini|seg|tbtn|layer|pal|pv|score|metric|advice|tl|frame|input|stage|assetInfo)[\\w-]*)|body|:root|\\.[\\w-]+(?:\\s+(?:[a-z][a-z0-9]*|[.#][\\w-]+))*)(?=[\\s.>:+~\\[,]|$)','i');
 /* decide the size for one rule, or null when the rule is left alone */
 function decide(selector,px,core){
   const sel=String(selector||'').trim();

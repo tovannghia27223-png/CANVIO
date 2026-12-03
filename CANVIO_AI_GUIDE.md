@@ -5015,6 +5015,6 @@ For the full visual contract, see CANVIO_DESIGN_SYSTEM.md. Preserve preceding gu
 ## P287 — Cỡ chữ giao diện trong mã nguồn (2026-12-03)
 
 - P281 chuẩn hóa chữ lúc chạy; P287 đưa chính CSS trong mã nguồn về cùng thang (12/13/14/16/20/24/32). `scripts/p287-type-snap.cjs` dùng đúng ánh xạ của P281 (`sizeFor`), nên hiển thị không đổi. Bản nhúng của module trong `index.html` được sửa giống hệt nguồn (chốt P143/P146).
-- Chỉ viết lại luật CSS có tiền tố riêng của module (`#cvNNN-...`, `.cvux-...`, `.ws-...`). Không đụng: lớp dùng chung (`.btn`, `.card`, `.listRow`... vì chúng cũng tạo kiểu cho vùng xem trước thiết kế), thẻ trần (`h1`, `p`), icon, vùng thiết kế/xem trước/mẫu/demo.
+- Chỉ viết lại luật CSS có tiền tố riêng của module (`#cvNNN-...`, `.cvux-...`, `.ws-...`). Lớp dùng chung (`.btn`, `.card`, `.listRow`...) chỉ được sửa trong CSS lõi của `index.html`. Không đụng: thẻ trần (`h1`, `p`), icon, vùng thiết kế/xem trước/mẫu/demo.
 - Kiểm chứng: so cỡ chữ tính toán của mọi phần tử trên mọi trang (1366 và 390) trước/sau; vùng thiết kế lệch 0 phần tử.
 - Module mới: viết cỡ chữ UI bằng 12/13/14/16/20/24/32; `node tests/p287/run-p287-tests.cjs` (CI) báo đỏ nếu lệch. Sửa nhanh: `node scripts/p287-type-snap.cjs --write`.
