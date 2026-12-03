@@ -1360,6 +1360,7 @@ jobs:
           node tests/p261/run-p261-tests.cjs
           node tests/p284/run-p284-tests.cjs
           node tests/p281/run-p281-tests.cjs
+          node tests/p287/run-p287-tests.cjs
           node tests/p262/run-p262-tests.cjs
           node tests/p268/run-p268-tests.cjs
           node tests/p268/run-p268-worker-tests.cjs

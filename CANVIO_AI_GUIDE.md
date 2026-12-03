@@ -5011,3 +5011,10 @@ For the full visual contract, see CANVIO_DESIGN_SYSTEM.md. Preserve preceding gu
 - Module `canvio-p282-accent-standard.js` (`CVAccentStandardP282`) quét giao diện, đánh dấu `data-cva` các màu xanh/chàm/ngọc cứng còn sót và quét luật CSS trạng thái (hover, focus, on, active, current...) để phản chiếu bằng màu nhấn. Không đụng vùng thiết kế của người dùng (stage, xem trước, tài liệu, canvas, SVG, iframe, ô màu mẫu `.l50p`...).
 - Test: `tests/p282/run-p282-browser.py` (mọi trang, nhiều theme, 1366 và 390). Không làm yếu assertion; thêm màu mới cho giao diện phải dùng biến `--cv-accent*`, không viết mã hex xanh cứng.
 - Đi cùng P281 (chữ): chữ do P281, màu do P282.
+
+## P287 — Cỡ chữ giao diện trong mã nguồn (2026-12-03)
+
+- P281 chuẩn hóa chữ lúc chạy; P287 đưa chính CSS trong mã nguồn về cùng thang (12/13/14/16/20/24/32). `scripts/p287-type-snap.cjs` dùng đúng ánh xạ của P281 (`sizeFor`), nên hiển thị không đổi. Bản nhúng của module trong `index.html` được sửa giống hệt nguồn (chốt P143/P146).
+- Chỉ viết lại luật CSS có tiền tố riêng của module (`#cvNNN-...`, `.cvux-...`, `.ws-...`). Không đụng: lớp dùng chung (`.btn`, `.card`, `.listRow`... vì chúng cũng tạo kiểu cho vùng xem trước thiết kế), thẻ trần (`h1`, `p`), icon, vùng thiết kế/xem trước/mẫu/demo.
+- Kiểm chứng: so cỡ chữ tính toán của mọi phần tử trên mọi trang (1366 và 390) trước/sau; vùng thiết kế lệch 0 phần tử.
+- Module mới: viết cỡ chữ UI bằng 12/13/14/16/20/24/32; `node tests/p287/run-p287-tests.cjs` (CI) báo đỏ nếu lệch. Sửa nhanh: `node scripts/p287-type-snap.cjs --write`.
