@@ -44800,10 +44800,13 @@ function apply(scope,small){
 }
 /* a whole-page pass runs in short slices so the page (and P281) stay responsive on slow devices */
 var runId=0;
+function themeSig(){return doc.body.className+'|'+doc.documentElement.getAttribute('data-skin');}
 function applyAsync(scope){
-  var id=++runId,tok=tokenSet(),list=[scope].concat(Array.prototype.slice.call(scope.querySelectorAll('*'))),i=0;
+  var id=++runId,tok=tokenSet(),sig0=themeSig(),list=[scope].concat(Array.prototype.slice.call(scope.querySelectorAll('*'))),i=0;
   (function step(){
     if(id!==runId)return;
+    /* the theme changed while this pass was running: its tokens are stale, the theme watcher starts a fresh pass */
+    if(themeSig()!==sig0){root.setTimeout(function(){if(id===runId){css();applyAsync(doc.body);}},250);return;}
     var t0=root.performance.now(),chunk=[];
     while(i<list.length&&root.performance.now()-t0<6){chunk.push(list[i++]);if(chunk.length>=120)break;}
     batch(chunk.filter(function(e){return e.isConnected;}),tok);
