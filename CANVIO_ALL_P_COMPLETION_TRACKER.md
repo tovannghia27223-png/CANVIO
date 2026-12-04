@@ -552,3 +552,7 @@ P284/P285 mainline integration
 | P285.2 | Shared Asset Library GLB → Website Motion component; scroll-scrubbed Three.js r187 camera and first GLB animation clip; export module runtime and 10 MiB embedded-GLB bound | Candidate pending exact-head CI; exported page requires local assets/three/; real production GLB/Safari/Firefox/device GPU review manual. |
 
 | P285.2 | Shared Asset Library GLB → Website Motion component; scroll-scrubbed Three.js r187 camera and first GLB animation clip; export module runtime and 10 MiB embedded-GLB bound | Candidate pending exact-head CI; exported page requires local assets/three/; real production GLB/Safari/Firefox/device GPU review manual. |
+
+| P288 | Candidate · branch `feat/kho-canva-source-catalog` | KhoCanva Sources view added inside the existing P264 Asset Hub; click-to-load sandboxed iframe + direct-open fallback; no source-site edits or parallel store | Merge + canonical index sync; verify live host/CSP and browser rendering. Native provider/API import is not included until the source catalogue data contract is accessible. |
+
+P288 source-catalogue bridge
