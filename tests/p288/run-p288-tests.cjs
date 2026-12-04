@@ -1,0 +1,14 @@
+'use strict';
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const source = fs.readFileSync('canvio-p264-asset-hub.js', 'utf8');
+assert.match(source, /\['sources','KhoCanva Sources'\]/, 'KhoCanva tab is part of the existing Asset Hub');
+assert.match(source, /id="cv264-sources-pane"/, 'source catalogue panel is inside P264 Asset Hub');
+assert.match(source, /id="cv264-sources-frame"[^>]*data-src="https:\/\/khocanva-sources\.web\.zaka\.live\//, 'exact owner URL is configured as iframe data-src');
+assert.doesNotMatch(source, /id="cv264-sources-frame"[^>]*\ssrc="https:\/\//, 'the external site is not fetched on initial page load');
+assert.match(source, /if\(tab==='sources'\)\{var frame=\$\('sources-frame'\);if\(frame&&!frame\.getAttribute\('src'\)\)frame\.setAttribute\('src',frame\.getAttribute\('data-src'\));\}/, 'iframe loads only after the user selects the source tab');
+assert.match(source, /sourcesPane\)sourcesPane\.hidden=tab!==\'sources\'/, 'source pane visibility follows the selected tab');
+assert.match(source, /tab===\'manage\'\|\|tab===\'sources\'\|\|tab===\'photo\'/, 'source tab does not accidentally invoke the icon search renderer');
+assert.match(source, /href="https:\/\/khocanva-sources\.web\.zaka\.live\/" target="_blank" rel="noopener noreferrer"/, 'new-tab fallback is available');
+assert.match(source, /sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-downloads"/, 'embedded catalogue is isolated in a sandboxed frame');
+console.log('P288 PASS: KhoCanva source catalogue is mounted in the existing Asset Hub, lazy-loaded on user action, and has a safe new-tab fallback.');
