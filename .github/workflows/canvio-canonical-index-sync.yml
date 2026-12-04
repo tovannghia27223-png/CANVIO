@@ -96,6 +96,7 @@ jobs:
           for file in canvio-p264-asset-hub.js canvio-p280-photo-library.js canvio-p284-brand-color-studio.js canvio-p285-scroll-story.js canvio-p285-glb-scroll.js; do
             node --check "$file"
           done
+          node tests/p288/run-p288-tests.cjs
           node tests/p284/run-p284-tests.cjs
           node tests/p127/run-p285-tests.cjs
           node tests/p127/run-p285-glb-tests.cjs
