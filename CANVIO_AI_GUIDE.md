@@ -5034,3 +5034,11 @@ For the full visual contract, see CANVIO_DESIGN_SYSTEM.md. Preserve preceding gu
 - Applied the existing source normalizer: node scripts/p287-type-snap.cjs --write. It changed exactly three values in canonical index.html; it did not rewrite module source files or user design/preview/canvas styles.
 - Extended tests/p283/run-p283-source.cjs to assert these three values. Hosted correction run 47169530870 passed P287 and P283 source contracts and committed index.html at 62a867b1b123b63f926f9579ee913e952923da91.
 - PIN hash, rate limit/backoff, recovery/wipe flow, routing, theme-token ownership and storage remain unchanged. Manual browser/Safari/Firefox and physical-device acceptance remain separate gates.
+
+## P288 — KhoCanva Sources bridge into the shared Asset Hub (2026-12-04 · candidate)
+
+- UI owner: the existing P264 Asset Hub only; add the `KhoCanva Sources` tab and panel `#cv264-sources-pane`. This is not a second asset library or a new project store.
+- The tab embeds the user's existing site at `https://khocanva-sources.web.zaka.live/` in a sandboxed iframe. The frame URL is assigned only after the user selects the tab; a direct new-tab link is always available as fallback when the host blocks iframe embedding.
+- The original KhoCanva site and its source records are not copied, forked, edited or proxied. Existing CANVIO asset files and `CV.assets` storage/API remain unchanged.
+- Scope boundary: this bridge displays the user's source directory; it does not yet convert each listed website into a native API/search/import adapter or promise that items are inserted automatically into `CV.assets`. The live host did not resolve from the automated inspection environment, so iframe/CSP and real-browser visual acceptance remain pending.
+- Source: `canvio-p264-asset-hub.js`; the existing P264 canonical lot and P143 source pairing are reused. Focused contract: `tests/p288/run-p288-tests.cjs`.
