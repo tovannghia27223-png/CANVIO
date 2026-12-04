@@ -1,17 +1,17 @@
 {
   "format": "CANVIO_P143_INLINE_SOURCE_INVENTORY",
   "version": 1,
-  "generatedAt": "2026-12-03T13:37:34.952Z",
+  "generatedAt": "2026-12-04T01:20:26.501Z",
   "source": "restored canonical index.html after hosted workflow integration steps",
   "purpose": "Complete script-tag inventory in browser execution order; known global reference detection is heuristic, not a semantic dependency DAG.",
-  "htmlBytes": 7060096,
-  "scriptTagCount": 232,
-  "inlineScriptCount": 232,
+  "htmlBytes": 7069685,
+  "scriptTagCount": 233,
+  "inlineScriptCount": 233,
   "externalScriptCount": 0,
   "moduleScriptCount": 0,
   "asyncScriptCount": 0,
   "deferScriptCount": 0,
-  "uniqueScriptIds": 229,
+  "uniqueScriptIds": 230,
   "duplicateScriptIds": [],
   "modules": [
     {
@@ -13102,8 +13102,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 5327,
-      "sha256": "7839e82636461e0c84be92b9e65839739ffe0ed864900b85b6fbcbb62c35b428",
+      "bytes": 6719,
+      "sha256": "3e3a7fdd023070caa35138b8de1743a3ac04de48fad7ed6781507feb25e12e8b",
       "exportedGlobals": [
         "CANVIOStudioSwitcherP109"
       ],
@@ -13124,7 +13124,7 @@
             "name": "addEventListener",
             "count": 1,
             "lines": [
-              32
+              60
             ]
           },
           {
@@ -13143,10 +13143,11 @@
           },
           {
             "name": "CVWS",
-            "count": 2,
+            "count": 5,
             "lines": [
               5,
-              18
+              18,
+              23
             ]
           }
         ],
@@ -13156,26 +13157,26 @@
             "count": 12,
             "lines": [
               5,
-              23,
-              29,
-              31,
-              34
+              51,
+              57,
+              59,
+              62
             ]
           },
           {
             "name": "CVWS",
             "count": 4,
             "lines": [
-              23,
-              30,
-              34
+              51,
+              58,
+              62
             ]
           }
         ],
         "writes": [
           {
             "name": "CANVIOStudioSwitcherP109",
-            "line": 34,
+            "line": 62,
             "kind": "window.property"
           }
         ],
@@ -20258,8 +20259,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 7466,
-      "sha256": "14237acb50c23efb961b2f9bc80308e4c69c29bf9bc530bd5e3e91f69830b688",
+      "bytes": 7888,
+      "sha256": "e9fbf3869d7bda7da82dbb164183a11213f79c5cc90b32a57512d0e311c0958d",
       "exportedGlobals": [],
       "globalDeclarations": [],
       "globalPropertyReads": [],
@@ -20286,6 +20287,32 @@
       "noModule": false,
       "bytes": 12063,
       "sha256": "628123874a2776619a080ccb2a0f3b005f10ec38ecd4b1503487c5b471d90245",
+      "exportedGlobals": [],
+      "globalDeclarations": [],
+      "globalPropertyReads": [],
+      "knownGlobalReads": [],
+      "globalReferenceEvidence": {
+        "propertyReads": [],
+        "knownReads": [],
+        "writes": [],
+        "scannerLimitations": [
+          "Template literal bodies and interpolation expressions are skipped as one lexical region.",
+          "Destructured globals, alias flow, computed property names, eval and dynamically assembled identifiers are not resolved.",
+          "Top-level bindings are detected only for simple var/let/const/function/class declarations.",
+          "This scanner is lexical evidence, not a JavaScript AST or proof of runtime data flow."
+        ]
+      }
+    },
+    {
+      "order": 232,
+      "id": "canvio-p283-classic-polish",
+      "type": "classic",
+      "src": null,
+      "async": false,
+      "defer": false,
+      "noModule": false,
+      "bytes": 830,
+      "sha256": "500cc258133a5e7b8a62c85986c43c379627bbd281e324034a554daa94578069",
       "exportedGlobals": [],
       "globalDeclarations": [],
       "globalPropertyReads": [],
