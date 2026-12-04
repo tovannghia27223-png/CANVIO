@@ -2056,3 +2056,9 @@ Còn dở (P240–P248 đã có trên `main` nhưng phần lớn mới một ph�
 - Fixes the three P283 declarations detected by P287 in the canonical index: Spatial sidebar icon 17→16px, PIN lock icon 30→32px, and mobile PIN heading 23→24px.
 - The existing P287 normalizer changed exactly three declarations. P287 and P283 source-contract checks passed in hosted correction run 47169530870 on candidate branch commit 62a867b1b123b63f926f9579ee913e952923da91.
 - Scope is presentation-only. No PIN security/recovery/storage, routing, theme-owner or user-canvas changes. Physical-browser and cross-browser acceptance remain open.
+
+## P288 — KhoCanva Sources bridge (2026-12-04)
+
+- Connect the user-owned `https://khocanva-sources.web.zaka.live/` catalogue inside the existing Asset Library P264 as a new `KhoCanva Sources` tab. The iframe is lazy-loaded after an explicit tab click and includes a direct-open fallback.
+- No duplicate asset database, parallel provider registry, source edits, API proxy or automatic background fetch is introduced. Existing P264 tabs and `CV.assets` are preserved.
+- Phase 1 is an embedded source catalogue only. Native provider adapters/import actions require an accessible export/API contract from the owner; do not infer or fabricate the source records. Live iframe/CSP acceptance is still pending because the host did not resolve in the inspection environment.
