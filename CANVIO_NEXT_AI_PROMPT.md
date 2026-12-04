@@ -751,3 +751,10 @@ Nối tiếp P231–P236 (editor vừa khít màn hình). Người dùng muốn 
 - Verify exact-head Node + Chromium + P143 workflow. Inspect output HTML and ensure the local assets/three/ folder is included in any website deployment package.
 - Test at least one textured GLB and one animated GLB with Draco/Meshopt/KTX2 on real Chromium; confirm camera and first animation clip scrub smoothly, and cleanup occurs when leaving the page.
 - Test Safari/Firefox, Android/iOS physical devices, GPU performance and reduced-motion. Do not claim one-file/offline export until runtime packaging is implemented and verified.
+
+## P288 follow-up — KhoCanva Sources
+
+1. Merge `feat/kho-canva-source-catalog` only after reviewing its P264 diff and P288 contract test.
+2. Confirm the canonical index-sync workflow embeds the updated P264 source into `index.html` and preserves P143 parity.
+3. Open the `KhoCanva Sources` tab on the live CANVIO site. If the host blocks iframe embedding, confirm the new-tab fallback works.
+4. To make every listed provider searchable/importable natively, inspect the owner-maintained catalogue data and map each entry to the existing P264/P280/provider owners; do not copy or rewrite the source site.
