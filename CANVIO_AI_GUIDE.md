@@ -5026,3 +5026,11 @@ For the full visual contract, see CANVIO_DESIGN_SYSTEM.md. Preserve preceding gu
 - **PIN overlay:** change presentation only for #sh-lock / #sh-lf; use live tokens owned by CV229/P230/P282 (--cv-accent, --cv-accent-soft, --surface, --line, --ink). The overlay inherits the active theme and changes with Spatial; no second theme state/store or reload.
 - **Preserved:** P35 PIN hashing, rate-limit/backoff, forgot-PIN confirmation/wipe flow, Shield settings, local storage and IndexedDB owners. No new dependency/API/network request.
 - **Source check:** add tests/p283/run-p283-source.cjs. This is source-level validation; it does not replace browser interaction on physical devices, Safari or Firefox.
+
+
+## P283.1 — P287 typography scale correction (2026-12-04)
+
+- Corrected the three P283 interface declarations to the shared P281 scale: Spatial sidebar icon 16px, PIN lock icon 32px, and mobile PIN heading 24px.
+- Applied the existing source normalizer: node scripts/p287-type-snap.cjs --write. It changed exactly three values in canonical index.html; it did not rewrite module source files or user design/preview/canvas styles.
+- Extended tests/p283/run-p283-source.cjs to assert these three values. Hosted correction run 47169530870 passed P287 and P283 source contracts and committed index.html at 62a867b1b123b63f926f9579ee913e952923da91.
+- PIN hash, rate limit/backoff, recovery/wipe flow, routing, theme-token ownership and storage remain unchanged. Manual browser/Safari/Firefox and physical-device acceptance remain separate gates.

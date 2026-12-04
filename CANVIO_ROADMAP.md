@@ -2049,3 +2049,10 @@ Còn dở (P240–P248 đã có trên `main` nhưng phần lớn mới một ph�
 - P35 PIN overlay is visually refreshed with a restrained glass surface and a theme-derived backdrop/button/icon. CSS inherits the active CV229/P230/P282 tokens (--cv-accent, --cv-accent-soft, --surface, --line, --ink), so all six Spatial palettes flow into the lock screen without a second theme state or reload.
 - PIN verification, PBKDF2/hash parameters, failure backoff, forgotten-PIN wipe confirmation, and existing data owners are unchanged.
 - Validation scope: source contract script tests/p283/run-p283-source.cjs; this does not certify physical-device, Safari/Firefox, assistive-tech or full production runtime behavior.
+
+
+## P283.1 — Typography scale follow-up (2026-12-04)
+
+- Fixes the three P283 declarations detected by P287 in the canonical index: Spatial sidebar icon 17→16px, PIN lock icon 30→32px, and mobile PIN heading 23→24px.
+- The existing P287 normalizer changed exactly three declarations. P287 and P283 source-contract checks passed in hosted correction run 47169530870 on candidate branch commit 62a867b1b123b63f926f9579ee913e952923da91.
+- Scope is presentation-only. No PIN security/recovery/storage, routing, theme-owner or user-canvas changes. Physical-browser and cross-browser acceptance remain open.
