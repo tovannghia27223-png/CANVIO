@@ -1151,3 +1151,10 @@ Chạy CI thật trên GitHub cho PR #107; thử trên Chrome thật, bàn phím
 - Applied the existing P287 normalizer to canonical index.html. It changed exactly 3 declarations: sidebar icon 17→16px, PIN lock icon 30→32px, mobile PIN heading 23→24px.
 - Added three P283 source assertions. Hosted correction run 47169530870: P287 PASS; P283 source contract PASS; commit 62a867b1b123b63f926f9579ee913e952923da91.
 - This is source-level verification only. No claim of physical-browser, Safari/Firefox, assistive-tech or production acceptance. The correction is on a review branch pending merge; the manifest/production deployment must be refreshed by the canonical hosted workflow after merge.
+
+## P288 — KhoCanva Sources bridge QA (2026-12-04 · candidate)
+
+- Added a `KhoCanva Sources` tab inside the existing P264 Asset Hub and retained the original website as the source of truth.
+- The iframe uses `data-src` and is activated only by an explicit tab selection; the panel includes a direct new-tab fallback. Existing asset data owners and import flows are not changed.
+- `tests/p288/run-p288-tests.cjs` checks tab/panel wiring, exact source URL, lazy-load behavior, fallback link, and sandbox flags. Workflow invocation is added to canonical index sync.
+- Not yet verified: live host DNS/reachability, host iframe/CSP policy, visual rendering on Chrome/Safari/Firefox and real user navigation. This is not a native ingestion/API integration and does not claim automatic import into `CV.assets`.
