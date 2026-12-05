@@ -37,6 +37,7 @@ jobs:
           const fs = require('node:fs');
           const pairs = [
             ['canvio-lot130c', 'canvio-p130-cloud.js', true],
+            ['canvio-lot131', 'canvio-p131-security.js', true],
             ['canvio-lot264', 'canvio-p264-asset-hub.js', true],
             ['canvio-lot280', 'canvio-p280-photo-library.js', true],
             ['canvio-lot284', 'canvio-p284-brand-color-studio.js', false],
