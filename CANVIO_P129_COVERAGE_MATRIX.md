@@ -33,3 +33,9 @@
 4. OPFS migration code does not prove quota failure, abrupt termination and rollback have all been tested.
 5. A boot graph does not prove semantic dependency correctness or completed source extraction.
 6. Do not promote P70 or declare CANVIO production-certified while any real-world gate remains pending.
+
+
+## P130.3 — P130/P131 auth-session storage bridge (2026-12-06)
+- `canvio-p130-cloud.js` advances to v130.2.0. New Supabase sessions are written to `sessionStorage`; reads prefer the tab session. A legacy `canvio.p130.session` in `localStorage` is migrated only after a successful write/read-back in `sessionStorage`, then the legacy copy is cleared. Sign-out and refresh-token rejection clear both stores and the in-memory crypto key.
+- `tests/p130/run-p130-tests.cjs` adds migration, tab-only write and sign-out cleanup assertions. Canonical index sync now owns P130 source embedding and adds `canvio-lot130c` to P143 parity registry.
+- Acceptance remains pending exact-head CI, post-merge canonical index parity, browser reload/expiry and real Supabase/RLS review. If sessionStorage is blocked, P130 retains the legacy fallback for continuity; P131 should continue to flag the persistent localStorage condition rather than claiming full protection.
