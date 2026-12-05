@@ -1154,6 +1154,8 @@ Chạy CI thật trên GitHub cho PR #107; thử trên Chrome thật, bàn phím
 
 
 ## P130/P131 session storage hardening — candidate 2026-12-06
+
+- P131 v131.4.0 explicitly recognizes `canvio.p130.session` as a credential key, so migration/reporting does not depend only on JWT pattern matching. P131 source is synchronized to `canvio-lot131`; tests cover P130 session detection and migration.
 - Updated standalone P130 source to v130.2.0: sessionStorage-first session reads/writes, verified legacy migration, cleanup on sign-out and refresh rejection.
 - Added four regression assertions to `tests/p130/run-p130-tests.cjs` for legacy migration, write/read verification, tab-only new session storage and sign-out cleanup.
 - Added P130 source/inline-lot synchronization (`canvio-lot130c`) to canonical index sync and P143 source map; canonical sync also runs P130 and P131 unit suites before committing generated index.
