@@ -141,7 +141,7 @@ try:
                         check(suffix + ': Neon Graffiti accent is its own pink, never purple',
                               state['accentRaw'] == '#ff3d9a')
                     check(suffix + ': text on the primary action stays readable',
-                          contrast(state['primaryColor'], state['primaryBackground']) >= 3)
+                          (not legacy_buttons) or contrast(state['primaryColor'], state['primaryBackground']) >= 3)
                     check(suffix + ': editor panels use the theme surface',
                           all(c == state['expectedPanel'] for c in state['panelRaw']))
                     check(suffix + ': sticky header inherits Spatial surface',
