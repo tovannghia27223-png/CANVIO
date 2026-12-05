@@ -153,3 +153,10 @@ Until then, use **“feature-rich candidate / stability hardening in progress”
 Scope: `.github/workflows/canvio-candidate-runtime.yml`, `.github/workflows/canvio-canonical-index-sync.yml`, related workflow tests/docs.  
 Do not change product UI or user data. First add a deterministic regression reproducing two simultaneous main events; then implement a single-writer/concurrency strategy and stale-HEAD check. Validate by running the two workflows concurrently on a disposable branch and confirm only the canonical writer can commit generated files. Follow with exact-main full CI.  
 Next ticket after S0.1: **S1.1 — P130 auth-session storage compatibility with P131 security audit**, with migration and rollback tests.
+
+
+## Implementation status — 2026-12-06 (candidate PR #147)
+
+- **S0.1 CI single-writer guard:** candidate runtime workflow now skips its auto-commit step on `refs/heads/main`; canonical index sync remains the single mainline writer. Candidate branch tests verify source reconstruction and P143 parity. Post-merge main workflow/deployment verification remains required.
+- **S1.1 P130/P131 session boundary:** P130 v130.2.0 writes auth sessions to tab sessionStorage, migrates legacy localStorage only after write/read-back verification, clears stale/invalid sessions and uses volatile memory if tab storage is blocked. P131 v131.5.0 explicitly detects P130 session keys and redacts access/refresh-token JSON fields. Unit and browser regression suites are included; real Supabase RLS, physical-device recovery and external acceptance remain open.
+- These are implemented candidates, not yet merged or release-certified. Keep `releaseCertified=false` until exact-head CI, post-merge canonical sync, deployment SHA and all fourteen P70 manual gates have evidence.
