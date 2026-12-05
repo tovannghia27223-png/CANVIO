@@ -5214,6 +5214,8 @@ Unsplash/Shutterstock/Adobe Stock (cần proxy + khóa trả phí; mẫu Worker 
 
 ## P130.3 — P130/P131 auth session compatibility (candidate 2026-12-06)
 
+- P131 v131.4.0 explicitly recognizes `canvio.p130.session` as a credential key, so migration/reporting does not depend only on JWT pattern matching. P131 source is synchronized to `canvio-lot131`; tests cover P130 session detection and migration.
+
 - Existing owners remain unchanged: P130 owns Supabase auth/cloud sync; P131 owns local security scanning/migration. P130 now reads `sessionStorage` first and writes newly issued access/refresh tokens there. This makes P131's existing local-to-session migration consumable by P130.
 - Legacy P130 sessions are copied from `localStorage` to `sessionStorage` only after write/read-back verification; the legacy value is removed only after successful verification. If browser sessionStorage is blocked, P130 uses volatile in-memory session storage and never silently persists newly issued tokens to localStorage; the user must sign in again after reload. Legacy localStorage sessions remain readable/migratable.
 - Sign-out and refresh-token rejection clear session copies in both stores and clear the in-memory encryption key. No project/document data is touched by this migration.
