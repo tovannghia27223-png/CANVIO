@@ -5210,3 +5210,12 @@ Unsplash/Shutterstock/Adobe Stock (cần proxy + khóa trả phí; mẫu Worker 
 
 ## Test cũ đã chỉnh theo Home P293 (2026-12-05)
 - `tests/p145/run-p150-browser.py`, `run-p230-browser.py`, `tests/p250/…`, `tests/p262/…` kiểm giao diện Home/nút cũ; P293 đã thay Home và hệ nút (khối cũ chỉ ẩn bằng CSS). Các test nay kiểm API còn tồn tại / bỏ qua phần nút cũ khi có `CVGatewayHomeP293`.
+
+
+## P130.3 — P130/P131 auth session compatibility (candidate 2026-12-06)
+
+- Existing owners remain unchanged: P130 owns Supabase auth/cloud sync; P131 owns local security scanning/migration. P130 now reads `sessionStorage` first and writes newly issued access/refresh tokens there. This makes P131's existing local-to-session migration consumable by P130.
+- Legacy P130 sessions are copied from `localStorage` to `sessionStorage` only after write/read-back verification; the legacy value is removed only after successful verification. If session storage is blocked, P130 falls back to the configured legacy store for continuity; P131 must continue to report the persistent-storage risk.
+- Sign-out and refresh-token rejection clear session copies in both stores and clear the in-memory encryption key. No project/document data is touched by this migration.
+- `tests/p130/run-p130-tests.cjs` adds migration, tab-only write and cleanup checks. Canonical index sync embeds the standalone P130 source into the existing `canvio-lot130c`; P143 source map now tracks this owner. Canonical sync runs P130 and P131 unit suites before committing generated output.
+- Candidate only until exact-head CI and post-merge generated parity pass. Real Supabase RLS, hosted reload/expiry/revocation, clean-device recovery and physical-device checks remain external acceptance work.
