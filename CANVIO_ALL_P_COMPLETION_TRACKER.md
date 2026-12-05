@@ -557,3 +557,5 @@ P284/P285 mainline integration
 
 
 | P130.3 / P131 bridge | Candidate P130 v130.2.0 sessionStorage-first lifecycle; verified migration from legacy localStorage; sign-out/refresh failure cleanup; P130 source embedding and P143 ownership added to canonical sync; regression assertions added | Exact-head CI and generated index parity pending; hosted browser reload/expiry, real Supabase/RLS and recovery review remain open. Not Stable-certified. |
+
+- P131 v131.4.0 explicitly recognizes `canvio.p130.session` as a credential key, so migration/reporting does not depend only on JWT pattern matching. P131 source is synchronized to `canvio-lot131`; tests cover P130 session detection and migration.
