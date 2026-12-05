@@ -34,7 +34,7 @@ function vaultOf(rows) { const m = {}; rows.forEach(r => m[r.key] = r); return {
   ok(!writeTab.getItem('canvio.p130.session') && !writeLegacy.getItem('canvio.p130.session'), 'sign-out clears sessionStorage and legacy localStorage');
   const blockedPersistent = store(), blockedWindow = { fetch: (...a) => fetch(...a) };
   Object.defineProperty(blockedWindow, 'sessionStorage', { get: function () { throw new Error('blocked'); } });
-  const blockedApi = new Function('window', 'document', src)(blockedWindow, {});
+  const blockedApi = new Function('window', 'document', src + '\nreturn window.CVCloudP130;')(blockedWindow, {});
   const blockedSession = blockedApi.CVCloudP130.create({ storage: blockedPersistent, legacyStorage: blockedPersistent, fetch: (...a) => fetch(...a), crypto: webcrypto, vault: vaultOf([]), kdfIter: 1000 });
   blockedSession.setCfg(S.url, S.anon); await blockedSession.signIn('a@x.vn', 'matkhau123');
   ok(!!blockedSession.session() && !blockedPersistent.getItem('canvio.p130.session'), 'blocked browser sessionStorage uses volatile memory, never persistent localStorage');
