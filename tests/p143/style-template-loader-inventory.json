@@ -1,14 +1,14 @@
 {
   "format": "CANVIO_P143_STYLE_TEMPLATE_LOADER_INVENTORY",
   "version": 1,
-  "generatedAt": "2026-12-05T09:20:28.114Z",
+  "generatedAt": "2026-12-05T18:17:18.866Z",
   "source": "restored canonical index.html after all workflow-managed module integration steps",
   "purpose": "Inventory inline styles, template elements, dynamic resource-loader call sites and lexical global-reference ordering candidates. Global references are not a human-reviewed semantic boot-order or runtime data-flow graph.",
-  "htmlBytes": 7231166,
+  "htmlBytes": 7260148,
   "styles": {
     "blockCount": 136,
-    "inlineStyleAttributeCount": 1810,
-    "totalStyleBytes": 479068,
+    "inlineStyleAttributeCount": 1811,
+    "totalStyleBytes": 479120,
     "blocks": [
       {
         "order": 0,
@@ -15490,6 +15490,12 @@
         "element": "span",
         "bytes": 9,
         "sha256": "2639e5432b0d2df3725a5a29878c662d177ca1837e9ab5f8afde4a499822daf9"
+      },
+      {
+        "order": 1810,
+        "element": "i",
+        "bytes": 52,
+        "sha256": "9d09816ccf99268631dab6c08f5d0e4e2a8fe7c47df1bfc5f035a39c677b6956"
       }
     ]
   },
@@ -16288,14 +16294,14 @@
     ]
   },
   "dependencyCandidates": {
-    "count": 538,
+    "count": 539,
     "confidence": "lexical-static-order-candidate-not-semantic",
     "summary": {
-      "staticReadReferenceCount": 814,
-      "resolvedEdgeCount": 538,
+      "staticReadReferenceCount": 815,
+      "resolvedEdgeCount": 539,
       "unresolvedReferenceCount": 40,
       "sameScriptReferenceCount": 236,
-      "ambiguousMultiWriterEdges": 97,
+      "ambiguousMultiWriterEdges": 98,
       "providerGlobals": 326
     },
     "edges": [
@@ -25543,6 +25549,26 @@
         "toOrder": 237,
         "toId": "canvio-p293",
         "toSha256": "3ac8f0ca58be8d36cf037ee0490d9cbcafc1c44eece5c9a58bee7ee9a19e27ce",
+        "priorProviderCount": 2,
+        "priorProviderOrders": [
+          2,
+          79
+        ],
+        "executionOrder": "provider-before-consumer",
+        "confidence": "lexical-multiple-prior-writers-last-in-order",
+        "evidenceKinds": [
+          "known-global-identifier-read"
+        ]
+      },
+      {
+        "global": "CV",
+        "fromOrder": 79,
+        "fromId": null,
+        "fromSha256": "27ddef266c7efaaed63e52e734ca54b6ae6ad0ee8071d7e05acd9f1808f8585d",
+        "providerKind": "window-or-globalThis-assignment",
+        "toOrder": 241,
+        "toId": "canvio-lot296",
+        "toSha256": "5430a51a33ed7d499fd93f01377eb23939284cb387384f44dc7b3bedcc89b3d6",
         "priorProviderCount": 2,
         "priorProviderOrders": [
           2,
