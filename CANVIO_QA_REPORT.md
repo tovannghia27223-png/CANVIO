@@ -1157,7 +1157,7 @@ Chạy CI thật trên GitHub cho PR #107; thử trên Chrome thật, bàn phím
 
 - P131 v131.4.0 explicitly recognizes `canvio.p130.session` as a credential key, so migration/reporting does not depend only on JWT pattern matching. P131 source is synchronized to `canvio-lot131`; tests cover P130 session detection and migration.
 - Updated standalone P130 source to v130.2.0: sessionStorage-first session reads/writes, verified legacy migration, cleanup on sign-out and refresh rejection.
-- Added four regression assertions to `tests/p130/run-p130-tests.cjs` for legacy migration, write/read verification, tab-only new session storage and sign-out cleanup.
+- Added four regression assertions to `tests/p130/run-p130-tests.cjs` and `tests/p145/run-p130-browser.py` for legacy migration, write/read verification, tab-only new session storage and sign-out cleanup.
 - Added P130 source/inline-lot synchronization (`canvio-lot130c`) to canonical index sync and P143 source map; canonical sync also runs P130 and P131 unit suites before committing generated index.
 - No production data, Supabase schema, endpoint, publishable key, cloud documents or user projects changed. The standalone source and test updates are on a candidate branch; canonical `index.html` is updated by the single-writer sync only after merge.
 - Not yet accepted: exact-head CI, generated index parity after canonical sync, hosted browser reload/expiry tests, real Supabase RLS verification and user-device backup/recovery review. Do not call this Stable yet.
