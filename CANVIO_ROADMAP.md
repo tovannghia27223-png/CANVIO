@@ -2056,3 +2056,10 @@ Còn dở (P240–P248 đã có trên `main` nhưng phần lớn mới một ph�
 - Fixes the three P283 declarations detected by P287 in the canonical index: Spatial sidebar icon 17→16px, PIN lock icon 30→32px, and mobile PIN heading 23→24px.
 - The existing P287 normalizer changed exactly three declarations. P287 and P283 source-contract checks passed in hosted correction run 47169530870 on candidate branch commit 62a867b1b123b63f926f9579ee913e952923da91.
 - Scope is presentation-only. No PIN security/recovery/storage, routing, theme-owner or user-canvas changes. Physical-browser and cross-browser acceptance remain open.
+
+
+## P130.3 — P130/P131 session storage compatibility (candidate, 2026-12-06)
+- P130 source v130.2.0 writes Supabase access/refresh tokens to `sessionStorage` and reads that store first, so P131's existing local-to-session migration is compatible.
+- Legacy `canvio.p130.session` is moved from `localStorage` only after verified sessionStorage write/read-back; sign-out and refresh rejection clear both copies and the in-memory encryption key.
+- Canonical index sync now embeds `canvio-p130-cloud.js` into the existing `canvio-lot130c` and tracks it in P143; no second cloud/auth owner is created.
+- Candidate regression tests cover migration, new session persistence and cleanup. Real Supabase/RLS, browser reload, expiry/revocation, physical-device and recovery tests remain required before full acceptance.
