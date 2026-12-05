@@ -46,6 +46,10 @@ with sync_playwright() as p:
     c['rejectsBadUrl'] = 'Supabase' in A.inner_text('#cv130-st')
     A.fill('#cv130-url', SB); A.click('#cv130-up'); A.wait_for_function("document.querySelector('#cv130-st').textContent.indexOf('Đã đăng nhập')>=0", timeout=15000)
     c['signedIn'] = 'a@x.vn' in A.inner_text('#cv130-st')
+    c['sessionTokensUseTabStorage'] = A.evaluate("""()=>{const s=JSON.parse(sessionStorage.getItem('canvio.p130.session')||'null');return !!(s&&s.access_token&&s.refresh_token)&&localStorage.getItem('canvio.p130.session')===null}""")
+    c['p131MigratesLegacyP130Session'] = A.evaluate("""()=>{const raw=sessionStorage.getItem('canvio.p130.session');if(!raw)return false;localStorage.setItem('canvio.p130.session',raw);sessionStorage.removeItem('canvio.p130.session');const scan=CANVIOSecurity.scanStorage();const found=scan.found.some(x=>x.key==='canvio.p130.session'&&x.migratable);const moved=CANVIOSecurity.migrateToSession(scan);return found&&moved.moved.indexOf('canvio.p130.session')>=0&&localStorage.getItem('canvio.p130.session')===null&&!!sessionStorage.getItem('canvio.p130.session')&&CVCloudP130.client.session().access_token===JSON.parse(raw).access_token}""")
+    A.reload(wait_until='commit', timeout=60000); A.wait_for_function("!!(window.CV&&window.CVCloudP130)", timeout=90000, polling=300); A.evaluate("CV.go('projectVault')"); A.wait_for_selector('#cv130-card', timeout=20000)
+    c['sessionSurvivesSameTabReload'] = A.evaluate("!!(CVCloudP130.client&&CVCloudP130.client.session()&&CVCloudP130.client.session().access_token)")
     A.fill('#cv130-pass', 'cum-mat-khau-dai'); A.click('#cv130-unlock'); A.wait_for_function("document.querySelector('#cv130-st').textContent.indexOf('khóa mã hóa mới')>=0||document.querySelector('#cv130-st').textContent.indexOf('mở khóa')>=0", timeout=30000)
     c['unlockedNewKey'] = 'khóa dự phòng' in A.inner_text('#cv130-st')
     # tạo một bản ghi Vault thật rồi đồng bộ
@@ -78,6 +82,7 @@ with sync_playwright() as p:
     c['keyBackupDownloaded'] = kf.get('format') == 'CANVIO_P130_KEY'
     B.click('#cv130-out'); B.wait_for_function("document.querySelector('#cv130-st').textContent.indexOf('Chưa đăng nhập')>=0", timeout=10000)
     c['signOutWorks'] = True
+    c['signOutClearsTabSession'] = B.evaluate("sessionStorage.getItem('canvio.p130.session')===null && localStorage.getItem('canvio.p130.session')===null")
     b.close()
 srv.terminate()
 res = {'checks': c, 'pageErrors': errs, 'failed': [k for k, v in c.items() if not v]}
