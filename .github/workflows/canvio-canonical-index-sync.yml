@@ -101,6 +101,7 @@ jobs:
           done
           node tests/p130/run-p130-tests.cjs
           node tests/p131/run-p131-tests.cjs
+          node tests/p143/run-p143-source-parity.cjs
           node tests/p284/run-p284-tests.cjs
           node tests/p127/run-p285-tests.cjs
           node tests/p127/run-p285-glb-tests.cjs
