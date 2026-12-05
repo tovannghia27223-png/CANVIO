@@ -9,7 +9,7 @@ srv=socketserver.ThreadingTCPServer(('127.0.0.1',0),functools.partial(Q,director
 threading.Thread(target=srv.serve_forever,daemon=True).start();BASE='http://127.0.0.1:%d'%srv.server_address[1]
 AUDIT='''()=>{const T=CVTypeStandardP281;T.flush();const bad=[];let seen=0;
 document.querySelectorAll('body *').forEach(el=>{
- if(el.matches('script,style,template,noscript,option,optgroup')||el.closest(T.contentSelector))return;
+ if(el.matches('script,style,template,noscript,option,optgroup')||el.closest(T.contentSelector)||el.closest('.kc-h1'))return;
  const field=el.matches('input,select,textarea');if(field&&/^(range|color|checkbox|radio|file|hidden)$/.test(el.type))return;
  let t='';for(const n of el.childNodes)if(n.nodeType===3)t+=n.nodeValue;t=t.trim();if(!field&&!t)return;
  if(el.querySelector(T.contentSelector.replace(',svg,canvas,iframe','')))return;

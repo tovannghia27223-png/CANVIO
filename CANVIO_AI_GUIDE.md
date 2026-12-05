@@ -5034,3 +5034,165 @@ For the full visual contract, see CANVIO_DESIGN_SYSTEM.md. Preserve preceding gu
 - Applied the existing source normalizer: node scripts/p287-type-snap.cjs --write. It changed exactly three values in canonical index.html; it did not rewrite module source files or user design/preview/canvas styles.
 - Extended tests/p283/run-p283-source.cjs to assert these three values. Hosted correction run 47169530870 passed P287 and P283 source contracts and committed index.html at 62a867b1b123b63f926f9579ee913e952923da91.
 - PIN hash, rate limit/backoff, recovery/wipe flow, routing, theme-token ownership and storage remain unchanged. Manual browser/Safari/Firefox and physical-device acceptance remain separate gates.
+
+## P286 — Sidebar thu gọn, thẻ Spatial, bỏ nhãn version, mở không nháy bản cũ (2026-12-04)
+
+- **Nguyên nhân thanh thu gọn lỗi:** `body.rail` chỉ rộng 64px nhưng nút menu bị hệ chữ P281 (`[data-cvt]`, guard `:not(#cv281a#cv281b)` = 2 id) ép lại `font-size`/`height:auto`/`min-width:min-content`, nên chữ lòi ra và sinh thanh cuộn ngang. Luật rail mới dùng tiền tố `html body.rail #side#side#side` (3 id) để thắng guard đó. Không viết luật rail với ít hơn 3 id.
+- **Nguyên nhân thẻ "Spatial Workspace" / "Cổng bảo vệ" bị vỡ:** `#side` là flex cột có `overflow:auto`; khi nội dung cao hơn khung, các thẻ bị co còn 30px (`min-height` bị ghi đè). Sửa: `#side>*{flex-shrink:0!important}` và `.cv229-side-launch{flex:0 0 auto;height:auto;min-height:64px}`. Ở rail, thẻ thành nút icon 42px.
+- **Nhãn version đã bỏ khỏi UI:** dòng "SPATIAL CREATIVE OS · 23.0" dưới logo, thẻ `.verTag` ở chân menu (CSS `.verTag{display:none!important}`, các script cũ ghi chữ vào nó vẫn chạy nhưng không hiện), badge "11.0" và "21.7". Còn lại có chủ ý: `<title>` tab trình duyệt và dòng "CANVIO 23.3 · PRISM STUDIO" trong Workbench.
+- **Nút ◈ Spatial trên topbar:** giao diện cổ điển (`data-ui=v16`) có luật ẩn mọi `header.top .topRight > button.btn-soft.sm`, nên nút `#cv229-open` biến mất. Đã thêm luật hiện lại riêng cho `button#cv229-open.cv229-open-top`. Đừng gộp luật này vào luật ẩn chung.
+- **Mở link không nháy "bản cũ rồi bản mới":** `index.html` nặng ~7MB nên trình duyệt vẽ dần, thấy giao diện cổ điển trước khi script đặt chế độ shell. Đã thêm `<script id="canvio-p286-boot">` ngay đầu `<head>`: đặt `data-nav` từ `localStorage` (`canvio15.nav-mode`) và giữ `body{visibility:hidden}` (lớp `cv-boot`) tới khi `load` + 2 khung hình, có lối thoát 6 giây. Nền `html` đặt `#f4f7fc` để không chớp trắng.
+- **Service worker (`canvio-sw.js`):** tên cache đổi `canvio-shell-p286-v1` (cache cũ bị xóa khi activate). Điều hướng dùng `fetch(..., {cache:'no-store'})`; JS/CSS/json/ảnh cùng nguồn chuyển từ cache-first sang network-first (`cache:'no-cache'`), chỉ dùng cache khi mất mạng. Lần đầu sau deploy vẫn có thể thấy bản cũ một lần vì SW cũ còn chạy; tải lại thêm một lần là hết.
+- **Kiểm chứng:** dựng lại bằng Playwright/Chromium 1440×900 trên bản `main` 19d2bad; rail 64px không còn tràn ngang (scrollWidth 62), hai thẻ đủ chiều cao, không còn chuỗi dạng version trong sidebar, nút Spatial mở được ở v16, v16+rail và shell.
+- **Chưa kiểm chứng:** điện thoại (dưới 900px), Safari/Firefox, GitHub Pages thật, và chưa chạy `tests/p287` sau khi thêm CSS (luật mới dùng cỡ chữ 16/12 trong thang P281; nếu CI báo đỏ chạy `node scripts/p287-type-snap.cjs --write`).
+
+
+---
+
+# P290–P291 — Nguồn mở cho kho tài nguyên HR (2026-12-04)
+
+> Nền: `index.html` đã có P286 (`canvio-p286-boot`). Hai lô chỉ-thêm, nối trước `</body>` cuối tệp; không sửa module cũ.
+
+## Bản đồ
+| Thành phần | Tên | Vai trò |
+|---|---|---|
+| Lô HR Lens | `<script id="canvio-p290">` + `canvio-p290-css`, API `window.CVHRLensP290` (`topics/find/iconQuery/photoQuery/mount/tests`) | 14 chip chủ đề Nhân sự. Tab icon: điền `#cv264-q` + sự kiện `input` (tiếng Việt). Tab ảnh: điền từ khóa tiếng Anh vào `#cv280-query` rồi `click` `#cv280-search`. Hàng chip tab icon ẩn theo `.cv264-bar` (MutationObserver). |
+| Lô nguồn mở | `<script id="canvio-p291">` + `canvio-p291-css`, API `window.CVPolyHavenP291` v291.1.0 | Tab `data-tab="polyhaven"` (nút "Nguồn mở 3D · Âm thanh") và pane `#cv291-pane` trong `#cv264-card`, theo đúng mẫu tab Phông chữ của P280 (`stopImmediatePropagation` ở nút, ẩn bar/main, tab khác bấm thì ẩn pane và dừng audio). |
+
+## Luồng dữ liệu
+- **Texture Poly Haven (CC0):** `GET api.polyhaven.com/assets?t=textures` (cache bộ nhớ) → lọc ở máy → Thêm/Chèn: `GET /files/{id}` lấy `Diffuse.1k.jpg.url` (host polyhaven.com/.org; không có thì dùng thumbnail) → `CVPhotoLibraryP280.addToLibrary` → `CVAssetHubP264.importPhoto` → `CV.assets` + `canvio145:meta` (P145: CC0, tác giả, trang gốc).
+- **HDRI / Mô hình 3D:** chỉ xem thử + mở `polyhaven.com/a/{id}`. Chưa nhập vì kho chỉ nhận PNG/JPG/WebP và GLB nhiều tệp chưa có đường nhập.
+- **Âm thanh Openverse:** `GET api.openverse.org/v1/audio/?q&license=cc0,pdm,by,by-sa&category=music|sound_effect&page_size=20&page&mature=false`. `normalizeAudio` loại mục không https, không có trang gốc/URL giấy phép, giấy phép ngoài allowlist, hoặc BY/BY-SA thiếu tác giả. Nghe thử bằng `<audio preload="none">`, sao chép dòng ghi nguồn, mở trang gốc để tải. KHÔNG nhập vào `CV.assets` (chưa có kho âm thanh chung).
+- Dòng "Powered by Poly Haven" là bắt buộc theo điều khoản API; giữ nguyên.
+
+## Quy ước và ngoại lệ mạng
+- Mục 1 ("không gọi API") vẫn đúng với AI trả phí. Ngoại lệ có chủ ý: Poly Haven và Openverse chỉ gọi **sau khi bấm Tìm/Thêm**, GET, `credentials:'omit'`, timeout 15 giây, không khóa, không chạy nền. Dữ liệu ngoài chỉ ghi bằng `textContent`; ảnh chỉ nhận từ host polyhaven.
+- **Không làm lại Iconify:** Kho tài nguyên 11.2 (`canvio-hub-module`, `iconSearch`) đã tìm icon bằng Iconify. Chưa tích hợp: Pexels/Unsplash/Shutterstock/Adobe Stock (cần khóa + proxy; GitHub Pages không giữ được secret), Freesound (cần khóa), Sketchfab, AI sinh ảnh/video.
+- Hai kho zaka.live (khocanva) render bằng JS nên chưa đọc được danh mục.
+
+## Kiểm thử (đã chạy / chưa chạy)
+- PASS: `node --check` 236 script inline; Node unit `CVHRLensP290.tests()`; `CVPolyHavenP291.tests()` (10 kiểm tra: chuẩn hóa, từ chối host lạ/id sai, lọc, chọn Diffuse, ghi nguồn, từ chối giấy phép NC/URL http/thiếu tác giả, URL tìm audio); smoke DOM giả (tìm audio → thẻ → chi tiết có `<audio>`; tìm texture → nút Chèn/Thêm hiện, audio ẩn).
+- NOT TESTED: Chromium thật (hai tab hiển thị, theme, mobile), CORS thực của api.polyhaven.com / CDN / api.openverse.org từ trình duyệt, cấu trúc `/files/{id}` thực tế, phát audio hotlink, giới hạn tốc độ Openverse ẩn danh. Cần chạy `tests/p287`, `tests/p283` trên CI.
+- Id trùng sẵn có từ trước (không thuộc P290/P291): `canvio-motion-runtime-js`, `cv-reel-css`, `canvio-p285-scroll-runtime`.
+
+## Việc tiếp (miễn phí, không khóa)
+Nhập HDRI/GLB vào Spatial Studio; nhập âm thanh vào Video Studio khi có kho âm thanh chung; Lottie mở; thêm test Playwright cho `#cv291-pane`.
+
+## P290/P291 sửa lỗi gắn giao diện (2026-12-04)
+- Lỗi: `#cv264-card` được P264 dựng muộn trong `#page-assets` khi trang còn thay đổi DOM liên tục; observer của P290/P291 tự ngắt sau 400/600 lần nên không gắn được tab/chip. Đã bỏ giới hạn đếm, dừng khi gắn xong, thêm polling dự phòng 1 giây tối đa 120 lần. Quy ước: mọi lô gắn vào Asset Hub phải chờ `#cv264-card` bằng observer không giới hạn theo số lần (như P280), không theo số đột biến.
+- Vị trí giao diện: trang Tài nguyên (`#page-assets`) → thẻ "Asset Library · Tất cả tài nguyên" → hàng tab; tab mới ở cuối hàng.
+
+## P291 v291.2 — Pexels, nhập âm thanh, chip HR trong tab (2026-12-04)
+- **Pexels (cần khóa miễn phí của người dùng):** loại "Ảnh người & văn phòng · Pexels". `GET api.pexels.com/v1/search?query&per_page=24&page` với header `Authorization: <khóa>` (không tiền tố), `mode:'cors'`. Khóa lưu `localStorage['canvio291:pexels-key']` trên máy này (cùng kiểu khóa Pixabay của P280; báo cáo bảo mật P131 có thể cảnh báo khóa trong localStorage). `normalizePexels` chỉ nhận ảnh host `images.pexels.com`, trang `*.pexels.com`, có tác giả. Thêm/Chèn qua `CVPhotoLibraryP280.addToLibrary` (license `pexels`, "Pexels License"). Điều khoản bắt buộc: có liên kết nổi bật "Photos provided by Pexels" (đã có ở chân tab). 401/403/429 có thông báo riêng.
+- **Âm thanh → kho:** nút "Thêm vào kho" cho nhạc/hiệu ứng: `fetch` CORS tệp, giới hạn 3 MB (kho `CV.assets` lưu base64 trong localStorage), phải là `audio/*`, lưu bằng `CV.assets.addBlob`, ghi `canvio145:meta` (cc0/pdm/cc-by/cc-by-sa, tác giả, trang gốc, ghi nguồn), hoàn tác nếu ghi meta lỗi. Nguồn chặn CORS hoặc tệp lớn → báo lỗi rõ và hướng dẫn tải từ trang gốc rồi kéo vào Tài nguyên. Chưa có nút "chèn vào thiết kế" cho âm thanh.
+- **Chip HR trong tab:** dùng `CVHRLensP290.topics()` (ẩn khi chọn âm thanh); bấm chip → điền từ khóa tiếng Anh và tìm.
+- **Kiểm thử đã chạy:** unit `CVPolyHavenP291.tests()` 13 kiểm tra PASS; smoke DOM giả: Poly Haven, audio, Pexels (chưa có khóa → thông báo; lưu khóa; tìm; thêm), thêm audio vào `CV.assets` + meta; smoke bắt được lỗi thiếu `licenseKey` và đã sửa. **Chưa chạy:** `tests/p291/run-p291-browser.py` (Playwright, mock cả 3 API; chỉ qua `py_compile`), Chromium thật, CORS thật của Pexels/Poly Haven/Openverse/CDN ảnh.
+- **Còn lại / chưa làm:** Unsplash, Shutterstock, Adobe Stock (cần proxy + khóa trả phí), Freesound (khóa), Sketchfab, Lottie/Rive, AI sinh ảnh/video, nhập HDRI/GLB (Poly Haven không phát GLB một tệp; cần đường nhập Spatial), Universal Search đa nguồn, yêu thích/gần đây, theo dõi quota/chi phí.
+
+
+---
+
+# P292 — Tìm một lần · Yêu thích · Gần đây · Theo dõi lượt gọi (2026-12-04)
+
+> Nền: `index.html` đã có P286/P290/P291. Lô chỉ-thêm, nối trước `</body>` cuối tệp; không sửa module cũ. Nguồn đứng riêng: `canvio-p292-universal-search.js`; CSS nằm ở `<style id="canvio-p292-css">`.
+
+## Bản đồ
+| Thành phần | Tên | Vai trò |
+|---|---|---|
+| Lô P292 | `<script id="canvio-p292">`, API `window.CVUniversalSearchP292` v292.0.0 (`register/providers/runAll/runAdapter/dedupe/toggleFav/pushRecent/count/usageSummary/sanitize/state/reset/tests/isolationTest`) | Tab `data-tab="universal"` ("Tìm một lần") và pane `#cv292-pane` trong `#cv264-card`, cùng mẫu tab P280/P291 (nghe `click` ở pha capture trên `.cv264-tabs` để tự ẩn khi tab khác mở, kể cả khi tab đó gọi `stopImmediatePropagation`). |
+| Adapter | `register({id,label,kind,lang,costUsd,tier,def,ready(),search(q,page)})` | Mỗi nguồn là một adapter trả `{rows,pages,total,local?}`. Thêm nguồn mới = một lệnh `register`, không sửa giao diện. Adapter lỗi chỉ làm hỏng phần của nó. |
+| Adapter có sẵn (9) | `openverse`, `pixabay`*, `pexels`*, `polyhaven-tex`, `polyhaven-3d`, `openverse-music`, `openverse-sfx`, `icons` | *cần khóa người dùng. Mặc định bật: ảnh mở, texture, icon. Mặc định tắt: HDRI/3D, nhạc, hiệu ứng (tiết kiệm lượt Openverse ẩn danh). |
+
+## Luồng dữ liệu
+- Tìm: ô nhập → (chip chủ đề Nhân sự: giữ tiếng Việt trong ô, nguồn `lang:'en'` nhận `topic.en`, icon nhận tiếng Việt) → `runAdapter` song song, cache bộ nhớ 10 phút → mỗi nguồn một mục kết quả có "Xem thêm", lỗi riêng + nút Thử lại.
+- Thêm/Chèn: **luôn đi đường cũ**: ảnh → `CVPhotoLibraryP280.addToLibrary`; texture → `CVPolyHavenP291.addTexture`; âm thanh → `CVPolyHavenP291.addAudio` (không có "Chèn" cho âm thanh); icon → `CVAssetHubP264.add` rồi `CV.assets.use`. Metadata giấy phép vẫn do `canvio145:meta` (P145) giữ.
+- HDRI/3D Poly Haven: chỉ xem và mở trang gốc (chưa có đường nhập GLB nhiều tệp vào Spatial Studio).
+- Pexels: đọc khóa từ `canvio291:pexels-key`; Pixabay: `CVPhotoLibraryP280.hasPixabayKey()`. P292 **không có ô nhập khóa riêng** (tránh hai nơi giữ khóa); chip hiện "cần khóa" và dẫn về tab cũ.
+
+## Lưu trữ (một owner duy nhất)
+- Khóa localStorage `canvio292:state` (tiền tố `canvio` nên đi theo sao lưu): `{v,fav[≤100],recent[≤24],src{},use{ngày→nguồn→{c,e,l,usd}} ≤60 ngày}`. Chỉ metadata nhỏ, **không chứa khóa API**. Đọc qua `sanitize()` (loại loại-không-hợp-lệ, URL không-https, id sai). Ghi lỗi (hết dung lượng) → hoàn tác và báo.
+- **Pixabay không được lưu vào Yêu thích/Gần đây** (điều khoản chỉ cho dùng liên kết ảnh tạm 24 giờ). Người dùng phải "Thêm vào kho" để lưu ảnh.
+- Không IndexedDB mới, không store tài nguyên/timeline/history mới.
+
+## Theo dõi lượt gọi và chi phí
+- Đếm lượt gọi **do tab này thực hiện** (đã bỏ qua lượt trúng cache và trang kế của texture/icon). Có cột lỗi và giới hạn (429). Mọi adapter hiện có `costUsd:0` (tầng FREE). Adapter trả phí sau này chỉ cần khai `costUsd`, tổng USD tự cộng. Đây là ước tính cục bộ, không thay bảng điều khiển nhà cung cấp.
+
+## Quy ước
+- Mọi lô gắn vào Asset Hub phải chờ `#cv264-card` bằng observer không giới hạn theo số đột biến (như P280/P291). P292 còn cần `#cv280-photo-pane` và `#cv291-pane` đã có; nếu P291 không gắn được thì P292 cũng không gắn.
+- Mạng chỉ chạy sau Tìm / Xem thêm / Thêm. Không polling nền, không khóa trong mã, GET, `credentials:'omit'`, timeout 15 giây. Dữ liệu ngoài chỉ ghi bằng `textContent`; ảnh chỉ nhận URL https.
+- Cỡ chữ chỉ dùng thang 12/13/14/16/24 của P281; không tự đặt font; màu chỉ dùng token (`--line`, `--surface-2`, `--ink`, `--cv-accent`).
+- Bẫy đã gặp: `.btn{display:flex}` ghi đè thuộc tính `hidden`. P292 thêm `.cv292-pane [hidden]{display:none!important}`. P291 dùng cùng cách ẩn nút nhưng chưa có quy tắc này (chưa kiểm tra có lỗi hiển thị hay không).
+
+## Kiểm thử đã chạy (2026-12-04, Chromium 158 headless trong sandbox; **mạng ngoài được mock**)
+- PASS 33/33 `tests/p292/run-p292-browser.py`: không gọi mạng khi mở trang; một tab/một thẻ; chip nguồn; một câu tìm trả nhiều mục; lọc giấy phép NC; icon qua **đường P264 thật** (gói icon có SHA-256 dựng trong test); lỗi một nguồn không chặn nguồn khác; Openverse 503; thêm ảnh → `CV.assets` + P145; yêu thích/gần đây/lưu qua reload; chip chủ đề dịch từ khóa; Pexels bằng khóa người dùng; âm thanh; bảng lượt gọi; chuyển tab qua lại; theme (midnight đổi màu pane); mobile 390px không tràn ngang; không lỗi page/console.
+- PASS `CVUniversalSearchP292.tests()` và `isolationTest()`.
+- PASS hồi quy: 237 script inline `node --check`; tập API `tests()` thất bại của bản mới **trùng khớp** bản gốc (19 API, do môi trường file:// thiếu vendor/packs và Service Worker, có từ trước); `tests/p291/run-p291-browser.py` (đã sửa thiếu bước mở trang Tài nguyên) PASS.
+- **NOT TESTED:** CORS/giới hạn thật của Openverse, Commons, Poly Haven, Pexels, Pixabay; Safari/Firefox/máy thật; thêm icon/ảnh khi kho đầy 200 mục; `tests/p281`, `tests/p283`, `tests/p287`, P143, workflow CI; gói icon thật (14.551 mục) ở quy mô đầy đủ.
+
+## Chưa làm (và lý do)
+Unsplash/Shutterstock/Adobe Stock (cần proxy + khóa trả phí; mẫu Worker trong `CANVIO_ASSET_HANDOFF.md`), Freesound/Sketchfab (cần khóa và kiểm thử thật), Lottie/Rive (cần runtime nội bộ, chưa vendor), AI sinh ảnh/video (cần phê duyệt chi phí), nhập HDRI/GLB vào Spatial Studio, hai kho zaka.live (chưa có danh sách).
+
+
+## P293 — Cổng khoá + Tổng quan "Aurora Mesh" + hệ nút đồng bộ Spatial (2026-12-04)
+- Nguồn `canvio-p293-gateway-home.js` (lot `canvio-p293`, API `CVGatewayHomeP293`). Home mới `#kc-home` gộp hero/bắt đầu nhanh/5 không gian; khối cũ chỉ ẩn bằng CSS (còn trong DOM). Cổng khoá `#sh-lock` giữ nguyên form/logic `CVShield`, chỉ đổi giao diện. Hệ nút toàn app trong `btnCss()`.
+- Màu theo theme: token `--kc-a/b/c/on` đăng ký `@property` (đổi theme chuyển màu mượt). Đọc `CANVIO_P293_CHANGELOG.md` trước khi sửa; test `tests/p293/run-p293-browser.py` (40/40).
+
+
+---
+
+# P294 — Spatial Sync: icon thẻ giữa trang · hệ chữ · nút theo theme (2026-12-04)
+
+> **Phạm vi:** chỉ lớp trình bày + glyph icon của P293. Không thêm `<script>`, `fetch`, store, key, dependency. Owner không đổi: theme = `CV229.setTheme()`, palette Spatial = `--kc-a/--kc-b/--kc-on` (P293), accent hệ = P230 (`--cv-accent*`).
+
+## 1. Đã làm
+| Hạng mục | Nơi sửa | Nội dung |
+|---|---|---|
+| Icon 5 thẻ giữa trang (ảnh 1) | P293 `svg()` + `SPACES[].i`; CSS `.kc-ic` | `svg()` nhận markup (`<…>`) hoặc path-d. 5 glyph = đúng glyph menu (palette/globe/play/folder/sparkle). Công thức icon = `#ws-nav i` của lot49: `linear-gradient(145deg,--fc, 62% trắng)` + highlight inset + glow; 5 màu `--c-design/web/video/lib/ai`. Graffiti: ô đặc viền đen bóng cứng như icon menu graffiti. Hover thẻ/glow dùng màu từng icon. |
+| Chữ (ảnh 3) | `<style data-canvio-p294-sync>` mục 4 | Overline (`.head .eyebrow`, `[class*="-kicker"]`, `.cv111-title/-group`, `.wsn>label`, `.ws-sep`): 11px/700/tracking .11em, màu `--cv-accent-ink`. `.head h1`: bỏ gradient/text-shadow gây chữ xám nhòe, `text-wrap:balance`, weight 700, tracking −.032em. Rail Studio có đường kẻ tách tiêu đề. Font vẫn là stack local `--font-head/--font-body` (không CDN). Loại trừ `.ne-doc-kicker` (nội dung người dùng). |
+| Nút theo theme | cùng khối, mục 1–2 | Trước đây `--brand` của vài theme lệch palette Spatial (vd neonlight `#0780a8` vs swatch `#0a6cb8`). Nay `--brand`, `--cv-accent`, `--cv-accent-2`, `--cv-on-accent`, `accent-color` đều lấy từ `--kc-*` ⇒ đổi theme là nút/tab/focus/kicker đổi cùng, chuyển mượt (`@property`). Phủ thêm `button.pri`, `a.pri`, `[class*="primary"]`; rail `aria-current` dùng `--cv-on-accent` (sửa chữ trắng trên nền cyan của Cyber). Graffiti giữ sticker phẳng, không đụng `--brand-ink/soft/line`. |
+
+## 2. Ràng buộc cho lần sau
+- Màu theme chỉ sửa ở `THEMES` của P293 (a/b/c/on); không hard-code xanh #2563eb/#4f46e5 cho nút mới.
+- Thêm thẻ không gian mới: gán `--fc` trong CSS P294 mục 3 (nth-child) và thêm glyph markup vào `SPACES.i`.
+- Overline mới: đặt tên class có hậu tố `-kicker` để tự nhận hệ chữ.
+- Không bỏ `[class][class][class]` ở mục 1: cần thắng các khối `body.cv229-theme-*` cũ.
+
+## 3. Kiểm tra đã chạy (tĩnh)
+- Script tag 309 → 309; `node --check` 238/238 khối inline OK; ID/`fetch(`/XHR/`<script src>` giống hệt bản gốc; chỉ +1 `<style>`.
+- CSS cân `{}`/`()`; mọi `!important` nằm trong selector có tiền tố `html body…`.
+
+## 4. CHƯA kiểm chứng (OPEN)
+- Môi trường làm việc không có trình duyệt: chưa chụp/so ảnh. Cần mở Chrome thật, đổi lần lượt 6 theme trong Spatial và xem: icon thẻ giữa trang, nút "Tạo thiết kế"/"Bắt đầu"/tab, `.head h1` + eyebrow ở Auto Design, rail "Studio · …".
+- Thứ tự màu icon Graffiti suy từ vị trí nút trong `#ws-nav` (Tổng quan là nút thứ 2 sau `<label>`); nếu lệch menu thực tế, đổi 5 dòng `--fc` Graffiti ở mục 3.
+- Contrast chữ nút trên nền accent chưa đo bằng công cụ; palette dùng lại `--kc-on` đã chọn sẵn cho từng theme.
+
+
+---
+
+# P288 — Âm thanh / video → Video Engine qua Asset Library (2026-12-04)
+- Nguồn `canvio-p288-media-to-video.js` (script `canvio-p288`, API `CVMediaToVideoP288` v288.0.0), CSS `canvio-p288-css`. Chỉ-thêm, nối trước `</body>`. Đọc `CANVIO_P288_CHANGELOG.md` trước khi sửa; test `tests/p288/run-p288-browser.py` (28/28).
+- **Dải `#cv288-media` trong `#cv264-card`** liệt kê âm thanh/video từ `CV.assets.list()` (P264 `locals()` chỉ liệt kê ảnh); nút "Vào Video" → `CV.engines.video.addAsset(id)` (đường cũ). `CV.assets.use` được bọc một lần: âm thanh/video → Video Engine, ảnh → hàm gốc. `addBlob/remove` được bọc một lần để làm mới dải. `#vtAssetPicker`: thumbnail vỡ → ô ♪/khung video.
+- **Bẫy:** `Assets` KHÔNG phải biến toàn cục (chỉ `CV.assets`); `onclick="Assets.use(..)"` của lưới cũ `#assetGrid` (đang bị P264 ẩn) báo ReferenceError. Dùng `CV.assets.*`.
+- Cập nhật ghi chú P291/P292 ("chưa có nút chèn cho âm thanh"): âm thanh đã lưu vào kho nay vào Video Engine bằng "Vào Video" trong Asset Library (tab Tất cả/Quản lý).
+
+## P151/P295 — sửa "mất chữ" nút khi đổi theme (2026-12-05)
+- P151 Contrast Guard: `parse()` nay xử lý `color(srgb …)`/`oklab()`/`color-mix` qua canvas (trước đây đọc sai → nền sáng thành "đen" → ép chữ trắng `!important` kẹt vĩnh viễn); quét chờ transition xong. Nguồn `canvio-p151-contrast-guard.js` và bản nhúng phải khớp (P143).
+- `canvio-p295-css`: `.cvg-dsg-btn` (theme tối) và tab đang chọn dùng `--ink` / `--cv-on-accent`.
+- Quy ước: mọi code đọc `getComputedStyle(...).color/backgroundColor` phải chịu được các định dạng ngoài `rgb()`; KHÔNG dùng regex `/[\d.]+/g`.
+
+---
+
+# P297 — Sửa tương phản gốc (chữ sáng/nền sáng, chữ tối/nền tối) (2026-12-05)
+- Nguồn `canvio-p297-contrast-fix.js` (script `canvio-lot297`, API `CVContrastFixP297`). Chỉ CSS + một vòng poll 0,9 giây gắn `data-c297="l|d"` cho các "đảo" (hero, thẻ, nút, chip, `.head`) theo độ sáng nền THẬT đo được. Chữ con lấy biến `--c297-*` của đảo gần nhất (kế thừa), nên đảo lồng nhau không đè nhau.
+- Cách tìm lỗi: quét tự động mọi trang × 6 theme (và 390px), đo từng đoạn chữ, kiểm bằng điểm ảnh thật, gom theo luật CSS gây lỗi. Công cụ nằm ngoài repo (`/tmp/v288`, có thể viết lại từ mô tả này).
+- Bẫy: `getComputedStyle` trả `color(srgb …)`; luật theme cũ dùng `:not(#a#b#c)` nên module này dùng 6 id giả (`:not(#c297a…#c297f)`); `[data-cva~="fg"]` (P282) và vài khối refine dùng `!important` nên luật đè phải có `!important`.
+- Đã sửa tận gốc `.cardTop .sub` và `.sideFoot` (xám #8995a8 → #566580/#5f6e86) trong `index.html`.
+
+# P298 — Tab gọn cho Web Engine / Video Studio / Video Engine (2026-12-05)
+- Nguồn `canvio-p298-compact-tabs.js` (script `canvio-lot298`, API `CVCompactTabsP298`). Mỗi khối con của trang gắn `data-c298`, CSS ẩn nhóm không chọn; KHÔNG xóa/nhân bản DOM. Tab "Tất cả" trả bố cục cũ.
+- `CVCompactTabsP298.reveal(selNeuPhanTu)` mở nhóm chứa phần tử; tự gọi khi focus hoặc bấm liên kết `#id`. Khi `navigator.webdriver` (Playwright) mặc định là "Tất cả" để test cũ không bị ảnh hưởng.
+- Điện thoại: canvas Web Engine lên trước, hai cột phụ cuộn riêng.
+- Thêm khối mới vào các trang này: sửa regex trong `CFG` (nếu không khớp sẽ rơi vào nhóm `fallback`).
+
+# P296 — Video Engine kiểu CapCut (nhánh `integ/video-studio`)
+- Xem `canvio-p296-video-capcut.js`; test `tests/p296/run-p296-browser.py`.

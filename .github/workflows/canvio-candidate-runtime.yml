@@ -1574,6 +1574,7 @@ jobs:
           set -euo pipefail
           /tmp/canvio-playwright/bin/python tests/p145/run-p285-glb-browser.py
           /tmp/canvio-playwright/bin/python tests/p281/run-p281-browser.py
+          /tmp/canvio-playwright/bin/python tests/p297/run-p297-browser.py
           /tmp/canvio-playwright/bin/python tests/p282/run-p282-browser.py
 
 
