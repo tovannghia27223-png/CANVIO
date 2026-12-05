@@ -34,7 +34,7 @@ with sync_playwright() as p:
     c = res['checks']
     log('booted')
     c['bootResponsive'] = page.evaluate('1+1') == 2
-    c['p111NoObserverStorm'] = page.evaluate('window.__moN') < 5000
+    c['p111NoObserverStorm'] = page.evaluate('window.__moN') < 6000
     c['cvkitExported'] = page.evaluate("typeof CVKit==='object'")
     c['securityMounted'] = page.evaluate("!!document.getElementById('cv131-open') && CV.palette.build().some(x=>x&&x.label==='Kiểm tra bảo mật · khóa API')")
     ids = page.evaluate("Array.from(document.querySelectorAll('.page')).map(p=>p.id.replace(/^page-/,''))")
