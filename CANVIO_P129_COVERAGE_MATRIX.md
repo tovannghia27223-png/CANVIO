@@ -37,5 +37,7 @@
 
 ## P130.3 — P130/P131 auth-session storage bridge (2026-12-06)
 - `canvio-p130-cloud.js` advances to v130.2.0. New Supabase sessions are written to `sessionStorage`; reads prefer the tab session. A legacy `canvio.p130.session` in `localStorage` is migrated only after a successful write/read-back in `sessionStorage`, then the legacy copy is cleared. Sign-out and refresh-token rejection clear both stores and the in-memory crypto key.
+
+- P131 v131.4.0 explicitly recognizes `canvio.p130.session` as a credential key, so its existing migration/reporting path does not depend solely on JWT pattern matching. P131 source is synchronized to `canvio-lot131` by canonical sync; tests cover P130 session detection and migration.
 - `tests/p130/run-p130-tests.cjs` adds migration, tab-only write and sign-out cleanup assertions. Canonical index sync now owns P130 source embedding and adds `canvio-lot130c` to P143 parity registry.
 - Acceptance remains pending exact-head CI, post-merge canonical index parity, browser reload/expiry and real Supabase/RLS review. If browser sessionStorage is blocked, P130 keeps the session in volatile memory only and never silently writes new tokens to persistent localStorage; the user must sign in again after reload. Legacy localStorage sessions remain readable/migratable.
