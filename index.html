@@ -46816,8 +46816,7 @@ function keys(e){
  var t=e.target,tag=t&&t.tagName;if(tag==='INPUT'||tag==='TEXTAREA'||tag==='SELECT'||(t&&t.isContentEditable))return;
  var A=api();if(!A)return;
  if((e.ctrlKey||e.metaKey)&&(e.key==='b'||e.key==='B')){e.preventDefault();A.split();}
- else if(e.key==='Delete'||e.key==='Backspace'){var s=A._state();if(s&&s.selected){e.preventDefault();A.remove();}}
- else if(e.key===' '&&!/BUTTON/.test(tag||'')){e.preventDefault();var s2=A._state();if(s2&&s2.playing)A.pause();else A.play();setTimeout(tick,30);}
+
 }
 /* nút do module khác thêm vào toolbar muộn → xếp vào tab Hiệu ứng / Khác */
 function sweep(){
