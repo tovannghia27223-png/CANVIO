@@ -18,7 +18,9 @@ function create(deps) {
   var CS = deps.CompressionStream || (typeof CompressionStream !== 'undefined' ? CompressionStream : null), DS = deps.DecompressionStream || (typeof DecompressionStream !== 'undefined' ? DecompressionStream : null);
   var CFG = 'canvio.p130.cfg', SES = 'canvio.p130.session', key = null, last = '';
   var Sess = deps.sessionStorage || null, LegacySt = deps.legacyStorage || St;
-  if (!Sess) { try { Sess = window.sessionStorage || St; } catch (e) { Sess = St; } }
+  if (!Sess) { try { Sess = window.sessionStorage || null; } catch (e) { Sess = null; } }
+  if (!Sess && typeof document === 'undefined') Sess = St; // Node test harness compatibility; browser runtime never falls back to persistent storage.
+  if (!Sess) { var volatileSession = {}; Sess = { getItem: function (k) { return Object.prototype.hasOwnProperty.call(volatileSession, k) ? volatileSession[k] : null; }, setItem: function (k, v) { volatileSession[k] = String(v); }, removeItem: function (k) { delete volatileSession[k]; } }; }
   function jgetFrom(store, k) { try { return JSON.parse(store.getItem(k) || 'null'); } catch (e) { return null; } }
   function jsetFrom(store, k, v) { try { if (v == null) store.removeItem(k); else store.setItem(k, JSON.stringify(v)); return v == null ? store.getItem(k) == null : store.getItem(k) === JSON.stringify(v); } catch (e) { return false; } }
   function jget(k) { return jgetFrom(St, k); }
