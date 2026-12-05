@@ -3,7 +3,7 @@
 (function () {
 'use strict';
 if (window.CANVIOSecurity) return;
-var VERSION = '131.4.0';
+var VERSION = '131.5.0';
 var STRONG_NAME = /(api[-_. ]?key|secret|passw(?:or)?d|token|credential|service[-_.]?role|authorization|bearer)/i;
 var WEAK_NAME = /(^|[-_.:])key$/i;
 var KNOWN_SECRET_KEYS = ['canvio10:gemini_key', 'canvio18:google-font-key', 'canvio16:gh_tok', 'canvio.p130.session'];
@@ -13,6 +13,7 @@ var VALUE_PATTERNS = [
   ['Anthropic/OpenAI key', /\bsk-(?:ant-)?[A-Za-z0-9_-]{20,}/],
   ['GitHub token', /\b(?:gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{40,})/],
   ['Supabase token', /\bsb[ps]_[A-Za-z0-9]{30,}/],
+  ['Supabase auth session field', /\"(?:access_token|refresh_token)\"\s*:\s*\"[^\"]{8,}\"/i],
   ['JWT', /\beyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}/]
 ];
 var MASK = '[ĐÃ ẨN KHÓA]';
@@ -372,6 +373,7 @@ function tests() {
     migrateSetsSessionFlag: local.getItem('canvio10:gemini_session') === '1',
     cleanAfterMigration: after.localSecrets === 0,
     redactsExportText: red.count === 1 && red.text.indexOf(gk) < 0 && red.text.indexOf(MASK) >= 0,
+    redactsP130AuthSessionFields: (function () { var raw = JSON.stringify({ access_token: 'opaque-access-token-value', refresh_token: 'opaque-refresh-token-value' }), out = redact(raw); return out.count === 2 && out.text.indexOf('opaque-access-token-value') < 0 && out.text.indexOf('opaque-refresh-token-value') < 0 && hasSecret(raw); })(),
     detectsGithubToken: hasSecret('ghp_' + new Array(37).join('a')),
     plainTextNotSecret: !hasSecret('Xin chào CANVIO, đây là dự án thiết kế')
   };
