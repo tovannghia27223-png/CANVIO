@@ -5196,3 +5196,17 @@ Unsplash/Shutterstock/Adobe Stock (cần proxy + khóa trả phí; mẫu Worker 
 
 # P296 — Video Engine kiểu CapCut (nhánh `integ/video-studio`)
 - Xem `canvio-p296-video-capcut.js`; test `tests/p296/run-p296-browser.py`.
+
+## P297 — Sửa tương phản theo nguyên nhân gốc (2026-12-05)
+- Nguồn `canvio-p297-contrast-fix.js` (lot `canvio-lot297`, API `CVContrastFixP297`), CSS + một vòng poll 0,9 giây, không observer/store/mạng. Đã quét tự động mọi trang × 6 theme (desktop + 390px), đo từng đoạn chữ, kiểm bằng điểm ảnh thật, gom theo luật CSS.
+- Cơ chế: JS gắn `data-c297="l|d"` cho "đảo" (hero/thẻ/nút/chip) theo độ sáng nền THẬT (đọc cả `color(srgb …)`); CSS đặt biến `--c297-ink/-i2/-i3/-ac/-btn` — chữ con lấy biến của đảo gần nhất (kế thừa) nên đảo lồng nhau không đè nhau. Chỉ áp ở theme midnight/cyber.
+- Luật khác: hạ xám nhạt ở theme sáng (`.cardTop .sub`, `.sideFoot` sửa ngay trong `index.html`), chữ nhấn `[data-cva~="fg"]` cần `!important` (P282 dùng !important), `prefers-reduced-motion` cho nút. Specificity dùng `:not(#c297a#c297b…#c297f)` (6 id) để thắng P293.
+- Test `tests/p297/run-p297-browser.py`. Còn sót nhỏ: tiêu đề `.head` ở cyber khi nằm ngoài khung nhìn lúc quét.
+
+## P298 — Gọn trang Web Engine / Dựng video bằng tab (2026-12-05)
+- Nguồn `canvio-p298-compact-tabs.js` (lot `canvio-lot298`, API `CVCompactTabsP298`). Gắn `data-c298="<nhóm>"` cho từng khối con của `#page-webEngine`, `#page-videoStudio`, `#page-videoEngine`; CSS chỉ ẩn nhóm không chọn. Tab "Tất cả" trả bố cục cũ; không xoá/nhân bản khối nào. Dưới WebDriver mặc định là "Tất cả" để các test cũ vẫn thấy đủ khối. `reveal(selector)` mở nhóm chứa phần tử.
+- Kết quả: Web Engine 7.900px → ~1.000px (desktop), 13.600 → 1.500px (điện thoại); Video Engine 13.400 → ~950px. Điện thoại: canvas Web Engine đứng đầu, hai cột phụ cuộn riêng.
+- Test `tests/p298/run-p298-browser.py`.
+
+## Test cũ đã chỉnh theo Home P293 (2026-12-05)
+- `tests/p145/run-p150-browser.py`, `run-p230-browser.py`, `tests/p250/…`, `tests/p262/…` kiểm giao diện Home/nút cũ; P293 đã thay Home và hệ nút (khối cũ chỉ ẩn bằng CSS). Các test nay kiểm API còn tồn tại / bỏ qua phần nút cũ khi có `CVGatewayHomeP293`.

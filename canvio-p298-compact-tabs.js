@@ -73,7 +73,7 @@ function apply(p){
   var head=pg.querySelector(':scope>.head'),rail=pg.querySelector(':scope>.cv111-rail');
   if(head){pg.insertBefore(bar,head.nextSibling);if(rail&&head.previousElementSibling!==rail&&rail.nextSibling!==head)pg.insertBefore(head,rail.nextSibling),pg.insertBefore(bar,head.nextSibling);}
   else if(rail)pg.insertBefore(bar,rail.nextSibling);else pg.insertBefore(bar,pg.firstChild);
-  bar.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.c298-tab');if(b)select(p,b.dataset.k);});
+  bar.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.c298-tab');if(b)select(p,b.getAttribute('data-c298k'));});
   fresh=true;
  }
  if(!state[p])state[p]=(w.navigator&&w.navigator.webdriver)?'all':cfg.def;
@@ -83,14 +83,14 @@ function apply(p){
 function buildTabs(p,bar){
  var cfg=CFG[p],pg=page(p),keys={};[].forEach.call(pg.querySelectorAll(':scope>[data-c298]'),function(e){keys[e.getAttribute('data-c298')]=1;});
  var h='';
- cfg.tabs.forEach(function(t){if(keys[t[0]])h+='<button type="button" class="c298-tab" role="tab" data-k="'+t[0]+'" aria-selected="false">'+t[1]+'</button>';});
- if(keys.more&&!cfg.tabs.some(function(t){return t[0]==='more';}))h+='<button type="button" class="c298-tab" role="tab" data-k="more" aria-selected="false">'+MORE_LABEL+'</button>';
- h+='<button type="button" class="c298-tab" role="tab" data-k="all" aria-selected="false">'+ALL_LABEL+'</button>';
+ cfg.tabs.forEach(function(t){if(keys[t[0]])h+='<button type="button" class="c298-tab" role="tab" data-c298k="'+t[0]+'" aria-selected="false">'+t[1]+'</button>';});
+ if(keys.more&&!cfg.tabs.some(function(t){return t[0]==='more';}))h+='<button type="button" class="c298-tab" role="tab" data-c298k="more" aria-selected="false">'+MORE_LABEL+'</button>';
+ h+='<button type="button" class="c298-tab" role="tab" data-c298k="all" aria-selected="false">'+ALL_LABEL+'</button>';
  bar.innerHTML=h;
 }
 function select(p,k){
  var pg=page(p);if(!pg)return;state[p]=k;pg.setAttribute('data-c298-on',k);
- [].forEach.call(pg.querySelectorAll(':scope>.c298-tabs .c298-tab'),function(b){b.setAttribute('aria-selected',b.dataset.k===k?'true':'false');});
+ [].forEach.call(pg.querySelectorAll(':scope>.c298-tabs .c298-tab'),function(b){b.setAttribute('aria-selected',b.getAttribute('data-c298k')===k?'true':'false');});
 }
 function reveal(t){
  var el=typeof t==='string'?d.querySelector(t):t;if(!el)return false;

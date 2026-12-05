@@ -42,6 +42,8 @@ var css=[
  /* nút ghost/soft trên thẻ tối: chữ tối cố định (P293) -> chữ sáng; trong đảo sáng giữ chữ tối */
  'html body.cv229-theme-midnight'+G+' :is(.btn-ghost,.btn-soft,.btn:not(.btn-primary):not(.btn-danger)){color:#e2e8f0}',
  'html body.cv229-theme-midnight'+G+'{--ink-3:#9db0cb}',
+ /* chuyển động: tôn trọng prefers-reduced-motion cho nút (P293 đặt transition riêng) */
+ '@media(prefers-reduced-motion:reduce){html body'+G+' :is(.btn,button){transition-duration:.001ms!important;transition-delay:0s!important}}',
  /* B — P85 thiết kế cho nền tối, chạy trong theme sáng */
  LIGHT+G+' #canvio-p85-studio .p85-box{background:rgba(15,23,42,.05)!important;border-color:rgba(15,23,42,.14)!important}',
  LIGHT+G+' #canvio-p85-studio :is(.p85-muted,.p85-status,.p85-status *){color:#475569!important}',
