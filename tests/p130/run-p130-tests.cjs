@@ -32,6 +32,13 @@ function vaultOf(rows) { const m = {}; rows.forEach(r => m[r.key] = r); return {
   ok(!!writeTab.getItem('canvio.p130.session') && !writeLegacy.getItem('canvio.p130.session'), 'new Supabase session is stored in tab sessionStorage only');
   await sessionWriter.signOut();
   ok(!writeTab.getItem('canvio.p130.session') && !writeLegacy.getItem('canvio.p130.session'), 'sign-out clears sessionStorage and legacy localStorage');
+  const savedWindow = global.window, savedDocument = global.document;
+  const blockedPersistent = store();
+  global.window = { fetch: (...a) => fetch(...a), get sessionStorage() { throw new Error('blocked'); } }; global.document = {};
+  const blockedSession = api.create({ storage: blockedPersistent, legacyStorage: blockedPersistent, fetch: (...a) => fetch(...a), crypto: webcrypto, vault: vaultOf([]), kdfIter: 1000 });
+  blockedSession.setCfg(S.url, S.anon); await blockedSession.signIn('a@x.vn', 'matkhau123');
+  ok(!!blockedSession.session() && !blockedPersistent.getItem('canvio.p130.session'), 'blocked browser sessionStorage uses volatile memory, never persistent localStorage');
+  global.window = savedWindow; if (savedDocument === undefined) delete global.document; else global.document = savedDocument;
   await assert.rejects(A.sync(), /mở khóa/); pass++;
   await assert.rejects(A.unlock('ngan'), /8 ký tự/); pass++;
   const r1 = await A.unlock('cum-mat-khau-dai'); ok(r1.created && A.isUnlocked(), 'tạo khóa mới');
