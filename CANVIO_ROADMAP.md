@@ -2056,3 +2056,14 @@ Còn dở (P240–P248 đã có trên `main` nhưng phần lớn mới một ph�
 - Fixes the three P283 declarations detected by P287 in the canonical index: Spatial sidebar icon 17→16px, PIN lock icon 30→32px, and mobile PIN heading 23→24px.
 - The existing P287 normalizer changed exactly three declarations. P287 and P283 source-contract checks passed in hosted correction run 47169530870 on candidate branch commit 62a867b1b123b63f926f9579ee913e952923da91.
 - Scope is presentation-only. No PIN security/recovery/storage, routing, theme-owner or user-canvas changes. Physical-browser and cross-browser acceptance remain open.
+
+
+## 2026-12-06 — Stable completion plan baseline (main c93d20a)
+
+- Added `CANVIO_STABLE_COMPLETION_PLAN.md` as the all-scope, stability-first execution plan. It reuses existing module owners and prohibits duplicate stores/editors/theme managers/sync engines.
+- Baseline manifest: candidate `23.3.112-p239-p248-studio-pro`; release certification remains false; P70 fourteen real-world acceptance gates remain the release blocker.
+- Highest priority: (S0.1) serialize canonical CI promotion and make candidate runtime verification read-only; run exact-head regression after removing concurrent generated-file writers. Runtime run #1420's sole failure was its final auto-commit/promotion step, not the app test suite.
+- Next: (S1.1) reconcile P130 Supabase access/refresh token persistence with P131 secret scanning/migration; then test RLS, auth expiry/sign-out, encryption recovery and clean-device restore.
+- Follow with backup/restore integrity (P8/P57/P130/P170/P242), import/export security (P131/P242/P243/P257), existing workspace regression, cross-browser/accessibility/device and real media/performance acceptance.
+- Do not add new features until the existing owners and acceptance gaps have been audited. Keep the free/open-source-first and no-data-loss constraints.
+- This is a plan, not a release certification. Exact main SHA audited: `c93d20aaf0386056fff69ecc9054cf6a58dde195`.
