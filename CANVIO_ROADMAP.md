@@ -2059,6 +2059,8 @@ Còn dở (P240–P248 đã có trên `main` nhưng phần lớn mới một ph�
 
 
 ## P130.3 — P130/P131 session storage compatibility (candidate, 2026-12-06)
+
+- P131 v131.4.0 explicitly recognizes `canvio.p130.session` as a credential key, so migration/reporting does not depend only on JWT pattern matching. P131 source is synchronized to `canvio-lot131`; tests cover P130 session detection and migration.
 - P130 source v130.2.0 writes Supabase access/refresh tokens to `sessionStorage` and reads that store first, so P131's existing local-to-session migration is compatible.
 - Legacy `canvio.p130.session` is moved from `localStorage` only after verified sessionStorage write/read-back; sign-out and refresh rejection clear both copies and the in-memory encryption key.
 - Canonical index sync now embeds `canvio-p130-cloud.js` into the existing `canvio-lot130c` and tracks it in P143; no second cloud/auth owner is created.
