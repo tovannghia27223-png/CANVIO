@@ -362,7 +362,7 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
 /* ---------- self tests ---------- */
 function fakeStore(obj) { var d = Object.assign({}, obj); return { get length() { return Object.keys(d).length; }, key: function (i) { return Object.keys(d)[i] || null; }, getItem: function (k) { return Object.prototype.hasOwnProperty.call(d, k) ? d[k] : null; }, setItem: function (k, v) { d[k] = String(v); }, removeItem: function (k) { delete d[k]; }, _d: d }; }
 function tests() {
-  var gk = 'AIza' + new Array(36).join('x'), p130 = JSON.stringify({ access_token: 'eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1c2VyIn0.signature', refresh_token: 'refresh-token-value' }), local = fakeStore({ 'canvio10:gemini_key': gk, 'canvio.p130.session': p130, 'canvio5:design': '{"a":1}', 'canvio10:gemini_session': '1', 'x:note': 'hello world' }), sess = fakeStore({}), stores = [['local', local], ['session', sess]];
+  var gk = 'AIza' + new Array(36).join('x'), p130 = JSON.stringify({ access_token: 'opaque-access-token-value', refresh_token: 'refresh-token-value' }), local = fakeStore({ 'canvio10:gemini_key': gk, 'canvio.p130.session': p130, 'canvio5:design': '{"a":1}', 'canvio10:gemini_session': '1', 'x:note': 'hello world' }), sess = fakeStore({}), stores = [['local', local], ['session', sess]];
   var r = scanStorage(stores), mig = migrateToSession(r, stores), after = scanStorage(stores), red = redact('key=' + gk + ' ok'), flags = {
     detectsGeminiKey: r.found.some(function (f) { return f.key === 'canvio10:gemini_key' && f.migratable === true; }),
     detectsP130AuthSession: r.found.some(function (f) { return f.key === 'canvio.p130.session' && f.migratable === true; }),
