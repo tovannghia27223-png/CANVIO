@@ -46371,17 +46371,17 @@ var LIGHT='html body:not(.cv229-theme-midnight)',GRAF='html body.cv229-theme-gra
 var ISLAND=['.head','.ch-model-adapter','.btn:not(.btn-primary)','.badgeSoft','.cv223-pill','.cv11-chip','.cs-tag','.cv218-chip','.cv218-f','.cv218-tabs button','.ne-hero','.ne-card','.cc-dock','.cv11-pipeline>div','.cv190-intro','.ch-hero','.cc-hero','.ds-hero','.cv194-hero','.pv-hero','.cv225-hsl','.hb-c','.ch-model','.cv218-wrap'];
 var MIDB='html body.cv229-theme-midnight';
 function at(v,x){return MIDB+G+' [data-c297="'+v+'"]'+(x?' '+x:'');}
-var T={l:{ink:'#0b1220',i2:'#31415b',i3:'#586987',ac:'#3730a3'},d:{ink:'#e8eef7',i2:'#c5d1e6',i3:'#9db0cb',ac:'#c7d2fe'}};
+var T={l:{ink:'#0b1220',i2:'#31415b',i3:'#586987',ac:'var(--cv-accent-ink,#3730a3)'},d:{ink:'#e8eef7',i2:'#c5d1e6',i3:'#9db0cb',ac:'#c7d2fe'}};
 var css=[
- ['l','d'].map(function(v){var t=T[v];return at(v)+'{--c297-ink:'+t.ink+';--c297-i2:'+t.i2+';--c297-i3:'+t.i3+';--c297-ac:'+t.ac+';--c297-btn:'+(v==='l'?'#1e293b':'#e2e8f0')+';--ink:'+t.ink+';--ink-2:'+t.i2+';--ink-3:'+t.i3+';--muted:'+t.i3+';--cv-accent-ink:'+t.ac+';color:'+t.ink+'}';}).join('\n'),
+ ['l','d'].map(function(v){var t=T[v];return at(v)+'{--c297-ink:'+t.ink+';--c297-i2:'+t.i2+';--c297-i3:'+t.i3+';--c297-ac:'+t.ac+';--c297-btn:'+(v==='l'?'#1e293b':'#e2e8f0')+';--ink:'+t.ink+';--ink-2:'+t.i2+';--ink-3:'+t.i3+';--muted:'+t.i3+';color:'+t.ink+'}';}).join('\n'),
  /* chữ con lấy token của "đảo" GẦN NHẤT (biến CSS kế thừa) — đảo lồng nhau không đè nhau */
  MIDB+G+' :is([data-c297],.head) :is(h1,h2,h3,h4,b,strong){color:var(--c297-ink,#0b1220)}',
  MIDB+G+' :is([data-c297],.head) :is(p,label,li,.ne-help){color:var(--c297-i2,#31415b)}',
  MIDB+G+' :is([data-c297],.head) :is(small,.tiny,.sub,.muted,.ch-model-adapter){color:var(--c297-i3,#586987)}',
- MIDB+G+' :is([data-c297],.head) :is(.eyebrow,.badgeSoft,.cv218-chip,.cv11-chip,.cv-pwf-kicker){color:var(--c297-ac,#3730a3)!important}',
+ MIDB+G+' :is([data-c297],.head) :is(.eyebrow,.badgeSoft,.cv218-chip,.cv11-chip,.cv-pwf-kicker){color:var(--c297-ac,var(--cv-accent-ink,#3730a3))!important}',
  MIDB+G+' [data-c297]:is(.eyebrow,.badgeSoft,.cv218-chip,.cv11-chip,.cv223-pill,.cs-tag){color:var(--c297-ac)!important}',
  MIDB+G+' [data-c297]:is(.btn-ghost,.btn-soft,.btn:not(.btn-primary):not(.btn-danger)){color:var(--c297-btn)}',
- MIDB+G+' [data-c297="l"] [data-cva~="fg"]{color:#3730a3!important}',
+ MIDB+G+' [data-c297="l"] [data-cva~="fg"]{color:var(--cv-accent-ink,#3730a3)!important}',
  MIDB+G+' :is([data-c297],.head) :is(.btn-ghost,.btn-soft,.btn:not(.btn-primary):not(.btn-danger)){color:var(--c297-btn,#1e293b)}',
  /* ô tìm nhanh và nút "Ẩn nhắc" nền trắng trong theme tối */
  MIDB+G+' button.qbar,'+MIDB+G+' button.qbar *{color:#475569}',
@@ -46399,6 +46399,8 @@ var css=[
  /* B — P85 thiết kế cho nền tối, chạy trong theme sáng */
  LIGHT+G+' #canvio-p85-studio .p85-box{background:rgba(15,23,42,.05)!important;border-color:rgba(15,23,42,.14)!important}',
  LIGHT+G+' #canvio-p85-studio :is(.p85-muted,.p85-status,.p85-status *){color:#475569!important}',
+ /* nút công cụ đang bật (.btn-ghost.btn-primary) bị luật ghost của P293 đè thành nền trắng -> trả về nền accent */
+ 'html body[class]'+G+' .btn.btn-ghost.btn-primary{background:var(--cv-accent)!important;background-image:none!important;color:var(--cv-on-accent,#fff)!important}',
  /* C — chữ trắng cố định trên nền nhấn sáng */
  'html body'+G+' .quickCard .qi{color:#0b1220}',
  'html body'+G+' #page-hub a.hb-go{color:var(--cv-on-accent,#0b1220)}',
@@ -46414,7 +46416,7 @@ var css=[
  GRAF+G+' :is(.ch-flow i,.cv194-flowstep em,.gd-chip.free){color:#b0125f}',
  GRAF+G+' #cv-studio-switch .cvss-caret{color:#c9d3e3}',
  GRAF+G+' .ch-launch i{color:#b0125f}',
- '@media(min-width:901px){'+MIDB+G+' #page-creativeHub :is(.ch-section-head,.cv218-wrap) :is(.badgeSoft,.cv218-chip,.cv218-chip *){color:#3730a3!important}}',
+ '@media(min-width:901px){'+MIDB+G+' #page-creativeHub :is(.ch-section-head,.cv218-wrap) :is(.badgeSoft,.cv218-chip,.cv218-chip *){color:var(--cv-accent-ink,#3730a3)!important}}',
  MIDB+G+' #page-hub :is(.hb-chip,.hb-in button,.hb-in button *){color:#1e293b}',
  MIDB+G+' .advice.fix,'+MIDB+G+' .advice.fix *{color:#fda4af}',
  MIDB+G+' #cv135-panel button{color:#e2e8f0}',
