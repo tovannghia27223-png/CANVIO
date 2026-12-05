@@ -554,3 +554,19 @@ P284/P285 mainline integration
 | P285.2 | Shared Asset Library GLB → Website Motion component; scroll-scrubbed Three.js r187 camera and first GLB animation clip; export module runtime and 10 MiB embedded-GLB bound | Candidate pending exact-head CI; exported page requires local assets/three/; real production GLB/Safari/Firefox/device GPU review manual. |
 
 | P285.2 | Shared Asset Library GLB → Website Motion component; scroll-scrubbed Three.js r187 camera and first GLB animation clip; export module runtime and 10 MiB embedded-GLB bound | Candidate pending exact-head CI; exported page requires local assets/three/; real production GLB/Safari/Firefox/device GPU review manual. |
+
+
+## 2026-12-06 — Stable hardening execution baseline
+
+| Item | Status at audit | Next action |
+|---|---|---|
+| Main baseline | Verified: `c93d20aaf0386056fff69ecc9054cf6a58dde195` | Re-pin exact SHA for each test run |
+| Manifest/release | `releaseCertified=false`; `BLOCKED_PENDING_REAL_WORLD_ACCEPTANCE` | Keep blocked until all P70 gates have evidence |
+| P296–P298 | Present in main and tests | Add missing current-main status to historical tracker; verify exact-head tests |
+| Runtime CI #1420 | App verification completed; final candidate auto-commit step failed | S0.1 serialize canonical writer; rerun exact HEAD |
+| P130/P131 auth-storage boundary | Review required: P130 stores auth session data in its local storage key; P131 has generic secret scanning/migration | S1.1 test token key detection, safe migration, logout and expiry without data loss |
+| P130/P170 backup | Implemented owners exist; clean-device/two-device acceptance not assumed | Test RLS, backup, restore, conflict, quota and offline recovery |
+| P70 manual gates | 14 remain open per acceptance matrix | Close only with reviewed real-world evidence |
+| Documentation freshness | Roadmap/Tracker lag current P296–P298 | Keep additive records synchronized with source/test evidence |
+
+No new feature is marked complete by this audit. Detailed phases and pass criteria: `CANVIO_STABLE_COMPLETION_PLAN.md`.
