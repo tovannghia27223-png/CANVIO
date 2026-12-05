@@ -5210,3 +5210,14 @@ Unsplash/Shutterstock/Adobe Stock (cần proxy + khóa trả phí; mẫu Worker 
 
 ## Test cũ đã chỉnh theo Home P293 (2026-12-05)
 - `tests/p145/run-p150-browser.py`, `run-p230-browser.py`, `tests/p250/…`, `tests/p262/…` kiểm giao diện Home/nút cũ; P293 đã thay Home và hệ nút (khối cũ chỉ ẩn bằng CSS). Các test nay kiểm API còn tồn tại / bỏ qua phần nút cũ khi có `CVGatewayHomeP293`.
+
+
+## 2026-12-06 — Stable completion/security reconciliation (plan branch)
+
+- Current audit base: main `c93d20aaf0386056fff69ecc9054cf6a58dde195`; manifest candidate `23.3.112-p239-p248-studio-pro`; release remains `BLOCKED_PENDING_REAL_WORLD_ACCEPTANCE` and `releaseCertified=false`.
+- Do not treat the 2026-12-05 runtime run #1420 as an application runtime failure: its only failed step was the final automatic candidate commit/promotion. E1 browser safety checks completed 45/45; Pages deployment for the current main SHA completed successfully. Re-run exact HEAD after workflow serialization.
+- Reconcile the existing security owners rather than adding another security module: P130 owns cloud authentication/E2E encryption; P131 owns credential audit, sanitizers and export redaction; P35 owns PIN lock; P170 owns local/cloud asset backup. Explicitly audit the P130 auth session key (access/refresh tokens) against P131 storage scanning/migration; E2E document encryption does not itself protect auth tokens at rest.
+- P130/P170 synchronization and recovery claims must remain bounded by their actual implementation and tests. Verify RLS with separate accounts, anon denial, expiry/sign-out, backup restore and clean-device recovery before claiming production safety.
+- The Roadmap and Completion Tracker lag mainline P296–P298. Add new status entries additively; preserve historical notes and all existing module/data owners.
+- See `CANVIO_STABLE_COMPLETION_PLAN.md` for the phased all-scope plan, risk register, exact test matrix, stable merge policy and Definition of Done. Immediate implementation ticket S0.1 is workflow writer serialization; S1.1 is P130/P131 session-storage reconciliation.
+- This is a planning/audit addendum only. It does not certify CANVIO Stable, close any P70 manual gate, or authorize direct main changes.
