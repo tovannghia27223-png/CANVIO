@@ -13,6 +13,8 @@ with sync_playwright() as p:
         pg.goto('http://127.0.0.1:%d/index.html'%h.server_address[1],wait_until='commit');pg.wait_for_function('!!(window.CV&&window.CVCompactTabsP298)',timeout=120000);pg.wait_for_timeout(1500)
         for n in ('webEngine','videoStudio','videoEngine'):
             pg.evaluate('n=>CV.go(n)',n);pg.wait_for_timeout(1500)
+            try: pg.wait_for_function('n=>document.querySelectorAll("#page-"+n+" > .c298-tabs .c298-tab").length>=3',arg=n,timeout=10000)
+            except Exception: pass
             tabs=pg.evaluate('n=>document.querySelectorAll("#page-"+n+" > .c298-tabs .c298-tab").length',n)
             ck(name+' '+n+' có tab nhóm',tabs>=3)
             pg.evaluate('n=>document.querySelector("#page-"+n+" .c298-tab[data-c298k=all]").click()',n);pg.wait_for_timeout(300)
