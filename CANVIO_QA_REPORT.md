@@ -1151,3 +1151,13 @@ Chạy CI thật trên GitHub cho PR #107; thử trên Chrome thật, bàn phím
 - Applied the existing P287 normalizer to canonical index.html. It changed exactly 3 declarations: sidebar icon 17→16px, PIN lock icon 30→32px, mobile PIN heading 23→24px.
 - Added three P283 source assertions. Hosted correction run 47169530870: P287 PASS; P283 source contract PASS; commit 62a867b1b123b63f926f9579ee913e952923da91.
 - This is source-level verification only. No claim of physical-browser, Safari/Firefox, assistive-tech or production acceptance. The correction is on a review branch pending merge; the manifest/production deployment must be refreshed by the canonical hosted workflow after merge.
+
+
+## 2026-12-06 — Stable completion/security audit note
+
+- Audited current main SHA `c93d20aaf0386056fff69ecc9054cf6a58dde195`; manifest candidate `23.3.112-p239-p248-studio-pro`; release remains blocked and uncertified.
+- Runtime run #1420: the only failed step was automatic candidate commit/promotion. E1 browser safety completed 45/45. Current-main Pages deployment run #545 succeeded. These results do not close P70 manual gates.
+- Current documentation lag: Roadmap latest P283.1; Tracker latest P285.2, while main contains P296/P297/P298. This addendum records the discrepancy; do not rewrite history.
+- Security review priority: P130 auth access/refresh session storage vs P131 credential audit/migration; RLS account isolation; sign-out/expiry; key export/import; secret-free logs/exports. E2E encryption of cloud documents is not a substitute for auth-token storage controls.
+- Immediate S0.1: serialize canonical workflow writes and remove competing auto-promotion. S1.1: P130/P131 session-storage hardening. Then data recovery, import/export, existing-workspace regression, cross-browser/accessibility and real-media/performance validation.
+- See `CANVIO_STABLE_COMPLETION_PLAN.md` for the complete test matrix, stable merge policy and Definition of Done. No release certification is claimed.
