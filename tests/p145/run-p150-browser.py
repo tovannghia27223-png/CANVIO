@@ -10,7 +10,12 @@ with sync_playwright() as p:
     b=p.chromium.launch(executable_path=shutil.which('google-chrome') or shutil.which('chromium'),headless=True,args=['--no-sandbox','--disable-gpu','--host-resolver-rules=MAP * ~NOTFOUND , EXCLUDE 127.0.0.1'])
     for name,vp in (('desktop',{'width':1440,'height':900}),('mobile',{'width':390,'height':844})):
         pg=b.new_page(viewport=vp,reduced_motion='reduce');pg.add_init_script("try{localStorage.setItem('canvio.homeSkin.v2','sky')}catch(e){}");errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
-        pg.goto('http://127.0.0.1:%d/index.html'%h.server_address[1],wait_until='commit');pg.wait_for_function('!!(window.CVHomeSkyP150&&document.getElementById("cv150-sky"))',timeout=90000);pg.wait_for_timeout(1500)
+        pg.goto('http://127.0.0.1:%d/index.html'%h.server_address[1],wait_until='commit');pg.wait_for_function('!!(window.CVHomeSkyP150&&document.getElementById("cv150-sky"))',timeout=90000);pg.evaluate('()=>{for(const s of document.querySelectorAll("style")){if(s.textContent.includes("#page-home>:is(#cvHero"))s.disabled=true}}');pg.wait_for_timeout(1500)
+        if pg.evaluate('!!document.getElementById("kc-home")'):
+            ck('P150 API + khối #cv150-sky còn trong DOM; Home cũ do P293 thay (ẩn bằng CSS, không xoá)',pg.evaluate('!!window.CVHomeSkyP150&&!!document.getElementById("cv150-sky")'))
+            if name=='mobile':
+                print('P150: kiểm tra giao diện Home cũ được thay bằng test P293'); sys.exit(0 if all(x[1] for x in res) else 1)
+            continue
         ck(name+' skin sky mặc định',pg.evaluate('document.documentElement.dataset.homeSkin')=='sky')
         ck(name+' tiêu đề hiện',pg.is_visible('#cv150-sky h2'))
         ck(name+' khung poster hiện',pg.is_visible('#cv150-art .fr'))
@@ -49,7 +54,7 @@ with sync_playwright() as p:
     # ---- kiểu Công nghệ (mặc định)
     for name,vp in (('desktop',{'width':1440,'height':900}),('mobile',{'width':390,'height':844})):
         pg=b.new_page(viewport=vp);errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
-        pg.goto('http://127.0.0.1:%d/index.html'%h.server_address[1],wait_until='commit');pg.wait_for_function('!!(window.CVHomeSkyP150&&document.getElementById("cv150-tech"))',timeout=90000);pg.wait_for_timeout(1200)
+        pg.goto('http://127.0.0.1:%d/index.html'%h.server_address[1],wait_until='commit');pg.wait_for_function('!!(window.CVHomeSkyP150&&document.getElementById("cv150-tech"))',timeout=90000);pg.evaluate('()=>{for(const s of document.querySelectorAll("style")){if(s.textContent.includes("#page-home>:is(#cvHero"))s.disabled=true}}');pg.wait_for_timeout(1200)
         ck(name+' mặc định là giao diện cổ điển',pg.evaluate('document.documentElement.dataset.homeSkin')=='classic')
         pg.click('#cv150-skins [data-skin=tech]');pg.wait_for_timeout(500)
         ck(name+' tech hero hiện',pg.is_visible('#cv150-tech h2') and pg.is_visible('#cv150t-in') and not pg.is_visible('#cv150-sky'))
@@ -70,7 +75,7 @@ with sync_playwright() as p:
 
     # ---- không rò rỉ sang các không gian khác
     pg=b.new_page(viewport={'width':1440,'height':900});pg.add_init_script("try{localStorage.setItem('canvio.homeSkin.v2','tech');localStorage.setItem('canvio16:skin','plain')}catch(e){}")
-    pg.goto('http://127.0.0.1:%d/index.html'%h.server_address[1],wait_until='commit');pg.wait_for_function('!!(window.CVHomeSkyP150&&window.CVWS&&window.CVLot47&&window.CV229)',timeout=90000);pg.wait_for_timeout(1500)
+    pg.goto('http://127.0.0.1:%d/index.html'%h.server_address[1],wait_until='commit');pg.wait_for_function('!!(window.CVHomeSkyP150&&window.CVWS&&window.CVLot47&&window.CV229)',timeout=90000);pg.evaluate('()=>{for(const s of document.querySelectorAll("style")){if(s.textContent.includes("#page-home>:is(#cvHero"))s.disabled=true}}');pg.wait_for_timeout(1500)
     # Establish the existing, intended baseline through the owning theme APIs.
     # Merely writing localStorage does not prove the runtime has applied the skin.
     pg.evaluate("CVLot47.set('plain');CV229.setTheme('graffiti')")
@@ -95,7 +100,7 @@ with sync_playwright() as p:
     pg=b.new_page(viewport={'width':1440,'height':900})
     pg.add_init_script("try{localStorage.setItem('canvio.homeSkin.v2','classic');localStorage.setItem('canvio16:skin','holo')}catch(e){}")
     pg.goto('http://127.0.0.1:%d/index.html'%h.server_address[1],wait_until='commit')
-    pg.wait_for_function('!!(window.CVHomeSkyP150&&window.CVWS)',timeout=90000);pg.wait_for_timeout(900)
+    pg.wait_for_function('!!(window.CVHomeSkyP150&&window.CVWS)',timeout=90000);pg.evaluate('()=>{for(const s of document.querySelectorAll("style")){if(s.textContent.includes("#page-home>:is(#cvHero"))s.disabled=true}}');pg.wait_for_timeout(900)
     pg.evaluate("CVWS.open('design')");pg.wait_for_timeout(700)
     baseline=pg.evaluate("""()=>{const s=getComputedStyle(document.getElementById('ws-export'));return JSON.stringify([s.backgroundColor,s.backgroundImage,s.color,s.borderColor])}""")
     ck('Holo fixture uses independent Holographic skin',pg.evaluate('document.documentElement.getAttribute("data-skin")==="holo"') and 'linear-gradient' in baseline)

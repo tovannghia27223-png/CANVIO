@@ -2,31 +2,41 @@
  "format": "CANVIO_P143_BOOT_ORDER_GRAPH",
  "version": 1,
  "purpose": "Heuristic boot-order graph from the inline inventory. forwardReferences are reads of a global that only a later script defines.",
- "scriptCount": 188,
- "edgeCount": 204,
+ "scriptCount": 241,
+ "edgeCount": 219,
  "summary": {
-  "leafStandalone": 48,
-  "orderedDependent": 138,
+  "leafStandalone": 88,
+  "orderedDependent": 151,
   "reviewForwardReference": 2,
   "forwardReferenceCount": 2
  },
  "forwardReferences": [
   {
    "reader": "canvio101-lib-loader",
-   "readerOrder": 0,
+   "readerOrder": 1,
    "global": "CV",
-   "providerOrder": 1
+   "providerOrder": 2
   },
   {
    "reader": "canvio18-native-engines",
-   "readerOrder": 57,
+   "readerOrder": 58,
    "global": "CVUnifiedLayers",
-   "providerOrder": 60
+   "providerOrder": 61
   }
  ],
  "nodes": [
   {
    "order": 0,
+   "id": "canvio-p286-boot",
+   "bytes": 424,
+   "provides": [],
+   "dependsOnOrders": [],
+   "forwardReads": [],
+   "unresolvedReads": [],
+   "extractionClass": "leaf-standalone"
+  },
+  {
+   "order": 1,
    "id": "canvio101-lib-loader",
    "bytes": 1352,
    "provides": [
@@ -41,9 +51,9 @@
    "extractionClass": "review-forward-reference"
   },
   {
-   "order": 1,
+   "order": 2,
    "id": null,
-   "bytes": 397475,
+   "bytes": 402387,
    "provides": [
     "CV",
     "CV190PosterSamples",
@@ -56,28 +66,14 @@
    "extractionClass": "leaf-standalone"
   },
   {
-   "order": 2,
+   "order": 3,
    "id": "canvio-gemini-module",
    "bytes": 9280,
    "provides": [
     "GeminiAPI"
    ],
    "dependsOnOrders": [
-    1
-   ],
-   "forwardReads": [],
-   "unresolvedReads": [],
-   "extractionClass": "ordered-dependent"
-  },
-  {
-   "order": 3,
-   "id": "canvio10-portfolio-module",
-   "bytes": 5883,
-   "provides": [
-    "CANVIO_PORTFOLIO"
-   ],
-   "dependsOnOrders": [
-    1
+    2
    ],
    "forwardReads": [],
    "unresolvedReads": [],
@@ -85,13 +81,13 @@
   },
   {
    "order": 4,
-   "id": "canvio-artcraft-module",
-   "bytes": 9450,
+   "id": "canvio10-portfolio-module",
+   "bytes": 5883,
    "provides": [
-    "ArtCraft"
+    "CANVIO_PORTFOLIO"
    ],
    "dependsOnOrders": [
-    1
+    2
    ],
    "forwardReads": [],
    "unresolvedReads": [],
@@ -99,13 +95,13 @@
   },
   {
    "order": 5,
-   "id": "canvio-shotcraft-module",
-   "bytes": 13933,
+   "id": "canvio-artcraft-module",
+   "bytes": 9450,
    "provides": [
-    "ShotCraft"
+    "ArtCraft"
    ],
    "dependsOnOrders": [
-    1
+    2
    ],
    "forwardReads": [],
    "unresolvedReads": [],
@@ -113,6 +109,20 @@
   },
   {
    "order": 6,
+   "id": "canvio-shotcraft-module",
+   "bytes": 13933,
+   "provides": [
+    "ShotCraft"
+   ],
+   "dependsOnOrders": [
+    2
+   ],
+   "forwardReads": [],
+   "unresolvedReads": [],
+   "extractionClass": "ordered-dependent"
+  },
+  {
+   "order": 7,
    "id": "canvio10-release-meta",
    "bytes": 460,
    "provides": [
@@ -124,7 +134,7 @@
    "extractionClass": "leaf-standalone"
   },
   {
-   "order": 7,
+   "order": 8,
    "id": "canvio-hrvisual-module",
    "bytes": 28993,
    "provides": [
@@ -132,19 +142,7 @@
     "HRVisual"
    ],
    "dependsOnOrders": [
-    1
-   ],
-   "forwardReads": [],
-   "unresolvedReads": [],
-   "extractionClass": "ordered-dependent"
-  },
-  {
-   "order": 8,
-   "id": "canvio102-skin-module",
-   "bytes": 17062,
-   "provides": [],
-   "dependsOnOrders": [
-    1
+    2
    ],
    "forwardReads": [],
    "unresolvedReads": [],
@@ -152,6 +150,18 @@
   },
   {
    "order": 9,
+   "id": "canvio102-skin-module",
+   "bytes": 17062,
+   "provides": [],
+   "dependsOnOrders": [
+    2
+   ],
+   "forwardReads": [],
+   "unresolvedReads": [],
+   "extractionClass": "ordered-dependent"
+  },
+  {
+   "order": 10,
    "id": "canvio101-hardening-module",
    "bytes": 56921,
    "provides": [
@@ -161,23 +171,8 @@
     "CVZip"
    ],
    "dependsOnOrders": [
-    1,
-    2
-   ],
-   "forwardReads": [],
-   "unresolvedReads": [],
-   "extractionClass": "ordered-dependent"
-  },
-  {
-   "order": 10,
-   "id": "canvio-one-module",
-   "bytes": 39255,
-   "provides": [
-    "CVOne"
-   ],
-   "dependsOnOrders": [
-    1,
-    2
+    2,
+    3
    ],
    "forwardReads": [],
    "unresolvedReads": [],
@@ -185,6 +180,21 @@
   },
   {
    "order": 11,
+   "id": "canvio-one-module",
+   "bytes": 39255,
+   "provides": [
+    "CVOne"
+   ],
+   "dependsOnOrders": [
+    2,
+    3
+   ],
+   "forwardReads": [],
+   "unresolvedReads": [],
+   "extractionClass": "ordered-dependent"
+  },
+  {
+   "order": 12,
    "id": "canvio-hub-module",
    "bytes": 141437,
    "provides": [
@@ -195,24 +205,8 @@
     "CVStudioCore"
    ],
    "dependsOnOrders": [
-    1,
-    2
-   ],
-   "forwardReads": [],
-   "unresolvedReads": [],
-   "extractionClass": "ordered-dependent"
-  },
-  {
-   "order": 12,
-   "id": "canvio-lot56",
-   "bytes": 32789,
-   "provides": [
-    "CV190TemplateState",
-    "CVLot56"
-   ],
-   "dependsOnOrders": [
-    1,
-    2
+    2,
+    3
    ],
    "forwardReads": [],
    "unresolvedReads": [],
@@ -220,6 +214,22 @@
   },
   {
    "order": 13,
+   "id": "canvio-lot56",
+   "bytes": 32789,
+   "provides": [
+    "CV190TemplateState",
+    "CVLot56"
+   ],
+   "dependsOnOrders": [
+    2,
+    3
+   ],
+   "forwardReads": [],
+   "unresolvedReads": [],
+   "extractionClass": "ordered-dependent"
+  },
+  {
+   "order": 14,
    "id": "canvio-lot7",
    "bytes": 1744,
    "provides": [],
@@ -229,26 +239,11 @@
    "extractionClass": "leaf-standalone"
   },
   {
-   "order": 14,
+   "order": 15,
    "id": "canvio-lot8",
    "bytes": 9990,
    "provides": [],
    "dependsOnOrders": [
-    1
-   ],
-   "forwardReads": [],
-   "unresolvedReads": [],
-   "extractionClass": "ordered-dependent"
-  },
-  {
-   "order": 15,
-   "id": "canvio-lot9",
-   "bytes": 14089,
-   "provides": [
-    "CVPublish"
-   ],
-   "dependsOnOrders": [
-    1,
     2
    ],
    "forwardReads": [],
@@ -257,13 +252,14 @@
   },
   {
    "order": 16,
-   "id": "canvio-lot10",
-   "bytes": 16458,
+   "id": "canvio-lot9",
+   "bytes": 14089,
    "provides": [
-    "CVLot10"
+    "CVPublish"
    ],
    "dependsOnOrders": [
-    1
+    2,
+    3
    ],
    "forwardReads": [],
    "unresolvedReads": [],
@@ -271,13 +267,13 @@
   },
   {
    "order": 17,
-   "id": "canvio-lot11",
-   "bytes": 7588,
+   "id": "canvio-lot10",
+   "bytes": 16458,
    "provides": [
-    "CVLot11"
+    "CVLot10"
    ],
    "dependsOnOrders": [
-    1
+    2
    ],
    "forwardReads": [],
    "unresolvedReads": [],
@@ -285,13 +281,13 @@
   },
   {
    "order": 18,
-   "id": "canvio-lot12",
-   "bytes": 9211,
+   "id": "canvio-lot11",
+   "bytes": 7588,
    "provides": [
-    "CVLot12"
+    "CVLot11"
    ],
    "dependsOnOrders": [
-    1
+    2
    ],
    "forwardReads": [],
    "unresolvedReads": [],
@@ -299,13 +295,13 @@
   },
   {
    "order": 19,
-   "id": "canvio-lot13",
-   "bytes": 7323,
+   "id": "canvio-lot12",
+   "bytes": 9211,
    "provides": [
-    "CVLot13"
+    "CVLot12"
    ],
    "dependsOnOrders": [
-    1
+    2
    ],
    "forwardReads": [],
    "unresolvedReads": [],
@@ -313,13 +309,13 @@
   },
   {
    "order": 20,
-   "id": "canvio-lot14",
-   "bytes": 15318,
+   "id": "canvio-lot13",
+   "bytes": 7323,
    "provides": [
-    "CVLot14"
+    "CVLot13"
    ],
    "dependsOnOrders": [
-    1
+    2
    ],
    "forwardReads": [],
    "unresolvedReads": [],
@@ -327,13 +323,13 @@
   },
   {
    "order": 21,
-   "id": "canvio-lot15",
-   "bytes": 39784,
+   "id": "canvio-lot14",
+   "bytes": 15318,
    "provides": [
-    "CVLot15"
+    "CVLot14"
    ],
    "dependsOnOrders": [
-    1
+    2
    ],
    "forwardReads": [],
    "unresolvedReads": [],
@@ -341,13 +337,13 @@
   },
   {
    "order": 22,
-   "id": "canvio-lot20",
-   "bytes": 8526,
+   "id": "canvio-lot15",
+   "bytes": 39784,
    "provides": [
-    "CVPages"
+    "CVLot15"
    ],
    "dependsOnOrders": [
-    1
+    2
    ],
    "forwardReads": [],
    "unresolvedReads": [],
@@ -355,14 +351,13 @@
   },
   {
    "order": 23,
-   "id": "canvio-lot21",
-   "bytes": 16255,
+   "id": "canvio-lot20",
+   "bytes": 8526,
    "provides": [
-    "CVShell"
+    "CVPages"
    ],
    "dependsOnOrders": [
-    1,
-    11
+    2
    ],
    "forwardReads": [],
    "unresolvedReads": [],
@@ -370,15 +365,14 @@
   },
   {
    "order": 24,
-   "id": "canvio-lot22",
-   "bytes": 9597,
+   "id": "canvio-lot21",
+   "bytes": 16255,
    "provides": [
-    "CANVIO_MAP",
-    "CVLot22"
+    "CVShell"
    ],
    "dependsOnOrders": [
-    1,
-    11
+    2,
+    12
    ],
    "forwardReads": [],
    "unresolvedReads": [],
@@ -386,6 +380,22 @@
   },
   {
    "order": 25,
+   "id": "canvio-lot22",
+   "bytes": 9597,
+   "provides": [
+    "CANVIO_MAP",
+    "CVLot22"
+   ],
+   "dependsOnOrders": [
+    2,
+    12
+   ],
+   "forwardReads": [],
+   "unresolvedReads": [],
+   "extractionClass": "ordered-dependent"
+  },
+  {
+   "order": 26,
    "id": "canvio-lot23",
    "bytes": 21579,
    "provides": [
@@ -394,22 +404,7 @@
     "__cvFontInline"
    ],
    "dependsOnOrders": [
-    1
-   ],
-   "forwardReads": [],
-   "unresolvedReads": [],
-   "extractionClass": "ordered-dependent"
-  },
-  {
-   "order": 26,
-   "id": "canvio-lot24",
-   "bytes": 16525,
-   "provides": [
-    "CVLot24",
-    "__paK"
-   ],
-   "dependsOnOrders": [
-    1
+    2
    ],
    "forwardReads": [],
    "unresolvedReads": [],
@@ -417,14 +412,14 @@
   },
   {
    "order": 27,
-   "id": "canvio-lot25",
-   "bytes": 7153,
+   "id": "canvio-lot24",
+   "bytes": 16525,
    "provides": [
-    "CVLot25"
+    "CVLot24",
+    "__paK"
    ],
    "dependsOnOrders": [
-    1,
-    11
+    2
    ],
    "forwardReads": [],
    "unresolvedReads": [],
@@ -432,15 +427,14 @@
   },
   {
    "order": 28,
-   "id": "canvio-lot26",
-   "bytes": 16529,
+   "id": "canvio-lot25",
+   "bytes": 7153,
    "provides": [
-    "CVLot26",
-    "__cvImg"
+    "CVLot25"
    ],
    "dependsOnOrders": [
-    1,
-    11
+    2,
+    12
    ],
    "forwardReads": [],
    "unresolvedReads": [],
@@ -448,14 +442,15 @@
   },
   {
    "order": 29,
-   "id": "canvio-lot27",
-   "bytes": 16855,
+   "id": "canvio-lot26",
+   "bytes": 16529,
    "provides": [
-    "CVLot27"
+    "CVLot26",
+    "__cvImg"
    ],
    "dependsOnOrders": [
-    1,
-    2
+    2,
+    12
    ],
    "forwardReads": [],
    "unresolvedReads": [],
@@ -463,13 +458,14 @@
   },
   {
    "order": 30,
-   "id": "canvio-lot28",
-   "bytes": 11700,
+   "id": "canvio-lot27",
+   "bytes": 16855,
    "provides": [
-    "CVWS"
+    "CVLot27"
    ],
    "dependsOnOrders": [
-    1
+    2,
+    3
    ],
    "forwardReads": [],
    "unresolvedReads": [],
@@ -477,58 +473,12 @@
   },
   {
    "order": 31,
-   "id": "canvio-lot29",
-   "bytes": 16844,
+   "id": "canvio-lot28",
+   "bytes": 11700,
    "provides": [
-    "CVStore"
+    "CVWS"
    ],
    "dependsOnOrders": [
-    1,
-    30
-   ],
-   "forwardReads": [],
-   "unresolvedReads": [],
-   "extractionClass": "ordered-dependent"
-  },
-  {
-   "order": 32,
-   "id": "canvio-lot30",
-   "bytes": 11981,
-   "provides": [
-    "CVExport"
-   ],
-   "dependsOnOrders": [
-    1,
-    30
-   ],
-   "forwardReads": [],
-   "unresolvedReads": [],
-   "extractionClass": "ordered-dependent"
-  },
-  {
-   "order": 33,
-   "id": "canvio-lot31",
-   "bytes": 7732,
-   "provides": [
-    "CVCmd"
-   ],
-   "dependsOnOrders": [
-    1,
-    30
-   ],
-   "forwardReads": [],
-   "unresolvedReads": [],
-   "extractionClass": "ordered-dependent"
-  },
-  {
-   "order": 34,
-   "id": "canvio-lot32",
-   "bytes": 10901,
-   "provides": [
-    "CVJobs"
-   ],
-   "dependsOnOrders": [
-    1,
     2
    ],
    "forwardReads": [],
@@ -536,14 +486,60 @@
    "extractionClass": "ordered-dependent"
   },
   {
-   "order": 35,
-   "id": "canvio-lot33",
-   "bytes": 32680,
+   "order": 32,
+   "id": "canvio-lot29",
+   "bytes": 16844,
    "provides": [
-    "CVParts"
+    "CVStore"
    ],
    "dependsOnOrders": [
-    1
+    2,
+    31
+   ],
+   "forwardReads": [],
+   "unresolvedReads": [],
+   "extractionClass": "ordered-dependent"
+  },
+  {
+   "order": 33,
+   "id": "canvio-lot30",
+   "bytes": 11981,
+   "provides": [
+    "CVExport"
+   ],
+   "dependsOnOrders": [
+    2,
+    31
+   ],
+   "forwardReads": [],
+   "unresolvedReads": [],
+   "extractionClass": "ordered-dependent"
+  },
+  {
+   "order": 34,
+   "id": "canvio-lot31",
+   "bytes": 7732,
+   "provides": [
+    "CVCmd"
+   ],
+   "dependsOnOrders": [
+    2,
+    31
+   ],
+   "forwardReads": [],
+   "unresolvedReads": [],
+   "extractionClass": "ordered-dependent"
+  },
+  {
+   "order": 35,
+   "id": "canvio-lot32",
+   "bytes": 10901,
+   "provides": [
+    "CVJobs"
+   ],
+   "dependsOnOrders": [
+    2,
+    3
    ],
    "forwardReads": [],
    "unresolvedReads": [],
@@ -551,16 +547,13 @@
   },
   {
    "order": 36,
-   "id": "canvio-lot34",
-   "bytes": 9511,
+   "id": "canvio-lot33",
+   "bytes": 32680,
    "provides": [
-    "CANVIO_MAP",
-    "CVOnboard"
+    "CVParts"
    ],
    "dependsOnOrders": [
-    1,
-    11,
-    30
+    2
    ],
    "forwardReads": [],
    "unresolvedReads": [],
@@ -568,14 +561,16 @@
   },
   {
    "order": 37,
-   "id": "canvio-lot35",
-   "bytes": 42779,
+   "id": "canvio-lot34",
+   "bytes": 9511,
    "provides": [
-    "CVShield"
+    "CANVIO_MAP",
+    "CVOnboard"
    ],
    "dependsOnOrders": [
-    1,
-    30
+    2,
+    12,
+    31
    ],
    "forwardReads": [],
    "unresolvedReads": [],
@@ -583,13 +578,14 @@
   },
   {
    "order": 38,
-   "id": "canvio-lot38",
-   "bytes": 24435,
+   "id": "canvio-lot35",
+   "bytes": 42793,
    "provides": [
-    "CVLot38"
+    "CVShield"
    ],
    "dependsOnOrders": [
-    1
+    2,
+    31
    ],
    "forwardReads": [],
    "unresolvedReads": [],
@@ -597,14 +593,13 @@
   },
   {
    "order": 39,
-   "id": "canvio-lot39",
-   "bytes": 13734,
+   "id": "canvio-lot38",
+   "bytes": 24435,
    "provides": [
-    "CVLot39"
+    "CVLot38"
    ],
    "dependsOnOrders": [
-    1,
-    11
+    2
    ],
    "forwardReads": [],
    "unresolvedReads": [],
@@ -612,13 +607,14 @@
   },
   {
    "order": 40,
-   "id": "canvio-lot40",
-   "bytes": 1942,
+   "id": "canvio-lot39",
+   "bytes": 13734,
    "provides": [
-    "CVLot40"
+    "CVLot39"
    ],
    "dependsOnOrders": [
-    1
+    2,
+    12
    ],
    "forwardReads": [],
    "unresolvedReads": [],
@@ -626,13 +622,13 @@
   },
   {
    "order": 41,
-   "id": "canvio-lot41",
-   "bytes": 3031,
+   "id": "canvio-lot40",
+   "bytes": 1942,
    "provides": [
-    "CVLot41"
+    "CVLot40"
    ],
    "dependsOnOrders": [
-    1
+    2
    ],
    "forwardReads": [],
    "unresolvedReads": [],
@@ -640,13 +636,13 @@
   },
   {
    "order": 42,
-   "id": "canvio-lot42",
-   "bytes": 4932,
+   "id": "canvio-lot41",
+   "bytes": 3031,
    "provides": [
-    "CVLot42"
+    "CVLot41"
    ],
    "dependsOnOrders": [
-    1
+    2
    ],
    "forwardReads": [],
    "unresolvedReads": [],
@@ -654,13 +650,13 @@
   },
   {
    "order": 43,
-   "id": "canvio-lot43",
-   "bytes": 4172,
+   "id": "canvio-lot42",
+   "bytes": 4932,
    "provides": [
-    "CVLot43"
+    "CVLot42"
    ],
    "dependsOnOrders": [
-    1
+    2
    ],
    "forwardReads": [],
    "unresolvedReads": [],
@@ -668,13 +664,13 @@
   },
   {
    "order": 44,
-   "id": "canvio-lot44",
-   "bytes": 2772,
+   "id": "canvio-lot43",
+   "bytes": 4172,
    "provides": [
-    "CVLot44"
+    "CVLot43"
    ],
    "dependsOnOrders": [
-    1
+    2
    ],
    "forwardReads": [],
    "unresolvedReads": [],
@@ -682,13 +678,13 @@
   },
   {
    "order": 45,
-   "id": "canvio-lot45",
-   "bytes": 12602,
+   "id": "canvio-lot44",
+   "bytes": 2772,
    "provides": [
-    "CVLot45"
+    "CVLot44"
    ],
    "dependsOnOrders": [
-    1
+    2
    ],
    "forwardReads": [],
    "unresolvedReads": [],
@@ -696,14 +692,13 @@
   },
   {
    "order": 46,
-   "id": "canvio-lot46",
-   "bytes": 6953,
+   "id": "canvio-lot45",
+   "bytes": 12602,
    "provides": [
-    "CVHealth",
-    "CVLot46"
+    "CVLot45"
    ],
    "dependsOnOrders": [
-    1
+    2
    ],
    "forwardReads": [],
    "unresolvedReads": [],
@@ -711,14 +706,14 @@
   },
   {
    "order": 47,
-   "id": "canvio-lot47",
-   "bytes": 4744,
+   "id": "canvio-lot46",
+   "bytes": 6953,
    "provides": [
-    "CVLot47"
+    "CVHealth",
+    "CVLot46"
    ],
    "dependsOnOrders": [
-    1,
-    11
+    2
    ],
    "forwardReads": [],
    "unresolvedReads": [],
@@ -726,13 +721,14 @@
   },
   {
    "order": 48,
-   "id": "canvio-lot48",
-   "bytes": 4978,
+   "id": "canvio-lot47",
+   "bytes": 4744,
    "provides": [
-    "CVLot48"
+    "CVLot47"
    ],
    "dependsOnOrders": [
-    1
+    2,
+    12
    ],
    "forwardReads": [],
    "unresolvedReads": [],
@@ -740,14 +736,13 @@
   },
   {
    "order": 49,
-   "id": "canvio-lot49",
-   "bytes": 3306,
+   "id": "canvio-lot48",
+   "bytes": 4978,
    "provides": [
-    "CVLot49"
+    "CVLot48"
    ],
    "dependsOnOrders": [
-    1,
-    11
+    2
    ],
    "forwardReads": [],
    "unresolvedReads": [],
@@ -755,13 +750,14 @@
   },
   {
    "order": 50,
-   "id": "canvio-lot50",
-   "bytes": 2328,
+   "id": "canvio-lot49",
+   "bytes": 3306,
    "provides": [
-    "CVLot50"
+    "CVLot49"
    ],
    "dependsOnOrders": [
-    1
+    2,
+    12
    ],
    "forwardReads": [],
    "unresolvedReads": [],
@@ -769,8 +765,22 @@
   },
   {
    "order": 51,
+   "id": "canvio-lot50",
+   "bytes": 2328,
+   "provides": [
+    "CVLot50"
+   ],
+   "dependsOnOrders": [
+    2
+   ],
+   "forwardReads": [],
+   "unresolvedReads": [],
+   "extractionClass": "ordered-dependent"
+  },
+  {
+   "order": 52,
    "id": "canvio-lot51",
-   "bytes": 1571,
+   "bytes": 1585,
    "provides": [
     "CVLot51",
     "Export",
@@ -779,22 +789,7 @@
     "Templates"
    ],
    "dependsOnOrders": [
-    1
-   ],
-   "forwardReads": [],
-   "unresolvedReads": [],
-   "extractionClass": "ordered-dependent"
-  },
-  {
-   "order": 52,
-   "id": "canvio-lot53",
-   "bytes": 22349,
-   "provides": [
-    "CVLot53",
-    "CVWeb"
-   ],
-   "dependsOnOrders": [
-    1
+    2
    ],
    "forwardReads": [],
    "unresolvedReads": [],
@@ -802,13 +797,13 @@
   },
   {
    "order": 53,
-   "id": "canvio-styledna",
-   "bytes": 37603,
+   "id": "canvio-lot53",
+   "bytes": 22349,
    "provides": [
-    "CVStyleDNA"
+    "CVLot53",
+    "CVWeb"
    ],
    "dependsOnOrders": [
-    1,
     2
    ],
    "forwardReads": [],
@@ -817,14 +812,14 @@
   },
   {
    "order": 54,
-   "id": "canvio-guide",
-   "bytes": 24950,
+   "id": "canvio-styledna",
+   "bytes": 37603,
    "provides": [
-    "CVGuide"
+    "CVStyleDNA"
    ],
    "dependsOnOrders": [
-    1,
-    2
+    2,
+    3
    ],
    "forwardReads": [],
    "unresolvedReads": [],
@@ -832,14 +827,14 @@
   },
   {
    "order": 55,
-   "id": "canvio-creative-hub-module",
-   "bytes": 29270,
+   "id": "canvio-guide",
+   "bytes": 24950,
    "provides": [
-    "CVCreativeHub"
+    "CVGuide"
    ],
    "dependsOnOrders": [
-    1,
-    2
+    2,
+    3
    ],
    "forwardReads": [],
    "unresolvedReads": [],
@@ -847,14 +842,14 @@
   },
   {
    "order": 56,
-   "id": "canvio17-shared-core",
-   "bytes": 30302,
+   "id": "canvio-creative-hub-module",
+   "bytes": 29270,
    "provides": [
-    "CVCreativeCore"
+    "CVCreativeHub"
    ],
    "dependsOnOrders": [
-    1,
-    51
+    2,
+    3
    ],
    "forwardReads": [],
    "unresolvedReads": [],
@@ -862,6 +857,21 @@
   },
   {
    "order": 57,
+   "id": "canvio17-shared-core",
+   "bytes": 30302,
+   "provides": [
+    "CVCreativeCore"
+   ],
+   "dependsOnOrders": [
+    2,
+    52
+   ],
+   "forwardReads": [],
+   "unresolvedReads": [],
+   "extractionClass": "ordered-dependent"
+  },
+  {
+   "order": 58,
    "id": "canvio18-native-engines",
    "bytes": 100752,
    "provides": [
@@ -869,8 +879,8 @@
     "CVNativeSuite"
    ],
    "dependsOnOrders": [
-    1,
-    2
+    2,
+    3
    ],
    "forwardReads": [
     "CVUnifiedLayers"
@@ -879,7 +889,7 @@
    "extractionClass": "review-forward-reference"
   },
   {
-   "order": 58,
+   "order": 59,
    "id": "canvio18-global-design-toolkit",
    "bytes": 88002,
    "provides": [
@@ -887,23 +897,8 @@
     "__cvgLayoutRange"
    ],
    "dependsOnOrders": [
-    1,
-    57
-   ],
-   "forwardReads": [],
-   "unresolvedReads": [],
-   "extractionClass": "ordered-dependent"
-  },
-  {
-   "order": 59,
-   "id": "canvio185-creative-system-library",
-   "bytes": 28247,
-   "provides": [
-    "CVDesignSystem"
-   ],
-   "dependsOnOrders": [
-    1,
-    57
+    2,
+    58
    ],
    "forwardReads": [],
    "unresolvedReads": [],
@@ -911,13 +906,14 @@
   },
   {
    "order": 60,
-   "id": "canvio186-unified-layers-history",
-   "bytes": 24056,
+   "id": "canvio185-creative-system-library",
+   "bytes": 28247,
    "provides": [
-    "CVUnifiedLayers"
+    "CVDesignSystem"
    ],
    "dependsOnOrders": [
-    1
+    2,
+    58
    ],
    "forwardReads": [],
    "unresolvedReads": [],
@@ -925,14 +921,13 @@
   },
   {
    "order": 61,
-   "id": "canvio187-persistent-projects",
-   "bytes": 32349,
+   "id": "canvio186-unified-layers-history",
+   "bytes": 24056,
    "provides": [
-    "CANVIOPersistentProjects"
+    "CVUnifiedLayers"
    ],
    "dependsOnOrders": [
-    1,
-    60
+    2
    ],
    "forwardReads": [],
    "unresolvedReads": [],
@@ -940,16 +935,13 @@
   },
   {
    "order": 62,
-   "id": "canvio189-universal-context-editing",
-   "bytes": 70327,
+   "id": "canvio187-persistent-projects",
+   "bytes": 32912,
    "provides": [
-    "CANVIOContextWorkspace"
+    "CANVIOPersistentProjects"
    ],
    "dependsOnOrders": [
-    1,
-    52,
-    57,
-    60,
+    2,
     61
    ],
    "forwardReads": [],
@@ -958,15 +950,17 @@
   },
   {
    "order": 63,
-   "id": "canvio190-template-motion-site-ai",
-   "bytes": 43889,
+   "id": "canvio189-universal-context-editing",
+   "bytes": 70327,
    "provides": [
-    "CV190Library",
-    "CV190TemplateState"
+    "CANVIOContextWorkspace"
    ],
    "dependsOnOrders": [
-    1,
-    57
+    2,
+    53,
+    58,
+    61,
+    62
    ],
    "forwardReads": [],
    "unresolvedReads": [],
@@ -974,6 +968,22 @@
   },
   {
    "order": 64,
+   "id": "canvio190-template-motion-site-ai",
+   "bytes": 43889,
+   "provides": [
+    "CV190Library",
+    "CV190TemplateState"
+   ],
+   "dependsOnOrders": [
+    2,
+    58
+   ],
+   "forwardReads": [],
+   "unresolvedReads": [],
+   "extractionClass": "ordered-dependent"
+  },
+  {
+   "order": 65,
    "id": "canvio191-reference-showcase",
    "bytes": 641418,
    "provides": [
@@ -985,28 +995,14 @@
    "extractionClass": "leaf-standalone"
   },
   {
-   "order": 65,
+   "order": 66,
    "id": "canvio193-video-references",
    "bytes": 171329,
    "provides": [
     "CVRefSites"
    ],
    "dependsOnOrders": [
-    1
-   ],
-   "forwardReads": [],
-   "unresolvedReads": [],
-   "extractionClass": "ordered-dependent"
-  },
-  {
-   "order": 66,
-   "id": "canvio217-faithful-3d",
-   "bytes": 118855,
-   "provides": [
-    "CVFaithful"
-   ],
-   "dependsOnOrders": [
-    1
+    2
    ],
    "forwardReads": [],
    "unresolvedReads": [],
@@ -1014,6 +1010,20 @@
   },
   {
    "order": 67,
+   "id": "canvio217-faithful-3d",
+   "bytes": 118855,
+   "provides": [
+    "CVFaithful"
+   ],
+   "dependsOnOrders": [
+    2
+   ],
+   "forwardReads": [],
+   "unresolvedReads": [],
+   "extractionClass": "ordered-dependent"
+  },
+  {
+   "order": 68,
    "id": "canvio200-unified-control-plane",
    "bytes": 43783,
    "provides": [
@@ -1023,23 +1033,9 @@
     "fetch"
    ],
    "dependsOnOrders": [
-    1,
     2,
-    61
-   ],
-   "forwardReads": [],
-   "unresolvedReads": [],
-   "extractionClass": "ordered-dependent"
-  },
-  {
-   "order": 68,
-   "id": "canvio201-ops-intelligence",
-   "bytes": 37379,
-   "provides": [
-    "CANVIOOpsIntelligence"
-   ],
-   "dependsOnOrders": [
-    1
+    3,
+    62
    ],
    "forwardReads": [],
    "unresolvedReads": [],
@@ -1047,11 +1043,13 @@
   },
   {
    "order": 69,
-   "id": "canvio21-capcut-integration",
-   "bytes": 4893,
-   "provides": [],
+   "id": "canvio201-ops-intelligence",
+   "bytes": 37379,
+   "provides": [
+    "CANVIOOpsIntelligence"
+   ],
    "dependsOnOrders": [
-    1
+    2
    ],
    "forwardReads": [],
    "unresolvedReads": [],
@@ -1059,6 +1057,18 @@
   },
   {
    "order": 70,
+   "id": "canvio21-capcut-integration",
+   "bytes": 4893,
+   "provides": [],
+   "dependsOnOrders": [
+    2
+   ],
+   "forwardReads": [],
+   "unresolvedReads": [],
+   "extractionClass": "ordered-dependent"
+  },
+  {
+   "order": 71,
    "id": "canvio217-platform-foundation",
    "bytes": 39033,
    "provides": [
@@ -1069,22 +1079,8 @@
     "CANVIOWorkflowIntelligence"
    ],
    "dependsOnOrders": [
-    1,
-    61
-   ],
-   "forwardReads": [],
-   "unresolvedReads": [],
-   "extractionClass": "ordered-dependent"
-  },
-  {
-   "order": 71,
-   "id": "canvio218-tool-parity",
-   "bytes": 19732,
-   "provides": [
-    "CVToolParity"
-   ],
-   "dependsOnOrders": [
-    1
+    2,
+    62
    ],
    "forwardReads": [],
    "unresolvedReads": [],
@@ -1092,13 +1088,13 @@
   },
   {
    "order": 72,
-   "id": "canvio222-video-scopes",
-   "bytes": 11207,
+   "id": "canvio218-tool-parity",
+   "bytes": 19732,
    "provides": [
-    "CVVideoScopes"
+    "CVToolParity"
    ],
    "dependsOnOrders": [
-    1
+    2
    ],
    "forwardReads": [],
    "unresolvedReads": [],
@@ -1106,13 +1102,13 @@
   },
   {
    "order": 73,
-   "id": "canvio218-design-tools",
-   "bytes": 42134,
+   "id": "canvio222-video-scopes",
+   "bytes": 11528,
    "provides": [
-    "CVDesignTools"
+    "CVVideoScopes"
    ],
    "dependsOnOrders": [
-    1
+    2
    ],
    "forwardReads": [],
    "unresolvedReads": [],
@@ -1120,13 +1116,13 @@
   },
   {
    "order": 74,
-   "id": "canvio219-photo-tools",
-   "bytes": 37191,
+   "id": "canvio218-design-tools",
+   "bytes": 42134,
    "provides": [
-    "CVPhotoTools"
+    "CVDesignTools"
    ],
    "dependsOnOrders": [
-    1
+    2
    ],
    "forwardReads": [],
    "unresolvedReads": [],
@@ -1134,6 +1130,20 @@
   },
   {
    "order": 75,
+   "id": "canvio219-photo-tools",
+   "bytes": 37191,
+   "provides": [
+    "CVPhotoTools"
+   ],
+   "dependsOnOrders": [
+    2
+   ],
+   "forwardReads": [],
+   "unresolvedReads": [],
+   "extractionClass": "ordered-dependent"
+  },
+  {
+   "order": 76,
    "id": "canvio219-shape-anim",
    "bytes": 292274,
    "provides": [
@@ -1153,25 +1163,10 @@
     "CVVideoPreflight"
    ],
    "dependsOnOrders": [
-    1,
-    57,
-    60,
-    61
-   ],
-   "forwardReads": [],
-   "unresolvedReads": [],
-   "extractionClass": "ordered-dependent"
-  },
-  {
-   "order": 76,
-   "id": "cv239-professional-render-queue",
-   "bytes": 11742,
-   "provides": [
-    "CANVIO_BUILD",
-    "CVRenderQueue"
-   ],
-   "dependsOnOrders": [
-    1
+    2,
+    58,
+    61,
+    62
    ],
    "forwardReads": [],
    "unresolvedReads": [],
@@ -1179,15 +1174,14 @@
   },
   {
    "order": 77,
-   "id": "cv2310-extended-studios",
-   "bytes": 30740,
+   "id": "cv239-professional-render-queue",
+   "bytes": 11742,
    "provides": [
     "CANVIO_BUILD",
-    "CVStudioSuite2310"
+    "CVRenderQueue"
    ],
    "dependsOnOrders": [
-    1,
-    57
+    2
    ],
    "forwardReads": [],
    "unresolvedReads": [],
@@ -1195,8 +1189,24 @@
   },
   {
    "order": 78,
+   "id": "cv2310-extended-studios",
+   "bytes": 30740,
+   "provides": [
+    "CANVIO_BUILD",
+    "CVStudioSuite2310"
+   ],
+   "dependsOnOrders": [
+    2,
+    58
+   ],
+   "forwardReads": [],
+   "unresolvedReads": [],
+   "extractionClass": "ordered-dependent"
+  },
+  {
+   "order": 79,
    "id": null,
-   "bytes": 514274,
+   "bytes": 514271,
    "provides": [
     "CANVIOPluginRegistryStudio",
     "CANVIO_BUILD",
@@ -1246,10 +1256,10 @@
     "__cvP30Installed"
    ],
    "dependsOnOrders": [
-    51,
-    57,
-    60,
-    61
+    52,
+    58,
+    61,
+    62
    ],
    "forwardReads": [],
    "unresolvedReads": [
@@ -1258,7 +1268,7 @@
    "extractionClass": "ordered-dependent"
   },
   {
-   "order": 79,
+   "order": 80,
    "id": "canvio-phase-completion-suite",
    "bytes": 31773,
    "provides": [
@@ -1268,16 +1278,16 @@
     "CVWebsiteMotionBuilder"
    ],
    "dependsOnOrders": [
-    2,
-    60,
-    78
+    3,
+    61,
+    79
    ],
    "forwardReads": [],
    "unresolvedReads": [],
    "extractionClass": "ordered-dependent"
   },
   {
-   "order": 80,
+   "order": 81,
    "id": "canvio-p55-runtime-release-gate",
    "bytes": 20122,
    "provides": [
@@ -1292,7 +1302,7 @@
    "extractionClass": "leaf-standalone"
   },
   {
-   "order": 81,
+   "order": 82,
    "id": "canvio-p56-portable-archive-preflight",
    "bytes": 10509,
    "provides": [
@@ -1305,7 +1315,7 @@
    "extractionClass": "leaf-standalone"
   },
   {
-   "order": 82,
+   "order": 83,
    "id": "canvio-p57-native-persistence-audit",
    "bytes": 9001,
    "provides": [
@@ -1317,21 +1327,21 @@
    "extractionClass": "leaf-standalone"
   },
   {
-   "order": 83,
+   "order": 84,
    "id": "canvio-p58-media-export-acceptance",
    "bytes": 4690,
    "provides": [
     "CANVIOExportAcceptance"
    ],
    "dependsOnOrders": [
-    78
+    79
    ],
    "forwardReads": [],
    "unresolvedReads": [],
    "extractionClass": "ordered-dependent"
   },
   {
-   "order": 84,
+   "order": 85,
    "id": "canvio-p59-whisper-runtime-acceptance",
    "bytes": 3164,
    "provides": [
@@ -1343,7 +1353,7 @@
    "extractionClass": "leaf-standalone"
   },
   {
-   "order": 85,
+   "order": 86,
    "id": "canvio-p60-accessibility-screening",
    "bytes": 5502,
    "provides": [
@@ -1355,7 +1365,7 @@
    "extractionClass": "leaf-standalone"
   },
   {
-   "order": 86,
+   "order": 87,
    "id": "canvio-p61-hosting-security-audit",
    "bytes": 3311,
    "provides": [
@@ -1367,7 +1377,7 @@
    "extractionClass": "leaf-standalone"
   },
   {
-   "order": 87,
+   "order": 88,
    "id": "canvio-p62-phase1-release-gate",
    "bytes": 4539,
    "provides": [
@@ -1380,7 +1390,7 @@
    "extractionClass": "leaf-standalone"
   },
   {
-   "order": 88,
+   "order": 89,
    "id": "canvio-p62-phase1-dashboard",
    "bytes": 6690,
    "provides": [],
@@ -1390,9 +1400,9 @@
    "extractionClass": "leaf-standalone"
   },
   {
-   "order": 89,
+   "order": 90,
    "id": "canvio-p63-p67-main",
-   "bytes": 76068,
+   "bytes": 76056,
    "provides": [
     "CANVIOAICreativeWorkflow",
     "CANVIOAdvancedTimeline",
@@ -1403,16 +1413,16 @@
     "CANVIO_BUILD"
    ],
    "dependsOnOrders": [
-    51,
-    57,
-    78
+    52,
+    58,
+    79
    ],
    "forwardReads": [],
    "unresolvedReads": [],
    "extractionClass": "ordered-dependent"
   },
   {
-   "order": 90,
+   "order": 91,
    "id": "canvio-p68-p70-main",
    "bytes": 35043,
    "provides": [
@@ -1428,9 +1438,9 @@
    "extractionClass": "leaf-standalone"
   },
   {
-   "order": 91,
+   "order": 92,
    "id": "canvio-p90-p96-main",
-   "bytes": 41294,
+   "bytes": 41289,
    "provides": [
     "CANVIOUXSuite",
     "CANVIO_BUILD"
@@ -1441,30 +1451,15 @@
    "extractionClass": "leaf-standalone"
   },
   {
-   "order": 92,
+   "order": 93,
    "id": null,
-   "bytes": 44848,
+   "bytes": 44851,
    "provides": [
     "CANVIOVideoUXSuite",
     "CANVIO_BUILD"
    ],
    "dependsOnOrders": [
-    78
-   ],
-   "forwardReads": [],
-   "unresolvedReads": [],
-   "extractionClass": "ordered-dependent"
-  },
-  {
-   "order": 93,
-   "id": "canvio-p104-module",
-   "bytes": 21630,
-   "provides": [
-    "CANVIOKenBurnsSuite",
-    "CANVIO_BUILD"
-   ],
-   "dependsOnOrders": [
-    78
+    79
    ],
    "forwardReads": [],
    "unresolvedReads": [],
@@ -1472,6 +1467,21 @@
   },
   {
    "order": 94,
+   "id": "canvio-p104-module",
+   "bytes": 21631,
+   "provides": [
+    "CANVIOKenBurnsSuite",
+    "CANVIO_BUILD"
+   ],
+   "dependsOnOrders": [
+    79
+   ],
+   "forwardReads": [],
+   "unresolvedReads": [],
+   "extractionClass": "ordered-dependent"
+  },
+  {
+   "order": 95,
    "id": "canvio-p87-cv-docx",
    "bytes": 18295,
    "provides": [
@@ -1484,7 +1494,7 @@
    "extractionClass": "leaf-standalone"
   },
   {
-   "order": 95,
+   "order": 96,
    "id": "canvio-p82-p84-vector-pdf",
    "bytes": 36986,
    "provides": [
@@ -1492,25 +1502,7 @@
     "CANVIO_BUILD"
    ],
    "dependsOnOrders": [
-    78
-   ],
-   "forwardReads": [],
-   "unresolvedReads": [],
-   "extractionClass": "ordered-dependent"
-  },
-  {
-   "order": 96,
-   "id": "canvio-p76-p77-p83-brand",
-   "bytes": 49954,
-   "provides": [
-    "CANVIOBrandDNA",
-    "CANVIO_BUILD"
-   ],
-   "dependsOnOrders": [
-    51,
-    52,
-    60,
-    78
+    79
    ],
    "forwardReads": [],
    "unresolvedReads": [],
@@ -1518,17 +1510,17 @@
   },
   {
    "order": 97,
-   "id": "canvio-p75-logo-studio",
-   "bytes": 27759,
+   "id": "canvio-p76-p77-p83-brand",
+   "bytes": 49954,
    "provides": [
-    "CANVIOLogoStudio",
+    "CANVIOBrandDNA",
     "CANVIO_BUILD"
    ],
    "dependsOnOrders": [
-    51,
-    57,
-    60,
-    78
+    52,
+    53,
+    61,
+    79
    ],
    "forwardReads": [],
    "unresolvedReads": [],
@@ -1536,14 +1528,17 @@
   },
   {
    "order": 98,
-   "id": "canvio-p79-webcodecs",
-   "bytes": 26423,
+   "id": "canvio-p75-logo-studio",
+   "bytes": 27759,
    "provides": [
-    "CANVIOWebCodecsExport",
+    "CANVIOLogoStudio",
     "CANVIO_BUILD"
    ],
    "dependsOnOrders": [
-    78
+    52,
+    58,
+    61,
+    79
    ],
    "forwardReads": [],
    "unresolvedReads": [],
@@ -1551,14 +1546,14 @@
   },
   {
    "order": 99,
-   "id": "canvio-p80-whisper-webgpu",
-   "bytes": 4113,
+   "id": "canvio-p79-webcodecs",
+   "bytes": 26700,
    "provides": [
-    "CANVIOWhisperP80",
+    "CANVIOWebCodecsExport",
     "CANVIO_BUILD"
    ],
    "dependsOnOrders": [
-    78
+    79
    ],
    "forwardReads": [],
    "unresolvedReads": [],
@@ -1566,14 +1561,14 @@
   },
   {
    "order": 100,
-   "id": "canvio-p89-template-multisize",
-   "bytes": 22526,
+   "id": "canvio-p80-whisper-webgpu",
+   "bytes": 4113,
    "provides": [
-    "CANVIOP89Suite",
+    "CANVIOWhisperP80",
     "CANVIO_BUILD"
    ],
    "dependsOnOrders": [
-    78
+    79
    ],
    "forwardReads": [],
    "unresolvedReads": [],
@@ -1581,14 +1576,14 @@
   },
   {
    "order": 101,
-   "id": "canvio-p86-cv-vector-pdf",
-   "bytes": 13831,
+   "id": "canvio-p89-template-multisize",
+   "bytes": 22526,
    "provides": [
-    "CANVIOCVPDF",
+    "CANVIOP89Suite",
     "CANVIO_BUILD"
    ],
    "dependsOnOrders": [
-    78
+    79
    ],
    "forwardReads": [],
    "unresolvedReads": [],
@@ -1596,14 +1591,14 @@
   },
   {
    "order": 102,
-   "id": "canvio-p78-motion-checklist",
-   "bytes": 21306,
+   "id": "canvio-p86-cv-vector-pdf",
+   "bytes": 13831,
    "provides": [
-    "CANVIOMotionChecklistP78",
+    "CANVIOCVPDF",
     "CANVIO_BUILD"
    ],
    "dependsOnOrders": [
-    78
+    79
    ],
    "forwardReads": [],
    "unresolvedReads": [],
@@ -1611,6 +1606,21 @@
   },
   {
    "order": 103,
+   "id": "canvio-p78-motion-checklist",
+   "bytes": 21306,
+   "provides": [
+    "CANVIOMotionChecklistP78",
+    "CANVIO_BUILD"
+   ],
+   "dependsOnOrders": [
+    79
+   ],
+   "forwardReads": [],
+   "unresolvedReads": [],
+   "extractionClass": "ordered-dependent"
+  },
+  {
+   "order": 104,
    "id": "canvio-p72-glb-viewer",
    "bytes": 23987,
    "provides": [
@@ -1623,7 +1633,7 @@
    "extractionClass": "leaf-standalone"
   },
   {
-   "order": 104,
+   "order": 105,
    "id": "canvio-p73-offline-site",
    "bytes": 17580,
    "provides": [
@@ -1631,22 +1641,7 @@
     "CANVIO_BUILD"
    ],
    "dependsOnOrders": [
-    78
-   ],
-   "forwardReads": [],
-   "unresolvedReads": [],
-   "extractionClass": "ordered-dependent"
-  },
-  {
-   "order": 105,
-   "id": "canvio-p103-sfx-library",
-   "bytes": 12958,
-   "provides": [
-    "CANVIOP103Sfx",
-    "CANVIO_BUILD"
-   ],
-   "dependsOnOrders": [
-    78
+    79
    ],
    "forwardReads": [],
    "unresolvedReads": [],
@@ -1654,13 +1649,14 @@
   },
   {
    "order": 106,
-   "id": "canvio-p102-background-removal",
-   "bytes": 9672,
+   "id": "canvio-p103-sfx-library",
+   "bytes": 12958,
    "provides": [
-    "CANVIOBackgroundRemovalP102"
+    "CANVIOP103Sfx",
+    "CANVIO_BUILD"
    ],
    "dependsOnOrders": [
-    78
+    79
    ],
    "forwardReads": [],
    "unresolvedReads": [],
@@ -1668,15 +1664,13 @@
   },
   {
    "order": 107,
-   "id": "canvio-p105-p107-depth-parallax",
-   "bytes": 44178,
+   "id": "canvio-p102-background-removal",
+   "bytes": 9815,
    "provides": [
-    "CANVIODepthParallaxP105",
-    "CANVIO_BUILD"
+    "CANVIOBackgroundRemovalP102"
    ],
    "dependsOnOrders": [
-    51,
-    78
+    79
    ],
    "forwardReads": [],
    "unresolvedReads": [],
@@ -1684,8 +1678,24 @@
   },
   {
    "order": 108,
+   "id": "canvio-p105-p107-depth-parallax",
+   "bytes": 44178,
+   "provides": [
+    "CANVIODepthParallaxP105",
+    "CANVIO_BUILD"
+   ],
+   "dependsOnOrders": [
+    52,
+    79
+   ],
+   "forwardReads": [],
+   "unresolvedReads": [],
+   "extractionClass": "ordered-dependent"
+  },
+  {
+   "order": 109,
    "id": "canvio-p102-p105-worker-assets-r1",
-   "bytes": 2906,
+   "bytes": 2912,
    "provides": [
     "CANVIO_BUILD"
    ],
@@ -1695,7 +1705,7 @@
    "extractionClass": "leaf-standalone"
   },
   {
-   "order": 109,
+   "order": 110,
    "id": "canvio-p74-p81-three-viewer",
    "bytes": 25834,
    "provides": [
@@ -1707,7 +1717,7 @@
    "extractionClass": "leaf-standalone"
   },
   {
-   "order": 110,
+   "order": 111,
    "id": "canvio-p85-module",
    "bytes": 33673,
    "provides": [
@@ -1719,30 +1729,15 @@
    "extractionClass": "leaf-standalone"
   },
   {
-   "order": 111,
+   "order": 112,
    "id": "canvio-lot109",
-   "bytes": 5327,
+   "bytes": 6719,
    "provides": [
     "CANVIOStudioSwitcherP109"
    ],
    "dependsOnOrders": [
-    30,
-    78
-   ],
-   "forwardReads": [],
-   "unresolvedReads": [],
-   "extractionClass": "ordered-dependent"
-  },
-  {
-   "order": 112,
-   "id": "canvio-lot110",
-   "bytes": 6592,
-   "provides": [
-    "CANVIOHubP110"
-   ],
-   "dependsOnOrders": [
-    30,
-    78
+    31,
+    79
    ],
    "forwardReads": [],
    "unresolvedReads": [],
@@ -1750,14 +1745,14 @@
   },
   {
    "order": 113,
-   "id": "canvio-lot111",
-   "bytes": 3804,
+   "id": "canvio-lot110",
+   "bytes": 6592,
    "provides": [
-    "CANVIOStudioShellP111"
+    "CANVIOHubP110"
    ],
    "dependsOnOrders": [
-    30,
-    78
+    31,
+    79
    ],
    "forwardReads": [],
    "unresolvedReads": [],
@@ -1765,14 +1760,14 @@
   },
   {
    "order": 114,
-   "id": "canvio-lot112",
-   "bytes": 969,
+   "id": "canvio-lot111",
+   "bytes": 3804,
    "provides": [
-    "CANVIOStudioSiteP112"
+    "CANVIOStudioShellP111"
    ],
    "dependsOnOrders": [
-    30,
-    78
+    31,
+    79
    ],
    "forwardReads": [],
    "unresolvedReads": [],
@@ -1780,14 +1775,14 @@
   },
   {
    "order": 115,
-   "id": "canvio-lot113",
-   "bytes": 922,
+   "id": "canvio-lot112",
+   "bytes": 969,
    "provides": [
-    "CANVIOStudioMediaP113"
+    "CANVIOStudioSiteP112"
    ],
    "dependsOnOrders": [
-    30,
-    78
+    31,
+    79
    ],
    "forwardReads": [],
    "unresolvedReads": [],
@@ -1795,14 +1790,14 @@
   },
   {
    "order": 116,
-   "id": "canvio-lot114",
-   "bytes": 1966,
+   "id": "canvio-lot113",
+   "bytes": 922,
    "provides": [
-    "CVNavShellP114"
+    "CANVIOStudioMediaP113"
    ],
    "dependsOnOrders": [
-    30,
-    78
+    31,
+    79
    ],
    "forwardReads": [],
    "unresolvedReads": [],
@@ -1810,6 +1805,21 @@
   },
   {
    "order": 117,
+   "id": "canvio-lot114",
+   "bytes": 1966,
+   "provides": [
+    "CVNavShellP114"
+   ],
+   "dependsOnOrders": [
+    31,
+    79
+   ],
+   "forwardReads": [],
+   "unresolvedReads": [],
+   "extractionClass": "ordered-dependent"
+  },
+  {
+   "order": 118,
    "id": "canvio-lot122",
    "bytes": 5960,
    "provides": [
@@ -1821,7 +1831,7 @@
    "extractionClass": "leaf-standalone"
   },
   {
-   "order": 118,
+   "order": 119,
    "id": "canvio-lot123",
    "bytes": 10618,
    "provides": [
@@ -1833,28 +1843,14 @@
    "extractionClass": "leaf-standalone"
   },
   {
-   "order": 119,
+   "order": 120,
    "id": "canvio-lot127",
    "bytes": 7544,
    "provides": [
     "CVEditPlanP127"
    ],
    "dependsOnOrders": [
-    78
-   ],
-   "forwardReads": [],
-   "unresolvedReads": [],
-   "extractionClass": "ordered-dependent"
-  },
-  {
-   "order": 120,
-   "id": "canvio-lot127q",
-   "bytes": 13634,
-   "provides": [
-    "CVEditQualityP127"
-   ],
-   "dependsOnOrders": [
-    78
+    79
    ],
    "forwardReads": [],
    "unresolvedReads": [],
@@ -1862,13 +1858,13 @@
   },
   {
    "order": 121,
-   "id": "canvio-lot127l",
-   "bytes": 9491,
+   "id": "canvio-lot127q",
+   "bytes": 13634,
    "provides": [
-    "CVLoudnessP127"
+    "CVEditQualityP127"
    ],
    "dependsOnOrders": [
-    78
+    79
    ],
    "forwardReads": [],
    "unresolvedReads": [],
@@ -1876,13 +1872,13 @@
   },
   {
    "order": 122,
-   "id": "canvio-lot127t",
-   "bytes": 6935,
+   "id": "canvio-lot127l",
+   "bytes": 9491,
    "provides": [
-    "CVTemplatesP127"
+    "CVLoudnessP127"
    ],
    "dependsOnOrders": [
-    78
+    79
    ],
    "forwardReads": [],
    "unresolvedReads": [],
@@ -1890,6 +1886,20 @@
   },
   {
    "order": 123,
+   "id": "canvio-lot127t",
+   "bytes": 6935,
+   "provides": [
+    "CVTemplatesP127"
+   ],
+   "dependsOnOrders": [
+    79
+   ],
+   "forwardReads": [],
+   "unresolvedReads": [],
+   "extractionClass": "ordered-dependent"
+  },
+  {
+   "order": 124,
    "id": "canvio-lot125f",
    "bytes": 19276,
    "provides": [
@@ -1901,28 +1911,14 @@
    "extractionClass": "leaf-standalone"
   },
   {
-   "order": 124,
+   "order": 125,
    "id": "canvio-lot145c",
-   "bytes": 22498,
+   "bytes": 22828,
    "provides": [
     "CVContentCoreP145"
    ],
    "dependsOnOrders": [
-    78
-   ],
-   "forwardReads": [],
-   "unresolvedReads": [],
-   "extractionClass": "ordered-dependent"
-  },
-  {
-   "order": 125,
-   "id": "canvio-lot132g",
-   "bytes": 26210,
-   "provides": [
-    "CVGifP132"
-   ],
-   "dependsOnOrders": [
-    78
+    79
    ],
    "forwardReads": [],
    "unresolvedReads": [],
@@ -1930,13 +1926,13 @@
   },
   {
    "order": 126,
-   "id": "canvio-lot145s",
-   "bytes": 10557,
+   "id": "canvio-lot132g",
+   "bytes": 26210,
    "provides": [
-    "CVSfxP145"
+    "CVGifP132"
    ],
    "dependsOnOrders": [
-    78
+    79
    ],
    "forwardReads": [],
    "unresolvedReads": [],
@@ -1944,6 +1940,20 @@
   },
   {
    "order": 127,
+   "id": "canvio-lot145s",
+   "bytes": 10557,
+   "provides": [
+    "CVSfxP145"
+   ],
+   "dependsOnOrders": [
+    79
+   ],
+   "forwardReads": [],
+   "unresolvedReads": [],
+   "extractionClass": "ordered-dependent"
+  },
+  {
+   "order": 128,
    "id": "canvio-lot136t",
    "bytes": 26625,
    "provides": [
@@ -1955,7 +1965,7 @@
    "extractionClass": "leaf-standalone"
   },
   {
-   "order": 128,
+   "order": 129,
    "id": "canvio-lot134s",
    "bytes": 9017,
    "provides": [
@@ -1967,28 +1977,14 @@
    "extractionClass": "leaf-standalone"
   },
   {
-   "order": 129,
+   "order": 130,
    "id": "canvio-lot138d",
    "bytes": 13621,
    "provides": [
     "CVDenoiseP138"
    ],
    "dependsOnOrders": [
-    78
-   ],
-   "forwardReads": [],
-   "unresolvedReads": [],
-   "extractionClass": "ordered-dependent"
-  },
-  {
-   "order": 130,
-   "id": "canvio-lot140c",
-   "bytes": 14397,
-   "provides": [
-    "CVChartsP140"
-   ],
-   "dependsOnOrders": [
-    78
+    79
    ],
    "forwardReads": [],
    "unresolvedReads": [],
@@ -1996,13 +1992,13 @@
   },
   {
    "order": 131,
-   "id": "canvio-lot133r",
-   "bytes": 16101,
+   "id": "canvio-lot140c",
+   "bytes": 14397,
    "provides": [
-    "CVResilienceP133"
+    "CVChartsP140"
    ],
    "dependsOnOrders": [
-    78
+    79
    ],
    "forwardReads": [],
    "unresolvedReads": [],
@@ -2010,14 +2006,13 @@
   },
   {
    "order": 132,
-   "id": "canvio-lot144u",
-   "bytes": 27067,
+   "id": "canvio-lot133r",
+   "bytes": 16101,
    "provides": [
-    "CVUxP144",
-    "__cv144Keys"
+    "CVResilienceP133"
    ],
    "dependsOnOrders": [
-    78
+    79
    ],
    "forwardReads": [],
    "unresolvedReads": [],
@@ -2025,6 +2020,21 @@
   },
   {
    "order": 133,
+   "id": "canvio-lot144u",
+   "bytes": 27067,
+   "provides": [
+    "CVUxP144",
+    "__cv144Keys"
+   ],
+   "dependsOnOrders": [
+    79
+   ],
+   "forwardReads": [],
+   "unresolvedReads": [],
+   "extractionClass": "ordered-dependent"
+  },
+  {
+   "order": 134,
    "id": "canvio-lot119e",
    "bytes": 10536,
    "provides": [
@@ -2036,21 +2046,21 @@
    "extractionClass": "leaf-standalone"
   },
   {
-   "order": 134,
+   "order": 135,
    "id": "canvio-lot118w",
    "bytes": 24865,
    "provides": [
     "CVWordmarkP118"
    ],
    "dependsOnOrders": [
-    78
+    79
    ],
    "forwardReads": [],
    "unresolvedReads": [],
    "extractionClass": "ordered-dependent"
   },
   {
-   "order": 135,
+   "order": 136,
    "id": "canvio-lot141f",
    "bytes": 7675,
    "provides": [
@@ -2062,7 +2072,7 @@
    "extractionClass": "leaf-standalone"
   },
   {
-   "order": 136,
+   "order": 137,
    "id": "canvio-lot128o",
    "bytes": 8660,
    "provides": [
@@ -2074,29 +2084,14 @@
    "extractionClass": "leaf-standalone"
   },
   {
-   "order": 137,
+   "order": 138,
    "id": "canvio-lot137s",
    "bytes": 26813,
    "provides": [
     "CVStylesP137"
    ],
    "dependsOnOrders": [
-    57
-   ],
-   "forwardReads": [],
-   "unresolvedReads": [],
-   "extractionClass": "ordered-dependent"
-  },
-  {
-   "order": 138,
-   "id": "canvio-lot114n",
-   "bytes": 5535,
-   "provides": [
-    "CVNavRestoreP114"
-   ],
-   "dependsOnOrders": [
-    30,
-    78
+    58
    ],
    "forwardReads": [],
    "unresolvedReads": [],
@@ -2104,14 +2099,14 @@
   },
   {
    "order": 139,
-   "id": "canvio-lot150h",
-   "bytes": 66802,
+   "id": "canvio-lot114n",
+   "bytes": 5535,
    "provides": [
-    "CVHomeSkyP150",
-    "__cv150HomeScopeObserver"
+    "CVNavRestoreP114"
    ],
    "dependsOnOrders": [
-    30
+    31,
+    79
    ],
    "forwardReads": [],
    "unresolvedReads": [],
@@ -2119,6 +2114,21 @@
   },
   {
    "order": 140,
+   "id": "canvio-lot150h",
+   "bytes": 66792,
+   "provides": [
+    "CVHomeSkyP150",
+    "__cv150HomeScopeObserver"
+   ],
+   "dependsOnOrders": [
+    31
+   ],
+   "forwardReads": [],
+   "unresolvedReads": [],
+   "extractionClass": "ordered-dependent"
+  },
+  {
+   "order": 141,
    "id": "canvio-lot137f",
    "bytes": 8517,
    "provides": [
@@ -2130,30 +2140,15 @@
    "extractionClass": "leaf-standalone"
   },
   {
-   "order": 141,
+   "order": 142,
    "id": "canvio-lot133a",
    "bytes": 6925,
    "provides": [
     "CVAssetStoreP133"
    ],
    "dependsOnOrders": [
-    51,
-    78
-   ],
-   "forwardReads": [],
-   "unresolvedReads": [],
-   "extractionClass": "ordered-dependent"
-  },
-  {
-   "order": 142,
-   "id": "canvio-lot130c",
-   "bytes": 29622,
-   "provides": [
-    "CVCloudP130"
-   ],
-   "dependsOnOrders": [
-    61,
-    78
+    52,
+    79
    ],
    "forwardReads": [],
    "unresolvedReads": [],
@@ -2161,6 +2156,21 @@
   },
   {
    "order": 143,
+   "id": "canvio-lot130c",
+   "bytes": 29622,
+   "provides": [
+    "CVCloudP130"
+   ],
+   "dependsOnOrders": [
+    62,
+    79
+   ],
+   "forwardReads": [],
+   "unresolvedReads": [],
+   "extractionClass": "ordered-dependent"
+  },
+  {
+   "order": 144,
    "id": "canvio-lot146a",
    "bytes": 1937,
    "provides": [
@@ -2172,9 +2182,9 @@
    "extractionClass": "leaf-standalone"
   },
   {
-   "order": 144,
+   "order": 145,
    "id": "canvio-lot151g",
-   "bytes": 5499,
+   "bytes": 6845,
    "provides": [
     "CVContrastGuardP151"
    ],
@@ -2184,7 +2194,7 @@
    "extractionClass": "leaf-standalone"
   },
   {
-   "order": 145,
+   "order": 146,
    "id": "canvio-lot153b",
    "bytes": 26617,
    "provides": [
@@ -2192,22 +2202,8 @@
     "CVSceneStoreP153"
    ],
    "dependsOnOrders": [
-    51,
-    78
-   ],
-   "forwardReads": [],
-   "unresolvedReads": [],
-   "extractionClass": "ordered-dependent"
-  },
-  {
-   "order": 146,
-   "id": "canvio-lot154p",
-   "bytes": 11447,
-   "provides": [
-    "CVPanoramaP154"
-   ],
-   "dependsOnOrders": [
-    78
+    52,
+    79
    ],
    "forwardReads": [],
    "unresolvedReads": [],
@@ -2215,13 +2211,13 @@
   },
   {
    "order": 147,
-   "id": "canvio-lot155s",
-   "bytes": 30429,
+   "id": "canvio-lot154p",
+   "bytes": 11447,
    "provides": [
-    "CVScenePackP155"
+    "CVPanoramaP154"
    ],
    "dependsOnOrders": [
-    78
+    79
    ],
    "forwardReads": [],
    "unresolvedReads": [],
@@ -2229,14 +2225,13 @@
   },
   {
    "order": 148,
-   "id": "canvio-lot159i",
-   "bytes": 4399,
+   "id": "canvio-lot155s",
+   "bytes": 30429,
    "provides": [
-    "CVSceneIntegrationP159"
+    "CVScenePackP155"
    ],
    "dependsOnOrders": [
-    51,
-    78
+    79
    ],
    "forwardReads": [],
    "unresolvedReads": [],
@@ -2244,13 +2239,14 @@
   },
   {
    "order": 149,
-   "id": "canvio-lot160c",
-   "bytes": 15206,
+   "id": "canvio-lot159i",
+   "bytes": 4399,
    "provides": [
-    "CVInspirationCollectionsP160"
+    "CVSceneIntegrationP159"
    ],
    "dependsOnOrders": [
-    78
+    52,
+    79
    ],
    "forwardReads": [],
    "unresolvedReads": [],
@@ -2258,13 +2254,13 @@
   },
   {
    "order": 150,
-   "id": "canvio-lot161s",
-   "bytes": 14986,
+   "id": "canvio-lot160c",
+   "bytes": 15206,
    "provides": [
-    "CVSpatialWorkspaceP161"
+    "CVInspirationCollectionsP160"
    ],
    "dependsOnOrders": [
-    78
+    79
    ],
    "forwardReads": [],
    "unresolvedReads": [],
@@ -2272,13 +2268,13 @@
   },
   {
    "order": 151,
-   "id": "canvio-lot162r",
-   "bytes": 11444,
+   "id": "canvio-lot161s",
+   "bytes": 14986,
    "provides": [
-    "CVReferenceCanvasP162"
+    "CVSpatialWorkspaceP161"
    ],
    "dependsOnOrders": [
-    78
+    79
    ],
    "forwardReads": [],
    "unresolvedReads": [],
@@ -2286,13 +2282,13 @@
   },
   {
    "order": 152,
-   "id": "canvio-lot163c",
-   "bytes": 11270,
+   "id": "canvio-lot162r",
+   "bytes": 11444,
    "provides": [
-    "CVCharacterContinuityP163"
+    "CVReferenceCanvasP162"
    ],
    "dependsOnOrders": [
-    78
+    79
    ],
    "forwardReads": [],
    "unresolvedReads": [],
@@ -2300,6 +2296,20 @@
   },
   {
    "order": 153,
+   "id": "canvio-lot163c",
+   "bytes": 11270,
+   "provides": [
+    "CVCharacterContinuityP163"
+   ],
+   "dependsOnOrders": [
+    79
+   ],
+   "forwardReads": [],
+   "unresolvedReads": [],
+   "extractionClass": "ordered-dependent"
+  },
+  {
+   "order": 154,
    "id": "canvio-lot164s",
    "bytes": 9518,
    "provides": [
@@ -2311,28 +2321,14 @@
    "extractionClass": "leaf-standalone"
   },
   {
-   "order": 154,
+   "order": 155,
    "id": "canvio-lot165w",
    "bytes": 11348,
    "provides": [
     "CVAiWorkflowP165"
    ],
    "dependsOnOrders": [
-    78
-   ],
-   "forwardReads": [],
-   "unresolvedReads": [],
-   "extractionClass": "ordered-dependent"
-  },
-  {
-   "order": 155,
-   "id": "canvio-lot166l",
-   "bytes": 17136,
-   "provides": [
-    "CVLandingStudioP166"
-   ],
-   "dependsOnOrders": [
-    78
+    79
    ],
    "forwardReads": [],
    "unresolvedReads": [],
@@ -2340,6 +2336,20 @@
   },
   {
    "order": 156,
+   "id": "canvio-lot166l",
+   "bytes": 17136,
+   "provides": [
+    "CVLandingStudioP166"
+   ],
+   "dependsOnOrders": [
+    79
+   ],
+   "forwardReads": [],
+   "unresolvedReads": [],
+   "extractionClass": "ordered-dependent"
+  },
+  {
+   "order": 157,
    "id": "canvio-lot159u",
    "bytes": 3779,
    "provides": [
@@ -2351,28 +2361,14 @@
    "extractionClass": "leaf-standalone"
   },
   {
-   "order": 157,
+   "order": 158,
    "id": "canvio-lot167b",
    "bytes": 34471,
    "provides": [
     "CVBlockingP167"
    ],
    "dependsOnOrders": [
-    78
-   ],
-   "forwardReads": [],
-   "unresolvedReads": [],
-   "extractionClass": "ordered-dependent"
-  },
-  {
-   "order": 158,
-   "id": "canvio-lot168m",
-   "bytes": 27641,
-   "provides": [
-    "CVMotionTemplatesP168"
-   ],
-   "dependsOnOrders": [
-    78
+    79
    ],
    "forwardReads": [],
    "unresolvedReads": [],
@@ -2380,13 +2376,13 @@
   },
   {
    "order": 159,
-   "id": "canvio-lot131",
-   "bytes": 28158,
+   "id": "canvio-lot168m",
+   "bytes": 27641,
    "provides": [
-    "CANVIOSecurity"
+    "CVMotionTemplatesP168"
    ],
    "dependsOnOrders": [
-    78
+    79
    ],
    "forwardReads": [],
    "unresolvedReads": [],
@@ -2394,6 +2390,20 @@
   },
   {
    "order": 160,
+   "id": "canvio-lot131",
+   "bytes": 28158,
+   "provides": [
+    "CANVIOSecurity"
+   ],
+   "dependsOnOrders": [
+    79
+   ],
+   "forwardReads": [],
+   "unresolvedReads": [],
+   "extractionClass": "ordered-dependent"
+  },
+  {
+   "order": 161,
    "id": "canvio-lot115",
    "bytes": 1802,
    "provides": [
@@ -2405,28 +2415,14 @@
    "extractionClass": "leaf-standalone"
   },
   {
-   "order": 161,
+   "order": 162,
    "id": "canvio-lot1222",
    "bytes": 8252,
    "provides": [
     "CVUnslopP1222"
    ],
    "dependsOnOrders": [
-    78
-   ],
-   "forwardReads": [],
-   "unresolvedReads": [],
-   "extractionClass": "ordered-dependent"
-  },
-  {
-   "order": 162,
-   "id": "canvio-lot127k",
-   "bytes": 9697,
-   "provides": [
-    "CVDuckSubP127"
-   ],
-   "dependsOnOrders": [
-    78
+    79
    ],
    "forwardReads": [],
    "unresolvedReads": [],
@@ -2434,6 +2430,20 @@
   },
   {
    "order": 163,
+   "id": "canvio-lot127k",
+   "bytes": 9697,
+   "provides": [
+    "CVDuckSubP127"
+   ],
+   "dependsOnOrders": [
+    79
+   ],
+   "forwardReads": [],
+   "unresolvedReads": [],
+   "extractionClass": "ordered-dependent"
+  },
+  {
+   "order": 164,
    "id": "canvio-lot1452",
    "bytes": 21505,
    "provides": [
@@ -2445,7 +2455,7 @@
    "extractionClass": "leaf-standalone"
   },
   {
-   "order": 164,
+   "order": 165,
    "id": "canvio-lot1454b",
    "bytes": 7650,
    "provides": [
@@ -2457,21 +2467,21 @@
    "extractionClass": "leaf-standalone"
   },
   {
-   "order": 165,
+   "order": 166,
    "id": "canvio-lot1454",
    "bytes": 10275,
    "provides": [
     "CVMusicComposerP1454"
    ],
    "dependsOnOrders": [
-    78
+    79
    ],
    "forwardReads": [],
    "unresolvedReads": [],
    "extractionClass": "ordered-dependent"
   },
   {
-   "order": 166,
+   "order": 167,
    "id": "canvio-lot1252",
    "bytes": 14666,
    "provides": [
@@ -2483,9 +2493,9 @@
    "extractionClass": "leaf-standalone"
   },
   {
-   "order": 167,
+   "order": 168,
    "id": "canvio-lot1455",
-   "bytes": 17949,
+   "bytes": 18376,
    "provides": [
     "CVTemplateFactoryP1455"
    ],
@@ -2495,21 +2505,21 @@
    "extractionClass": "leaf-standalone"
   },
   {
-   "order": 168,
+   "order": 169,
    "id": "canvio-lot1272",
    "bytes": 13645,
    "provides": [
     "CVCaptionDirectorP1272"
    ],
    "dependsOnOrders": [
-    78
+    79
    ],
    "forwardReads": [],
    "unresolvedReads": [],
    "extractionClass": "ordered-dependent"
   },
   {
-   "order": 169,
+   "order": 170,
    "id": "canvio-lot1456",
    "bytes": 12032,
    "provides": [
@@ -2521,7 +2531,7 @@
    "extractionClass": "leaf-standalone"
   },
   {
-   "order": 170,
+   "order": 171,
    "id": "canvio-lot1457",
    "bytes": 10783,
    "provides": [
@@ -2533,7 +2543,7 @@
    "extractionClass": "leaf-standalone"
   },
   {
-   "order": 171,
+   "order": 172,
    "id": "canvio-lot1458",
    "bytes": 16357,
    "provides": [
@@ -2545,21 +2555,21 @@
    "extractionClass": "leaf-standalone"
   },
   {
-   "order": 172,
+   "order": 173,
    "id": "canvio-lot145910",
    "bytes": 14535,
    "provides": [
     "CVAssetSearchGateP145910"
    ],
    "dependsOnOrders": [
-    78
+    79
    ],
    "forwardReads": [],
    "unresolvedReads": [],
    "extractionClass": "ordered-dependent"
   },
   {
-   "order": 173,
+   "order": 174,
    "id": "canvio-lot134r",
    "bytes": 16815,
    "provides": [
@@ -2571,28 +2581,14 @@
    "extractionClass": "leaf-standalone"
   },
   {
-   "order": 174,
+   "order": 175,
    "id": "canvio-lot124",
    "bytes": 37530,
    "provides": [
     "CVAutoLayoutP124"
    ],
    "dependsOnOrders": [
-    78
-   ],
-   "forwardReads": [],
-   "unresolvedReads": [],
-   "extractionClass": "ordered-dependent"
-  },
-  {
-   "order": 175,
-   "id": "canvio-lot133p",
-   "bytes": 18920,
-   "provides": [
-    "CVProxyP133"
-   ],
-   "dependsOnOrders": [
-    78
+    79
    ],
    "forwardReads": [],
    "unresolvedReads": [],
@@ -2600,6 +2596,20 @@
   },
   {
    "order": 176,
+   "id": "canvio-lot133p",
+   "bytes": 18920,
+   "provides": [
+    "CVProxyP133"
+   ],
+   "dependsOnOrders": [
+    79
+   ],
+   "forwardReads": [],
+   "unresolvedReads": [],
+   "extractionClass": "ordered-dependent"
+  },
+  {
+   "order": 177,
    "id": "canvio-lot135a",
    "bytes": 26820,
    "provides": [
@@ -2611,21 +2621,21 @@
    "extractionClass": "leaf-standalone"
   },
   {
-   "order": 177,
+   "order": 178,
    "id": "canvio-lot133m",
    "bytes": 11640,
    "provides": [
     "CVMediaOPFSP133"
    ],
    "dependsOnOrders": [
-    78
+    79
    ],
    "forwardReads": [],
    "unresolvedReads": [],
    "extractionClass": "ordered-dependent"
   },
   {
-   "order": 178,
+   "order": 179,
    "id": "canvio-lot139",
    "bytes": 24291,
    "provides": [],
@@ -2635,23 +2645,23 @@
    "extractionClass": "leaf-standalone"
   },
   {
-   "order": 179,
+   "order": 180,
    "id": "canvio-lot120126",
    "bytes": 19052,
    "provides": [
     "CVComfyP120P126"
    ],
    "dependsOnOrders": [
-    78
+    79
    ],
    "forwardReads": [],
    "unresolvedReads": [],
    "extractionClass": "ordered-dependent"
   },
   {
-   "order": 180,
+   "order": 181,
    "id": "canvio-lot119v",
-   "bytes": 11196,
+   "bytes": 12233,
    "provides": [],
    "dependsOnOrders": [],
    "forwardReads": [],
@@ -2659,7 +2669,7 @@
    "extractionClass": "leaf-standalone"
   },
   {
-   "order": 181,
+   "order": 182,
    "id": "canvio-lot119w",
    "bytes": 5394,
    "provides": [],
@@ -2669,21 +2679,21 @@
    "extractionClass": "leaf-standalone"
   },
   {
-   "order": 182,
+   "order": 183,
    "id": "canvio-lot146",
-   "bytes": 15689,
+   "bytes": 15681,
    "provides": [
     "CVHomeCreativeFlowP146"
    ],
    "dependsOnOrders": [
-    78
+    79
    ],
    "forwardReads": [],
    "unresolvedReads": [],
    "extractionClass": "ordered-dependent"
   },
   {
-   "order": 183,
+   "order": 184,
    "id": "canvio-lot169c",
    "bytes": 9186,
    "provides": [
@@ -2695,28 +2705,14 @@
    "extractionClass": "leaf-standalone"
   },
   {
-   "order": 184,
+   "order": 185,
    "id": "canvio-lot170h",
-   "bytes": 22339,
+   "bytes": 27191,
    "provides": [
     "CVStorageHubP170"
    ],
    "dependsOnOrders": [
-    78
-   ],
-   "forwardReads": [],
-   "unresolvedReads": [],
-   "extractionClass": "ordered-dependent"
-  },
-  {
-   "order": 185,
-   "id": "canvio-lot171n",
-   "bytes": 4871,
-   "provides": [
-    "CVNavDrawerP171"
-   ],
-   "dependsOnOrders": [
-    78
+    79
    ],
    "forwardReads": [],
    "unresolvedReads": [],
@@ -2724,6 +2720,20 @@
   },
   {
    "order": 186,
+   "id": "canvio-lot171n",
+   "bytes": 4871,
+   "provides": [
+    "CVNavDrawerP171"
+   ],
+   "dependsOnOrders": [
+    79
+   ],
+   "forwardReads": [],
+   "unresolvedReads": [],
+   "extractionClass": "ordered-dependent"
+  },
+  {
+   "order": 187,
    "id": "canvio-lot132pdf",
    "bytes": 15810,
    "provides": [],
@@ -2733,9 +2743,557 @@
    "extractionClass": "leaf-standalone"
   },
   {
-   "order": 187,
+   "order": 188,
    "id": "canvio-lot230",
-   "bytes": 8961,
+   "bytes": 9920,
+   "provides": [],
+   "dependsOnOrders": [],
+   "forwardReads": [],
+   "unresolvedReads": [],
+   "extractionClass": "leaf-standalone"
+  },
+  {
+   "order": 189,
+   "id": "canvio-lot231",
+   "bytes": 18334,
+   "provides": [],
+   "dependsOnOrders": [
+    79
+   ],
+   "forwardReads": [],
+   "unresolvedReads": [],
+   "extractionClass": "ordered-dependent"
+  },
+  {
+   "order": 190,
+   "id": "canvio-lot232",
+   "bytes": 2317,
+   "provides": [],
+   "dependsOnOrders": [
+    79
+   ],
+   "forwardReads": [],
+   "unresolvedReads": [],
+   "extractionClass": "ordered-dependent"
+  },
+  {
+   "order": 191,
+   "id": "canvio-lot233",
+   "bytes": 7497,
+   "provides": [],
+   "dependsOnOrders": [
+    79
+   ],
+   "forwardReads": [],
+   "unresolvedReads": [],
+   "extractionClass": "ordered-dependent"
+  },
+  {
+   "order": 192,
+   "id": "canvio-lot234",
+   "bytes": 8026,
+   "provides": [],
+   "dependsOnOrders": [],
+   "forwardReads": [],
+   "unresolvedReads": [],
+   "extractionClass": "leaf-standalone"
+  },
+  {
+   "order": 193,
+   "id": "canvio-lot235",
+   "bytes": 4356,
+   "provides": [],
+   "dependsOnOrders": [
+    79
+   ],
+   "forwardReads": [],
+   "unresolvedReads": [],
+   "extractionClass": "ordered-dependent"
+  },
+  {
+   "order": 194,
+   "id": "canvio-lot236",
+   "bytes": 6196,
+   "provides": [],
+   "dependsOnOrders": [],
+   "forwardReads": [],
+   "unresolvedReads": [],
+   "extractionClass": "leaf-standalone"
+  },
+  {
+   "order": 195,
+   "id": "canvio-lot237",
+   "bytes": 20412,
+   "provides": [],
+   "dependsOnOrders": [],
+   "forwardReads": [],
+   "unresolvedReads": [],
+   "extractionClass": "leaf-standalone"
+  },
+  {
+   "order": 196,
+   "id": "canvio-lot239",
+   "bytes": 14388,
+   "provides": [],
+   "dependsOnOrders": [
+    58,
+    79
+   ],
+   "forwardReads": [],
+   "unresolvedReads": [],
+   "extractionClass": "ordered-dependent"
+  },
+  {
+   "order": 197,
+   "id": "canvio-lot240",
+   "bytes": 5112,
+   "provides": [],
+   "dependsOnOrders": [],
+   "forwardReads": [],
+   "unresolvedReads": [],
+   "extractionClass": "leaf-standalone"
+  },
+  {
+   "order": 198,
+   "id": "canvio-lot241",
+   "bytes": 3653,
+   "provides": [],
+   "dependsOnOrders": [],
+   "forwardReads": [],
+   "unresolvedReads": [],
+   "extractionClass": "leaf-standalone"
+  },
+  {
+   "order": 199,
+   "id": "canvio-lot242",
+   "bytes": 10390,
+   "provides": [],
+   "dependsOnOrders": [
+    79
+   ],
+   "forwardReads": [],
+   "unresolvedReads": [],
+   "extractionClass": "ordered-dependent"
+  },
+  {
+   "order": 200,
+   "id": "canvio-lot243",
+   "bytes": 3772,
+   "provides": [],
+   "dependsOnOrders": [],
+   "forwardReads": [],
+   "unresolvedReads": [],
+   "extractionClass": "leaf-standalone"
+  },
+  {
+   "order": 201,
+   "id": "canvio-lot244",
+   "bytes": 3924,
+   "provides": [],
+   "dependsOnOrders": [
+    79
+   ],
+   "forwardReads": [],
+   "unresolvedReads": [],
+   "extractionClass": "ordered-dependent"
+  },
+  {
+   "order": 202,
+   "id": "canvio-lot245",
+   "bytes": 4598,
+   "provides": [],
+   "dependsOnOrders": [
+    79
+   ],
+   "forwardReads": [],
+   "unresolvedReads": [],
+   "extractionClass": "ordered-dependent"
+  },
+  {
+   "order": 203,
+   "id": "canvio-lot246",
+   "bytes": 6760,
+   "provides": [],
+   "dependsOnOrders": [],
+   "forwardReads": [],
+   "unresolvedReads": [],
+   "extractionClass": "leaf-standalone"
+  },
+  {
+   "order": 204,
+   "id": "canvio-lot247",
+   "bytes": 2716,
+   "provides": [],
+   "dependsOnOrders": [],
+   "forwardReads": [],
+   "unresolvedReads": [],
+   "extractionClass": "leaf-standalone"
+  },
+  {
+   "order": 205,
+   "id": "canvio-lot248",
+   "bytes": 6940,
+   "provides": [],
+   "dependsOnOrders": [],
+   "forwardReads": [],
+   "unresolvedReads": [],
+   "extractionClass": "leaf-standalone"
+  },
+  {
+   "order": 206,
+   "id": "canvio-lot239248ui",
+   "bytes": 9426,
+   "provides": [],
+   "dependsOnOrders": [],
+   "forwardReads": [],
+   "unresolvedReads": [],
+   "extractionClass": "leaf-standalone"
+  },
+  {
+   "order": 207,
+   "id": "canvio-lot238",
+   "bytes": 44578,
+   "provides": [],
+   "dependsOnOrders": [],
+   "forwardReads": [],
+   "unresolvedReads": [],
+   "extractionClass": "leaf-standalone"
+  },
+  {
+   "order": 208,
+   "id": "canvio-lot249",
+   "bytes": 183938,
+   "provides": [],
+   "dependsOnOrders": [
+    79
+   ],
+   "forwardReads": [],
+   "unresolvedReads": [],
+   "extractionClass": "ordered-dependent"
+  },
+  {
+   "order": 209,
+   "id": "canvio-lot250",
+   "bytes": 43802,
+   "provides": [],
+   "dependsOnOrders": [
+    79,
+    180
+   ],
+   "forwardReads": [],
+   "unresolvedReads": [],
+   "extractionClass": "ordered-dependent"
+  },
+  {
+   "order": 210,
+   "id": "canvio-lot249pptx",
+   "bytes": 24480,
+   "provides": [],
+   "dependsOnOrders": [],
+   "forwardReads": [],
+   "unresolvedReads": [],
+   "extractionClass": "leaf-standalone"
+  },
+  {
+   "order": 211,
+   "id": "canvio-lot250doc",
+   "bytes": 17653,
+   "provides": [],
+   "dependsOnOrders": [],
+   "forwardReads": [],
+   "unresolvedReads": [],
+   "extractionClass": "leaf-standalone"
+  },
+  {
+   "order": 212,
+   "id": "canvio-lot251hr",
+   "bytes": 12826,
+   "provides": [],
+   "dependsOnOrders": [],
+   "forwardReads": [],
+   "unresolvedReads": [],
+   "extractionClass": "leaf-standalone"
+  },
+  {
+   "order": 213,
+   "id": "canvio-lot255hr",
+   "bytes": 8096,
+   "provides": [],
+   "dependsOnOrders": [],
+   "forwardReads": [],
+   "unresolvedReads": [],
+   "extractionClass": "leaf-standalone"
+  },
+  {
+   "order": 214,
+   "id": "canvio-lot253hr",
+   "bytes": 15361,
+   "provides": [],
+   "dependsOnOrders": [],
+   "forwardReads": [],
+   "unresolvedReads": [],
+   "extractionClass": "leaf-standalone"
+  },
+  {
+   "order": 215,
+   "id": "canvio-lot254hr",
+   "bytes": 31065,
+   "provides": [],
+   "dependsOnOrders": [
+    79
+   ],
+   "forwardReads": [],
+   "unresolvedReads": [],
+   "extractionClass": "ordered-dependent"
+  },
+  {
+   "order": 216,
+   "id": "canvio-lot252hr",
+   "bytes": 33565,
+   "provides": [],
+   "dependsOnOrders": [
+    79
+   ],
+   "forwardReads": [],
+   "unresolvedReads": [],
+   "extractionClass": "ordered-dependent"
+  },
+  {
+   "order": 217,
+   "id": "canvio-lot257",
+   "bytes": 23418,
+   "provides": [],
+   "dependsOnOrders": [],
+   "forwardReads": [],
+   "unresolvedReads": [],
+   "extractionClass": "leaf-standalone"
+  },
+  {
+   "order": 218,
+   "id": "canvio-lot262",
+   "bytes": 12180,
+   "provides": [],
+   "dependsOnOrders": [],
+   "forwardReads": [],
+   "unresolvedReads": [],
+   "extractionClass": "leaf-standalone"
+  },
+  {
+   "order": 219,
+   "id": "canvio-lot258icons",
+   "bytes": 19738,
+   "provides": [],
+   "dependsOnOrders": [],
+   "forwardReads": [],
+   "unresolvedReads": [],
+   "extractionClass": "leaf-standalone"
+  },
+  {
+   "order": 220,
+   "id": "canvio-lot259fonts",
+   "bytes": 16164,
+   "provides": [],
+   "dependsOnOrders": [],
+   "forwardReads": [],
+   "unresolvedReads": [],
+   "extractionClass": "leaf-standalone"
+  },
+  {
+   "order": 221,
+   "id": "canvio-lot260charts",
+   "bytes": 35690,
+   "provides": [],
+   "dependsOnOrders": [],
+   "forwardReads": [],
+   "unresolvedReads": [],
+   "extractionClass": "leaf-standalone"
+  },
+  {
+   "order": 222,
+   "id": "canvio-lot261brand",
+   "bytes": 24730,
+   "provides": [],
+   "dependsOnOrders": [],
+   "forwardReads": [],
+   "unresolvedReads": [],
+   "extractionClass": "leaf-standalone"
+  },
+  {
+   "order": 223,
+   "id": "canvio-lot268",
+   "bytes": 28993,
+   "provides": [],
+   "dependsOnOrders": [],
+   "forwardReads": [],
+   "unresolvedReads": [],
+   "extractionClass": "leaf-standalone"
+  },
+  {
+   "order": 224,
+   "id": "canvio-lot264",
+   "bytes": 40685,
+   "provides": [],
+   "dependsOnOrders": [],
+   "forwardReads": [],
+   "unresolvedReads": [],
+   "extractionClass": "leaf-standalone"
+  },
+  {
+   "order": 225,
+   "id": "canvio-lot264g",
+   "bytes": 36919,
+   "provides": [],
+   "dependsOnOrders": [],
+   "forwardReads": [],
+   "unresolvedReads": [],
+   "extractionClass": "leaf-standalone"
+  },
+  {
+   "order": 226,
+   "id": "canvio-lot264k",
+   "bytes": 30676,
+   "provides": [],
+   "dependsOnOrders": [],
+   "forwardReads": [],
+   "unresolvedReads": [],
+   "extractionClass": "leaf-standalone"
+  },
+  {
+   "order": 227,
+   "id": "canvio-lot280",
+   "bytes": 42447,
+   "provides": [],
+   "dependsOnOrders": [],
+   "forwardReads": [],
+   "unresolvedReads": [],
+   "extractionClass": "leaf-standalone"
+  },
+  {
+   "order": 228,
+   "id": "canvio-lot284",
+   "bytes": 14706,
+   "provides": [],
+   "dependsOnOrders": [],
+   "forwardReads": [],
+   "unresolvedReads": [],
+   "extractionClass": "leaf-standalone"
+  },
+  {
+   "order": 229,
+   "id": "canvio-lot285",
+   "bytes": 10708,
+   "provides": [],
+   "dependsOnOrders": [],
+   "forwardReads": [],
+   "unresolvedReads": [],
+   "extractionClass": "leaf-standalone"
+  },
+  {
+   "order": 230,
+   "id": "canvio-lot285-glb",
+   "bytes": 17726,
+   "provides": [],
+   "dependsOnOrders": [],
+   "forwardReads": [],
+   "unresolvedReads": [],
+   "extractionClass": "leaf-standalone"
+  },
+  {
+   "order": 231,
+   "id": "canvio-lot281",
+   "bytes": 7888,
+   "provides": [],
+   "dependsOnOrders": [],
+   "forwardReads": [],
+   "unresolvedReads": [],
+   "extractionClass": "leaf-standalone"
+  },
+  {
+   "order": 232,
+   "id": "canvio-lot282",
+   "bytes": 12063,
+   "provides": [],
+   "dependsOnOrders": [],
+   "forwardReads": [],
+   "unresolvedReads": [],
+   "extractionClass": "leaf-standalone"
+  },
+  {
+   "order": 233,
+   "id": "canvio-p283-classic-polish",
+   "bytes": 830,
+   "provides": [],
+   "dependsOnOrders": [],
+   "forwardReads": [],
+   "unresolvedReads": [],
+   "extractionClass": "leaf-standalone"
+  },
+  {
+   "order": 234,
+   "id": "canvio-p290",
+   "bytes": 4198,
+   "provides": [],
+   "dependsOnOrders": [],
+   "forwardReads": [],
+   "unresolvedReads": [],
+   "extractionClass": "leaf-standalone"
+  },
+  {
+   "order": 235,
+   "id": "canvio-p291",
+   "bytes": 25928,
+   "provides": [],
+   "dependsOnOrders": [],
+   "forwardReads": [],
+   "unresolvedReads": [],
+   "extractionClass": "leaf-standalone"
+  },
+  {
+   "order": 236,
+   "id": "canvio-p292",
+   "bytes": 36423,
+   "provides": [],
+   "dependsOnOrders": [],
+   "forwardReads": [],
+   "unresolvedReads": [],
+   "extractionClass": "leaf-standalone"
+  },
+  {
+   "order": 237,
+   "id": "canvio-p293",
+   "bytes": 40469,
+   "provides": [],
+   "dependsOnOrders": [
+    79
+   ],
+   "forwardReads": [],
+   "unresolvedReads": [],
+   "extractionClass": "ordered-dependent"
+  },
+  {
+   "order": 238,
+   "id": "canvio-p288",
+   "bytes": 17131,
+   "provides": [],
+   "dependsOnOrders": [],
+   "forwardReads": [],
+   "unresolvedReads": [],
+   "extractionClass": "leaf-standalone"
+  },
+  {
+   "order": 239,
+   "id": "canvio-lot297",
+   "bytes": 8713,
+   "provides": [],
+   "dependsOnOrders": [],
+   "forwardReads": [],
+   "unresolvedReads": [],
+   "extractionClass": "leaf-standalone"
+  },
+  {
+   "order": 240,
+   "id": "canvio-lot298",
+   "bytes": 7942,
    "provides": [],
    "dependsOnOrders": [],
    "forwardReads": [],

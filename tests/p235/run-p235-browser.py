@@ -37,6 +37,7 @@ with sync_playwright() as p:
     ck('Delete removes the selected native clip',page.evaluate("n=>CV.engines.video._state().clips.length===n",after))
     page.keyboard.press('Alt+3')
     ck('Alt+3 focuses the active editor inspector region',page.evaluate("document.querySelector('#cv231-shell-videoEngine .cv231-props').contains(document.activeElement)"))
+    page.evaluate("()=>{const e=document.querySelector('#vtWhisperLang');if(e&&!e.offsetParent){for(const t of document.querySelectorAll('.c296-tab,.c296-rtabs button')){t.click();if(e.offsetParent)break}}}")  # P296 keeps it in a tab pane
     page.locator('#vtWhisperLang').focus()
     was=page.evaluate("CV.engines.video._state().playing")
     page.keyboard.press('Space')

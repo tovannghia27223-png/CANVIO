@@ -1,0 +1,3 @@
+/* CANVIO P295 — sửa chữ mất/khó đọc theo theme. Chỉ dùng token sẵn có (--ink, --cv-on-accent). */
+html body[class*="cv229-theme-"] .cvg-dsg-btn:not(.on):not(.active):not([aria-pressed="true"]){color:var(--ink)}
+html body[class] :is([role="tab"],.tab)[aria-selected="true"]:not(#cv282a#cv282b){color:var(--cv-on-accent,#fff)}

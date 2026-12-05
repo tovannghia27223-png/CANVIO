@@ -1,21 +1,57 @@
 {
   "format": "CANVIO_P143_INLINE_SOURCE_INVENTORY",
   "version": 1,
-  "generatedAt": "2026-12-04T01:20:26.501Z",
+  "generatedAt": "2026-12-05T18:17:18.632Z",
   "source": "restored canonical index.html after hosted workflow integration steps",
   "purpose": "Complete script-tag inventory in browser execution order; known global reference detection is heuristic, not a semantic dependency DAG.",
-  "htmlBytes": 7069685,
-  "scriptTagCount": 233,
-  "inlineScriptCount": 233,
+  "htmlBytes": 7260148,
+  "scriptTagCount": 242,
+  "inlineScriptCount": 242,
   "externalScriptCount": 0,
   "moduleScriptCount": 0,
   "asyncScriptCount": 0,
   "deferScriptCount": 0,
-  "uniqueScriptIds": 230,
+  "uniqueScriptIds": 239,
   "duplicateScriptIds": [],
   "modules": [
     {
       "order": 0,
+      "id": "canvio-p286-boot",
+      "type": "classic",
+      "src": null,
+      "async": false,
+      "defer": false,
+      "noModule": false,
+      "bytes": 424,
+      "sha256": "3b62642c7438e3367d549441de15993ae5f92733f1dc04060a4d6b556b8babb3",
+      "exportedGlobals": [],
+      "globalDeclarations": [],
+      "globalPropertyReads": [
+        "addEventListener"
+      ],
+      "knownGlobalReads": [],
+      "globalReferenceEvidence": {
+        "propertyReads": [
+          {
+            "name": "addEventListener",
+            "count": 1,
+            "lines": [
+              3
+            ]
+          }
+        ],
+        "knownReads": [],
+        "writes": [],
+        "scannerLimitations": [
+          "Template literal bodies and interpolation expressions are skipped as one lexical region.",
+          "Destructured globals, alias flow, computed property names, eval and dynamically assembled identifiers are not resolved.",
+          "Top-level bindings are detected only for simple var/let/const/function/class declarations.",
+          "This scanner is lexical evidence, not a JavaScript AST or proof of runtime data flow."
+        ]
+      }
+    },
+    {
+      "order": 1,
       "id": "canvio101-lib-loader",
       "type": "classic",
       "src": null,
@@ -75,7 +111,7 @@
       }
     },
     {
-      "order": 1,
+      "order": 2,
       "id": null,
       "type": "classic",
       "src": null,
@@ -419,7 +455,7 @@
       }
     },
     {
-      "order": 2,
+      "order": 3,
       "id": "canvio-gemini-module",
       "type": "classic",
       "src": null,
@@ -545,7 +581,7 @@
       }
     },
     {
-      "order": 3,
+      "order": 4,
       "id": "canvio10-portfolio-module",
       "type": "classic",
       "src": null,
@@ -599,7 +635,7 @@
       }
     },
     {
-      "order": 4,
+      "order": 5,
       "id": "canvio-artcraft-module",
       "type": "classic",
       "src": null,
@@ -663,7 +699,7 @@
       }
     },
     {
-      "order": 5,
+      "order": 6,
       "id": "canvio-shotcraft-module",
       "type": "classic",
       "src": null,
@@ -723,7 +759,7 @@
       }
     },
     {
-      "order": 6,
+      "order": 7,
       "id": "canvio10-release-meta",
       "type": "classic",
       "src": null,
@@ -757,7 +793,7 @@
       }
     },
     {
-      "order": 7,
+      "order": 8,
       "id": "canvio-hrvisual-module",
       "type": "classic",
       "src": null,
@@ -808,7 +844,7 @@
       }
     },
     {
-      "order": 8,
+      "order": 9,
       "id": "canvio102-skin-module",
       "type": "classic",
       "src": null,
@@ -859,7 +895,7 @@
       }
     },
     {
-      "order": 9,
+      "order": 10,
       "id": "canvio101-hardening-module",
       "type": "classic",
       "src": null,
@@ -1035,7 +1071,7 @@
       }
     },
     {
-      "order": 10,
+      "order": 11,
       "id": "canvio-one-module",
       "type": "classic",
       "src": null,
@@ -1129,7 +1165,7 @@
       }
     },
     {
-      "order": 11,
+      "order": 12,
       "id": "canvio-hub-module",
       "type": "classic",
       "src": null,
@@ -1314,7 +1350,7 @@
       }
     },
     {
-      "order": 12,
+      "order": 13,
       "id": "canvio-lot56",
       "type": "classic",
       "src": null,
@@ -1462,7 +1498,7 @@
       }
     },
     {
-      "order": 13,
+      "order": 14,
       "id": "canvio-lot7",
       "type": "classic",
       "src": null,
@@ -1514,7 +1550,7 @@
       }
     },
     {
-      "order": 14,
+      "order": 15,
       "id": "canvio-lot8",
       "type": "classic",
       "src": null,
@@ -1584,7 +1620,7 @@
       }
     },
     {
-      "order": 15,
+      "order": 16,
       "id": "canvio-lot9",
       "type": "classic",
       "src": null,
@@ -1697,7 +1733,7 @@
       }
     },
     {
-      "order": 16,
+      "order": 17,
       "id": "canvio-lot10",
       "type": "classic",
       "src": null,
@@ -1788,7 +1824,7 @@
       }
     },
     {
-      "order": 17,
+      "order": 18,
       "id": "canvio-lot11",
       "type": "classic",
       "src": null,
@@ -1869,7 +1905,7 @@
       }
     },
     {
-      "order": 18,
+      "order": 19,
       "id": "canvio-lot12",
       "type": "classic",
       "src": null,
@@ -1948,7 +1984,7 @@
       }
     },
     {
-      "order": 19,
+      "order": 20,
       "id": "canvio-lot13",
       "type": "classic",
       "src": null,
@@ -2018,7 +2054,7 @@
       }
     },
     {
-      "order": 20,
+      "order": 21,
       "id": "canvio-lot14",
       "type": "classic",
       "src": null,
@@ -2113,7 +2149,7 @@
       }
     },
     {
-      "order": 21,
+      "order": 22,
       "id": "canvio-lot15",
       "type": "classic",
       "src": null,
@@ -2246,7 +2282,7 @@
       }
     },
     {
-      "order": 22,
+      "order": 23,
       "id": "canvio-lot20",
       "type": "classic",
       "src": null,
@@ -2311,7 +2347,7 @@
       }
     },
     {
-      "order": 23,
+      "order": 24,
       "id": "canvio-lot21",
       "type": "classic",
       "src": null,
@@ -2404,7 +2440,7 @@
       }
     },
     {
-      "order": 24,
+      "order": 25,
       "id": "canvio-lot22",
       "type": "classic",
       "src": null,
@@ -2528,7 +2564,7 @@
       }
     },
     {
-      "order": 25,
+      "order": 26,
       "id": "canvio-lot23",
       "type": "classic",
       "src": null,
@@ -2674,7 +2710,7 @@
       }
     },
     {
-      "order": 26,
+      "order": 27,
       "id": "canvio-lot24",
       "type": "classic",
       "src": null,
@@ -2777,7 +2813,7 @@
       }
     },
     {
-      "order": 27,
+      "order": 28,
       "id": "canvio-lot25",
       "type": "classic",
       "src": null,
@@ -2888,7 +2924,7 @@
       }
     },
     {
-      "order": 28,
+      "order": 29,
       "id": "canvio-lot26",
       "type": "classic",
       "src": null,
@@ -3025,7 +3061,7 @@
       }
     },
     {
-      "order": 29,
+      "order": 30,
       "id": "canvio-lot27",
       "type": "classic",
       "src": null,
@@ -3182,7 +3218,7 @@
       }
     },
     {
-      "order": 30,
+      "order": 31,
       "id": "canvio-lot28",
       "type": "classic",
       "src": null,
@@ -3250,7 +3286,7 @@
       }
     },
     {
-      "order": 31,
+      "order": 32,
       "id": "canvio-lot29",
       "type": "classic",
       "src": null,
@@ -3349,7 +3385,7 @@
       }
     },
     {
-      "order": 32,
+      "order": 33,
       "id": "canvio-lot30",
       "type": "classic",
       "src": null,
@@ -3452,7 +3488,7 @@
       }
     },
     {
-      "order": 33,
+      "order": 34,
       "id": "canvio-lot31",
       "type": "classic",
       "src": null,
@@ -3567,7 +3603,7 @@
       }
     },
     {
-      "order": 34,
+      "order": 35,
       "id": "canvio-lot32",
       "type": "classic",
       "src": null,
@@ -3648,7 +3684,7 @@
       }
     },
     {
-      "order": 35,
+      "order": 36,
       "id": "canvio-lot33",
       "type": "classic",
       "src": null,
@@ -3728,7 +3764,7 @@
       }
     },
     {
-      "order": 36,
+      "order": 37,
       "id": "canvio-lot34",
       "type": "classic",
       "src": null,
@@ -3873,7 +3909,7 @@
       }
     },
     {
-      "order": 37,
+      "order": 38,
       "id": "canvio-lot35",
       "type": "classic",
       "src": null,
@@ -3979,7 +4015,7 @@
       }
     },
     {
-      "order": 38,
+      "order": 39,
       "id": "canvio-lot38",
       "type": "classic",
       "src": null,
@@ -4062,7 +4098,7 @@
       }
     },
     {
-      "order": 39,
+      "order": 40,
       "id": "canvio-lot39",
       "type": "classic",
       "src": null,
@@ -4164,7 +4200,7 @@
       }
     },
     {
-      "order": 40,
+      "order": 41,
       "id": "canvio-lot40",
       "type": "classic",
       "src": null,
@@ -4220,7 +4256,7 @@
       }
     },
     {
-      "order": 41,
+      "order": 42,
       "id": "canvio-lot41",
       "type": "classic",
       "src": null,
@@ -4276,7 +4312,7 @@
       }
     },
     {
-      "order": 42,
+      "order": 43,
       "id": "canvio-lot42",
       "type": "classic",
       "src": null,
@@ -4339,7 +4375,7 @@
       }
     },
     {
-      "order": 43,
+      "order": 44,
       "id": "canvio-lot43",
       "type": "classic",
       "src": null,
@@ -4411,7 +4447,7 @@
       }
     },
     {
-      "order": 44,
+      "order": 45,
       "id": "canvio-lot44",
       "type": "classic",
       "src": null,
@@ -4497,7 +4533,7 @@
       }
     },
     {
-      "order": 45,
+      "order": 46,
       "id": "canvio-lot45",
       "type": "classic",
       "src": null,
@@ -4581,7 +4617,7 @@
       }
     },
     {
-      "order": 46,
+      "order": 47,
       "id": "canvio-lot46",
       "type": "classic",
       "src": null,
@@ -4661,7 +4697,7 @@
       }
     },
     {
-      "order": 47,
+      "order": 48,
       "id": "canvio-lot47",
       "type": "classic",
       "src": null,
@@ -4752,7 +4788,7 @@
       }
     },
     {
-      "order": 48,
+      "order": 49,
       "id": "canvio-lot48",
       "type": "classic",
       "src": null,
@@ -4833,7 +4869,7 @@
       }
     },
     {
-      "order": 49,
+      "order": 50,
       "id": "canvio-lot49",
       "type": "classic",
       "src": null,
@@ -4937,7 +4973,7 @@
       }
     },
     {
-      "order": 50,
+      "order": 51,
       "id": "canvio-lot50",
       "type": "classic",
       "src": null,
@@ -5004,7 +5040,7 @@
       }
     },
     {
-      "order": 51,
+      "order": 52,
       "id": "canvio-lot51",
       "type": "classic",
       "src": null,
@@ -5142,7 +5178,7 @@
       }
     },
     {
-      "order": 52,
+      "order": 53,
       "id": "canvio-lot53",
       "type": "classic",
       "src": null,
@@ -5238,7 +5274,7 @@
       }
     },
     {
-      "order": 53,
+      "order": 54,
       "id": "canvio-styledna",
       "type": "classic",
       "src": null,
@@ -5347,7 +5383,7 @@
       }
     },
     {
-      "order": 54,
+      "order": 55,
       "id": "canvio-guide",
       "type": "classic",
       "src": null,
@@ -5456,7 +5492,7 @@
       }
     },
     {
-      "order": 55,
+      "order": 56,
       "id": "canvio-creative-hub-module",
       "type": "classic",
       "src": null,
@@ -5555,7 +5591,7 @@
       }
     },
     {
-      "order": 56,
+      "order": 57,
       "id": "canvio17-shared-core",
       "type": "classic",
       "src": null,
@@ -5678,7 +5714,7 @@
       }
     },
     {
-      "order": 57,
+      "order": 58,
       "id": "canvio18-native-engines",
       "type": "classic",
       "src": null,
@@ -5852,7 +5888,7 @@
       }
     },
     {
-      "order": 58,
+      "order": 59,
       "id": "canvio18-global-design-toolkit",
       "type": "classic",
       "src": null,
@@ -6002,7 +6038,7 @@
       }
     },
     {
-      "order": 59,
+      "order": 60,
       "id": "canvio185-creative-system-library",
       "type": "classic",
       "src": null,
@@ -6115,7 +6151,7 @@
       }
     },
     {
-      "order": 60,
+      "order": 61,
       "id": "canvio186-unified-layers-history",
       "type": "classic",
       "src": null,
@@ -6227,7 +6263,7 @@
       }
     },
     {
-      "order": 61,
+      "order": 62,
       "id": "canvio187-persistent-projects",
       "type": "classic",
       "src": null,
@@ -6381,7 +6417,7 @@
       }
     },
     {
-      "order": 62,
+      "order": 63,
       "id": "canvio189-universal-context-editing",
       "type": "classic",
       "src": null,
@@ -6616,7 +6652,7 @@
       }
     },
     {
-      "order": 63,
+      "order": 64,
       "id": "canvio190-template-motion-site-ai",
       "type": "classic",
       "src": null,
@@ -6748,7 +6784,7 @@
       }
     },
     {
-      "order": 64,
+      "order": 65,
       "id": "canvio191-reference-showcase",
       "type": "classic",
       "src": null,
@@ -6835,7 +6871,7 @@
       }
     },
     {
-      "order": 65,
+      "order": 66,
       "id": "canvio193-video-references",
       "type": "classic",
       "src": null,
@@ -6929,7 +6965,7 @@
       }
     },
     {
-      "order": 66,
+      "order": 67,
       "id": "canvio217-faithful-3d",
       "type": "classic",
       "src": null,
@@ -7039,7 +7075,7 @@
       }
     },
     {
-      "order": 67,
+      "order": 68,
       "id": "canvio200-unified-control-plane",
       "type": "classic",
       "src": null,
@@ -7273,7 +7309,7 @@
       }
     },
     {
-      "order": 68,
+      "order": 69,
       "id": "canvio201-ops-intelligence",
       "type": "classic",
       "src": null,
@@ -7426,7 +7462,7 @@
       }
     },
     {
-      "order": 69,
+      "order": 70,
       "id": "canvio21-capcut-integration",
       "type": "classic",
       "src": null,
@@ -7498,7 +7534,7 @@
       }
     },
     {
-      "order": 70,
+      "order": 71,
       "id": "canvio217-platform-foundation",
       "type": "classic",
       "src": null,
@@ -7692,7 +7728,7 @@
       }
     },
     {
-      "order": 71,
+      "order": 72,
       "id": "canvio218-tool-parity",
       "type": "classic",
       "src": null,
@@ -7773,7 +7809,7 @@
       }
     },
     {
-      "order": 72,
+      "order": 73,
       "id": "canvio222-video-scopes",
       "type": "classic",
       "src": null,
@@ -7841,7 +7877,7 @@
       }
     },
     {
-      "order": 73,
+      "order": 74,
       "id": "canvio218-design-tools",
       "type": "classic",
       "src": null,
@@ -7924,7 +7960,7 @@
       }
     },
     {
-      "order": 74,
+      "order": 75,
       "id": "canvio219-photo-tools",
       "type": "classic",
       "src": null,
@@ -8011,7 +8047,7 @@
       }
     },
     {
-      "order": 75,
+      "order": 76,
       "id": "canvio219-shape-anim",
       "type": "classic",
       "src": null,
@@ -8477,7 +8513,7 @@
       }
     },
     {
-      "order": 76,
+      "order": 77,
       "id": "cv239-professional-render-queue",
       "type": "classic",
       "src": null,
@@ -8548,7 +8584,7 @@
       }
     },
     {
-      "order": 77,
+      "order": 78,
       "id": "cv2310-extended-studios",
       "type": "classic",
       "src": null,
@@ -8700,7 +8736,7 @@
       }
     },
     {
-      "order": 78,
+      "order": 79,
       "id": null,
       "type": "classic",
       "src": null,
@@ -9822,7 +9858,7 @@
       }
     },
     {
-      "order": 79,
+      "order": 80,
       "id": "canvio-phase-completion-suite",
       "type": "classic",
       "src": null,
@@ -10039,7 +10075,7 @@
       }
     },
     {
-      "order": 80,
+      "order": 81,
       "id": "canvio-p55-runtime-release-gate",
       "type": "classic",
       "src": null,
@@ -10143,7 +10179,7 @@
       }
     },
     {
-      "order": 81,
+      "order": 82,
       "id": "canvio-p56-portable-archive-preflight",
       "type": "classic",
       "src": null,
@@ -10219,7 +10255,7 @@
       }
     },
     {
-      "order": 82,
+      "order": 83,
       "id": "canvio-p57-native-persistence-audit",
       "type": "classic",
       "src": null,
@@ -10298,7 +10334,7 @@
       }
     },
     {
-      "order": 83,
+      "order": 84,
       "id": "canvio-p58-media-export-acceptance",
       "type": "classic",
       "src": null,
@@ -10376,7 +10412,7 @@
       }
     },
     {
-      "order": 84,
+      "order": 85,
       "id": "canvio-p59-whisper-runtime-acceptance",
       "type": "classic",
       "src": null,
@@ -10444,7 +10480,7 @@
       }
     },
     {
-      "order": 85,
+      "order": 86,
       "id": "canvio-p60-accessibility-screening",
       "type": "classic",
       "src": null,
@@ -10504,7 +10540,7 @@
       }
     },
     {
-      "order": 86,
+      "order": 87,
       "id": "canvio-p61-hosting-security-audit",
       "type": "classic",
       "src": null,
@@ -10572,7 +10608,7 @@
       }
     },
     {
-      "order": 87,
+      "order": 88,
       "id": "canvio-p62-phase1-release-gate",
       "type": "classic",
       "src": null,
@@ -10691,7 +10727,7 @@
       }
     },
     {
-      "order": 88,
+      "order": 89,
       "id": "canvio-p62-phase1-dashboard",
       "type": "classic",
       "src": null,
@@ -10777,7 +10813,7 @@
       }
     },
     {
-      "order": 89,
+      "order": 90,
       "id": "canvio-p63-p67-main",
       "type": "classic",
       "src": null,
@@ -10985,7 +11021,7 @@
       }
     },
     {
-      "order": 90,
+      "order": 91,
       "id": "canvio-p68-p70-main",
       "type": "classic",
       "src": null,
@@ -11120,7 +11156,7 @@
       }
     },
     {
-      "order": 91,
+      "order": 92,
       "id": "canvio-p90-p96-main",
       "type": "classic",
       "src": null,
@@ -11216,7 +11252,7 @@
       }
     },
     {
-      "order": 92,
+      "order": 93,
       "id": null,
       "type": "classic",
       "src": null,
@@ -11328,7 +11364,7 @@
       }
     },
     {
-      "order": 93,
+      "order": 94,
       "id": "canvio-p104-module",
       "type": "classic",
       "src": null,
@@ -11406,7 +11442,7 @@
       }
     },
     {
-      "order": 94,
+      "order": 95,
       "id": "canvio-p87-cv-docx",
       "type": "classic",
       "src": null,
@@ -11481,7 +11517,7 @@
       }
     },
     {
-      "order": 95,
+      "order": 96,
       "id": "canvio-p82-p84-vector-pdf",
       "type": "classic",
       "src": null,
@@ -11574,7 +11610,7 @@
       }
     },
     {
-      "order": 96,
+      "order": 97,
       "id": "canvio-p76-p77-p83-brand",
       "type": "classic",
       "src": null,
@@ -11734,7 +11770,7 @@
       }
     },
     {
-      "order": 97,
+      "order": 98,
       "id": "canvio-p75-logo-studio",
       "type": "classic",
       "src": null,
@@ -11894,7 +11930,7 @@
       }
     },
     {
-      "order": 98,
+      "order": 99,
       "id": "canvio-p79-webcodecs",
       "type": "classic",
       "src": null,
@@ -12005,7 +12041,7 @@
       }
     },
     {
-      "order": 99,
+      "order": 100,
       "id": "canvio-p80-whisper-webgpu",
       "type": "classic",
       "src": null,
@@ -12084,7 +12120,7 @@
       }
     },
     {
-      "order": 100,
+      "order": 101,
       "id": "canvio-p89-template-multisize",
       "type": "classic",
       "src": null,
@@ -12187,7 +12223,7 @@
       }
     },
     {
-      "order": 101,
+      "order": 102,
       "id": "canvio-p86-cv-vector-pdf",
       "type": "classic",
       "src": null,
@@ -12289,7 +12325,7 @@
       }
     },
     {
-      "order": 102,
+      "order": 103,
       "id": "canvio-p78-motion-checklist",
       "type": "classic",
       "src": null,
@@ -12391,7 +12427,7 @@
       }
     },
     {
-      "order": 103,
+      "order": 104,
       "id": "canvio-p72-glb-viewer",
       "type": "classic",
       "src": null,
@@ -12449,7 +12485,7 @@
       }
     },
     {
-      "order": 104,
+      "order": 105,
       "id": "canvio-p73-offline-site",
       "type": "classic",
       "src": null,
@@ -12550,7 +12586,7 @@
       }
     },
     {
-      "order": 105,
+      "order": 106,
       "id": "canvio-p103-sfx-library",
       "type": "classic",
       "src": null,
@@ -12653,7 +12689,7 @@
       }
     },
     {
-      "order": 106,
+      "order": 107,
       "id": "canvio-p102-background-removal",
       "type": "classic",
       "src": null,
@@ -12718,7 +12754,7 @@
       }
     },
     {
-      "order": 107,
+      "order": 108,
       "id": "canvio-p105-p107-depth-parallax",
       "type": "classic",
       "src": null,
@@ -12845,7 +12881,7 @@
       }
     },
     {
-      "order": 108,
+      "order": 109,
       "id": "canvio-p102-p105-worker-assets-r1",
       "type": "classic",
       "src": null,
@@ -12903,7 +12939,7 @@
       }
     },
     {
-      "order": 109,
+      "order": 110,
       "id": "canvio-p74-p81-three-viewer",
       "type": "classic",
       "src": null,
@@ -12997,7 +13033,7 @@
       }
     },
     {
-      "order": 110,
+      "order": 111,
       "id": "canvio-p85-module",
       "type": "classic",
       "src": null,
@@ -13095,7 +13131,7 @@
       }
     },
     {
-      "order": 111,
+      "order": 112,
       "id": "canvio-lot109",
       "type": "classic",
       "src": null,
@@ -13189,7 +13225,7 @@
       }
     },
     {
-      "order": 112,
+      "order": 113,
       "id": "canvio-lot110",
       "type": "classic",
       "src": null,
@@ -13288,7 +13324,7 @@
       }
     },
     {
-      "order": 113,
+      "order": 114,
       "id": "canvio-lot111",
       "type": "classic",
       "src": null,
@@ -13371,7 +13407,7 @@
       }
     },
     {
-      "order": 114,
+      "order": 115,
       "id": "canvio-lot112",
       "type": "classic",
       "src": null,
@@ -13450,7 +13486,7 @@
       }
     },
     {
-      "order": 115,
+      "order": 116,
       "id": "canvio-lot113",
       "type": "classic",
       "src": null,
@@ -13529,7 +13565,7 @@
       }
     },
     {
-      "order": 116,
+      "order": 117,
       "id": "canvio-lot114",
       "type": "classic",
       "src": null,
@@ -13607,7 +13643,7 @@
       }
     },
     {
-      "order": 117,
+      "order": 118,
       "id": "canvio-lot122",
       "type": "classic",
       "src": null,
@@ -13675,7 +13711,7 @@
       }
     },
     {
-      "order": 118,
+      "order": 119,
       "id": "canvio-lot123",
       "type": "classic",
       "src": null,
@@ -13743,7 +13779,7 @@
       }
     },
     {
-      "order": 119,
+      "order": 120,
       "id": "canvio-lot127",
       "type": "classic",
       "src": null,
@@ -13813,7 +13849,7 @@
       }
     },
     {
-      "order": 120,
+      "order": 121,
       "id": "canvio-lot127q",
       "type": "classic",
       "src": null,
@@ -13885,7 +13921,7 @@
       }
     },
     {
-      "order": 121,
+      "order": 122,
       "id": "canvio-lot127l",
       "type": "classic",
       "src": null,
@@ -13979,7 +14015,7 @@
       }
     },
     {
-      "order": 122,
+      "order": 123,
       "id": "canvio-lot127t",
       "type": "classic",
       "src": null,
@@ -14049,7 +14085,7 @@
       }
     },
     {
-      "order": 123,
+      "order": 124,
       "id": "canvio-lot125f",
       "type": "classic",
       "src": null,
@@ -14110,7 +14146,7 @@
       }
     },
     {
-      "order": 124,
+      "order": 125,
       "id": "canvio-lot145c",
       "type": "classic",
       "src": null,
@@ -14198,7 +14234,7 @@
       }
     },
     {
-      "order": 125,
+      "order": 126,
       "id": "canvio-lot132g",
       "type": "classic",
       "src": null,
@@ -14268,7 +14304,7 @@
       }
     },
     {
-      "order": 126,
+      "order": 127,
       "id": "canvio-lot145s",
       "type": "classic",
       "src": null,
@@ -14370,7 +14406,7 @@
       }
     },
     {
-      "order": 127,
+      "order": 128,
       "id": "canvio-lot136t",
       "type": "classic",
       "src": null,
@@ -14422,7 +14458,7 @@
       }
     },
     {
-      "order": 128,
+      "order": 129,
       "id": "canvio-lot134s",
       "type": "classic",
       "src": null,
@@ -14474,7 +14510,7 @@
       }
     },
     {
-      "order": 129,
+      "order": 130,
       "id": "canvio-lot138d",
       "type": "classic",
       "src": null,
@@ -14576,7 +14612,7 @@
       }
     },
     {
-      "order": 130,
+      "order": 131,
       "id": "canvio-lot140c",
       "type": "classic",
       "src": null,
@@ -14646,7 +14682,7 @@
       }
     },
     {
-      "order": 131,
+      "order": 132,
       "id": "canvio-lot133r",
       "type": "classic",
       "src": null,
@@ -14734,7 +14770,7 @@
       }
     },
     {
-      "order": 132,
+      "order": 133,
       "id": "canvio-lot144u",
       "type": "classic",
       "src": null,
@@ -14824,7 +14860,7 @@
       }
     },
     {
-      "order": 133,
+      "order": 134,
       "id": "canvio-lot119e",
       "type": "classic",
       "src": null,
@@ -14868,7 +14904,7 @@
       }
     },
     {
-      "order": 134,
+      "order": 135,
       "id": "canvio-lot118w",
       "type": "classic",
       "src": null,
@@ -14930,7 +14966,7 @@
       }
     },
     {
-      "order": 135,
+      "order": 136,
       "id": "canvio-lot141f",
       "type": "classic",
       "src": null,
@@ -14982,7 +15018,7 @@
       }
     },
     {
-      "order": 136,
+      "order": 137,
       "id": "canvio-lot128o",
       "type": "classic",
       "src": null,
@@ -15042,7 +15078,7 @@
       }
     },
     {
-      "order": 137,
+      "order": 138,
       "id": "canvio-lot137s",
       "type": "classic",
       "src": null,
@@ -15122,7 +15158,7 @@
       }
     },
     {
-      "order": 138,
+      "order": 139,
       "id": "canvio-lot114n",
       "type": "classic",
       "src": null,
@@ -15206,7 +15242,7 @@
       }
     },
     {
-      "order": 139,
+      "order": 140,
       "id": "canvio-lot150h",
       "type": "classic",
       "src": null,
@@ -15319,7 +15355,7 @@
       }
     },
     {
-      "order": 140,
+      "order": 141,
       "id": "canvio-lot137f",
       "type": "classic",
       "src": null,
@@ -15381,7 +15417,7 @@
       }
     },
     {
-      "order": 141,
+      "order": 142,
       "id": "canvio-lot133a",
       "type": "classic",
       "src": null,
@@ -15464,7 +15500,7 @@
       }
     },
     {
-      "order": 142,
+      "order": 143,
       "id": "canvio-lot130c",
       "type": "classic",
       "src": null,
@@ -15585,7 +15621,7 @@
       }
     },
     {
-      "order": 143,
+      "order": 144,
       "id": "canvio-lot146a",
       "type": "classic",
       "src": null,
@@ -15637,21 +15673,22 @@
       }
     },
     {
-      "order": 144,
+      "order": 145,
       "id": "canvio-lot151g",
       "type": "classic",
       "src": null,
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 5499,
-      "sha256": "cc075306f0338789ef626310bd075f496b84bee6fc1b0ec42d97d51933ad36bb",
+      "bytes": 6845,
+      "sha256": "659dd43be9ccca4ad57a6e3ba2dc4bbff5d812eebefd9badda86751b0ce5da67",
       "exportedGlobals": [
         "CVContrastGuardP151"
       ],
       "globalDeclarations": [],
       "globalPropertyReads": [
         "addEventListener",
+        "CSSTransition",
         "CVContrastGuardP151",
         "MutationObserver"
       ],
@@ -15662,7 +15699,14 @@
             "name": "addEventListener",
             "count": 1,
             "lines": [
-              48
+              58
+            ]
+          },
+          {
+            "name": "CSSTransition",
+            "count": 2,
+            "lines": [
+              54
             ]
           },
           {
@@ -15676,7 +15720,7 @@
             "name": "MutationObserver",
             "count": 1,
             "lines": [
-              48
+              58
             ]
           }
         ],
@@ -15684,7 +15728,7 @@
         "writes": [
           {
             "name": "CVContrastGuardP151",
-            "line": 46,
+            "line": 56,
             "kind": "window.property"
           }
         ],
@@ -15697,7 +15741,7 @@
       }
     },
     {
-      "order": 145,
+      "order": 146,
       "id": "canvio-lot153b",
       "type": "classic",
       "src": null,
@@ -15845,7 +15889,7 @@
       }
     },
     {
-      "order": 146,
+      "order": 147,
       "id": "canvio-lot154p",
       "type": "classic",
       "src": null,
@@ -15916,7 +15960,7 @@
       }
     },
     {
-      "order": 147,
+      "order": 148,
       "id": "canvio-lot155s",
       "type": "classic",
       "src": null,
@@ -16018,7 +16062,7 @@
       }
     },
     {
-      "order": 148,
+      "order": 149,
       "id": "canvio-lot159i",
       "type": "classic",
       "src": null,
@@ -16129,7 +16173,7 @@
       }
     },
     {
-      "order": 149,
+      "order": 150,
       "id": "canvio-lot160c",
       "type": "classic",
       "src": null,
@@ -16220,7 +16264,7 @@
       }
     },
     {
-      "order": 150,
+      "order": 151,
       "id": "canvio-lot161s",
       "type": "classic",
       "src": null,
@@ -16330,7 +16374,7 @@
       }
     },
     {
-      "order": 151,
+      "order": 152,
       "id": "canvio-lot162r",
       "type": "classic",
       "src": null,
@@ -16413,7 +16457,7 @@
       }
     },
     {
-      "order": 152,
+      "order": 153,
       "id": "canvio-lot163c",
       "type": "classic",
       "src": null,
@@ -16499,7 +16543,7 @@
       }
     },
     {
-      "order": 153,
+      "order": 154,
       "id": "canvio-lot164s",
       "type": "classic",
       "src": null,
@@ -16576,7 +16620,7 @@
       }
     },
     {
-      "order": 154,
+      "order": 155,
       "id": "canvio-lot165w",
       "type": "classic",
       "src": null,
@@ -16666,7 +16710,7 @@
       }
     },
     {
-      "order": 155,
+      "order": 156,
       "id": "canvio-lot166l",
       "type": "classic",
       "src": null,
@@ -16767,7 +16811,7 @@
       }
     },
     {
-      "order": 156,
+      "order": 157,
       "id": "canvio-lot159u",
       "type": "classic",
       "src": null,
@@ -16811,7 +16855,7 @@
       }
     },
     {
-      "order": 157,
+      "order": 158,
       "id": "canvio-lot167b",
       "type": "classic",
       "src": null,
@@ -16906,7 +16950,7 @@
       }
     },
     {
-      "order": 158,
+      "order": 159,
       "id": "canvio-lot168m",
       "type": "classic",
       "src": null,
@@ -17027,7 +17071,7 @@
       }
     },
     {
-      "order": 159,
+      "order": 160,
       "id": "canvio-lot131",
       "type": "classic",
       "src": null,
@@ -17146,7 +17190,7 @@
       }
     },
     {
-      "order": 160,
+      "order": 161,
       "id": "canvio-lot115",
       "type": "classic",
       "src": null,
@@ -17206,7 +17250,7 @@
       }
     },
     {
-      "order": 161,
+      "order": 162,
       "id": "canvio-lot1222",
       "type": "classic",
       "src": null,
@@ -17284,7 +17328,7 @@
       }
     },
     {
-      "order": 162,
+      "order": 163,
       "id": "canvio-lot127k",
       "type": "classic",
       "src": null,
@@ -17370,7 +17414,7 @@
       }
     },
     {
-      "order": 163,
+      "order": 164,
       "id": "canvio-lot1452",
       "type": "classic",
       "src": null,
@@ -17468,7 +17512,7 @@
       }
     },
     {
-      "order": 164,
+      "order": 165,
       "id": "canvio-lot1454b",
       "type": "classic",
       "src": null,
@@ -17528,7 +17572,7 @@
       }
     },
     {
-      "order": 165,
+      "order": 166,
       "id": "canvio-lot1454",
       "type": "classic",
       "src": null,
@@ -17638,7 +17682,7 @@
       }
     },
     {
-      "order": 166,
+      "order": 167,
       "id": "canvio-lot1252",
       "type": "classic",
       "src": null,
@@ -17706,7 +17750,7 @@
       }
     },
     {
-      "order": 167,
+      "order": 168,
       "id": "canvio-lot1455",
       "type": "classic",
       "src": null,
@@ -17766,7 +17810,7 @@
       }
     },
     {
-      "order": 168,
+      "order": 169,
       "id": "canvio-lot1272",
       "type": "classic",
       "src": null,
@@ -17844,7 +17888,7 @@
       }
     },
     {
-      "order": 169,
+      "order": 170,
       "id": "canvio-lot1456",
       "type": "classic",
       "src": null,
@@ -17904,7 +17948,7 @@
       }
     },
     {
-      "order": 170,
+      "order": 171,
       "id": "canvio-lot1457",
       "type": "classic",
       "src": null,
@@ -17964,7 +18008,7 @@
       }
     },
     {
-      "order": 171,
+      "order": 172,
       "id": "canvio-lot1458",
       "type": "classic",
       "src": null,
@@ -18024,7 +18068,7 @@
       }
     },
     {
-      "order": 172,
+      "order": 173,
       "id": "canvio-lot145910",
       "type": "classic",
       "src": null,
@@ -18128,7 +18172,7 @@
       }
     },
     {
-      "order": 173,
+      "order": 174,
       "id": "canvio-lot134r",
       "type": "classic",
       "src": null,
@@ -18188,7 +18232,7 @@
       }
     },
     {
-      "order": 174,
+      "order": 175,
       "id": "canvio-lot124",
       "type": "classic",
       "src": null,
@@ -18273,7 +18317,7 @@
       }
     },
     {
-      "order": 175,
+      "order": 176,
       "id": "canvio-lot133p",
       "type": "classic",
       "src": null,
@@ -18359,7 +18403,7 @@
       }
     },
     {
-      "order": 176,
+      "order": 177,
       "id": "canvio-lot135a",
       "type": "classic",
       "src": null,
@@ -18393,7 +18437,7 @@
       }
     },
     {
-      "order": 177,
+      "order": 178,
       "id": "canvio-lot133m",
       "type": "classic",
       "src": null,
@@ -18479,7 +18523,7 @@
       }
     },
     {
-      "order": 178,
+      "order": 179,
       "id": "canvio-lot139",
       "type": "classic",
       "src": null,
@@ -18505,7 +18549,7 @@
       }
     },
     {
-      "order": 179,
+      "order": 180,
       "id": "canvio-lot120126",
       "type": "classic",
       "src": null,
@@ -18594,7 +18638,7 @@
       }
     },
     {
-      "order": 180,
+      "order": 181,
       "id": "canvio-lot119v",
       "type": "classic",
       "src": null,
@@ -18620,7 +18664,7 @@
       }
     },
     {
-      "order": 181,
+      "order": 182,
       "id": "canvio-lot119w",
       "type": "classic",
       "src": null,
@@ -18646,7 +18690,7 @@
       }
     },
     {
-      "order": 182,
+      "order": 183,
       "id": "canvio-lot146",
       "type": "classic",
       "src": null,
@@ -18728,7 +18772,7 @@
       }
     },
     {
-      "order": 183,
+      "order": 184,
       "id": "canvio-lot169c",
       "type": "classic",
       "src": null,
@@ -18780,7 +18824,7 @@
       }
     },
     {
-      "order": 184,
+      "order": 185,
       "id": "canvio-lot170h",
       "type": "classic",
       "src": null,
@@ -18884,7 +18928,7 @@
       }
     },
     {
-      "order": 185,
+      "order": 186,
       "id": "canvio-lot171n",
       "type": "classic",
       "src": null,
@@ -18938,7 +18982,7 @@
       }
     },
     {
-      "order": 186,
+      "order": 187,
       "id": "canvio-lot132pdf",
       "type": "classic",
       "src": null,
@@ -18964,7 +19008,7 @@
       }
     },
     {
-      "order": 187,
+      "order": 188,
       "id": "canvio-lot230",
       "type": "classic",
       "src": null,
@@ -18990,7 +19034,7 @@
       }
     },
     {
-      "order": 188,
+      "order": 189,
       "id": "canvio-lot231",
       "type": "classic",
       "src": null,
@@ -19026,7 +19070,7 @@
       }
     },
     {
-      "order": 189,
+      "order": 190,
       "id": "canvio-lot232",
       "type": "classic",
       "src": null,
@@ -19062,7 +19106,7 @@
       }
     },
     {
-      "order": 190,
+      "order": 191,
       "id": "canvio-lot233",
       "type": "classic",
       "src": null,
@@ -19099,7 +19143,7 @@
       }
     },
     {
-      "order": 191,
+      "order": 192,
       "id": "canvio-lot234",
       "type": "classic",
       "src": null,
@@ -19125,7 +19169,7 @@
       }
     },
     {
-      "order": 192,
+      "order": 193,
       "id": "canvio-lot235",
       "type": "classic",
       "src": null,
@@ -19166,7 +19210,7 @@
       }
     },
     {
-      "order": 193,
+      "order": 194,
       "id": "canvio-lot236",
       "type": "classic",
       "src": null,
@@ -19192,7 +19236,7 @@
       }
     },
     {
-      "order": 194,
+      "order": 195,
       "id": "canvio-lot237",
       "type": "classic",
       "src": null,
@@ -19218,7 +19262,7 @@
       }
     },
     {
-      "order": 195,
+      "order": 196,
       "id": "canvio-lot239",
       "type": "classic",
       "src": null,
@@ -19268,7 +19312,7 @@
       }
     },
     {
-      "order": 196,
+      "order": 197,
       "id": "canvio-lot240",
       "type": "classic",
       "src": null,
@@ -19294,7 +19338,7 @@
       }
     },
     {
-      "order": 197,
+      "order": 198,
       "id": "canvio-lot241",
       "type": "classic",
       "src": null,
@@ -19320,7 +19364,7 @@
       }
     },
     {
-      "order": 198,
+      "order": 199,
       "id": "canvio-lot242",
       "type": "classic",
       "src": null,
@@ -19358,7 +19402,7 @@
       }
     },
     {
-      "order": 199,
+      "order": 200,
       "id": "canvio-lot243",
       "type": "classic",
       "src": null,
@@ -19384,7 +19428,7 @@
       }
     },
     {
-      "order": 200,
+      "order": 201,
       "id": "canvio-lot244",
       "type": "classic",
       "src": null,
@@ -19421,7 +19465,7 @@
       }
     },
     {
-      "order": 201,
+      "order": 202,
       "id": "canvio-lot245",
       "type": "classic",
       "src": null,
@@ -19457,7 +19501,7 @@
       }
     },
     {
-      "order": 202,
+      "order": 203,
       "id": "canvio-lot246",
       "type": "classic",
       "src": null,
@@ -19483,7 +19527,7 @@
       }
     },
     {
-      "order": 203,
+      "order": 204,
       "id": "canvio-lot247",
       "type": "classic",
       "src": null,
@@ -19509,7 +19553,7 @@
       }
     },
     {
-      "order": 204,
+      "order": 205,
       "id": "canvio-lot248",
       "type": "classic",
       "src": null,
@@ -19535,7 +19579,7 @@
       }
     },
     {
-      "order": 205,
+      "order": 206,
       "id": "canvio-lot239248ui",
       "type": "classic",
       "src": null,
@@ -19561,7 +19605,7 @@
       }
     },
     {
-      "order": 206,
+      "order": 207,
       "id": "canvio-lot238",
       "type": "classic",
       "src": null,
@@ -19587,7 +19631,7 @@
       }
     },
     {
-      "order": 207,
+      "order": 208,
       "id": "canvio-lot249",
       "type": "classic",
       "src": null,
@@ -19625,7 +19669,7 @@
       }
     },
     {
-      "order": 208,
+      "order": 209,
       "id": "canvio-lot250",
       "type": "classic",
       "src": null,
@@ -19674,7 +19718,7 @@
       }
     },
     {
-      "order": 209,
+      "order": 210,
       "id": "canvio-lot249pptx",
       "type": "classic",
       "src": null,
@@ -19700,7 +19744,7 @@
       }
     },
     {
-      "order": 210,
+      "order": 211,
       "id": "canvio-lot250doc",
       "type": "classic",
       "src": null,
@@ -19726,7 +19770,7 @@
       }
     },
     {
-      "order": 211,
+      "order": 212,
       "id": "canvio-lot251hr",
       "type": "classic",
       "src": null,
@@ -19752,7 +19796,7 @@
       }
     },
     {
-      "order": 212,
+      "order": 213,
       "id": "canvio-lot255hr",
       "type": "classic",
       "src": null,
@@ -19778,7 +19822,7 @@
       }
     },
     {
-      "order": 213,
+      "order": 214,
       "id": "canvio-lot253hr",
       "type": "classic",
       "src": null,
@@ -19804,7 +19848,7 @@
       }
     },
     {
-      "order": 214,
+      "order": 215,
       "id": "canvio-lot254hr",
       "type": "classic",
       "src": null,
@@ -19840,7 +19884,7 @@
       }
     },
     {
-      "order": 215,
+      "order": 216,
       "id": "canvio-lot252hr",
       "type": "classic",
       "src": null,
@@ -19878,7 +19922,7 @@
       }
     },
     {
-      "order": 216,
+      "order": 217,
       "id": "canvio-lot257",
       "type": "classic",
       "src": null,
@@ -19904,7 +19948,7 @@
       }
     },
     {
-      "order": 217,
+      "order": 218,
       "id": "canvio-lot262",
       "type": "classic",
       "src": null,
@@ -19930,7 +19974,7 @@
       }
     },
     {
-      "order": 218,
+      "order": 219,
       "id": "canvio-lot258icons",
       "type": "classic",
       "src": null,
@@ -19956,7 +20000,7 @@
       }
     },
     {
-      "order": 219,
+      "order": 220,
       "id": "canvio-lot259fonts",
       "type": "classic",
       "src": null,
@@ -19982,7 +20026,7 @@
       }
     },
     {
-      "order": 220,
+      "order": 221,
       "id": "canvio-lot260charts",
       "type": "classic",
       "src": null,
@@ -20008,7 +20052,7 @@
       }
     },
     {
-      "order": 221,
+      "order": 222,
       "id": "canvio-lot261brand",
       "type": "classic",
       "src": null,
@@ -20034,7 +20078,7 @@
       }
     },
     {
-      "order": 222,
+      "order": 223,
       "id": "canvio-lot268",
       "type": "classic",
       "src": null,
@@ -20060,7 +20104,7 @@
       }
     },
     {
-      "order": 223,
+      "order": 224,
       "id": "canvio-lot264",
       "type": "classic",
       "src": null,
@@ -20086,7 +20130,7 @@
       }
     },
     {
-      "order": 224,
+      "order": 225,
       "id": "canvio-lot264g",
       "type": "classic",
       "src": null,
@@ -20112,7 +20156,7 @@
       }
     },
     {
-      "order": 225,
+      "order": 226,
       "id": "canvio-lot264k",
       "type": "classic",
       "src": null,
@@ -20138,7 +20182,7 @@
       }
     },
     {
-      "order": 226,
+      "order": 227,
       "id": "canvio-lot280",
       "type": "classic",
       "src": null,
@@ -20164,7 +20208,7 @@
       }
     },
     {
-      "order": 227,
+      "order": 228,
       "id": "canvio-lot284",
       "type": "classic",
       "src": null,
@@ -20190,7 +20234,7 @@
       }
     },
     {
-      "order": 228,
+      "order": 229,
       "id": "canvio-lot285",
       "type": "classic",
       "src": null,
@@ -20216,7 +20260,7 @@
       }
     },
     {
-      "order": 229,
+      "order": 230,
       "id": "canvio-lot285-glb",
       "type": "classic",
       "src": null,
@@ -20252,7 +20296,7 @@
       }
     },
     {
-      "order": 230,
+      "order": 231,
       "id": "canvio-lot281",
       "type": "classic",
       "src": null,
@@ -20278,7 +20322,7 @@
       }
     },
     {
-      "order": 231,
+      "order": 232,
       "id": "canvio-lot282",
       "type": "classic",
       "src": null,
@@ -20304,7 +20348,7 @@
       }
     },
     {
-      "order": 232,
+      "order": 233,
       "id": "canvio-p283-classic-polish",
       "type": "classic",
       "src": null,
@@ -20320,6 +20364,248 @@
       "globalReferenceEvidence": {
         "propertyReads": [],
         "knownReads": [],
+        "writes": [],
+        "scannerLimitations": [
+          "Template literal bodies and interpolation expressions are skipped as one lexical region.",
+          "Destructured globals, alias flow, computed property names, eval and dynamically assembled identifiers are not resolved.",
+          "Top-level bindings are detected only for simple var/let/const/function/class declarations.",
+          "This scanner is lexical evidence, not a JavaScript AST or proof of runtime data flow."
+        ]
+      }
+    },
+    {
+      "order": 234,
+      "id": "canvio-p290",
+      "type": "classic",
+      "src": null,
+      "async": false,
+      "defer": false,
+      "noModule": false,
+      "bytes": 4198,
+      "sha256": "1e71bda588ec227d2d368dedb615c9b8602ee351bb0ad756e165a9739ffc8db4",
+      "exportedGlobals": [],
+      "globalDeclarations": [],
+      "globalPropertyReads": [],
+      "knownGlobalReads": [],
+      "globalReferenceEvidence": {
+        "propertyReads": [],
+        "knownReads": [],
+        "writes": [],
+        "scannerLimitations": [
+          "Template literal bodies and interpolation expressions are skipped as one lexical region.",
+          "Destructured globals, alias flow, computed property names, eval and dynamically assembled identifiers are not resolved.",
+          "Top-level bindings are detected only for simple var/let/const/function/class declarations.",
+          "This scanner is lexical evidence, not a JavaScript AST or proof of runtime data flow."
+        ]
+      }
+    },
+    {
+      "order": 235,
+      "id": "canvio-p291",
+      "type": "classic",
+      "src": null,
+      "async": false,
+      "defer": false,
+      "noModule": false,
+      "bytes": 25928,
+      "sha256": "b76193477fc0d11e9e7b0b6865e341624c7c5d25ae39c63192c8c6dde8e00ab3",
+      "exportedGlobals": [],
+      "globalDeclarations": [],
+      "globalPropertyReads": [],
+      "knownGlobalReads": [],
+      "globalReferenceEvidence": {
+        "propertyReads": [],
+        "knownReads": [],
+        "writes": [],
+        "scannerLimitations": [
+          "Template literal bodies and interpolation expressions are skipped as one lexical region.",
+          "Destructured globals, alias flow, computed property names, eval and dynamically assembled identifiers are not resolved.",
+          "Top-level bindings are detected only for simple var/let/const/function/class declarations.",
+          "This scanner is lexical evidence, not a JavaScript AST or proof of runtime data flow."
+        ]
+      }
+    },
+    {
+      "order": 236,
+      "id": "canvio-p292",
+      "type": "classic",
+      "src": null,
+      "async": false,
+      "defer": false,
+      "noModule": false,
+      "bytes": 36423,
+      "sha256": "7627df6f7677c880a85127b9d557f1ea2b30b30e75f4da9539cbd5638357d2b1",
+      "exportedGlobals": [],
+      "globalDeclarations": [],
+      "globalPropertyReads": [],
+      "knownGlobalReads": [],
+      "globalReferenceEvidence": {
+        "propertyReads": [],
+        "knownReads": [],
+        "writes": [],
+        "scannerLimitations": [
+          "Template literal bodies and interpolation expressions are skipped as one lexical region.",
+          "Destructured globals, alias flow, computed property names, eval and dynamically assembled identifiers are not resolved.",
+          "Top-level bindings are detected only for simple var/let/const/function/class declarations.",
+          "This scanner is lexical evidence, not a JavaScript AST or proof of runtime data flow."
+        ]
+      }
+    },
+    {
+      "order": 237,
+      "id": "canvio-p293",
+      "type": "classic",
+      "src": null,
+      "async": false,
+      "defer": false,
+      "noModule": false,
+      "bytes": 40469,
+      "sha256": "3ac8f0ca58be8d36cf037ee0490d9cbcafc1c44eece5c9a58bee7ee9a19e27ce",
+      "exportedGlobals": [],
+      "globalDeclarations": [
+        "LOCK_ICON",
+        "boot",
+        "css",
+        "decorateLock",
+        "homeHTML",
+        "lastTheme",
+        "mountHome",
+        "runJob",
+        "setTheme",
+        "submitQuery",
+        "swatches",
+        "syncTheme"
+      ],
+      "globalPropertyReads": [],
+      "knownGlobalReads": [
+        "CV"
+      ],
+      "globalReferenceEvidence": {
+        "propertyReads": [],
+        "knownReads": [
+          {
+            "name": "CV",
+            "count": 3,
+            "lines": [
+              45,
+              390
+            ]
+          }
+        ],
+        "writes": [],
+        "scannerLimitations": [
+          "Template literal bodies and interpolation expressions are skipped as one lexical region.",
+          "Destructured globals, alias flow, computed property names, eval and dynamically assembled identifiers are not resolved.",
+          "Top-level bindings are detected only for simple var/let/const/function/class declarations.",
+          "This scanner is lexical evidence, not a JavaScript AST or proof of runtime data flow."
+        ]
+      }
+    },
+    {
+      "order": 238,
+      "id": "canvio-p288",
+      "type": "classic",
+      "src": null,
+      "async": false,
+      "defer": false,
+      "noModule": false,
+      "bytes": 17131,
+      "sha256": "8b33a8bc10c62d4b79c2493c0d9c479c1f81d75ab1fb083e9861583f5398a776",
+      "exportedGlobals": [],
+      "globalDeclarations": [],
+      "globalPropertyReads": [],
+      "knownGlobalReads": [],
+      "globalReferenceEvidence": {
+        "propertyReads": [],
+        "knownReads": [],
+        "writes": [],
+        "scannerLimitations": [
+          "Template literal bodies and interpolation expressions are skipped as one lexical region.",
+          "Destructured globals, alias flow, computed property names, eval and dynamically assembled identifiers are not resolved.",
+          "Top-level bindings are detected only for simple var/let/const/function/class declarations.",
+          "This scanner is lexical evidence, not a JavaScript AST or proof of runtime data flow."
+        ]
+      }
+    },
+    {
+      "order": 239,
+      "id": "canvio-lot297",
+      "type": "classic",
+      "src": null,
+      "async": false,
+      "defer": false,
+      "noModule": false,
+      "bytes": 8958,
+      "sha256": "04150e2280575349d06c6ab9e2e3a812aca7a8c9b8d29f7f8b7b9cd2a7a06aec",
+      "exportedGlobals": [],
+      "globalDeclarations": [],
+      "globalPropertyReads": [],
+      "knownGlobalReads": [],
+      "globalReferenceEvidence": {
+        "propertyReads": [],
+        "knownReads": [],
+        "writes": [],
+        "scannerLimitations": [
+          "Template literal bodies and interpolation expressions are skipped as one lexical region.",
+          "Destructured globals, alias flow, computed property names, eval and dynamically assembled identifiers are not resolved.",
+          "Top-level bindings are detected only for simple var/let/const/function/class declarations.",
+          "This scanner is lexical evidence, not a JavaScript AST or proof of runtime data flow."
+        ]
+      }
+    },
+    {
+      "order": 240,
+      "id": "canvio-lot298",
+      "type": "classic",
+      "src": null,
+      "async": false,
+      "defer": false,
+      "noModule": false,
+      "bytes": 7988,
+      "sha256": "bc3b1747610f1c517de966703849d3cd09b919864d55a9cdbb664a1e2b673003",
+      "exportedGlobals": [],
+      "globalDeclarations": [],
+      "globalPropertyReads": [],
+      "knownGlobalReads": [],
+      "globalReferenceEvidence": {
+        "propertyReads": [],
+        "knownReads": [],
+        "writes": [],
+        "scannerLimitations": [
+          "Template literal bodies and interpolation expressions are skipped as one lexical region.",
+          "Destructured globals, alias flow, computed property names, eval and dynamically assembled identifiers are not resolved.",
+          "Top-level bindings are detected only for simple var/let/const/function/class declarations.",
+          "This scanner is lexical evidence, not a JavaScript AST or proof of runtime data flow."
+        ]
+      }
+    },
+    {
+      "order": 241,
+      "id": "canvio-lot296",
+      "type": "classic",
+      "src": null,
+      "async": false,
+      "defer": false,
+      "noModule": false,
+      "bytes": 28654,
+      "sha256": "5430a51a33ed7d499fd93f01377eb23939284cb387384f44dc7b3bedcc89b3d6",
+      "exportedGlobals": [],
+      "globalDeclarations": [],
+      "globalPropertyReads": [],
+      "knownGlobalReads": [
+        "CV"
+      ],
+      "globalReferenceEvidence": {
+        "propertyReads": [],
+        "knownReads": [
+          {
+            "name": "CV",
+            "count": 2,
+            "lines": [
+              240
+            ]
+          }
+        ],
         "writes": [],
         "scannerLimitations": [
           "Template literal bodies and interpolation expressions are skipped as one lexical region.",

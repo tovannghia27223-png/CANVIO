@@ -106,6 +106,7 @@ with sync_playwright() as p:
         [{narration:'a'.repeat(901)}], Array(21).fill({narration:'xin chào'})]; return bad.every(x => { try { v(x); return false } catch (e) { return true } }) }'''))
 
     page.evaluate("CV.go('videoEngine')")
+    page.evaluate("()=>{const e=document.querySelector('#cv252-open-video');if(e&&!e.offsetParent){for(const t of document.querySelectorAll('.c296-tab,.c296-rtabs button')){t.click();if(e.offsetParent)break}}}")  # P296 keeps it in a tab pane
     page.wait_for_selector('#cv252-open-video', state='visible')
     check('entry button is visible in the video toolbar', True)
     page.click('#cv252-open-video')

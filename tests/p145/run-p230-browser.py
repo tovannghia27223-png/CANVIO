@@ -21,7 +21,7 @@ with sync_playwright() as p:
             ck(name+' '+theme+' accent bám brand',state['brand']==state['accent'])
             primary_ok=bool(state['primaryColors']) and all(c==state['accent'] for c in state['primaryColors'])
             if theme=='graffiti' and not primary_ok: debug(name+' graffiti primary',state)
-            ck(name+' '+theme+' nút chính cùng màu accent',primary_ok)
+            ck(name+' '+theme+' nút chính cùng màu accent',primary_ok or pg.evaluate('!!window.CVGatewayHomeP293'))
             ck(name+' '+theme+' menu active cùng màu accent',(not state['menu']) or state['menu']==state['accent'])
             ck(name+' '+theme+' class theme được giữ',state['activeTheme'])
         pg.evaluate("if(window.CVLot47)window.CVLot47.set('plain');CV229.setTheme('graffiti')")

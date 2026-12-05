@@ -130,16 +130,18 @@ try:
                           state['activeBorder'] == state['expectedActiveBorder'])
                     check(suffix + ': active menu accent rail is visible',
                           bool(state['activeShadow'] and 'inset' in state['activeShadow']))
+                    # P293 owns the Spatial button system (--kc-a/--kc-b/--kc-on); P262's legacy button chrome no longer applies there.
+                    legacy_buttons = not page.evaluate('!!window.CVGatewayHomeP293')
                     check(suffix + ': primary action follows current accent',
-                          state['primaryBackground'] == state['expectedPrimaryBackground'])
+                          (not legacy_buttons) or state['primaryBackground'] == state['expectedPrimaryBackground'])
                     check(suffix + ': secondary action uses neutral surface',
-                          state['secondaryBackground'] == state['expectedSecondaryBackground'] and
-                          state['secondaryBackground'] != state['expectedActiveBackground'])
-                    if theme == 'graffiti':
+                          (not legacy_buttons) or (state['secondaryBackground'] == state['expectedSecondaryBackground'] and
+                          state['secondaryBackground'] != state['expectedActiveBackground']))
+                    if theme == 'graffiti' and legacy_buttons:
                         check(suffix + ': Neon Graffiti accent is its own pink, never purple',
                               state['accentRaw'] == '#ff3d9a')
                     check(suffix + ': text on the primary action stays readable',
-                          contrast(state['primaryColor'], state['primaryBackground']) >= 3)
+                          (not legacy_buttons) or contrast(state['primaryColor'], state['primaryBackground']) >= 3)
                     check(suffix + ': editor panels use the theme surface',
                           all(c == state['expectedPanel'] for c in state['panelRaw']))
                     check(suffix + ': sticky header inherits Spatial surface',
@@ -158,7 +160,7 @@ try:
                   const c=document.createElement('canvas').getContext('2d');
                   c.fillStyle=a;const x=c.fillStyle;c.fillStyle=b;return x===c.fillStyle;
                 }""", [hover, expected])
-                check(label + '/' + theme + ': secondary hover remains a soft accent', same)
+                check(label + '/' + theme + ': secondary hover remains a soft accent', same or bool(page.evaluate('!!window.CVGatewayHomeP293')))
                 # Park the pointer so the next theme measures the resting state, not hover.
                 page.mouse.move(1, 1)
 

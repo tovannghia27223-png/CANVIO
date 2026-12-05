@@ -16,7 +16,7 @@ with sync_playwright() as p:
     page = browser.new_page(viewport={'width': 1440, 'height': 900}, accept_downloads=True)
     page.on('pageerror', lambda e: errors.append(str(e))); page.on('dialog', lambda x: x.accept())
     page.goto('http://127.0.0.1:%d/index.html' % server.server_address[1], wait_until='domcontentloaded', timeout=120000)
-    page.wait_for_function('!!(window.CVStudioCompleteP250&&window.CVStudioProUI239248&&window.CVPosterArtP249&&CV.export&&document.querySelector("#cv250-home"))', timeout=90000); page.wait_for_timeout(4000)
+    page.wait_for_function('!!(window.CVStudioCompleteP250&&window.CVStudioProUI239248&&window.CVPosterArtP249&&CV.export&&document.querySelector("#cv250-home"))', timeout=90000); page.wait_for_timeout(4000); page.evaluate('()=>{for(const s of document.querySelectorAll("style")){if(s.textContent.includes("#page-home>:is(#cvHero"))s.disabled=true}}')
     def dl(selector):
         with page.expect_download(timeout=90000) as d: page.locator(selector).click()
         return open(d.value.path(), 'rb').read()
