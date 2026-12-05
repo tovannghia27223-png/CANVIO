@@ -75,4 +75,6 @@ P284/P285
 
 | P130.3 / P131 | P130 sessionStorage-first; verified legacy migration; P131 migration compatibility; sign-out and refresh rejection clear both stores and in-memory key; canonical P130 source/lot parity | P130/P131 unit suites and exact-head CI; hosted reload/expiry/revocation; real Supabase two-account RLS and clean-device recovery still required. Candidate only; not release-certified. |
 
-- P131 v131.4.0 explicitly recognizes `canvio.p130.session` as a credential key, so migration/reporting does not depend only on JWT pattern matching. P131 source is synchronized to `canvio-lot131`; tests cover P130 session detection and migration.
+- P131 v131.5.0 explicitly recognizes `canvio.p130.session` as a credential key, so migration/reporting does not depend only on JWT pattern matching. P131 source is synchronized to `canvio-lot131`; tests cover P130 session detection and migration.
+
+- P131 v131.5.0 also redacts opaque JSON `access_token`/`refresh_token` fields in diagnostic/export text; regression tests verify both values are removed without exposing token contents.
