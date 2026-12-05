@@ -3,10 +3,10 @@
 (function () {
 'use strict';
 if (window.CANVIOSecurity) return;
-var VERSION = '131.3.0';
+var VERSION = '131.4.0';
 var STRONG_NAME = /(api[-_. ]?key|secret|passw(?:or)?d|token|credential|service[-_.]?role|authorization|bearer)/i;
 var WEAK_NAME = /(^|[-_.:])key$/i;
-var KNOWN_SECRET_KEYS = ['canvio10:gemini_key', 'canvio18:google-font-key', 'canvio16:gh_tok'];
+var KNOWN_SECRET_KEYS = ['canvio10:gemini_key', 'canvio18:google-font-key', 'canvio16:gh_tok', 'canvio.p130.session'];
 var SAFE_KEYS = /^canvio10:gemini_session$/;
 var VALUE_PATTERNS = [
   ['Google API key', /AIza[0-9A-Za-z_-]{30,}/],
