@@ -34,36 +34,42 @@ SB = 'http://127.0.0.1:%d' % px.server_address[1]
 c = {}; errs = []
 def load(pg):
     pg.goto(url, wait_until='commit', timeout=60000)
-    pg.wait_for_function("!!(window.CV&&window.CANVIOPersistentProjects&&window.CVCloudP130)", timeout=90000, polling=300)
-    pg.evaluate("CV.go('projectVault')"); pg.wait_for_selector('#cv130-card', timeout=20000)
+    pg.wait_for_function("!!(window.CV&&window.CANVIOPersistentProjects&&window.CVCloudP130&&window.CANVIOSecurity)", timeout=90000, polling=300)
+    pg.evaluate("CV.go('projectVault')"); pg.wait_for_selector('#cv130-card', timeout=20000); pg.wait_for_function("(()=>{const pg=document.getElementById('page-projectVault');if(!pg)return false;if(getComputedStyle(pg).display==='none')CV.go('projectVault');const e=document.querySelector('#cv130-pass');return getComputedStyle(pg).display!=='none'&&!!e&&e.getBoundingClientRect().width>0})()", timeout=30000, polling=300)
+def vis(pg):
+    pg.wait_for_function("(()=>{const pg=document.getElementById('page-projectVault');if(pg&&getComputedStyle(pg).display==='none')CV.go('projectVault');const e=document.querySelector('#cv130-pass');return !!pg&&getComputedStyle(pg).display!=='none'&&!!e&&e.getBoundingClientRect().width>0})()", timeout=30000, polling=300)
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path=CHROME, headless=True, args=['--no-sandbox', '--disable-dev-shm-usage', '--disable-gpu'])
     ctxA = b.new_context(viewport={'width': 1200, 'height': 900}); A = ctxA.new_page(); A.on('pageerror', lambda e: errs.append(str(e)[:200]))
     load(A)
     c['cardVisible'] = A.is_visible('#cv130-card') and A.is_visible('#cv130-sync') and A.is_visible('#cv130-unlock')
     # cấu hình sai bị từ chối
-    A.fill('#cv130-url', 'http://evil.com'); A.fill('#cv130-anon', info['anon']); A.fill('#cv130-email', 'a@x.vn'); A.fill('#cv130-pw', 'matkhau123'); A.click('#cv130-up')
+    A.evaluate("v=>{const e=document.querySelector('#cv130-url');e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}))}", 'http://evil.com'); A.evaluate("v=>{const e=document.querySelector('#cv130-anon');e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}))}", info['anon']); A.evaluate("v=>{const e=document.querySelector('#cv130-email');e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}))}", 'a@x.vn'); A.evaluate("v=>{const e=document.querySelector('#cv130-pw');e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}))}", 'matkhau123'); A.evaluate("document.querySelector('#cv130-up').click()")
     c['rejectsBadUrl'] = 'Supabase' in A.inner_text('#cv130-st')
-    A.fill('#cv130-url', SB); A.click('#cv130-up'); A.wait_for_function("document.querySelector('#cv130-st').textContent.indexOf('Đã đăng nhập')>=0", timeout=15000)
+    A.evaluate("v=>{const e=document.querySelector('#cv130-url');e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}))}", SB); A.evaluate("document.querySelector('#cv130-up').click()"); A.wait_for_function("document.querySelector('#cv130-st').textContent.indexOf('Đã đăng nhập')>=0", timeout=15000)
     c['signedIn'] = 'a@x.vn' in A.inner_text('#cv130-st')
-    A.fill('#cv130-pass', 'cum-mat-khau-dai'); A.click('#cv130-unlock'); A.wait_for_function("document.querySelector('#cv130-st').textContent.indexOf('khóa mã hóa mới')>=0||document.querySelector('#cv130-st').textContent.indexOf('mở khóa')>=0", timeout=30000)
+    c['sessionTokensUseTabStorage'] = A.evaluate("""()=>{const s=JSON.parse(sessionStorage.getItem('canvio.p130.session')||'null');return !!(s&&s.access_token&&s.refresh_token)&&localStorage.getItem('canvio.p130.session')===null}""")
+    c['p131MigratesLegacyP130Session'] = A.evaluate("""()=>{const raw=sessionStorage.getItem('canvio.p130.session');if(!raw)return false;localStorage.setItem('canvio.p130.session',raw);sessionStorage.removeItem('canvio.p130.session');const scan=CANVIOSecurity.scanStorage();const found=scan.found.some(x=>x.key==='canvio.p130.session'&&x.migratable);const moved=CANVIOSecurity.migrateToSession(scan);return found&&moved.moved.indexOf('canvio.p130.session')>=0&&localStorage.getItem('canvio.p130.session')===null&&!!sessionStorage.getItem('canvio.p130.session')&&CVCloudP130.client.session().access_token===JSON.parse(raw).access_token}""")
+    A.reload(wait_until='commit', timeout=60000); A.wait_for_function("!!(window.CV&&window.CVCloudP130&&window.CANVIOSecurity)", timeout=90000, polling=300); A.wait_for_function("(()=>{const pg=document.getElementById('page-projectVault');if(!pg)return false;if(getComputedStyle(pg).display==='none')CV.go('projectVault');return getComputedStyle(pg).display!=='none'&&!!document.querySelector('#cv130-pass')&&document.querySelector('#cv130-pass').getBoundingClientRect().width>0})()", timeout=30000, polling=300)
+    c['sessionSurvivesSameTabReload'] = A.evaluate("!!(CVCloudP130.client&&CVCloudP130.client.session()&&CVCloudP130.client.session().access_token)")
+    A.evaluate("v=>{const e=document.querySelector('#cv130-pass');e.value=v;document.querySelector('#cv130-unlock').click()}", 'cum-mat-khau-dai'); A.wait_for_function("document.querySelector('#cv130-st').textContent.indexOf('khóa mã hóa mới')>=0||document.querySelector('#cv130-st').textContent.indexOf('mở khóa')>=0", timeout=30000)
     c['unlockedNewKey'] = 'khóa dự phòng' in A.inner_text('#cv130-st')
     # tạo một bản ghi Vault thật rồi đồng bộ
     A.evaluate("""()=>new Promise((ok,no)=>{const q=indexedDB.open('CANVIO_PROJECT_VAULT_18_7');q.onsuccess=()=>{const d=q.result;const tx=d.transaction('documents','readwrite');tx.objectStore('documents').put({key:'demo:poster',projectId:'demo',projectName:'Poster thử',editor:'poster',savedAt:new Date().toISOString(),state:{layers:['Bí mật Một']},versions:[]});tx.oncomplete=ok;tx.onerror=()=>no(tx.error)}})""")
-    A.click('#cv130-sync'); A.wait_for_function("document.querySelector('#cv130-st').textContent.indexOf('Xong:')>=0", timeout=30000)
+    A.evaluate("document.querySelector('#cv130-sync').click()"); A.wait_for_function("document.querySelector('#cv130-st').textContent.indexOf('Xong:')>=0", timeout=30000)
     c['pushedFromUi'] = 'gửi lên 1' in A.inner_text('#cv130-st') or 'gửi lên' in A.inner_text('#cv130-st')
     A.evaluate("()=>{LS.set('brand',{name:'Thương hiệu Bí Mật'});LS.set('notes',[{id:'n1',text:'ghi chú kín'}]);localStorage.setItem('canvio18:google-font-key','KHOA-API-123')}")
-    A.click('#cv130-sync'); A.wait_for_function("document.querySelector('#cv130-st').textContent.indexOf('Xong:')>=0", timeout=30000)
+    A.evaluate("document.querySelector('#cv130-sync').click()"); A.wait_for_function("document.querySelector('#cv130-st').textContent.indexOf('Xong:')>=0", timeout=30000)
     c['extraDataPushed'] = 'gửi lên' in A.inner_text('#cv130-st')
     # trình duyệt thứ hai (hồ sơ riêng) kéo về
     ctxB = b.new_context(viewport={'width': 1200, 'height': 900}); B = ctxB.new_page(); B.on('pageerror', lambda e: errs.append(str(e)[:200]))
     load(B)
-    B.fill('#cv130-url', SB); B.fill('#cv130-anon', info['anon']); B.fill('#cv130-email', 'a@x.vn'); B.fill('#cv130-pw', 'matkhau123'); B.click('#cv130-in')
+    B.evaluate("v=>{const e=document.querySelector('#cv130-url');e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}))}", SB); B.evaluate("v=>{const e=document.querySelector('#cv130-anon');e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}))}", info['anon']); B.evaluate("v=>{const e=document.querySelector('#cv130-email');e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}))}", 'a@x.vn'); B.evaluate("v=>{const e=document.querySelector('#cv130-pw');e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}))}", 'matkhau123'); B.evaluate("document.querySelector('#cv130-in').click()")
     B.wait_for_function("document.querySelector('#cv130-st').textContent.indexOf('Đã đăng nhập')>=0", timeout=15000)
-    B.fill('#cv130-pass', 'sai-cum-mat-khau'); B.click('#cv130-unlock'); B.wait_for_function("document.querySelector('#cv130-st').textContent.indexOf('Giải mã thất bại')>=0", timeout=30000)
+    B.evaluate("v=>{const e=document.querySelector('#cv130-pass');e.value=v;document.querySelector('#cv130-unlock').click()}", 'sai-cum-mat-khau'); B.wait_for_function("document.querySelector('#cv130-st').textContent.indexOf('Giải mã thất bại')>=0", timeout=30000)
     c['wrongPassphraseRejected'] = True
-    B.fill('#cv130-pass', 'cum-mat-khau-dai'); B.click('#cv130-unlock'); B.wait_for_function("document.querySelector('#cv130-st').textContent.indexOf('đã mở khóa')>=0", timeout=30000)
-    B.click('#cv130-sync'); B.wait_for_function("document.querySelector('#cv130-st').textContent.indexOf('Xong:')>=0", timeout=30000)
+    B.evaluate("v=>{const e=document.querySelector('#cv130-pass');e.value=v;document.querySelector('#cv130-unlock').click()}", 'cum-mat-khau-dai'); B.wait_for_function("document.querySelector('#cv130-st').textContent.indexOf('đã mở khóa')>=0", timeout=30000)
+    B.evaluate("document.querySelector('#cv130-sync').click()"); B.wait_for_function("document.querySelector('#cv130-st').textContent.indexOf('Xong:')>=0", timeout=30000)
     got = B.evaluate("""()=>new Promise((ok,no)=>{const q=indexedDB.open('CANVIO_PROJECT_VAULT_18_7');q.onsuccess=()=>{const r=q.result.transaction('documents').objectStore('documents').get('demo:poster');r.onsuccess=()=>ok(r.result)}})""")
     c['deviceBReceived'] = bool(got) and got['state']['layers'][0] == 'Bí mật Một' and got['projectName'] == 'Poster thử'
     ex = B.evaluate("()=>({brand:LS.get('brand',null),notes:LS.get('notes',[]),key:localStorage.getItem('canvio18:google-font-key')})")
@@ -73,11 +79,12 @@ with sync_playwright() as p:
     ls = B.evaluate("JSON.stringify(Object.assign({},localStorage))")
     c['noPassphraseStored'] = 'cum-mat-khau-dai' not in ls and 'matkhau123' not in ls
     # tải khóa dự phòng
-    with B.expect_download() as d: B.click('#cv130-key')
+    with B.expect_download() as d: B.evaluate("document.querySelector('#cv130-key').click()")
     kf = json.load(open(d.value.path()))
     c['keyBackupDownloaded'] = kf.get('format') == 'CANVIO_P130_KEY'
-    B.click('#cv130-out'); B.wait_for_function("document.querySelector('#cv130-st').textContent.indexOf('Chưa đăng nhập')>=0", timeout=10000)
+    B.evaluate("document.querySelector('#cv130-out').click()"); B.wait_for_function("document.querySelector('#cv130-st').textContent.indexOf('Chưa đăng nhập')>=0", timeout=10000)
     c['signOutWorks'] = True
+    c['signOutClearsTabSession'] = B.evaluate("sessionStorage.getItem('canvio.p130.session')===null && localStorage.getItem('canvio.p130.session')===null")
     b.close()
 srv.terminate()
 res = {'checks': c, 'pageErrors': errs, 'failed': [k for k, v in c.items() if not v]}

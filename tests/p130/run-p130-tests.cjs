@@ -6,7 +6,7 @@ function load() { const w = { fetch: (...a) => fetch(...a) }; global.window = w;
 function store() { const m = {}; return { getItem: k => (k in m ? m[k] : null), setItem: (k, v) => { m[k] = String(v); }, removeItem: k => { delete m[k]; }, m }; }
 function vaultOf(rows) { const m = {}; rows.forEach(r => m[r.key] = r); return { m, list: async () => Object.values(m), put: async r => { m[r.key] = r; } }; }
 (async () => {
-  const api = load(); ok(api.version === '130.1.0', 'version'); ok(/enable row level security/i.test(api.schemaSql) && /auth\.uid\(\)/.test(api.schemaSql), 'schema SQL có RLS');
+  const api = load(); ok(api.version === '130.2.0', 'version'); ok(/enable row level security/i.test(api.schemaSql) && /auth\.uid\(\)/.test(api.schemaSql), 'schema SQL có RLS');
   ok(api.okUrl('https://abcd.supabase.co') && !api.okUrl('http://evil.com') && !api.okUrl('https://x.supabase.co.evil.com'), 'okUrl');
   const S = await mock.start(), mk = (st, v) => api.create({ fetch: (...a) => fetch(...a), storage: st, crypto: webcrypto, vault: v, kdfIter: 1000 });
   // cấu hình
@@ -20,6 +20,24 @@ function vaultOf(rows) { const m = {}; rows.forEach(r => m[r.key] = r); return {
   await A.signUp('a@x.vn', 'matkhau123'); ok(A.session() && A.session().user.email === 'a@x.vn', 'signUp có phiên');
   await assert.rejects(A.signIn('a@x.vn', 'sai'), /Invalid login/); pass++;
   await A.signIn('a@x.vn', 'matkhau123');
+  // P130/P131 sessionStorage bridge: legacy localStorage migration, session-first reads, tab-only writes and complete sign-out cleanup.
+  const legacySessionStore = store(), tabSessionStore = store();
+  legacySessionStore.setItem('canvio.p130.session', JSON.stringify({ access_token: 'legacy-access', refresh_token: 'legacy-refresh', expires_at: Date.now() + 60000, user: { id: 'legacy-user' } }));
+  const sessionBridge = api.create({ storage: legacySessionStore, sessionStorage: tabSessionStore, legacyStorage: legacySessionStore, fetch: (...a) => fetch(...a), crypto: webcrypto, vault: vaultOf([]), kdfIter: 1000 });
+  ok(sessionBridge.session().access_token === 'legacy-access', 'legacy P130 session is readable during migration');
+  ok(!!tabSessionStore.getItem('canvio.p130.session') && !legacySessionStore.getItem('canvio.p130.session'), 'legacy token moved only after sessionStorage write verified');
+  const writeLegacy = store(), writeTab = store();
+  const sessionWriter = api.create({ storage: writeLegacy, sessionStorage: writeTab, legacyStorage: writeLegacy, fetch: (...a) => fetch(...a), crypto: webcrypto, vault: vaultOf([]), kdfIter: 1000 });
+  sessionWriter.setCfg(S.url, S.anon); await sessionWriter.signIn('a@x.vn', 'matkhau123');
+  ok(!!writeTab.getItem('canvio.p130.session') && !writeLegacy.getItem('canvio.p130.session'), 'new Supabase session is stored in tab sessionStorage only');
+  await sessionWriter.signOut();
+  ok(!writeTab.getItem('canvio.p130.session') && !writeLegacy.getItem('canvio.p130.session'), 'sign-out clears sessionStorage and legacy localStorage');
+  const blockedPersistent = store(), blockedWindow = { fetch: (...a) => fetch(...a) };
+  Object.defineProperty(blockedWindow, 'sessionStorage', { get: function () { throw new Error('blocked'); } });
+  const blockedApi = new Function('window', 'document', src + '\nreturn window.CVCloudP130;')(blockedWindow, {});
+  const blockedSession = blockedApi.create({ storage: blockedPersistent, legacyStorage: blockedPersistent, fetch: (...a) => fetch(...a), crypto: webcrypto, vault: vaultOf([]), kdfIter: 1000 });
+  blockedSession.setCfg(S.url, S.anon); await blockedSession.signIn('a@x.vn', 'matkhau123');
+  ok(!!blockedSession.session() && !blockedPersistent.getItem('canvio.p130.session'), 'blocked browser sessionStorage uses volatile memory, never persistent localStorage');
   await assert.rejects(A.sync(), /mở khóa/); pass++;
   await assert.rejects(A.unlock('ngan'), /8 ký tự/); pass++;
   const r1 = await A.unlock('cum-mat-khau-dai'); ok(r1.created && A.isUnlocked(), 'tạo khóa mới');

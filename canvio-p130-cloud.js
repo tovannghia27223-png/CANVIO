@@ -17,20 +17,36 @@ function create(deps) {
   var F = deps.fetch || window.fetch.bind(window), St = deps.storage, C = deps.crypto || window.crypto, vault = deps.vault, iterDefault = deps.kdfIter || 600000;
   var CS = deps.CompressionStream || (typeof CompressionStream !== 'undefined' ? CompressionStream : null), DS = deps.DecompressionStream || (typeof DecompressionStream !== 'undefined' ? DecompressionStream : null);
   var CFG = 'canvio.p130.cfg', SES = 'canvio.p130.session', key = null, last = '';
-  function jget(k) { try { return JSON.parse(St.getItem(k) || 'null'); } catch (e) { return null; } }
+  var Sess = deps.sessionStorage || null, LegacySt = deps.legacyStorage || St;
+  if (!Sess) { try { Sess = window.sessionStorage || null; } catch (e) { Sess = null; } }
+  if (!Sess && typeof document === 'undefined') Sess = St; // Node test harness compatibility; browser runtime never falls back to persistent storage.
+  if (!Sess) { var volatileSession = {}; Sess = { getItem: function (k) { return Object.prototype.hasOwnProperty.call(volatileSession, k) ? volatileSession[k] : null; }, setItem: function (k, v) { volatileSession[k] = String(v); }, removeItem: function (k) { delete volatileSession[k]; } }; }
+  function jgetFrom(store, k) { try { return JSON.parse(store.getItem(k) || 'null'); } catch (e) { return null; } }
+  function jsetFrom(store, k, v) { try { if (v == null) store.removeItem(k); else store.setItem(k, JSON.stringify(v)); return v == null ? store.getItem(k) == null : store.getItem(k) === JSON.stringify(v); } catch (e) { return false; } }
+  function jget(k) { return jgetFrom(St, k); }
   function jset(k, v) { try { if (v == null) St.removeItem(k); else St.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function clearSession() { try { Sess.removeItem(SES); } catch (e) {} if (LegacySt !== Sess) { try { LegacySt.removeItem(SES); } catch (e) {} } }
   function cfg() { var c = jget(CFG); return c && c.url ? c : { url: 'https://szdyeqzqyyxmenoiiqxe.supabase.co', anon: 'sb_publishable_FmLKzCWH4W83IJ2Zfzy8ZA_9qYzMYow' }; }
   function setCfg(url, anon) { url = String(url || '').trim().replace(/\/+$/, ''); anon = String(anon || '').trim(); if (!okUrl(url)) throw new Error('Địa chỉ Supabase phải dạng https://xxxx.supabase.co'); if (anon.length < 20 || /\s/.test(anon)) throw new Error('Khóa anon/publishable không hợp lệ.'); if (/service_role/i.test(anon) || (anon.split('.').length === 3 && /"role"\s*:\s*"service_role"/.test((function () { try { return atob(anon.split('.')[1].replace(/-/g, '+').replace(/_/g, '/')); } catch (e) { return ''; } })()))) throw new Error('Đây là khóa service_role (bí mật). Chỉ dùng khóa anon/publishable.'); jset(CFG, { url: url, anon: anon }); return true; }
-  function session() { return jget(SES); }
+  function session() {
+    var current = jgetFrom(Sess, SES);
+    if (current) { if (LegacySt !== Sess) { try { LegacySt.removeItem(SES); } catch (e) {} } return current; }
+    if (LegacySt === Sess) return null;
+    var legacy = jgetFrom(LegacySt, SES);
+    if (!legacy) return null;
+    // Chuyển phiên cũ sang sessionStorage trước; chỉ xóa bản local sau khi đọc lại xác nhận.
+    if (jsetFrom(Sess, SES, legacy) && jgetFrom(Sess, SES)) { try { LegacySt.removeItem(SES); } catch (e) {} }
+    return legacy;
+  }
   function hdr(tok, extra) { var c = cfg(), h = { apikey: c.anon, 'Content-Type': 'application/json' }; h.Authorization = 'Bearer ' + (tok || c.anon); if (extra) Object.keys(extra).forEach(function (k) { h[k] = extra[k]; }); return h; }
   function errOf(r, body) { var m = body && (body.msg || body.message || body.error_description || body.error) || ('HTTP ' + r.status); return new Error(String(m).slice(0, 180)); }
   function raw(path, opt) { var c = cfg(); if (!c.url) return Promise.reject(new Error('Chưa nhập địa chỉ Supabase.')); return F(c.url + path, opt).then(function (r) { return r.text().then(function (t) { var b = null; try { b = t ? JSON.parse(t) : null; } catch (e) {} return { r: r, b: b }; }); }); }
-  function saveSession(b) { if (!b || !b.access_token) return null; var s = { access_token: b.access_token, refresh_token: b.refresh_token, expires_at: Date.now() + (b.expires_in || 3600) * 1000 - 30000, user: { id: b.user && b.user.id, email: b.user && b.user.email } }; jset(SES, s); return s; }
+  function saveSession(b) { if (!b || !b.access_token) return null; var s = { access_token: b.access_token, refresh_token: b.refresh_token, expires_at: Date.now() + (b.expires_in || 3600) * 1000 - 30000, user: { id: b.user && b.user.id, email: b.user && b.user.email } }; if (!jsetFrom(Sess, SES, s)) throw new Error('Không thể lưu phiên đăng nhập trong bộ nhớ tab.'); if (LegacySt !== Sess) { try { LegacySt.removeItem(SES); } catch (e) {} } return s; }
   function signUp(email, pw) { return raw('/auth/v1/signup', { method: 'POST', headers: hdr(), body: JSON.stringify({ email: email, password: pw }) }).then(function (x) { if (!x.r.ok) throw errOf(x.r, x.b); var s = saveSession(x.b); return { session: s, needConfirm: !s }; }); }
   function signIn(email, pw) { return raw('/auth/v1/token?grant_type=password', { method: 'POST', headers: hdr(), body: JSON.stringify({ email: email, password: pw }) }).then(function (x) { if (!x.r.ok) throw errOf(x.r, x.b); return saveSession(x.b); }); }
-  function refresh() { var s = session(); if (!s || !s.refresh_token) return Promise.reject(new Error('Hết phiên đăng nhập. Hãy đăng nhập lại.')); return raw('/auth/v1/token?grant_type=refresh_token', { method: 'POST', headers: hdr(), body: JSON.stringify({ refresh_token: s.refresh_token }) }).then(function (x) { if (!x.r.ok) { jset(SES, null); throw new Error('Hết phiên đăng nhập. Hãy đăng nhập lại.'); } return saveSession(x.b); }); }
+  function refresh() { var s = session(); if (!s || !s.refresh_token) { if (s) clearSession(); return Promise.reject(new Error('Hết phiên đăng nhập. Hãy đăng nhập lại.')); } return raw('/auth/v1/token?grant_type=refresh_token', { method: 'POST', headers: hdr(), body: JSON.stringify({ refresh_token: s.refresh_token }) }).then(function (x) { if (!x.r.ok) { clearSession(); throw new Error('Hết phiên đăng nhập. Hãy đăng nhập lại.'); } return saveSession(x.b); }); }
   function token() { var s = session(); if (!s) return Promise.reject(new Error('Chưa đăng nhập.')); return s.expires_at > Date.now() ? Promise.resolve(s.access_token) : refresh().then(function (n) { return n.access_token; }); }
-  function signOut() { var s = session(); key = null; jset(SES, null); if (!s) return Promise.resolve(); return raw('/auth/v1/logout', { method: 'POST', headers: hdr(s.access_token) }).catch(function () {}).then(function () {}); }
+  function signOut() { var s = session(); key = null; clearSession(); if (!s) return Promise.resolve(); return raw('/auth/v1/logout', { method: 'POST', headers: hdr(s.access_token) }).catch(function () {}).then(function () {}); }
   function rest(path, method, body, prefer) { return token().then(function (t) { var h = hdr(t, prefer ? { Prefer: prefer } : null); return raw('/rest/v1/' + path, { method: method, headers: h, body: body == null ? undefined : JSON.stringify(body) }); }).then(function (x) { if (!x.r.ok) { var e = errOf(x.r, x.b); if (x.r.status === 404 || /relation .* does not exist|schema cache/i.test(e.message)) e = new Error('Chưa tạo bảng trên Supabase. Hãy chạy tệp SQL (nút "Sao chép SQL") trong SQL Editor.'); throw e; } return x.b; }); }
   function deriveKey(pass, saltB, iter) { return C.subtle.importKey('raw', te(pass.normalize('NFKC')), 'PBKDF2', false, ['deriveKey']).then(function (base) { return C.subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt: unb64(saltB), iterations: iter }, base, { name: 'AES-GCM', length: 256 }, true, ['encrypt', 'decrypt']); }); }
   function encrypt(obj, k, aad) {
@@ -110,7 +126,7 @@ function create(deps) {
   }
   return { cfg: cfg, setCfg: setCfg, session: session, signUp: signUp, signIn: signIn, signOut: signOut, unlock: unlock, sync: sync, exportKey: exportKey, importKey: importKey, isUnlocked: function () { return !!key; }, lastSync: function () { return last; }, _encrypt: encrypt, _decrypt: decrypt, _deriveKey: deriveKey, _key: function () { return key; }, _token: token };
 }
-var api = { version: '130.1.0', create: create, schemaSql: SCHEMA_SQL, okUrl: okUrl };
+var api = { version: '130.2.0', create: create, schemaSql: SCHEMA_SQL, okUrl: okUrl };
 window.CVCloudP130 = api;
 if (typeof document === 'undefined' || !document.getElementById) return;
 /* ---- Giao diện trong trang "Dự án của tôi" ---- */

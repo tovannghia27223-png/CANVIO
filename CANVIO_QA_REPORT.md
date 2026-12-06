@@ -1151,3 +1151,15 @@ Chạy CI thật trên GitHub cho PR #107; thử trên Chrome thật, bàn phím
 - Applied the existing P287 normalizer to canonical index.html. It changed exactly 3 declarations: sidebar icon 17→16px, PIN lock icon 30→32px, mobile PIN heading 23→24px.
 - Added three P283 source assertions. Hosted correction run 47169530870: P287 PASS; P283 source contract PASS; commit 62a867b1b123b63f926f9579ee913e952923da91.
 - This is source-level verification only. No claim of physical-browser, Safari/Firefox, assistive-tech or production acceptance. The correction is on a review branch pending merge; the manifest/production deployment must be refreshed by the canonical hosted workflow after merge.
+
+
+## P130/P131 session storage hardening — candidate 2026-12-06
+
+- P131 v131.5.0 explicitly recognizes `canvio.p130.session` as a credential key, so migration/reporting does not depend only on JWT pattern matching. P131 source is synchronized to `canvio-lot131`; tests cover P130 session detection and migration.
+- Updated standalone P130 source to v130.2.0: sessionStorage-first session reads/writes, verified legacy migration, cleanup on sign-out and refresh rejection.
+- Added four regression assertions to `tests/p130/run-p130-tests.cjs` and `tests/p145/run-p130-browser.py` for legacy migration, write/read verification, tab-only new session storage and sign-out cleanup.
+- Added P130 source/inline-lot synchronization (`canvio-lot130c`) to canonical index sync and P143 source map; canonical sync also runs P130 and P131 unit suites before committing generated index.
+- No production data, Supabase schema, endpoint, publishable key, cloud documents or user projects changed. The standalone source and test updates are on a candidate branch; canonical `index.html` is updated by the single-writer sync only after merge.
+- Not yet accepted: exact-head CI, generated index parity after canonical sync, hosted browser reload/expiry tests, real Supabase RLS verification and user-device backup/recovery review. Do not call this Stable yet.
+
+- P131 v131.5.0 also redacts opaque JSON `access_token`/`refresh_token` fields in diagnostic/export text; regression tests verify both values are removed without exposing token contents.

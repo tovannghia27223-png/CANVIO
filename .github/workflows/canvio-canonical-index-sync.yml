@@ -36,6 +36,8 @@ jobs:
           node <<'NODE'
           const fs = require('node:fs');
           const pairs = [
+            ['canvio-lot130c', 'canvio-p130-cloud.js', true],
+            ['canvio-lot131', 'canvio-p131-security.js', true],
             ['canvio-lot264', 'canvio-p264-asset-hub.js', true],
             ['canvio-lot280', 'canvio-p280-photo-library.js', true],
             ['canvio-lot284', 'canvio-p284-brand-color-studio.js', false],
@@ -71,6 +73,7 @@ jobs:
           const mapPath = 'tests/p143/source-module-map.json';
           const map = JSON.parse(fs.readFileSync(mapPath, 'utf8'));
           for (const [source, scriptId] of [
+            ['canvio-p130-cloud.js', 'canvio-lot130c'],
             ['canvio-p284-brand-color-studio.js', 'canvio-lot284'],
             ['canvio-p285-scroll-story.js', 'canvio-lot285'],
             ['canvio-p285-glb-scroll.js', 'canvio-lot285-glb']
@@ -96,6 +99,9 @@ jobs:
           for file in canvio-p264-asset-hub.js canvio-p280-photo-library.js canvio-p284-brand-color-studio.js canvio-p285-scroll-story.js canvio-p285-glb-scroll.js; do
             node --check "$file"
           done
+          node tests/p130/run-p130-tests.cjs
+          node tests/p131/run-p131-tests.cjs
+          node tests/p143/run-p143-source-parity.cjs
           node tests/p284/run-p284-tests.cjs
           node tests/p127/run-p285-tests.cjs
           node tests/p127/run-p285-glb-tests.cjs

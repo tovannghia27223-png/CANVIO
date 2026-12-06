@@ -13,7 +13,7 @@ const flags=api.tests();for(const [k,v] of Object.entries(flags))assert.equal(v,
 assert.equal(typeof api.prepareHtmlImport,'function','P131.3 exposes safe HTML preparation');
 assert.equal(typeof api.importHtmlText,'function','P131.3 exposes async Website Engine import');
 assert.equal(typeof api.chooseHtmlImport,'function','P131.3 exposes user-driven local file picker');
-assert.equal(api.version,'131.3.0','P131 version updated');
+assert.equal(api.version,'131.5.0','P131 version updated');
 // boundary cases
 assert.equal(api.scanStorage([['local',{length:0,key(){return null},getItem(){return null}}]]).found.length,0,'empty storage');
 assert.equal(api.scanStorage([['local',{get length(){throw new Error('blocked')},key(){},getItem(){}}]]).scanned,0,'blocked storage does not throw');
