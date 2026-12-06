@@ -1158,7 +1158,7 @@ Hosted verification after the ffmpeg repair is complete:
 - `canvio-p130-cloud.js` (+ lot `canvio-lot130c`, bản sao giống hệt), `supabase/canvio-schema.sql`, giao diện thẻ "Đồng bộ đám mây" trong trang Dự án của tôi (nút luôn hiện: Đăng nhập, Tạo tài khoản, Mở khóa, Đồng bộ ngay, Tải khóa dự phòng, Sao chép SQL).
 - Mô hình: Supabase Auth (email/mật khẩu) + cụm mật khẩu mã hóa riêng (PBKDF2-SHA256 600k vòng → AES-GCM 256, nén gzip trước khi mã hóa, AAD gắn khóa tài liệu). Máy chủ chỉ thấy bản mã; RLS `user_id = auth.uid()`; anon bị thu quyền.
 - Đồng bộ "bản mới hơn thắng" trên Project Vault; bản cục bộ bị thay được giữ trong `versions` (lý do `trước-khi-đồng-bộ`); không xóa gì ở hai phía. Chặn khóa service_role, chỉ nhận URL *.supabase.co hoặc loopback.
-- Test: `tests/p130/run-p130-tests.cjs` (33 kiểm tra, máy chủ giả `mock-supabase.cjs`: RLS, hoán đổi bản mã, hết hạn token, xác nhận email), `tests/p145/run-p130-browser.py` (2 hồ sơ Chrome, đồng bộ thật qua máy chủ giả). Cả hai đã vào CI.
+- Test: `tests/p130/run-p130-tests.cjs` and `tests/p145/run-p130-browser.py` (33 kiểm tra, máy chủ giả `mock-supabase.cjs`: RLS, hoán đổi bản mã, hết hạn token, xác nhận email), `tests/p145/run-p130-browser.py` (2 hồ sơ Chrome, đồng bộ thật qua máy chủ giả). Cả hai đã vào CI.
 - Chưa kiểm với dự án Supabase thật (cần tài khoản của chủ dự án). Quên cụm mật khẩu và mất tệp khóa dự phòng = không khôi phục được.
 
 ### P130.1 — Đồng bộ cả dữ liệu quan trọng khác (2026-11-23)
@@ -2056,3 +2056,14 @@ Còn dở (P240–P248 đã có trên `main` nhưng phần lớn mới một ph�
 - Fixes the three P283 declarations detected by P287 in the canonical index: Spatial sidebar icon 17→16px, PIN lock icon 30→32px, and mobile PIN heading 23→24px.
 - The existing P287 normalizer changed exactly three declarations. P287 and P283 source-contract checks passed in hosted correction run 47169530870 on candidate branch commit 62a867b1b123b63f926f9579ee913e952923da91.
 - Scope is presentation-only. No PIN security/recovery/storage, routing, theme-owner or user-canvas changes. Physical-browser and cross-browser acceptance remain open.
+
+
+## P130.3 — P130/P131 session storage compatibility (candidate, 2026-12-06)
+
+- P131 v131.5.0 explicitly recognizes `canvio.p130.session` as a credential key, so migration/reporting does not depend only on JWT pattern matching. P131 source is synchronized to `canvio-lot131`; tests cover P130 session detection and migration.
+- P130 source v130.2.0 writes Supabase access/refresh tokens to `sessionStorage` and reads that store first, so P131's existing local-to-session migration is compatible.
+- Legacy `canvio.p130.session` is moved from `localStorage` only after verified sessionStorage write/read-back; sign-out and refresh rejection clear both copies and the in-memory encryption key.
+- Canonical index sync now embeds `canvio-p130-cloud.js` into the existing `canvio-lot130c` and tracks it in P143; no second cloud/auth owner is created.
+- Candidate regression tests cover migration, new session persistence and cleanup. Real Supabase/RLS, browser reload, expiry/revocation, physical-device and recovery tests remain required before full acceptance.
+
+- P131 v131.5.0 also redacts opaque JSON `access_token`/`refresh_token` fields in diagnostic/export text; regression tests verify both values are removed without exposing token contents.

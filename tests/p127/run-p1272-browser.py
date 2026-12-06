@@ -19,6 +19,8 @@ with sync_playwright() as p:
  page.goto(url,wait_until='commit',timeout=60000)
  page.wait_for_function('!!(window.CV&&CV.go&&window.CVCaptionDirectorP1272&&CV.engines&&CV.engines.video)',timeout=90000,polling=500)
  page.evaluate("CV.go('videoEngine')");page.wait_for_timeout(1500)
+ try:page.wait_for_function("(()=>{const e=document.getElementById('cv1272-director');if(!e)return false;if(e.getBoundingClientRect().width===0&&window.CVCompactTabsP298){try{CVCompactTabsP298.reveal(e)}catch(x){}}return e.getBoundingClientRect().width>0})()",timeout=20000,polling=400)
+ except Exception:pass
  checks['director panel mounts']=page.locator('#cv1272-director').is_visible()
  checks['unit API suite passes']=page.evaluate("Object.values(CVCaptionDirectorP1272.tests()).every(Boolean)")
  page.set_input_files('#vtFiles',vid)

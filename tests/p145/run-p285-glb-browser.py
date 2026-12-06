@@ -18,7 +18,7 @@ with sync_playwright() as p:
  page.evaluate("""async()=>{
   const json=JSON.stringify({asset:{version:'2.0'},scene:0,scenes:[{nodes:[]}],nodes:[]}),padded=json+' '.repeat((4-json.length%4)%4),chunk=new TextEncoder().encode(padded),buffer=new ArrayBuffer(20+chunk.length),view=new DataView(buffer);view.setUint32(0,0x46546c67,true);view.setUint32(4,2,true);view.setUint32(8,buffer.byteLength,true);view.setUint32(12,chunk.length,true);view.setUint32(16,0x4e4f534a,true);new Uint8Array(buffer,20).set(chunk);
   if(!window.CV||!window.CV.assets||typeof window.CV.assets.addBlob!=='function'||typeof window.CV.assets.list!=='function')throw new Error('Canonical Asset Library API unavailable');
-  await window.CV.assets.addBlob(new File([buffer],'scroll-smoke.glb',{type:'model/gltf-binary'}));
+  await new Promise((resolve,reject)=>{const timer=setTimeout(()=>reject(new Error('Asset Library GLB addBlob timed out after 60 seconds')),60000);Promise.resolve(window.CV.assets.addBlob(new File([buffer],'scroll-smoke.glb',{type:'model/gltf-binary'}))).then(v=>{clearTimeout(timer);resolve(v)},e=>{clearTimeout(timer);reject(e)});});
   const row=window.CV.assets.list().find(x=>x&&x.name==='scroll-smoke.glb');
   if(!row)throw new Error('Canonical Asset Library did not return the newly added GLB');
   window.__p285glbAssetId=String(row.id);
