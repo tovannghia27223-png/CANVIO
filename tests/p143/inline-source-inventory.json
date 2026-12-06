@@ -1,17 +1,17 @@
 {
   "format": "CANVIO_P143_INLINE_SOURCE_INVENTORY",
   "version": 1,
-  "generatedAt": "2026-12-05T18:17:18.632Z",
+  "generatedAt": "2026-12-06T16:35:40.334Z",
   "source": "restored canonical index.html after hosted workflow integration steps",
   "purpose": "Complete script-tag inventory in browser execution order; known global reference detection is heuristic, not a semantic dependency DAG.",
-  "htmlBytes": 7260148,
-  "scriptTagCount": 242,
-  "inlineScriptCount": 242,
+  "htmlBytes": 7346293,
+  "scriptTagCount": 243,
+  "inlineScriptCount": 243,
   "externalScriptCount": 0,
   "moduleScriptCount": 0,
   "asyncScriptCount": 0,
   "deferScriptCount": 0,
-  "uniqueScriptIds": 239,
+  "uniqueScriptIds": 240,
   "duplicateScriptIds": [],
   "modules": [
     {
@@ -15507,8 +15507,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 29622,
-      "sha256": "f6ff97b69e9dbe8f66c5c60c7dea960077f301f19eb84f9fe503d0f848e94a64",
+      "bytes": 31196,
+      "sha256": "9bf6932dc85c0b0aeeabfa5cf37cb13fe31332e393dbb7ac61e1628c7bf61db4",
       "exportedGlobals": [
         "CVCloudP130"
       ],
@@ -15521,7 +15521,8 @@
         "fetch",
         "localStorage",
         "LS",
-        "MutationObserver"
+        "MutationObserver",
+        "sessionStorage"
       ],
       "knownGlobalReads": [
         "CANVIOPersistentProjects",
@@ -15533,8 +15534,8 @@
             "name": "CANVIOPersistentProjects",
             "count": 2,
             "lines": [
-              121,
-              160
+              137,
+              176
             ]
           },
           {
@@ -15548,7 +15549,7 @@
             "name": "CV",
             "count": 1,
             "lines": [
-              160
+              176
             ]
           },
           {
@@ -15569,22 +15570,29 @@
             "name": "localStorage",
             "count": 1,
             "lines": [
-              140
+              156
             ]
           },
           {
             "name": "LS",
             "count": 4,
             "lines": [
-              128,
-              129
+              144,
+              145
             ]
           },
           {
             "name": "MutationObserver",
             "count": 1,
             "lines": [
-              167
+              183
+            ]
+          },
+          {
+            "name": "sessionStorage",
+            "count": 1,
+            "lines": [
+              22
             ]
           }
         ],
@@ -15593,22 +15601,22 @@
             "name": "CANVIOPersistentProjects",
             "count": 3,
             "lines": [
-              160,
-              162
+              176,
+              178
             ]
           },
           {
             "name": "CV",
             "count": 3,
             "lines": [
-              160
+              176
             ]
           }
         ],
         "writes": [
           {
             "name": "CVCloudP130",
-            "line": 115,
+            "line": 131,
             "kind": "window.property"
           }
         ],
@@ -17078,8 +17086,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 28158,
-      "sha256": "eebfcf23f70e5babdc25b92ee06311d64500645e2335c31cf603b2f41c125278",
+      "bytes": 29007,
+      "sha256": "46362cf2755084d800a060066198fd4aa72ae535c60fd2ab692cb243b54fa615",
       "exportedGlobals": [
         "CANVIOSecurity"
       ],
@@ -17110,58 +17118,58 @@
             "name": "confirm",
             "count": 3,
             "lines": [
-              205,
               206,
-              311
+              207,
+              312
             ]
           },
           {
             "name": "CV",
             "count": 4,
             "lines": [
-              202,
-              229,
-              292,
-              340
+              203,
+              230,
+              293,
+              341
             ]
           },
           {
             "name": "CVWeb",
             "count": 4,
             "lines": [
-              200,
-              228,
-              246
+              201,
+              229,
+              247
             ]
           },
           {
             "name": "isSecureContext",
             "count": 1,
             "lines": [
-              262
+              263
             ]
           },
           {
             "name": "localStorage",
             "count": 2,
             "lines": [
-              30,
-              55
+              31,
+              56
             ]
           },
           {
             "name": "location",
             "count": 2,
             "lines": [
-              265
+              266
             ]
           },
           {
             "name": "sessionStorage",
             "count": 2,
             "lines": [
-              31,
-              55
+              32,
+              56
             ]
           }
         ],
@@ -17170,14 +17178,14 @@
             "name": "CV",
             "count": 3,
             "lines": [
-              229
+              230
             ]
           }
         ],
         "writes": [
           {
             "name": "CANVIOSecurity",
-            "line": 392,
+            "line": 395,
             "kind": "window.property"
           }
         ],
@@ -20606,6 +20614,32 @@
             ]
           }
         ],
+        "writes": [],
+        "scannerLimitations": [
+          "Template literal bodies and interpolation expressions are skipped as one lexical region.",
+          "Destructured globals, alias flow, computed property names, eval and dynamically assembled identifiers are not resolved.",
+          "Top-level bindings are detected only for simple var/let/const/function/class declarations.",
+          "This scanner is lexical evidence, not a JavaScript AST or proof of runtime data flow."
+        ]
+      }
+    },
+    {
+      "order": 242,
+      "id": "canvio-lot289",
+      "type": "classic",
+      "src": null,
+      "async": false,
+      "defer": false,
+      "noModule": false,
+      "bytes": 82494,
+      "sha256": "d0149a477e8005e8d42ddc03aeb9f03e4527768e7487090ffccc8975979a1981",
+      "exportedGlobals": [],
+      "globalDeclarations": [],
+      "globalPropertyReads": [],
+      "knownGlobalReads": [],
+      "globalReferenceEvidence": {
+        "propertyReads": [],
+        "knownReads": [],
         "writes": [],
         "scannerLimitations": [
           "Template literal bodies and interpolation expressions are skipped as one lexical region.",

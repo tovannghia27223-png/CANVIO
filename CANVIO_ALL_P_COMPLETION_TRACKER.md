@@ -561,3 +561,5 @@ P284/P285 mainline integration
 - P131 v131.5.0 explicitly recognizes `canvio.p130.session` as a credential key, so migration/reporting does not depend only on JWT pattern matching. P131 source is synchronized to `canvio-lot131`; tests cover P130 session detection and migration.
 
 - P131 v131.5.0 also redacts opaque JSON `access_token`/`refresh_token` fields in diagnostic/export text; regression tests verify both values are removed without exposing token contents.
+
+| P285.2 | Shared Asset Library GLB → Website Motion component; scroll-scrubbed Three.js r187 camera and first GLB animation clip; export module runtime and 10 MiB embedded-GLB bound | Candidate pending exact-head CI; exported page requires local assets/three/; real production GLB/Safari/Firefox/device GPU review manual. |
