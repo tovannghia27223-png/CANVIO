@@ -35,7 +35,7 @@ c = {}; errs = []
 def load(pg):
     pg.goto(url, wait_until='commit', timeout=60000)
     pg.wait_for_function("!!(window.CV&&window.CANVIOPersistentProjects&&window.CVCloudP130&&window.CANVIOSecurity)", timeout=90000, polling=300)
-    pg.evaluate("CV.go('projectVault')"); pg.wait_for_selector('#cv130-card', timeout=20000)
+    pg.evaluate("CV.go('projectVault')"); pg.wait_for_selector('#cv130-card', timeout=20000); pg.wait_for_function("(()=>{const pg=document.getElementById('page-projectVault');if(!pg)return false;if(getComputedStyle(pg).display==='none')CV.go('projectVault');const e=document.querySelector('#cv130-pass');return getComputedStyle(pg).display!=='none'&&!!e&&e.getBoundingClientRect().width>0})()", timeout=30000, polling=300)
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path=CHROME, headless=True, args=['--no-sandbox', '--disable-dev-shm-usage', '--disable-gpu'])
     ctxA = b.new_context(viewport={'width': 1200, 'height': 900}); A = ctxA.new_page(); A.on('pageerror', lambda e: errs.append(str(e)[:200]))
