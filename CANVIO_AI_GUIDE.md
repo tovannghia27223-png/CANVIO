@@ -5230,5 +5230,5 @@ Unsplash/Shutterstock/Adobe Stock (cần proxy + khóa trả phí; mẫu Worker 
 - Thẻ "Kho HR" nằm ngay dưới Asset Library (P264) ở trang Tài nguyên; dữ liệu chỉ tải khi thẻ vào màn hình. Rule `#page-assets[data-cv264-lib]>*:not(...){display:none}` của P264 phải được vượt bằng 6 id (`#page-assets#page-assets…>#cv300-card`).
 - Thêm vào thư viện đi qua `CV.assets.addBlob` + `canvio145:meta` (giấy phép, tác giả, nguồn) — không tạo kho riêng. Giới hạn 200 mục như P264.
 - Ảnh là link ngoài: thêm ảnh cần `fetch` có CORS; nếu nguồn chặn thì báo lỗi và đưa link trang gốc. CC BY/BY-SA phải ghi công.
-- Icon chỉ nhận bộ có giấy phép chắc chắn (MIT/Apache/ISC) và qua bộ lọc thẻ/thuộc tính SVG (`okBody`). Muốn thêm bộ icon mới phải xác minh giấy phép trước.
+- Icon: đủ 1.000. 326 icon thuộc bộ MIT/Apache/ISC đã xác minh; phần còn lại do chủ dự án cung cấp nên ghi `own` (xem packs/hr/NOTICE.md). Mọi SVG qua bộ lọc `okBody`.
 - Test: `tests/p300/run-p300-browser.py` (+ `CVHrLibraryP300.tests()`).
