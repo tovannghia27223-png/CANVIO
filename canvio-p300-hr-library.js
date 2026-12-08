@@ -1083,7 +1083,7 @@ function add(){
  busy=true;$('add').disabled=true;say('Đang thêm…');
  toFile(r).then(function(f){var before=new Set(assets.list().map(function(a){return String(a.id);}));
   return Promise.resolve(assets.addBlob(f)).then(function(){var a=assets.list().find(function(x){return!before.has(String(x.id));});if(!a)throw new Error('Thư viện không xác nhận đã lưu.');
-   try{var m=JSON.parse(w.localStorage.getItem('canvio145:meta')||'{}');var lic=r.kind==='photo'?(r.license==='CC0'?'cc0':r.license==='PDM'?'cc0':r.license==='BY'?'cc-by':'cc-by-sa'):r.kind==='icon'?String(r.license||'').toLowerCase():'mit';
+   try{var m=JSON.parse(w.localStorage.getItem('canvio145:meta')||'{}');var lic=r.kind==='icon'&&(r.license==='own'||!/^[A-Za-z0-9.-]+$/.test(String(r.license||'')))?'own':r.kind==='photo'?(r.license==='CC0'?'cc0':r.license==='PDM'?'cc0':r.license==='BY'?'cc-by':'cc-by-sa'):r.kind==='icon'?String(r.license||'').toLowerCase():'mit';
     m[a.id]={license:lic,source:r.kind==='photo'?r.page:(r.source||'CANVIO · Kho HR'),author:r.author||'TalentCraft Studio',packId:'canvio-hr-'+r.kind,tags:[r.group,r.kind]};w.localStorage.setItem('canvio145:meta',JSON.stringify(m));}
    catch(e){return Promise.resolve(assets.remove(a.id)).then(function(){throw new Error('Không lưu được thông tin giấy phép; đã hoàn tác.');});}
    say('Đã thêm vào Asset Library'+(r.kind==='photo'&&r.license!=='CC0'&&r.license!=='PDM'?' · nhớ ghi công: '+licenseText(r):'')+'.');});
@@ -1106,7 +1106,7 @@ function mount(){
 }
 w.CVHrLibraryP300={version:'300.0.0',mount:mount,load:load,tabs:TABS,svgOf:svgOf,okBody:okBody,tests:function(){var t=[];function ck(n,c){t.push([n,!!c]);}
  return Promise.all(['icon','graphic','chart','motion','anim'].map(load)).then(function(){
-  ck('đồ họa 1000',data.graphic.length===1000);ck('biểu đồ 1000',data.chart.length===1000);ck('motion 1000',data.motion.length===1000);ck('animation 1000',data.anim.length===1000);ck('icon có giấy phép',data.icon.length>=300&&data.icon.every(function(r){return r.license;}));
+  ck('đồ họa 1000',data.graphic.length===1000);ck('biểu đồ 1000',data.chart.length===1000);ck('motion 1000',data.motion.length===1000);ck('animation 1000',data.anim.length===1000);ck('icon có giấy phép',data.icon.length>=900&&data.icon.every(function(r){return r.license;}));
   ck('svg hợp lệ',['graphic','chart','anim'].every(function(k){return/^<svg[\s\S]*<\/svg>\s*$/.test(svgOf(data[k][7]));}));
   ck('chặn icon độc',!okBody('<path onclick="x"/>')&&!okBody('<scr'+'ipt>x<\/scr'+'ipt>')&&!okBody('<path fill="url(http://a)"/>')&&okBody('<path d="M0 0"/>'));
   return load('photo');}).then(function(){ck('ảnh 1000 có tác giả+giấy phép',data.photo.length===1000&&data.photo.every(function(p){return p.author&&p.license&&/^https:\/\//.test(p.full);}));
