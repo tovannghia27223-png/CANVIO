@@ -1098,11 +1098,10 @@ function mount(){
  var st=d.createElement('style');st.id='cv300-css-style';st.textContent=CSS;d.head.appendChild(st);
  var anchor=page.querySelector('#cv264-card');if(anchor)anchor.insertAdjacentElement('afterend',card);else page.insertBefore(card,page.firstChild);
  card.querySelectorAll('.cv300-tabs button').forEach(function(b){b.addEventListener('click',function(){setTab(b.dataset.tab);});});
- var tm=0;$('q').addEventListener('input',function(){w.clearTimeout(tm);tm=w.setTimeout(run,180);});$('grp').addEventListener('change',run);
+ var tm=0;$('q').addEventListener('input',function(){w.clearTimeout(tm);tm=w.setTimeout(function(){if(!$('grp').options.length||$('grp').options.length<2)groups();run();},180);});$('grp').addEventListener('change',run);
  $('more').addEventListener('click',more);$('add').addEventListener('click',add);$('css').addEventListener('click',copyCss);
  $('color').addEventListener('input',function(){if(sel&&sel.kind==='icon')choose(sel);});
- var started=false;function start(){if(started)return;started=true;groups();run();}
- if(w.IntersectionObserver){var io=new w.IntersectionObserver(function(es){if(es.some(function(e){return e.isIntersecting;})){io.disconnect();start();}});io.observe(card);}else start();
+ say('Chọn một loại ở trên (Icon, Ảnh thật, Đồ họa…) để xem tài nguyên — dữ liệu chỉ tải khi bạn chọn.');
  return true;
 }
 w.CVHrLibraryP300={version:'300.0.0',mount:mount,load:load,tabs:TABS,svgOf:svgOf,okBody:okBody,tests:function(){var t=[];function ck(n,c){t.push([n,!!c]);}
