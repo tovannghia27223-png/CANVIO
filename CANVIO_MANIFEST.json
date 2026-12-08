@@ -2,10 +2,10 @@
   "format": "CANVIO_DELIVERY_MANIFEST",
   "schemaVersion": 2,
   "candidate": "23.3.112-p239-p248-studio-pro",
-  "generatedAt": "2026-12-08T06:57:49.226Z",
+  "generatedAt": "2026-12-08T15:21:08.048Z",
   "hashAlgorithm": "SHA-256",
-  "indexSha256": "705bd6dd182d4ad06a26f966f06fcba00b4ddc7cf29b049f1e3a147b6bef9171",
-  "indexBytes": 7418769,
+  "indexSha256": "b1e2c36b20dfc644f32afb525909c59e5628d610fc1fdf9f9bbe0110c6543e56",
+  "indexBytes": 7418861,
   "fileCount": 3065,
   "releaseCertified": false,
   "releaseStatus": "BLOCKED_PENDING_REAL_WORLD_ACCEPTANCE",
@@ -1418,12 +1418,12 @@
     {
       "path": "CANVIO_AI_GUIDE.md",
       "bytes": 615145,
-      "sha256": "93e9d95d79d899db7a112d58d19f7f6f946e901beed6656eaaede47fcec6c366"
+      "sha256": "229a6a3e16c32915ff3d90fcc3b980e79749b6c5afbb9246c2954be4d78d5523"
     },
     {
       "path": "CANVIO_ALL_P_COMPLETION_TRACKER.md",
-      "bytes": 69304,
-      "sha256": "2e3033a0301bb51bf4933a1397c897670ef97ad7967ef9f8585e9a88fedb1594"
+      "bytes": 69632,
+      "sha256": "74573f81a40134bf51a9e1bcfbb50944053d5455b55cd32d054a070a38ff0548"
     },
     {
       "path": "CANVIO_BASELINE_AUDIT.md",
@@ -1507,8 +1507,8 @@
     },
     {
       "path": "CANVIO_SESSION_SUMMARY_2026-11-21.md",
-      "bytes": 63658,
-      "sha256": "a27796a68f7fb8b94dfef5b9ffe6d2c3582aecdeb5c1be1678498ae1b297d4e8"
+      "bytes": 64131,
+      "sha256": "1b2546796e8d5f9d69f488961ce6ba5f90037f5025afd2c01fda358680971846"
     },
     {
       "path": "CANVIO_STABLE_COMPLETION_PLAN.md",
@@ -2137,8 +2137,8 @@
     },
     {
       "path": "canvio-p300-hr-library.js",
-      "bytes": 65397,
-      "sha256": "9958d014d99a6c8f2df6e20f462aa346dd36eeed181e25e048198f25fa6582b3"
+      "bytes": 65489,
+      "sha256": "03d3f072d37db763990f1382742a9c84d4db76ee72b61454ead7c452cd761a2a"
     },
     {
       "path": "canvio-p63-p67.js",
@@ -2202,8 +2202,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 7418769,
-      "sha256": "705bd6dd182d4ad06a26f966f06fcba00b4ddc7cf29b049f1e3a147b6bef9171"
+      "bytes": 7418861,
+      "sha256": "b1e2c36b20dfc644f32afb525909c59e5628d610fc1fdf9f9bbe0110c6543e56"
     },
     {
       "path": "p295.css",
@@ -5642,13 +5642,13 @@
     },
     {
       "path": "packs/hr/icons.json",
-      "bytes": 151250,
-      "sha256": "986e446df2c15d6e31a312a852eb63f0f1d11b24a91ee0c6f81fa614a8412989"
+      "bytes": 934630,
+      "sha256": "4b65415f2f9e3be4fea49d4a02cf1dd0f20d9c119c26f2e02368a2e535f7a201"
     },
     {
       "path": "packs/hr/NOTICE.md",
-      "bytes": 1053,
-      "sha256": "839152e00d822aeb1c518ed9cc0aae706e3adca5a76d16caa606f1787b802f22"
+      "bytes": 1185,
+      "sha256": "a8463a3a3ec21f78ea42f2da809b5e5c6851f59559b430c0029c0f37c3f29528"
     },
     {
       "path": "packs/hr/photos.json",
@@ -14193,7 +14193,7 @@
     {
       "path": "tests/hosted/hosted-runtime-report.json",
       "bytes": 18368,
-      "sha256": "109e5e933d9934aa0a73b6deb7a1b44f9aa33c851e9d1d5c7a35ae4a4d15407a"
+      "sha256": "fd3c17d0547f7fa4b7b18f7c16ee9ea18b5c910ed2d9dfb83b7b0a4483a2a385"
     },
     {
       "path": "tests/hosted/integrated-source-contracts.cjs",
@@ -14553,7 +14553,7 @@
     {
       "path": "tests/p143/inline-source-inventory.json",
       "bytes": 527856,
-      "sha256": "c3d00c2aadf0c1c03c08da5d8f397c0a77369bc7c06c1638a888d0ed225f4698"
+      "sha256": "f633ee2acae96c6d8228fdf76895bc55a39bdece47ca673d0bbc163fae4705d9"
     },
     {
       "path": "tests/p143/js-global-scanner.cjs",
@@ -14578,7 +14578,7 @@
     {
       "path": "tests/p143/style-template-loader-inventory.json",
       "bytes": 991163,
-      "sha256": "9f4b42851fc5e10a02f75ff9b10c7a3046b6fc9289b7ac43c7b90ab90f145780"
+      "sha256": "255a7f3fd7259f1f803b4a4f287d5062fc28362a3233843403d9adafb88674b5"
     },
     {
       "path": "tests/p143/verify-style-template-inventory.cjs",
@@ -15163,7 +15163,7 @@
     {
       "path": "tests/p300/run-p300-browser.py",
       "bytes": 4299,
-      "sha256": "e2652d2896952c41d4dc3558675c805f7039f548d1645ecd9081ab235b95c363"
+      "sha256": "c26cb43f17542d6fe33b460132d71a22a845d0dfcb1370b9403d9f532f5a2e2e"
     },
     {
       "path": "tests/p47/fixtures/restore-fixture-corrupt.zip",
