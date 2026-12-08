@@ -48880,8 +48880,8 @@ function animationSvg(item) {
 var CACHE={};
 function req(n){if(CACHE[n])return CACHE[n];var e={};CACHE[n]=e;FACT[n](e);return e;}
 /* ===== UI ===== */
-var BASE='packs/hr/',PAGE=48,LIMIT=200,TABS=[['photo','Ảnh thật'],['icon','Icon'],['graphic','Đồ họa'],['chart','Biểu đồ'],['motion','Motion'],['anim','Animation']];
-var data={},tab='photo',shown=0,rows=[],sel=null,busy=false;
+var BASE='packs/hr/',PAGE=48,LIMIT=200,TABS=[['icon','Icon'],['photo','Ảnh thật'],['graphic','Đồ họa'],['chart','Biểu đồ'],['motion','Motion'],['anim','Animation']];
+var data={},tab='icon',shown=0,rows=[],sel=null,busy=false;
 function norm(s){return String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').toLowerCase();}
 function get(u){return w.fetch(u,{credentials:'same-origin'}).then(function(r){if(!r.ok)throw new Error('Không tải được '+u);return r.json();});}
 var SAFE=/^(?:<\/?(?:path|g|circle|rect|ellipse|line|polyline|polygon|defs|linearGradient|radialGradient|stop|clipPath|mask|use|animate|animateTransform)(?:\s+[\w:-]+="[^"<>]*")*\s*\/?>)*$/;
@@ -48918,7 +48918,7 @@ function run(){
  return load(tab).then(function(all){rows=all.filter(function(r){return(grp==='all'||r.group===grp)&&(!q||q.split(/\s+/).every(function(t){return r.q.indexOf(t)>=0;}));});shown=0;$('grid').replaceChildren();more();if(!rows.length)say('Không có kết quả — thử từ khác.');},function(e){say(e.message);});
 }
 function groups(){load(tab).then(function(all){var c={},o=['<option value="all">Mọi nhóm</option>'];all.forEach(function(r){c[r.group]=(c[r.group]||0)+1;});Object.keys(c).sort().forEach(function(k){o.push('<option value="'+k.replace(/[&<>"]/g,'')+'">'+k.replace(/[&<>"]/g,'')+' ('+c[k]+')</option>');});$('grp').innerHTML=o.join('');});}
-function setTab(t){tab=t;sel=null;$('edit').hidden=true;card.querySelectorAll('.cv300-tabs button').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.tab===t));});$('q').value='';$('grp').innerHTML='<option value="all">Mọi nhóm</option>';groups();run();}
+function setTab(t){tab=t;if(t==='photo')say('Ảnh được tải trực tiếp từ nguồn gốc (Flickr, Wikimedia…) khi bạn mở tab này.');sel=null;$('edit').hidden=true;card.querySelectorAll('.cv300-tabs button').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.tab===t));});$('q').value='';$('grp').innerHTML='<option value="all">Mọi nhóm</option>';groups();run();}
 function licenseText(r){if(r.kind==='photo'){var l=r.license==='CC0'||r.license==='PDM'?r.license:'CC '+r.license;return 'Ảnh: '+r.author+' · '+l+' · '+r.source;}if(r.kind==='icon')return 'Icon: '+r.author+' · '+r.license+' · '+r.source;return 'Do CANVIO/TalentCraft sinh bằng mã · dùng tự do';}
 function choose(r){
  sel=r;var e=$('edit');e.hidden=false;var pv=$('preview');pv.replaceChildren();

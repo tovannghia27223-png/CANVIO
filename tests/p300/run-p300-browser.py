@@ -14,6 +14,8 @@ with sync_playwright() as p:
     t=pg.evaluate('window.CVHrLibraryP300.tests()');ck('tests() nội bộ %s/%s'%(t['passed'],t['total']),not t['failed'])
     pg.evaluate("CV.go('assets')");pg.wait_for_selector('#cv300-card',timeout=20000);pg.wait_for_timeout(800)
     pg.evaluate("document.getElementById('cv300-card').scrollIntoView()");pg.wait_for_function("document.querySelectorAll('#cv300-grid .cv300-item').length>0",timeout=20000)
+    ck('mặc định là Icon (không gọi mạng ngoài)',pg.evaluate("document.querySelector('#cv300-card [data-tab=icon]').getAttribute('aria-pressed')")=='true')
+    pg.evaluate("document.querySelector('#cv300-card [data-tab=photo]').click()");pg.wait_for_function("document.querySelectorAll('#cv300-grid .cv300-item').length>0",timeout=20000)
     ck('tab Ảnh hiện thẻ',pg.evaluate("document.querySelectorAll('#cv300-grid .cv300-item').length")>=40)
     for tab,n in (('icon',300),('graphic',1000),('chart',1000),('motion',1000),('anim',1000)):
         pg.evaluate("t=>document.querySelector('#cv300-card [data-tab=\"'+t+'\"]').click()",tab);pg.wait_for_function("document.querySelectorAll('#cv300-grid .cv300-item').length>0",timeout=20000)
