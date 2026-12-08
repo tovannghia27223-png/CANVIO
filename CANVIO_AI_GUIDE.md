@@ -5224,7 +5224,7 @@ Unsplash/Shutterstock/Adobe Stock (cần proxy + khóa trả phí; mẫu Worker 
 
 - P131 v131.5.0 also redacts opaque JSON `access_token`/`refresh_token` fields in diagnostic/export text; regression tests verify both values are removed without exposing token contents.
 
-## P300 — Kho HR (6 loại tài nguyên)
+## P300 — Kho HR (11 loại tài nguyên)
 
 - Nguồn: `canvio-p300-hr-library.js` (lot `canvio-lot300`, API `CVHrLibraryP300`), dữ liệu `packs/hr/` (xem `NOTICE.md`). Từ TalentCraft Studio, đã kiểm tra bảo mật.
 - Thẻ "Kho HR" nằm ngay dưới Asset Library (P264) ở trang Tài nguyên; dữ liệu chỉ tải khi thẻ vào màn hình. Rule `#page-assets[data-cv264-lib]>*:not(...){display:none}` của P264 phải được vượt bằng 6 id (`#page-assets#page-assets…>#cv300-card`).
@@ -5232,3 +5232,5 @@ Unsplash/Shutterstock/Adobe Stock (cần proxy + khóa trả phí; mẫu Worker 
 - Ảnh là link ngoài: thêm ảnh cần `fetch` có CORS; nếu nguồn chặn thì báo lỗi và đưa link trang gốc. CC BY/BY-SA phải ghi công.
 - Icon: đủ 1.000. 326 icon thuộc bộ MIT/Apache/ISC đã xác minh; phần còn lại do chủ dự án cung cấp nên ghi `own` (xem packs/hr/NOTICE.md). Mọi SVG qua bộ lọc `okBody`.
 - Test: `tests/p300/run-p300-browser.py` (+ `CVHrLibraryP300.tests()`).
+
+- Mở rộng (2026-12-09): ảnh 3.997, icon 7.614, đồ họa/biểu đồ/animation 5.000 mỗi loại, motion 2.520, mockup 3.000, hình khối 3.000, bộ màu 960, gradient 1.152, font 1.961 (`packs/hr/fonts.json`, xem thử tải CSS Google Fonts chỉ khi chọn). Chưa gộp: kho mẫu 1.100 của TalentCraft (khác định dạng CV.poster) và bản icon 14.688 (không có trong zip).
