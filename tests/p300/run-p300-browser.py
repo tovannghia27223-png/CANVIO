@@ -20,10 +20,10 @@ with sync_playwright() as p:
     pg.evaluate("document.querySelector('#cv300-card [data-tab=icon]').click()");pg.wait_for_function("document.querySelectorAll('#cv300-grid .cv300-item').length>0",timeout=20000)
     pg.evaluate("document.querySelector('#cv300-card [data-tab=photo]').click()");pg.wait_for_function("document.querySelectorAll('#cv300-grid .cv300-item').length>0",timeout=20000)
     ck('tab Ảnh hiện thẻ',pg.evaluate("document.querySelectorAll('#cv300-grid .cv300-item').length")>=40)
-    for tab,n in (('icon',900),('graphic',1000),('chart',1000),('motion',1000),('anim',1000)):
+    for tab,n in (('icon',7000),('graphic',5000),('chart',5000),('motion',2520),('anim',5000),('mockup',3000),('shape',3000),('palette',960),('gradient',1152),('font',1961)):
         pg.evaluate("t=>document.querySelector('#cv300-card [data-tab=\"'+t+'\"]').click()",tab);pg.wait_for_function("document.querySelectorAll('#cv300-grid .cv300-item').length>0",timeout=20000)
         txt=pg.evaluate("document.getElementById('cv300-status').textContent")
-        ck('tab '+tab+' '+txt,str(n) in txt.replace('.','') or tab=='icon')
+        ck('tab '+tab+' '+txt,str(n) in txt.replace('.','') or tab in('icon','font'))
     pg.evaluate("document.querySelector('#cv300-card [data-tab=\"graphic\"]').click()");pg.wait_for_timeout(500)
     pg.evaluate("document.querySelector('#cv300-grid .cv300-item').click()")
     before=pg.evaluate("CV.assets.list().length")

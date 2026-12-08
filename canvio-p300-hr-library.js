@@ -1,26 +1,70 @@
-/* CANVIO P300 — Kho HR: 1.000 ảnh thật (ghi công tác giả) · icon có giấy phép MIT/Apache/ISC · 1.000 đồ họa · 1.000 biểu đồ · 1.000 motion · 1.000 animation.
+/* CANVIO P300 — Kho HR: ảnh thật (ghi công tác giả) · icon · đồ họa · biểu đồ · motion · animation · mockup · hình khối · bảng màu · gradient · font (≈ 33.000 món).
  * Nguồn dữ liệu & bộ sinh: TalentCraft Studio (đã kiểm tra bảo mật). Dữ liệu ở packs/hr/, chỉ tải khi người dùng mở thẻ.
  * Mọi tài nguyên được thêm vào CV.assets hiện có kèm siêu dữ liệu giấy phép canvio145:meta; không tạo kho riêng. */
 (function(w,d){
 'use strict';
 if(!w||!d||w.CVHrLibraryP300)return;
 var FACT={'palettes':function(exports){
-exports.palettesById = exports.HR_PALETTES = void 0;
+exports.PALETTE_MOODS = exports.palettesById = exports.HR_PALETTES = void 0;
 /** Bảng màu dành cho ấn phẩm tuyển dụng: trầm, in tốt, không chói. */
 exports.HR_PALETTES = [
-    { id: "paper-ink", name: "Giấy & mực", ink: "#14202A", accent: "#D9502B", mid: "#8C9AA5", soft: "#E8E0D2", paper: "#F6F2EA" },
-    { id: "forest", name: "Rừng thông", ink: "#0F3D3E", accent: "#B9893F", mid: "#6E8F83", soft: "#DCE7DF", paper: "#F4F7F2" },
-    { id: "navy", name: "Biển đêm", ink: "#1F4E79", accent: "#E2793B", mid: "#7FA6C4", soft: "#DEE8F1", paper: "#F5F8FB" },
-    { id: "wine", name: "Rượu vang", ink: "#5B1F2A", accent: "#C98A4B", mid: "#A4727A", soft: "#EFDFE1", paper: "#FAF3F3" },
-    { id: "sage", name: "Xô thơm", ink: "#3B5B3B", accent: "#C0723F", mid: "#8FA98B", soft: "#E3EBDD", paper: "#F6F9F2" },
-    { id: "charcoal", name: "Than chì", ink: "#242424", accent: "#E0A33C", mid: "#8F8F8F", soft: "#E6E6E6", paper: "#F7F7F5" },
-    { id: "teal", name: "Ngọc lam", ink: "#0E4F52", accent: "#E4694F", mid: "#6FA3A6", soft: "#D8E9E8", paper: "#F3FAF9" },
-    { id: "plum", name: "Mận chín", ink: "#3F2547", accent: "#C2703D", mid: "#8E7396", soft: "#E7DCEB", paper: "#F9F5FA" },
-    { id: "ochre", name: "Đất nung", ink: "#4A3520", accent: "#C25B2E", mid: "#A89070", soft: "#EDE2D0", paper: "#FBF6EC" },
-    { id: "sky", name: "Trời sớm", ink: "#17445C", accent: "#E4633F", mid: "#7FA8BC", soft: "#DDEBF2", paper: "#F4FAFD" },
+    { id: "paper-ink", name: "Giấy & mực", ink: "#14202A", accent: "#D9502B", mid: "#8C9AA5", soft: "#E8E0D2", paper: "#F6F2EA", mood: "Trung tính" },
+    { id: "forest", name: "Rừng thông", ink: "#0F3D3E", accent: "#B9893F", mid: "#6E8F83", soft: "#DCE7DF", paper: "#F4F7F2", mood: "Thiên nhiên" },
+    { id: "navy", name: "Biển đêm", ink: "#1F4E79", accent: "#E2793B", mid: "#7FA6C4", soft: "#DEE8F1", paper: "#F5F8FB", mood: "Doanh nghiệp" },
+    { id: "wine", name: "Rượu vang", ink: "#5B1F2A", accent: "#C98A4B", mid: "#A4727A", soft: "#EFDFE1", paper: "#FAF3F3", mood: "Cao cấp" },
+    { id: "sage", name: "Xô thơm", ink: "#3B5B3B", accent: "#C0723F", mid: "#8FA98B", soft: "#E3EBDD", paper: "#F6F9F2", mood: "Thiên nhiên" },
+    { id: "charcoal", name: "Than chì", ink: "#242424", accent: "#E0A33C", mid: "#8F8F8F", soft: "#E6E6E6", paper: "#F7F7F5", mood: "Trung tính" },
+    { id: "teal", name: "Ngọc lam", ink: "#0E4F52", accent: "#E4694F", mid: "#6FA3A6", soft: "#D8E9E8", paper: "#F3FAF9", mood: "Thiên nhiên" },
+    { id: "plum", name: "Mận chín", ink: "#3F2547", accent: "#C2703D", mid: "#8E7396", soft: "#E7DCEB", paper: "#F9F5FA", mood: "Sáng tạo" },
+    { id: "ochre", name: "Đất nung", ink: "#4A3520", accent: "#C25B2E", mid: "#A89070", soft: "#EDE2D0", paper: "#FBF6EC", mood: "Thiên nhiên" },
+    { id: "sky", name: "Trời sớm", ink: "#17445C", accent: "#E4633F", mid: "#7FA8BC", soft: "#DDEBF2", paper: "#F4FAFD", mood: "Doanh nghiệp" },
+    { id: "midnight", name: "Nửa đêm", ink: "#141F38", accent: "#2C35B4", mid: "#6D7EA7", soft: "#D6DBE6", paper: "#F3F4F6", mood: "Doanh nghiệp" },
+    { id: "steel", name: "Thép xanh", ink: "#1C2830", accent: "#44639D", mid: "#798C9A", soft: "#DADFE2", paper: "#F4F5F6", mood: "Doanh nghiệp" },
+    { id: "graphite", name: "Than mờ", ink: "#22252A", accent: "#4A5296", mid: "#79849A", soft: "#DCDDE0", paper: "#F4F5F5", mood: "Doanh nghiệp" },
+    { id: "indigo", name: "Chàm sâu", ink: "#1A1637", accent: "#5F31B0", mid: "#766FA4", soft: "#D9D7E5", paper: "#F4F3F6", mood: "Doanh nghiệp" },
+    { id: "royal", name: "Hoàng gia", ink: "#131739", accent: "#3E29B7", mid: "#6B70A8", soft: "#D6D7E6", paper: "#F3F3F7", mood: "Doanh nghiệp" },
+    { id: "cobalt", name: "Coban", ink: "#11233B", accent: "#2040C1", mid: "#6685AE", soft: "#D4DDE7", paper: "#F3F5F7", mood: "Doanh nghiệp" },
+    { id: "arctic", name: "Băng tuyết", ink: "#192D33", accent: "#3A72A6", mid: "#75949F", soft: "#D8E1E3", paper: "#F4F5F6", mood: "Doanh nghiệp" },
+    { id: "olive", name: "Ô liu", ink: "#2A311C", accent: "#6D9E42", mid: "#909B79", soft: "#E0E2D9", paper: "#F5F6F4", mood: "Thiên nhiên" },
+    { id: "moss", name: "Rêu đá", ink: "#202F1D", accent: "#469B4B", mid: "#7F9A79", soft: "#DBE2DA", paper: "#F4F6F4", mood: "Thiên nhiên" },
+    { id: "clay", name: "Đất sét", ink: "#352118", accent: "#AB7836", mid: "#A18272", soft: "#E4DCD8", paper: "#F6F4F3", mood: "Thiên nhiên" },
+    { id: "cocoa", name: "Cacao", ink: "#33251A", accent: "#A4823C", mid: "#9E8776", soft: "#E3DDD9", paper: "#F6F5F4", mood: "Thiên nhiên" },
+    { id: "pine", name: "Tùng xanh", ink: "#19332A", accent: "#3AA698", mid: "#759F8F", soft: "#D8E3DF", paper: "#F4F6F5", mood: "Thiên nhiên" },
+    { id: "lagoon", name: "Đầm phá", ink: "#183435", accent: "#378BAA", mid: "#729FA1", soft: "#D8E4E4", paper: "#F3F6F6", mood: "Thiên nhiên" },
+    { id: "sand", name: "Cát mịn", ink: "#342A19", accent: "#A89938", mid: "#A09074", soft: "#E4DFD8", paper: "#F6F5F4", mood: "Thiên nhiên" },
+    { id: "coral", name: "San hô", ink: "#3B1711", accent: "#BF5B22", mid: "#AD7067", soft: "#E7D7D5", paper: "#F7F3F3", mood: "Sáng tạo" },
+    { id: "magenta", name: "Cánh sen", ink: "#39132E", accent: "#B7296B", mid: "#A86B96", soft: "#E6D6E1", paper: "#F7F3F6", mood: "Sáng tạo" },
+    { id: "violet", name: "Tím huỳnh quang", ink: "#271438", accent: "#952CB4", mid: "#8C6DA7", soft: "#DED6E6", paper: "#F5F3F6", mood: "Sáng tạo" },
+    { id: "lime", name: "Chanh tươi", ink: "#2A3814", accent: "#5EB42C", mid: "#90A76D", soft: "#DFE6D6", paper: "#F5F6F3", mood: "Sáng tạo" },
+    { id: "tangerine", name: "Quýt chín", ink: "#3B2511", accent: "#C3911D", mid: "#B38761", soft: "#E8DDD3", paper: "#F7F5F2", mood: "Sáng tạo" },
+    { id: "azure", name: "Xanh ngọc bích", ink: "#112F3B", accent: "#236BBE", mid: "#6797AC", soft: "#D5E1E7", paper: "#F3F6F7", mood: "Sáng tạo" },
+    { id: "bubblegum", name: "Kẹo cao su", ink: "#3B1121", accent: "#BE2337", mid: "#AC6781", soft: "#E7D5DB", paper: "#F7F3F4", mood: "Pastel" },
+    { id: "lavender", name: "Oải hương", ink: "#241736", accent: "#8333AE", mid: "#8570A3", soft: "#DDD7E5", paper: "#F5F3F6", mood: "Pastel" },
+    { id: "mint", name: "Bạc hà", ink: "#19342B", accent: "#38A89D", mid: "#74A091", soft: "#D8E4E0", paper: "#F4F6F5", mood: "Pastel" },
+    { id: "peach", name: "Đào chín", ink: "#3B2111", accent: "#C3811D", mid: "#B08064", soft: "#E8DBD4", paper: "#F7F4F3", mood: "Pastel" },
+    { id: "butter", name: "Bơ vàng", ink: "#3B3111", accent: "#C3C31D", mid: "#B09E64", soft: "#E8E3D4", paper: "#F7F6F3", mood: "Pastel" },
+    { id: "powder", name: "Phấn xanh", ink: "#152937", accent: "#2F5AB2", mid: "#6E8DA5", soft: "#D7DFE5", paper: "#F3F5F6", mood: "Pastel" },
+    { id: "noir", name: "Đen tuyền", ink: "#F4F1F1", accent: "#A48C84", mid: "#6B6B6B", soft: "#2B2B2B", paper: "#141414", mood: "Nền tối" },
+    { id: "night-blue", name: "Xanh đêm", ink: "#F1F2F4", accent: "#5454D4", mid: "#556081", soft: "#252832", paper: "#101219", mood: "Nền tối" },
+    { id: "forest-night", name: "Rừng đêm", ink: "#F1F4F2", accent: "#5EC9AF", mid: "#5A7C6B", soft: "#26312B", paper: "#111814", mood: "Nền tối" },
+    { id: "wine-night", name: "Vang đêm", ink: "#F4F1F2", accent: "#CF5959", mid: "#7E5861", soft: "#312528", paper: "#181012", mood: "Nền tối" },
+    { id: "gold-ink", name: "Mực & vàng", ink: "#372C16", accent: "#B0A331", mid: "#A4926F", soft: "#E5E0D7", paper: "#F6F5F3", mood: "Cao cấp" },
+    { id: "emerald", name: "Ngọc lục bảo", ink: "#15372D", accent: "#2FB2A9", mid: "#6EA595", soft: "#D7E5E1", paper: "#F3F6F5", mood: "Cao cấp" },
+    { id: "sapphire", name: "Lam ngọc", ink: "#121E3A", accent: "#252FBB", mid: "#697DAA", soft: "#D5DAE6", paper: "#F3F4F7", mood: "Cao cấp" },
+    { id: "burgundy", name: "Đỏ rượu", ink: "#36171C", accent: "#AE3B33", mid: "#A37079", soft: "#E5D7D9", paper: "#F6F3F4", mood: "Cao cấp" },
+    { id: "amethyst", name: "Thạch anh tím", ink: "#2B1835", accent: "#9F36AB", mid: "#9272A1", soft: "#E0D8E4", paper: "#F5F3F6", mood: "Cao cấp" },
+    { id: "bronze", name: "Đồng cổ", ink: "#362717", accent: "#AE9133", mid: "#A38B70", soft: "#E5DED7", paper: "#F6F5F3", mood: "Cao cấp" },
+    { id: "slate", name: "Đá phiến", ink: "#20262C", accent: "#4A5E96", mid: "#798A9A", soft: "#DBDEE0", paper: "#F4F5F5", mood: "Trung tính" },
+    { id: "stone", name: "Đá xám", ink: "#2A2623", accent: "#96824A", mid: "#9A8A79", soft: "#DFDEDC", paper: "#F5F5F4", mood: "Trung tính" },
+    { id: "ivory", name: "Ngà voi", ink: "#2D291F", accent: "#968F4A", mid: "#9A8F79", soft: "#E1DFDB", paper: "#F5F5F4", mood: "Trung tính" },
+    { id: "ash", name: "Tro nhạt", ink: "#242629", accent: "#4A5E96", mid: "#798A9A", soft: "#DDDEDF", paper: "#F5F5F5", mood: "Trung tính" },
 ];
 const palettesById = (id) => { var _a; return (_a = exports.HR_PALETTES.find((p) => p.id === id)) !== null && _a !== void 0 ? _a : exports.HR_PALETTES[0]; };
 exports.palettesById = palettesById;
+/** Các nhóm cảm xúc để lọc nhanh trong kho. */
+exports.PALETTE_MOODS = [
+    ...new Set(exports.HR_PALETTES.map((p) => p.mood).filter(Boolean)),
+];
 
 },
 'svg':function(exports){
@@ -827,6 +871,14 @@ const EASINGS = [
     { v: "cubic-bezier(0.22,1,0.36,1)", n: "Thoát mượt" },
     { v: "cubic-bezier(0.5,0,0.75,0)", n: "Chậm dần đều" },
     { v: "linear", n: "Đều" },
+    { v: "cubic-bezier(0.19,1,0.22,1)", n: "Xuất sắc" },
+    { v: "cubic-bezier(0.6,0.04,1,0.34)", n: "Tăng tốc" },
+    { v: "cubic-bezier(0.87,0,0.13,1)", n: "Vào ra mạnh" },
+    { v: "cubic-bezier(0.5,1.6,0.4,0.7)", n: "Nảy rõ" },
+    { v: "cubic-bezier(0.45,0,0.55,1)", n: "Mượt đôi" },
+    { v: "cubic-bezier(0.1,0.9,0.2,1)", n: "Khởi động nhanh" },
+    { v: "cubic-bezier(0.95,0.05,0.79,0.04)", n: "Thoát mạnh" },
+    { v: "cubic-bezier(0.32,0.72,0,1)", n: "Tự tin" },
 ];
 const VARIANTS = [
     { d: 0.3, s: 0 },
@@ -839,6 +891,10 @@ const VARIANTS = [
     { d: 1.0, s: 0.5 },
     { d: 1.1, s: 0.65 },
     { d: 1.2, s: 0.8 },
+    { d: 1.4, s: 0.05 },
+    { d: 0.35, s: 0.12 },
+    { d: 1.6, s: 0.25 },
+    { d: 0.55, s: 0.45 },
 ];
 function buildMotion() {
     const out = [];
@@ -1019,11 +1075,876 @@ function animationSvg(item) {
     return (0, svg_1.wrapSvg)(S, S, `<rect width="${S}" height="${S}" rx="12" fill="${bg}"/>${animBody(item.family, item.palette, item.variant, key)}`);
 }
 
+},
+'brand':function(exports){
+/**
+ * Bộ màu thương hiệu (brand palettes) — dựng bằng công thức màu thật:
+ * 40 tông gốc × 8 kiểu phối × 3 độ sáng = 960 bộ, mỗi bộ 6 màu dùng được ngay.
+ */
+exports.BRAND_PALETTES = void 0;
+exports.paletteSvg = paletteSvg;
+exports.paletteCss = paletteCss;
+function hsl(h, s, l) {
+    const hh = ((h % 360) + 360) % 360 / 360;
+    const ss = Math.max(0, Math.min(100, s)) / 100;
+    const ll = Math.max(0, Math.min(100, l)) / 100;
+    const q = ll < 0.5 ? ll * (1 + ss) : ll + ss - ll * ss;
+    const p = 2 * ll - q;
+    const conv = (t) => {
+        let x = t;
+        if (x < 0)
+            x += 1;
+        if (x > 1)
+            x -= 1;
+        if (x < 1 / 6)
+            return p + (q - p) * 6 * x;
+        if (x < 1 / 2)
+            return q;
+        if (x < 2 / 3)
+            return p + (q - p) * (2 / 3 - x) * 6;
+        return p;
+    };
+    const r = Math.round(conv(hh + 1 / 3) * 255);
+    const g = Math.round(conv(hh) * 255);
+    const b = Math.round(conv(hh - 1 / 3) * 255);
+    return `#${[r, g, b].map((v) => v.toString(16).padStart(2, "0").toUpperCase()).join("")}`;
+}
+const HUES = [
+    { key: "do", name: "Đỏ", h: 4 },
+    { key: "cam", name: "Cam", h: 22 },
+    { key: "hong-dao", name: "Hồng đào", h: 345 },
+    { key: "vang", name: "Vàng", h: 44 },
+    { key: "chanh", name: "Chanh", h: 72 },
+    { key: "oliu", name: "Ô liu", h: 92 },
+    { key: "la", name: "Lá", h: 118 },
+    { key: "reu", name: "Rêu", h: 142 },
+    { key: "ngoc", name: "Ngọc", h: 162 },
+    { key: "min", name: "Mòng két", h: 178 },
+    { key: "xanh-bien", name: "Xanh biển", h: 196 },
+    { key: "xanh-troi", name: "Xanh trời", h: 210 },
+    { key: "thanh-thien", name: "Thanh thiên", h: 224 },
+    { key: "cham", name: "Chàm", h: 240 },
+    { key: "tim", name: "Tím", h: 266 },
+    { key: "oai-huong", name: "Oải hương", h: 280 },
+    { key: "man", name: "Mận", h: 300 },
+    { key: "sen", name: "Sen", h: 322 },
+    { key: "dautay", name: "Dâu tây", h: 352 },
+    { key: "gan", name: "Gan", h: 12 },
+    { key: "dat", name: "Đất", h: 30 },
+    { key: "dong", name: "Đồng", h: 38 },
+    { key: "cat", name: "Cát", h: 46 },
+    { key: "khoai", name: "Khoai", h: 60 },
+    { key: "co", name: "Cỏ", h: 104 },
+    { key: "bac-ha", name: "Bạc hà", h: 158 },
+    { key: "ngoc-lam", name: "Ngọc lam", h: 188 },
+    { key: "xanh-ha", name: "Xanh hạ", h: 202 },
+    { key: "bien-sau", name: "Biển sâu", h: 218 },
+    { key: "hoang-gia", name: "Hoàng gia", h: 232 },
+    { key: "tu-dinh-huong", name: "Tử đinh hương", h: 258 },
+    { key: "thach-anh", name: "Thạch anh", h: 288 },
+    { key: "hoa-giap", name: "Hoa giáp", h: 310 },
+    { key: "hong-sam", name: "Hồng sâm", h: 336 },
+    { key: "go", name: "Gỗ", h: 18 },
+    { key: "re", name: "Rễ", h: 34 },
+    { key: "tran", name: "Trấu", h: 52 },
+    { key: "vai", name: "Vải", h: 88 },
+    { key: "tung", name: "Tùng", h: 152 },
+    { key: "da-troi", name: "Da trời", h: 206 },
+];
+const SCHEMES = [
+    {
+        key: "don-sac",
+        label: "Đơn sắc",
+        mood: "Doanh nghiệp",
+        build: (h, t) => [
+            hsl(h, 42 - t * 6, 14 + t * 4),
+            hsl(h, 62 - t * 8, 44 + t * 5),
+            hsl(h, 34, 56 + t * 3),
+            hsl(h, 32, 87 + t),
+            hsl(h, 26, 96),
+            hsl(h, 70 - t * 8, 66 + t * 3),
+        ],
+    },
+    {
+        key: "tuong-phan",
+        label: "Tương phản",
+        mood: "Sáng tạo",
+        build: (h, t) => [
+            hsl(h, 40, 14 + t * 3),
+            hsl(h + 180, 66 - t * 6, 45 + t * 4),
+            hsl(h + 180, 26, 60),
+            hsl(h, 28, 88),
+            hsl(h, 22, 96),
+            hsl(h + 40, 62, 62),
+        ],
+    },
+    {
+        key: "tuong-dong",
+        label: "Tương đồng",
+        mood: "Thiên nhiên",
+        build: (h, t) => [
+            hsl(h, 38, 15 + t * 3),
+            hsl(h + 32, 58, 46 + t * 4),
+            hsl(h - 22, 32, 58),
+            hsl(h - 8, 30, 87 + t),
+            hsl(h, 24, 96),
+            hsl(h + 14, 60, 64),
+        ],
+    },
+    {
+        key: "bo-ba",
+        label: "Bộ ba",
+        mood: "Sáng tạo",
+        build: (h, t) => [
+            hsl(h, 36, 15 + t * 3),
+            hsl(h + 120, 54, 44 + t * 4),
+            hsl(h + 240, 30, 58),
+            hsl(h, 26, 88),
+            hsl(h, 20, 96),
+            hsl(h + 60, 60, 62),
+        ],
+    },
+    {
+        key: "chia-doi",
+        label: "Chia đôi",
+        mood: "Cao cấp",
+        build: (h, t) => [
+            hsl(h, 34, 13 + t * 3),
+            hsl(h + 150, 48, 42 + t * 4),
+            hsl(h + 210, 24, 56),
+            hsl(h + 20, 26, 86 + t),
+            hsl(h + 12, 22, 95),
+            hsl(h + 180, 52, 60),
+        ],
+    },
+    {
+        key: "bien-tap",
+        label: "Biên tập",
+        mood: "Doanh nghiệp",
+        build: (h, t) => [
+            hsl(h, 16, 13 + t * 3),
+            hsl(h, 58, 42 + t * 4),
+            hsl(h, 8, 52),
+            hsl(h, 12, 88),
+            hsl(40, 18, 96),
+            hsl(h, 66, 60),
+        ],
+    },
+    {
+        key: "pastel",
+        label: "Pastel",
+        mood: "Pastel",
+        build: (h, t) => [
+            hsl(h, 30, 22 + t * 3),
+            hsl(h, 52, 62 + t * 2),
+            hsl(h + 24, 34, 72),
+            hsl(h, 42, 90),
+            hsl(h, 34, 97),
+            hsl(h + 12, 46, 78),
+        ],
+    },
+    {
+        key: "nen-toi",
+        label: "Nền tối",
+        mood: "Nền tối",
+        build: (h, t) => [
+            hsl(h, 10, 94),
+            hsl(h, 56, 58 + t * 2),
+            hsl(h, 18, 46),
+            hsl(h, 22, 20 + t * 2),
+            hsl(h, 26, 9 + t),
+            hsl(h + 24, 60, 68),
+        ],
+    },
+];
+const TONES = [
+    { key: "chuan", label: "", t: 0 },
+    { key: "dam", label: "đậm", t: 1 },
+    { key: "nhat", label: "nhạt", t: 2 },
+];
+function buildBrandPalettes() {
+    const out = [];
+    HUES.forEach((hue) => {
+        SCHEMES.forEach((scheme) => {
+            TONES.forEach((tone) => {
+                const colors = scheme.build(hue.h, tone.t);
+                const id = `bp-${hue.key}-${scheme.key}-${tone.key}`;
+                out.push({
+                    id,
+                    name: `${scheme.label} ${hue.name}${tone.label ? ` ${tone.label}` : ""}`,
+                    mood: scheme.mood,
+                    scheme: scheme.key,
+                    schemeLabel: scheme.label,
+                    colors,
+                    tags: ["bảng màu", "brand", "thương hiệu", hue.name.toLowerCase(), scheme.label.toLowerCase()],
+                });
+            });
+        });
+    });
+    return out;
+}
+exports.BRAND_PALETTES = buildBrandPalettes();
+/** Dải màu xếp ngang để chèn vào thiết kế (ảnh SVG thật). */
+function paletteSvg(item, w = 720, h = 180) {
+    const n = item.colors.length;
+    const barW = w / n;
+    const bars = item.colors
+        .map((c, i) => `<rect x="${(i * barW).toFixed(1)}" y="0" width="${barW.toFixed(1)}" height="${h}" fill="${c}"/>`)
+        .join("");
+    const labels = item.colors
+        .map((c, i) => `<text x="${(i * barW + barW / 2).toFixed(1)}" y="${h - 14}" text-anchor="middle" font-family="monospace" font-size="13" fill="${i > 2 ? "#14202A" : "#FFFFFF"}">${c}</text>`)
+        .join("");
+    return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" fill="none">${bars}${labels}</svg>`;
+}
+function paletteCss(item) {
+    const names = ["ink", "accent", "mid", "soft", "paper", "highlight"];
+    return `/* ${item.name} — TalentCraft Studio */\n:root {\n${item.colors
+        .map((c, i) => `  --brand-${names[i]}: ${c};`)
+        .join("\n")}\n}`;
+}
+
+},
+'gradients':function(exports){
+/**
+ * Gradient / chuyển sắc — dựng bằng công thức màu: 4 kiểu × 24 góc × 12 cặp màu
+ * × 3 kiểu dừng = 3.276 món (mỗi món là CSS thật, copy dán là chạy).
+ */
+exports.GRADIENTS = void 0;
+exports.gradientCss = gradientCss;
+exports.gradientBlock = gradientBlock;
+const TYPE_LABEL = {
+    linear: "Tuyến tính",
+    radial: "Tỏa tròn",
+    conic: "Xoay tròn",
+    duotone: "Hai tông",
+};
+/** Bảng màu gốc dùng để trộn gradient — trầm, in ra không bị chói. */
+const COLORS = [
+    "#14202A", "#1F4E79", "#0F3D3E", "#3B5B3B", "#5B1F2A", "#3F2547",
+    "#2C35B4", "#2040C1", "#3E29B7", "#5F31B0", "#952CB4", "#B7296B",
+    "#D9502B", "#C25B2E", "#BF5B22", "#C3911D", "#B0A331", "#469B4B",
+    "#3AA698", "#38A89D", "#236BBE", "#378BAA", "#6D9EA5", "#8C9AA5",
+    "#E8E0D2", "#F6F2EA", "#F4F7F2", "#DCE7DF", "#EFDFE1", "#E8DCC6",
+    "#0B0F14", "#101219", "#181012", "#141414", "#FFFFFF", "#FAF7F0",
+    "#E4633F", "#E2793B", "#C0723F", "#B9893F", "#6FA3A6", "#7FA6C4",
+    "#A4727A", "#8E7396", "#6E8F83", "#8FA98B", "#C98A4B", "#A89070",
+];
+const ANGLES = [0, 15, 30, 45, 60, 75, 90, 105, 120, 135, 150, 165, 180, 195, 210, 225, 240, 255, 270, 285, 300, 315, 330, 345];
+const STOP_STYLES = [
+    { key: "2-diem", label: "2 điểm", pos: () => [{ color: 0, pos: 0 }, { color: 1, pos: 100 }] },
+    {
+        key: "3-diem",
+        label: "3 điểm",
+        pos: () => [{ color: 0, pos: 0 }, { color: 1, pos: 55 }, { color: 2, pos: 100 }],
+    },
+    {
+        key: "cua-so",
+        label: "Cửa sổ",
+        pos: () => [{ color: 0, pos: 0 }, { color: 0, pos: 45 }, { color: 1, pos: 100 }],
+    },
+];
+function buildGradients() {
+    const out = [];
+    const types = ["linear", "radial", "conic", "duotone"];
+    const pairs = COLORS.length;
+    types.forEach((type, ti) => {
+        ANGLES.forEach((angle, ai) => {
+            STOP_STYLES.forEach((style, si) => {
+                for (let k = 0; k < 4; k++) {
+                    const i0 = (ai * 7 + k * 11 + ti * 5) % pairs;
+                    const i1 = (i0 + 9 + si * 4) % pairs;
+                    const i2 = (i1 + 13) % pairs;
+                    const pool = [COLORS[i0], COLORS[i1], COLORS[i2]];
+                    const stops = style.pos(3).map((s) => { var _a; return ({ color: (_a = pool[s.color]) !== null && _a !== void 0 ? _a : pool[0], pos: s.pos }); });
+                    const id = `gr-${type}-${angle}-${style.key}-${k}`;
+                    out.push({
+                        id,
+                        name: `${TYPE_LABEL[type]} ${angle}° · ${style.label} ${k + 1}`,
+                        type,
+                        typeLabel: TYPE_LABEL[type],
+                        angle,
+                        stops,
+                        familyLabel: TYPE_LABEL[type],
+                        tags: ["gradient", "chuyển sắc", "nền", "background", TYPE_LABEL[type].toLowerCase()],
+                    });
+                }
+            });
+        });
+    });
+    return out;
+}
+exports.GRADIENTS = buildGradients();
+function gradientCss(item) {
+    const stops = item.stops.map((s) => `${s.color} ${s.pos}%`).join(", ");
+    if (item.type === "radial")
+        return `radial-gradient(circle at 50% 50%, ${stops})`;
+    if (item.type === "conic")
+        return `conic-gradient(from ${item.angle}deg, ${stops})`;
+    if (item.type === "duotone")
+        return `linear-gradient(${item.angle}deg, ${stops})`;
+    return `linear-gradient(${item.angle}deg, ${stops})`;
+}
+function gradientBlock(item, w = 720, h = 405) {
+    const stops = item.stops
+        .map((s) => `<stop offset="${s.pos}%" stop-color="${s.color}"/>`)
+        .join("");
+    const paint = item.type === "radial"
+        ? `<radialGradient id="g" cx="50%" cy="50%" r="70%">${stops}</radialGradient>`
+        : `<linearGradient id="g" x1="0" y1="0" x2="1" y2="1" gradientTransform="rotate(${item.angle} 0.5 0.5)">${stops}</linearGradient>`;
+    return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" fill="none"><defs>${paint}</defs><rect width="${w}" height="${h}" fill="url(#g)"/></svg>`;
+}
+
+},
+'mockups':function(exports){
+exports.MOCKUPS = void 0;
+exports.mockupSvg = mockupSvg;
+const palettes_1 = req("palettes");
+const svg_1 = req("svg");
+const FAMILY_LABEL = {
+    browser: "Cửa sổ trình duyệt",
+    laptop: "Laptop",
+    phone: "Điện thoại",
+    tablet: "Máy tính bảng",
+    "poster-wall": "Poster treo tường",
+    polaroid: "Khung Polaroid",
+    card: "Danh thiếp",
+    badge: "Thẻ nhân viên",
+    billboard: "Biển quảng cáo",
+    social: "Bài đăng mạng xã hội",
+    certificate: "Chứng nhận",
+    tote: "Túi tote",
+    folder: "Bìa hồ sơ",
+    magazine: "Tạp chí mở",
+    envelope: "Phong bì",
+};
+const FAMILY_TAGS = {
+    browser: ["mockup", "website", "landing", "web"],
+    laptop: ["mockup", "website", "slide", "device"],
+    phone: ["mockup", "story", "mobile", "device"],
+    tablet: ["mockup", "mobile", "slide", "device"],
+    "poster-wall": ["mockup", "poster", "tuyển dụng", "in ấn"],
+    polaroid: ["mockup", "ảnh", "kỷ niệm", "in ấn"],
+    card: ["mockup", "danh thiếp", "liên hệ", "in ấn"],
+    badge: ["mockup", "nhân sự", "onboarding", "in ấn"],
+    billboard: ["mockup", "quảng cáo", "tuyển dụng", "ngoài trời"],
+    social: ["mockup", "facebook", "linkedin", "mạng xã hội"],
+    certificate: ["mockup", "chứng nhận", "khen thưởng", "in ấn"],
+    tote: ["mockup", "merch", "sự kiện", "thương hiệu"],
+    folder: ["mockup", "hồ sơ", "văn phòng", "in ấn"],
+    magazine: ["mockup", "ấn phẩm", "tuyển dụng", "in ấn"],
+    envelope: ["mockup", "thư mời", "phỏng vấn", "in ấn"],
+};
+const VARIANTS = 4;
+const W = 480;
+const H = 360;
+function shadow(x, y, w, h, r = 10) {
+    return `<rect x="${x + 4}" y="${y + 7}" width="${w}" height="${h}" rx="${r}" fill="#14202A" opacity="0.13"/>`;
+}
+/** Nội dung bên trong khung — 4 kiểu: ảnh, chữ, lưới ảnh, biểu đồ. */
+function content(x, y, w, h, p, variant, r = 6) {
+    const clipId = `mk${Math.round(x)}${Math.round(y)}${variant}`;
+    const clip = `<defs><clipPath id="${clipId}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}"/></clipPath></defs>`;
+    const inner = [];
+    if (variant === 0) {
+        inner.push(`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${p.soft}"/>`);
+        inner.push(`<path d="M${x} ${y + h} L${x + w * 0.42} ${y + h * 0.34} L${x + w * 0.68} ${y + h * 0.72} L${x + w} ${y + h * 0.18} L${x + w} ${y + h} Z" fill="${p.mid}" opacity="0.85"/>`);
+        inner.push(`<circle cx="${x + w * 0.78}" cy="${y + h * 0.24}" r="${Math.max(6, w * 0.06)}" fill="${p.accent}"/>`);
+    }
+    else if (variant === 1) {
+        inner.push(`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${p.paper}"/>`);
+        const lines = 4;
+        for (let i = 0; i < lines; i++) {
+            const lw = w * (i === 0 ? 0.62 : i === lines - 1 ? 0.44 : 0.82);
+            inner.push(`<rect x="${x + w * 0.1}" y="${y + h * (0.24 + i * 0.16)}" width="${lw}" height="${Math.max(3, h * 0.055)}" rx="2" fill="${i === 0 ? p.ink : p.mid}" opacity="${i === 0 ? 1 : 0.6}"/>`);
+        }
+        inner.push(`<rect x="${x + w * 0.1}" y="${y + h * 0.12}" width="${w * 0.22}" height="${Math.max(4, h * 0.07)}" rx="2" fill="${p.accent}"/>`);
+    }
+    else if (variant === 2) {
+        inner.push(`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${p.paper}"/>`);
+        const cols = 2;
+        const rows = 2;
+        const gap = Math.max(4, w * 0.03);
+        const cw = (w - gap * (cols + 1)) / cols;
+        const ch = (h - gap * (rows + 1)) / rows;
+        const tones = [p.ink, p.accent, p.mid, p.soft];
+        for (let c = 0; c < cols; c++) {
+            for (let rw = 0; rw < rows; rw++) {
+                inner.push(`<rect x="${x + gap + c * (cw + gap)}" y="${y + gap + rw * (ch + gap)}" width="${cw}" height="${ch}" rx="3" fill="${tones[(c + rw) % tones.length]}" opacity="0.88"/>`);
+            }
+        }
+    }
+    else {
+        inner.push(`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${p.paper}"/>`);
+        const bars = 5;
+        const bw = w / (bars * 1.8);
+        for (let i = 0; i < bars; i++) {
+            const bh = h * (0.22 + (0, svg_1.seeded)(i * 37 + Math.round(w))() * 0.62);
+            inner.push(`<rect x="${x + w * 0.08 + i * (bw * 1.55)}" y="${y + h * 0.9 - bh}" width="${bw}" height="${bh}" rx="2" fill="${i % 2 ? p.mid : p.ink}"/>`);
+        }
+        inner.push(`<path d="M${x + w * 0.08} ${y + h * 0.3} L${x + w * 0.32} ${y + h * 0.46} L${x + w * 0.56} ${y + h * 0.28} L${x + w * 0.88} ${y + h * 0.14}" stroke="${p.accent}" stroke-width="3" fill="none"/>`);
+    }
+    return `${clip}<g clip-path="url(#${clipId})">${inner.join("")}</g>`;
+}
+function mockupBody(family, p, v) {
+    switch (family) {
+        case "browser": {
+            const x = 40;
+            const y = 56;
+            const w = 400;
+            const h = 250;
+            return `${shadow(x, y, w, h, 14)}
+        <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="14" fill="${p.paper}" stroke="${p.ink}" stroke-width="3"/>
+        <path d="M${x} ${y + 34} h${w}" stroke="${p.ink}" stroke-width="3"/>
+        <circle cx="${x + 20}" cy="${y + 17}" r="5" fill="${p.accent}"/>
+        <circle cx="${x + 38}" cy="${y + 17}" r="5" fill="${p.mid}"/>
+        <circle cx="${x + 56}" cy="${y + 17}" r="5" fill="${p.soft}" stroke="${p.mid}" stroke-width="1.5"/>
+        <rect x="${x + 78}" y="${y + 9}" width="${w - 100}" height="16" rx="8" fill="${p.soft}"/>
+        ${content(x + 10, y + 46, w - 20, h - 58, p, v, 8)}`;
+        }
+        case "laptop": {
+            const x = 96;
+            const y = 44;
+            const w = 288;
+            const h = 186;
+            return `${shadow(x, y, w, 214, 12)}
+        <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="${p.paper}" stroke="${p.ink}" stroke-width="3"/>
+        ${content(x + 9, y + 9, w - 18, h - 18, p, v, 6)}
+        <path d="M${x - 26} ${y + h + 12} h${w + 52} l12 22 h-${w + 76} z" fill="${p.ink}" opacity="0.92"/>
+        <rect x="${x + w / 2 - 26}" y="${y + h + 16}" width="52" height="6" rx="3" fill="${p.soft}" opacity="0.7"/>`;
+        }
+        case "phone": {
+            const x = 176;
+            const y = 32;
+            const w = 128;
+            const h = 292;
+            return `${shadow(x, y, w, h, 22)}
+        <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="22" fill="${p.ink}"/>
+        <rect x="${x + 7}" y="${y + 7}" width="${w - 14}" height="${h - 14}" rx="17" fill="${p.paper}"/>
+        ${content(x + 12, y + 26, w - 24, h - 52, p, v, 10)}
+        <rect x="${x + w / 2 - 20}" y="${y + 13}" width="40" height="7" rx="3.5" fill="${p.ink}" opacity="0.75"/>
+        <rect x="${x + w / 2 - 16}" y="${y + h - 18}" width="32" height="5" rx="2.5" fill="${p.mid}" opacity="0.6"/>`;
+        }
+        case "tablet": {
+            const x = 128;
+            const y = 40;
+            const w = 224;
+            const h = 280;
+            return `${shadow(x, y, w, h, 16)}
+        <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="16" fill="${p.ink}"/>
+        <rect x="${x + 9}" y="${y + 9}" width="${w - 18}" height="${h - 18}" rx="10" fill="${p.paper}"/>
+        ${content(x + 18, y + 20, w - 36, h - 40, p, v, 8)}`;
+        }
+        case "poster-wall": {
+            const x = 148;
+            const y = 40;
+            const w = 184;
+            const h = 268;
+            const rnd = (0, svg_1.seeded)(v * 53 + 11);
+            return `<rect width="${W}" height="${H}" fill="${p.soft}" opacity="0.55"/>
+        <path d="M0 ${H - 40} h${W}" stroke="${p.mid}" stroke-width="2" opacity="0.35"/>
+        ${shadow(x, y, w, h, 4)}
+        <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="${p.paper}" stroke="${p.ink}" stroke-width="2"/>
+        ${content(x + 14, y + 14, w - 28, h - 84, p, v, 3)}
+        <rect x="${x + 14}" y="${y + h - 62}" width="${w - 80}" height="9" rx="2" fill="${p.ink}" opacity="${0.8 + rnd() * 0.2}"/>
+        <rect x="${x + 14}" y="${y + h - 44}" width="${w - 100}" height="6" rx="2" fill="${p.mid}" opacity="0.8"/>`;
+        }
+        case "polaroid": {
+            const x = 160;
+            const y = 46;
+            const w = 168;
+            const h = 236;
+            const rot = -4 + v * 2.5;
+            return `<g transform="rotate(${rot} ${W / 2} ${H / 2})">
+        ${shadow(x, y, w, h, 3)}
+        <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="#FFFFFF"/>
+        ${content(x + 12, y + 12, w - 24, h - 76, p, v, 2)}
+        <rect x="${x + 12}" y="${y + h - 48}" width="${w - 60}" height="8" rx="2" fill="${p.ink}" opacity="0.85"/>
+      </g>`;
+        }
+        case "card": {
+            const w = 210;
+            const h = 124;
+            return `${shadow(52, 84, w, h, 8)}
+        ${shadow(180, 156, w, h, 8)}
+        <rect x="180" y="156" width="${w}" height="${h}" rx="8" fill="${p.ink}"/>
+        ${content(194, 170, 74, 74, p, v, 4)}
+        <rect x="282" y="176" width="92" height="9" rx="3" fill="${p.paper}" opacity="0.9"/>
+        <rect x="282" y="194" width="70" height="6" rx="3" fill="${p.soft}" opacity="0.75"/>
+        <rect x="282" y="208" width="80" height="5" rx="2.5" fill="${p.soft}" opacity="0.55"/>
+        <rect x="282" y="240" width="52" height="5" rx="2.5" fill="${p.accent}" opacity="0.95"/>
+        <rect x="52" y="84" width="${w}" height="${h}" rx="8" fill="${p.paper}" stroke="${p.ink}" stroke-width="2"/>
+        <rect x="68" y="100" width="60" height="8" rx="3" fill="${p.accent}"/>
+        <rect x="68" y="118" width="120" height="7" rx="3" fill="${p.ink}" opacity="0.8"/>
+        <rect x="68" y="134" width="96" height="5" rx="2.5" fill="${p.mid}" opacity="0.7"/>
+        <rect x="68" y="164" width="130" height="5" rx="2.5" fill="${p.mid}" opacity="0.5"/>
+        <rect x="68" y="178" width="104" height="5" rx="2.5" fill="${p.mid}" opacity="0.4"/>`;
+        }
+        case "badge": {
+            const x = 180;
+            const y = 54;
+            const w = 140;
+            const h = 250;
+            const lanyard = `<path d="M250 54 L232 10 L268 10 Z" fill="${p.mid}" opacity="0.7"/>`;
+            return `${lanyard}
+        ${shadow(x, y, w, h, 12)}
+        <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="${p.paper}" stroke="${p.ink}" stroke-width="2.5"/>
+        <rect x="${x}" y="${y}" width="${w}" height="44" rx="12" fill="${p.ink}"/>
+        <rect x="${x}" y="${y + 32}" width="${w}" height="12" fill="${p.ink}"/>
+        <circle cx="${W / 2}" cy="${y + 46}" r="20" fill="${p.paper}" stroke="${p.accent}" stroke-width="4"/>
+        <circle cx="${W / 2}" cy="${y + 40}" r="6" fill="${p.accent}"/>
+        <path d="M${W / 2 - 11} ${y + 62} q11 -16 22 0" fill="${p.accent}"/>
+        <rect x="${x + 22}" y="${y + 92}" width="${w - 70}" height="9" rx="3" fill="${p.ink}" opacity="0.85"/>
+        <rect x="${x + 22}" y="${y + 110}" width="${w - 92}" height="6" rx="3" fill="${p.mid}" opacity="0.75"/>
+        ${content(x + 22, y + 136, 52, 52, p, v, 4)}
+        <rect x="${x + 86}" y="${y + 146}" width="${w - 108}" height="6" rx="3" fill="${p.mid}" opacity="0.6"/>
+        <rect x="${x + 86}" y="${y + 162}" width="${w - 122}" height="6" rx="3" fill="${p.mid}" opacity="0.45"/>
+        <rect x="${x + 18}" y="${y + 208}" width="${w - 36}" height="24" rx="6" fill="${p.accent}" opacity="0.92"/>`;
+        }
+        case "billboard": {
+            const x = 56;
+            const y = 46;
+            const w = 368;
+            const h = 196;
+            return `<rect width="${W}" height="${H}" fill="${p.soft}" opacity="0.4"/>
+        <rect x="232" y="${y + h}" width="16" height="98" fill="${p.ink}" opacity="0.8"/>
+        ${shadow(x, y, w, h, 6)}
+        <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="${p.ink}"/>
+        ${content(x + 10, y + 10, w - 20, h - 20, p, v, 4)}
+        <rect x="${x + 8}" y="${y + h - 34}" width="${w - 16}" height="20" rx="4" fill="${p.ink}" opacity="0.55"/>`;
+        }
+        case "social": {
+            const x = 120;
+            const y = 34;
+            const w = 240;
+            const h = 292;
+            return `${shadow(x, y, w, h, 14)}
+        <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="14" fill="${p.paper}" stroke="${p.ink}" stroke-width="2.5"/>
+        <circle cx="${x + 34}" cy="${y + 34}" r="16" fill="${p.mid}"/>
+        <circle cx="${x + 34}" cy="${y + 29}" r="5" fill="${p.paper}"/>
+        <path d="M${x + 26} ${y + 44} q8 -12 16 0" fill="${p.paper}"/>
+        <rect x="${x + 60}" y="${y + 24}" width="82" height="8" rx="3" fill="${p.ink}" opacity="0.85"/>
+        <rect x="${x + 60}" y="${y + 38}" width="54" height="5" rx="2.5" fill="${p.mid}" opacity="0.65"/>
+        ${content(x + 14, y + 62, w - 28, 160, p, v, 8)}
+        <rect x="${x + 14}" y="${y + 236}" width="${w - 80}" height="7" rx="3" fill="${p.ink}" opacity="0.55"/>
+        <rect x="${x + 14}" y="${y + 252}" width="${w - 46}" height="6" rx="3" fill="${p.mid}" opacity="0.4"/>
+        <circle cx="${x + 24}" cy="${y + 276}" r="7" fill="none" stroke="${p.accent}" stroke-width="2.5"/>`;
+        }
+        case "certificate": {
+            const x = 52;
+            const y = 70;
+            const w = 376;
+            const h = 222;
+            return `<rect width="${W}" height="${H}" fill="${p.soft}" opacity="0.35"/>
+        ${shadow(x, y, w, h, 4)}
+        <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="${p.paper}" stroke="${p.ink}" stroke-width="3"/>
+        <rect x="${x + 10}" y="${y + 10}" width="${w - 20}" height="${h - 20}" rx="2" fill="none" stroke="${p.accent}" stroke-width="2"/>
+        <rect x="${W / 2 - 60}" y="${y + 34}" width="120" height="10" rx="4" fill="${p.ink}" opacity="0.85"/>
+        <rect x="${W / 2 - 40}" y="${y + 54}" width="80" height="6" rx="3" fill="${p.mid}" opacity="0.6"/>
+        <rect x="${W / 2 - 96}" y="${y + 92}" width="192" height="13" rx="4" fill="${p.ink}" opacity="0.9"/>
+        <rect x="${W / 2 - 70}" y="${y + 120}" width="140" height="7" rx="3" fill="${p.mid}" opacity="0.55"/>
+        <circle cx="${x + 76}" cy="${y + h - 52}" r="24" fill="none" stroke="${p.accent}" stroke-width="3"/>
+        <path d="M${x + 76 - 10} ${y + h - 52} l7 8 14 -16" stroke="${p.accent}" stroke-width="3.5" fill="none"/>
+        <rect x="${x + w - 150}" y="${y + h - 66}" width="110" height="4" rx="2" fill="${p.mid}" opacity="0.7"/>
+        <rect x="${x + w - 130}" y="${y + h - 54}" width="70" height="4" rx="2" fill="${p.mid}" opacity="0.5"/>`;
+        }
+        case "tote": {
+            const x = 146;
+            const y = 96;
+            const w = 190;
+            const h = 210;
+            return `<rect width="${W}" height="${H}" fill="${p.soft}" opacity="0.35"/>
+        <path d="M${x + 44} ${y + 6} q-2 -48 28 -48 q30 0 28 48" stroke="${p.ink}" stroke-width="7" fill="none"/>
+        <path d="M${x + 92} ${y + 6} q-2 -48 28 -48 q30 0 28 48" stroke="${p.ink}" stroke-width="7" fill="none"/>
+        ${shadow(x, y, w, h, 8)}
+        <path d="M${x} ${y} h${w} l-10 ${h} h-${w - 20} z" fill="${p.paper}" stroke="${p.ink}" stroke-width="3"/>
+        ${content(x + 24, y + 46, w - 48, 118, p, v, 6)}`;
+        }
+        case "folder": {
+            const x = 76;
+            const y = 96;
+            const w = 328;
+            const h = 186;
+            return `<rect width="${W}" height="${H}" fill="${p.soft}" opacity="0.3"/>
+        ${shadow(x, y, w, h, 8)}
+        <path d="M${x} ${y + 28} v-28 h112 l18 22 h${w - 130} v${h - 22} h-${w} z" fill="${p.ink}"/>
+        <rect x="${x}" y="${y + 30}" width="${w}" height="${h - 30}" rx="8" fill="${p.paper}" stroke="${p.ink}" stroke-width="2.5"/>
+        <rect x="${x + 16}" y="${y + 44}" width="${w - 32}" height="${h - 60}" rx="6" fill="${p.soft}" opacity="0.55"/>
+        ${content(x + 30, y + 58, 132, 104, p, v, 5)}
+        <rect x="${x + 178}" y="${y + 66}" width="${w - 210}" height="9" rx="3" fill="${p.ink}" opacity="0.85"/>
+        <rect x="${x + 178}" y="${y + 86}" width="${w - 240}" height="6" rx="3" fill="${p.mid}" opacity="0.65"/>
+        <rect x="${x + 178}" y="${y + 104}" width="${w - 226}" height="6" rx="3" fill="${p.mid}" opacity="0.5"/>
+        <rect x="${x + 178}" y="${y + 134}" width="${w - 260}" height="22" rx="5" fill="${p.accent}" opacity="0.9"/>`;
+        }
+        case "magazine": {
+            const x = 44;
+            const y = 78;
+            const w = 392;
+            const h = 210;
+            return `<rect width="${W}" height="${H}" fill="${p.soft}" opacity="0.32"/>
+        ${shadow(x, y, w, h, 4)}
+        <rect x="${x}" y="${y}" width="${w / 2 - 2}" height="${h}" rx="4" fill="${p.paper}" stroke="${p.ink}" stroke-width="2"/>
+        <rect x="${x + w / 2 + 2}" y="${y}" width="${w / 2 - 2}" height="${h}" rx="4" fill="${p.paper}" stroke="${p.ink}" stroke-width="2"/>
+        <path d="M${W / 2} ${y} v${h}" stroke="${p.mid}" stroke-width="1.5" opacity="0.6"/>
+        ${content(x + 14, y + 14, w / 2 - 28, 118, p, v, 3)}
+        <rect x="${x + 14}" y="${y + 146}" width="${w / 2 - 60}" height="10" rx="3" fill="${p.ink}" opacity="0.88"/>
+        <rect x="${x + 14}" y="${y + 164}" width="${w / 2 - 40}" height="5" rx="2.5" fill="${p.mid}" opacity="0.6"/>
+        <rect x="${x + w / 2 + 16}" y="${y + 18}" width="${w / 2 - 40}" height="8" rx="3" fill="${p.accent}"/>
+        <rect x="${x + w / 2 + 16}" y="${y + 38}" width="${w / 2 - 62}" height="5" rx="2.5" fill="${p.mid}" opacity="0.6"/>
+        <rect x="${x + w / 2 + 16}" y="${y + 56}" width="${w / 2 - 44}" height="5" rx="2.5" fill="${p.mid}" opacity="0.45"/>
+        ${content(x + w / 2 + 16, y + 78, w / 2 - 32, 108, p, (v + 1) % 4, 3)}`;
+        }
+        case "envelope": {
+            const x = 112;
+            const y = 126;
+            const w = 256;
+            const h = 150;
+            return `<rect width="${W}" height="${H}" fill="${p.soft}" opacity="0.3"/>
+        ${shadow(x, y, w, h, 6)}
+        <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="${p.paper}" stroke="${p.ink}" stroke-width="2.5"/>
+        <path d="M${x} ${y} l${w / 2} ${h * 0.52} l${w / 2} -${h * 0.52}" stroke="${p.ink}" stroke-width="2.5" fill="none"/>
+        ${shadow(x - 18, y - 120, 148, 130, 4)}
+        <rect x="${x - 18}" y="${y - 120}" width="148" height="130" rx="4" fill="${p.paper}" stroke="${p.ink}" stroke-width="2"/>
+        ${content(x - 6, y - 108, 124, 74, p, v, 3)}
+        <rect x="${x - 16}" y="${y - 74}" width="80" height="7" rx="3" fill="${p.ink}" opacity="0.6"/>
+        <circle cx="${x + w / 2}" cy="${y + h * 0.78}" r="14" fill="${p.accent}"/>
+        <path d="M${x + w / 2 - 6} ${y + h * 0.78} l4 5 8 -10" stroke="${p.paper}" stroke-width="2.6" fill="none"/>`;
+        }
+        default:
+            return "";
+    }
+}
+function buildMockups() {
+    const out = [];
+    const families = Object.keys(FAMILY_LABEL);
+    families.forEach((family) => {
+        palettes_1.HR_PALETTES.forEach((palette) => {
+            for (let v = 0; v < VARIANTS; v++) {
+                out.push({
+                    id: `mk-${family}-${palette.id}-${v}`,
+                    name: `${FAMILY_LABEL[family]} ${palette.name} ${String(v + 1).padStart(2, "0")}`,
+                    family,
+                    familyLabel: FAMILY_LABEL[family],
+                    paletteId: palette.id,
+                    palette,
+                    variant: v,
+                    tags: [...FAMILY_TAGS[family], palette.mood || ""].filter(Boolean),
+                });
+            }
+        });
+    });
+    return out;
+}
+exports.MOCKUPS = buildMockups();
+function mockupSvg(item) {
+    return (0, svg_1.wrapSvg)(W, H, mockupBody(item.family, item.palette, item.variant));
+}
+
+},
+'shapes':function(exports){
+exports.SHAPES = void 0;
+exports.shapeSvg = shapeSvg;
+const palettes_1 = req("palettes");
+const svg_1 = req("svg");
+const FAMILY_LABEL = {
+    rect: "Khối chữ nhật",
+    circle: "Khối tròn",
+    triangle: "Tam giác",
+    diamond: "Hình thoi",
+    hexagon: "Lục giác",
+    star: "Ngôi sao",
+    burst: "Tia bùng nổ",
+    bubble: "Bong bóng thoại",
+    tag: "Nhãn treo",
+    ribbon: "Ruy băng",
+    chevron: "Mũi tên liền",
+    arrow: "Mũi tên",
+    step: "Nút số bước",
+    quote: "Ngoặc trích dẫn",
+    divider: "Đường chia",
+    wave: "Sóng chia mục",
+    ticket: "Vé / coupon",
+    ring: "Vòng tròn rỗng",
+    "badge-line": "Huy hiệu viền",
+    progress: "Vòng tiến độ",
+};
+const FAMILY_TAGS = {
+    rect: ["nền", "khối", "poster"],
+    circle: ["khối", "nền", "chấm"],
+    triangle: ["khối", "trang trí", "poster"],
+    diamond: ["khối", "bullet", "infographic"],
+    hexagon: ["khối", "infographic", "quy trình"],
+    star: ["đánh giá", "nhấn mạnh", "trang trí"],
+    burst: ["nhấn mạnh", "khuyến mãi", "tuyển gấp"],
+    bubble: ["chú thích", "trích dẫn", "infographic"],
+    tag: ["nhãn", "giá", "phân loại"],
+    ribbon: ["tiêu đề", "nhãn", "poster"],
+    chevron: ["quy trình", "bước", "infographic"],
+    arrow: ["chỉ dẫn", "quy trình", "infographic"],
+    step: ["số bước", "quy trình", "infographic"],
+    quote: ["trích dẫn", "truyền cảm hứng", "slide"],
+    divider: ["chia mục", "đường kẻ", "slide"],
+    wave: ["chia mục", "footer", "slide"],
+    ticket: ["vé", "sự kiện", "tuyển dụng"],
+    ring: ["viền", "khung", "nhấn mạnh"],
+    "badge-line": ["huy hiệu", "chứng nhận", "trang trí"],
+    progress: ["tiến độ", "số liệu", "infographic"],
+};
+const VARIANTS = 3;
+const BOX = 400;
+function shapeBody(family, p, v) {
+    const fillA = v === 0 ? p.ink : v === 1 ? p.accent : p.mid;
+    const fillB = v === 0 ? p.accent : v === 1 ? p.paper : p.soft;
+    switch (family) {
+        case "rect": {
+            const r = 8 + v * 26;
+            return `<rect x="${40 + v * 12}" y="${60 + v * 10}" width="${300 - v * 20}" height="${240 - v * 20}" rx="${r}" fill="${fillA}"/>`;
+        }
+        case "circle":
+            return `<circle cx="200" cy="200" r="${130 - v * 22}" fill="${fillA}"/>`;
+        case "triangle":
+            return `<path d="M200 62 L${330 - v * 24} ${318 - v * 20} L${70 + v * 24} ${318 - v * 20} Z" fill="${fillA}"/>`;
+        case "diamond":
+            return `<path d="M200 ${60 + v * 22} L${340 - v * 26} 200 L200 ${340 - v * 22} L${60 + v * 26} 200 Z" fill="${fillA}"/>`;
+        case "hexagon": {
+            const r = 138 - v * 22;
+            const pts = Array.from({ length: 6 }, (_, i) => {
+                const a = (Math.PI / 3) * i - Math.PI / 6;
+                return `${(200 + Math.cos(a) * r).toFixed(1)},${(200 + Math.sin(a) * r).toFixed(1)}`;
+            });
+            return `<polygon points="${pts.join(" ")}" fill="${fillA}"/>`;
+        }
+        case "star": {
+            const outer = 150 - v * 20;
+            const inner = outer * 0.45;
+            const pts = Array.from({ length: 10 }, (_, i) => {
+                const r = i % 2 === 0 ? outer : inner;
+                const a = (Math.PI / 5) * i - Math.PI / 2;
+                return `${(200 + Math.cos(a) * r).toFixed(1)},${(200 + Math.sin(a) * r).toFixed(1)}`;
+            });
+            return `<polygon points="${pts.join(" ")}" fill="${fillA}"/>`;
+        }
+        case "burst": {
+            const spikes = 14 + v * 4;
+            const outer = 160;
+            const inner = 118 - v * 10;
+            const pts = Array.from({ length: spikes * 2 }, (_, i) => {
+                const r = i % 2 === 0 ? outer : inner;
+                const a = (Math.PI / spikes) * i - Math.PI / 2;
+                return `${(200 + Math.cos(a) * r).toFixed(1)},${(200 + Math.sin(a) * r).toFixed(1)}`;
+            });
+            return `<polygon points="${pts.join(" ")}" fill="${fillB}" stroke="${fillA}" stroke-width="${3 + v * 2}"/>`;
+        }
+        case "bubble": {
+            const tail = v === 0 ? "M120 300 l-24 56 62 -30" : v === 1 ? "M280 300 l26 54 -64 -28" : "M120 300 l-20 52 58 -26";
+            return `<path d="M64 74 h272 a24 24 0 0 1 24 24 v150 a24 24 0 0 1 -24 24 h-212 z" fill="${fillA}" opacity="0.96"/><path d="${tail}" fill="${fillA}" opacity="0.96"/><rect x="96" y="112" width="180" height="12" rx="6" fill="${p.paper}" opacity="0.9"/><rect x="96" y="140" width="140" height="10" rx="5" fill="${p.paper}" opacity="0.65"/><rect x="96" y="166" width="164" height="10" rx="5" fill="${p.paper}" opacity="0.5"/>`;
+        }
+        case "tag": {
+            const notch = `<path d="M300 200 l-40 40 v-80z" fill="${p.paper}" opacity="0.35"/>`;
+            return `<path d="M70 150 h250 l40 50 -40 50 h-250 a16 16 0 0 1 -16 -16 v-68 a16 16 0 0 1 16 -16z" fill="${fillA}"/>${notch}<circle cx="70" cy="200" r="9" fill="${p.paper}"/>`;
+        }
+        case "ribbon": {
+            const fold = v === 2 ? 44 : 28;
+            return `<path d="M60 150 h280 v100 h-280 l${fold} -50z" fill="${fillA}"/><path d="M60 150 l${fold} 50 -${fold} 50z" fill="${p.paper}" opacity="0.35"/><rect x="120" y="188" width="150" height="12" rx="6" fill="${p.paper}" opacity="0.85"/><rect x="120" y="210" width="104" height="8" rx="4" fill="${p.paper}" opacity="0.55"/>`;
+        }
+        case "chevron": {
+            const n = 3 + v;
+            const w = 84;
+            const gap = 8;
+            const total = n * (w + gap) - gap;
+            const startX = (BOX - total) / 2;
+            let out = "";
+            for (let i = 0; i < n; i++) {
+                const x = startX + i * (w + gap);
+                out += `<path d="M${x} 140 h${w - 22} l28 60 -28 60 h-${w - 22} l28 -60z" fill="${i === n - 1 ? p.accent : fillA}" opacity="${(0.55 + i * 0.15).toFixed(2)}"/>`;
+            }
+            return out;
+        }
+        case "arrow": {
+            const shapes = [
+                `<path d="M50 180 h230 v-52 l72 72 -72 72 v-52 h-230z" fill="${fillA}"/>`,
+                `<path d="M200 60 q120 0 120 120 q0 120 -120 120" stroke="${fillA}" stroke-width="26" fill="none"/><path d="M300 250 l46 40 -60 14z" fill="${fillA}"/>`,
+                `<path d="M60 200 L200 90 200 160 340 160 340 240 200 240 200 310 Z" fill="${fillA}"/>`,
+            ];
+            return shapes[v % shapes.length];
+        }
+        case "step": {
+            const label = v + 1;
+            return `<circle cx="200" cy="200" r="112" fill="${fillA}"/><circle cx="200" cy="200" r="112" fill="none" stroke="${p.paper}" stroke-width="${v === 2 ? 6 : 0}" opacity="0.35"/><text x="200" y="200" text-anchor="middle" dominant-baseline="central" font-family="'Be Vietnam Pro', system-ui, sans-serif" font-size="${v === 2 ? 130 : 120}" font-weight="700" fill="${p.paper}">${label}</text>`;
+        }
+        case "quote": {
+            const q = `<path d="M120 120 q-52 8 -52 66 v94 h96 v-96 h-52 q0 -34 34 -40z" fill="${fillA}"/>` +
+                `<path d="M264 120 q-52 8 -52 66 v94 h96 v-96 h-52 q0 -34 34 -40z" fill="${fillA}" opacity="0.75"/>`;
+            return q;
+        }
+        case "divider": {
+            const mid = `<rect x="40" y="196" width="${BOX - 80}" height="${3 + v * 2}" rx="3" fill="${fillA}"/>`;
+            if (v === 0)
+                return `${mid}<circle cx="200" cy="200" r="10" fill="${p.accent}"/>`;
+            if (v === 1)
+                return `${mid}<path d="M200 172 l28 28 -28 28 -28 -28z" fill="${p.accent}"/>`;
+            return `<rect x="60" y="196" width="130" height="5" rx="2.5" fill="${fillA}"/><rect x="60" y="212" width="80" height="4" rx="2" fill="${p.mid}" opacity="0.7"/><circle cx="330" cy="200" r="9" fill="${p.accent}"/>`;
+        }
+        case "wave": {
+            const amp = 22 + v * 12;
+            const y = 220 + v * 20;
+            let d = `M0 ${y}`;
+            for (let x = 0; x <= BOX; x += 16) {
+                d += ` L ${x} ${(y + Math.sin((x / BOX) * Math.PI * (1.2 + v * 0.4)) * amp).toFixed(1)}`;
+            }
+            d += ` L ${BOX} ${BOX} L 0 ${BOX} Z`;
+            return `<path d="${d}" fill="${fillA}"/><path d="${d}" fill="${p.soft}" opacity="0.4" transform="translate(0,-26)"/>`;
+        }
+        case "ticket": {
+            const notches = `<circle cx="140" cy="${v === 2 ? 260 : 120}" r="14" fill="${p.paper}"/><circle cx="140" cy="${v === 2 ? 384 : 280}" r="14" fill="${p.paper}"/>`;
+            return `<path d="M60 ${v === 2 ? 220 : 80} h260 a14 14 0 0 1 14 14 v${v === 2 ? 70 : 80} a18 18 0 0 0 0 32 v${v === 2 ? 70 : 80} a14 14 0 0 1 -14 14 h-260z" fill="${fillA}"/>${notches}<path d="M140 ${v === 2 ? 224 : 84} v${v === 2 ? 176 : 200}" stroke="${p.paper}" stroke-width="2" stroke-dasharray="8 8" opacity="0.6"/><rect x="172" y="${v === 2 ? 268 : 138}" width="120" height="12" rx="6" fill="${p.paper}" opacity="0.9"/><rect x="172" y="${v === 2 ? 292 : 162}" width="86" height="8" rx="4" fill="${p.paper}" opacity="0.6"/>`;
+        }
+        case "ring":
+            return `<circle cx="200" cy="200" r="${140 - v * 20}" fill="none" stroke="${fillA}" stroke-width="${8 + v * 8}"/><circle cx="200" cy="200" r="${140 - v * 20}" fill="none" stroke="${p.accent}" stroke-width="2" stroke-dasharray="14 12"/>`;
+        case "badge-line": {
+            const r = 130 - v * 16;
+            return `<circle cx="200" cy="200" r="${r}" fill="none" stroke="${fillA}" stroke-width="6"/><circle cx="200" cy="200" r="${r - 18}" fill="none" stroke="${p.accent}" stroke-width="2" stroke-dasharray="6 10"/><path d="M${200 - r * 0.42} 200 l${r * 0.3} ${r * 0.32} l${r * 0.56} -${r * 0.62}" stroke="${p.accent}" stroke-width="${7 + v}" fill="none" stroke-linecap="round"/>`;
+        }
+        case "progress": {
+            const pct = v === 0 ? 72 : v === 1 ? 46 : 88;
+            const r = 128;
+            const c = 2 * Math.PI * r;
+            return `<circle cx="200" cy="200" r="${r}" fill="none" stroke="${p.soft}" stroke-width="26"/><circle cx="200" cy="200" r="${r}" fill="none" stroke="${fillA}" stroke-width="26" stroke-linecap="round" stroke-dasharray="${((c * pct) / 100).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 200 200)"/><text x="200" y="200" text-anchor="middle" dominant-baseline="central" font-family="'Be Vietnam Pro', system-ui, sans-serif" font-size="78" font-weight="700" fill="${p.ink}">${pct}%</text>`;
+        }
+        default:
+            return "";
+    }
+}
+function buildShapes() {
+    const out = [];
+    const families = Object.keys(FAMILY_LABEL);
+    families.forEach((family) => {
+        palettes_1.HR_PALETTES.forEach((palette) => {
+            for (let v = 0; v < VARIANTS; v++) {
+                out.push({
+                    id: `sh-${family}-${palette.id}-${v}`,
+                    name: `${FAMILY_LABEL[family]} ${palette.name} ${String(v + 1).padStart(2, "0")}`,
+                    family,
+                    familyLabel: FAMILY_LABEL[family],
+                    paletteId: palette.id,
+                    palette,
+                    variant: v,
+                    tags: [...FAMILY_TAGS[family], palette.mood || ""].filter(Boolean),
+                });
+            }
+        });
+    });
+    return out;
+}
+exports.SHAPES = buildShapes();
+function shapeSvg(item) {
+    return (0, svg_1.wrapSvg)(BOX, BOX, shapeBody(item.family, item.palette, item.variant));
+}
+
 }};
 var CACHE={};
 function req(n){if(CACHE[n])return CACHE[n];var e={};CACHE[n]=e;FACT[n](e);return e;}
 /* ===== UI ===== */
-var BASE='packs/hr/',PAGE=48,LIMIT=200,TABS=[['icon','Icon'],['photo','Ảnh thật'],['graphic','Đồ họa'],['chart','Biểu đồ'],['motion','Motion'],['anim','Animation']];
+var BASE='packs/hr/',PAGE=48,LIMIT=200,TABS=[['icon','Icon'],['photo','Ảnh thật'],['graphic','Đồ họa'],['chart','Biểu đồ'],['motion','Motion'],['anim','Animation'],['mockup','Mockup'],['shape','Hình khối'],['palette','Bộ màu'],['gradient','Gradient'],['font','Font']];
 var data={},tab='icon',shown=0,rows=[],sel=null,busy=false;
 function norm(s){return String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').toLowerCase();}
 function get(u){return w.fetch(u,{credentials:'same-origin'}).then(function(r){if(!r.ok)throw new Error('Không tải được '+u);return r.json();});}
@@ -1035,10 +1956,12 @@ function load(kind){
  if(kind==='photo')return get(BASE+'photos.json').then(function(j){var F=j.fields;data.photo=j.items.map(function(a){var o={};F.forEach(function(k,i){o[k]=a[i];});o.kind='photo';o.label=o.title||'Ảnh';o.q=norm(o.title+' '+(o.tags||[]).join(' ')+' '+o.author);o.group=(o.tags&&o.tags[0])||'khác';return o;});return data.photo;});
  if(kind==='icon')return get(BASE+'icons.json').then(function(j){data.icon=j.items.filter(function(a){return okBody(a[5]);}).map(function(a){var s=j.sets[a[0].split(':')[0]]||{};return{kind:'icon',id:a[0],label:a[1],w:a[2]||24,h:a[3]||24,tags:a[4],body:a[5],set:a[0].split(':')[0],license:s.license,author:s.author,source:s.source,group:a[0].split(':')[0],q:norm(a[1]+' '+(a[4]||[]).join(' ')+' '+a[0])};});return data.icon;});
  return Promise.resolve().then(function(){
-  var list=kind==='graphic'?req('graphics').GRAPHICS:kind==='chart'?req('charts').CHARTS:kind==='motion'?req('motion').MOTIONS:req('animations').ANIMATIONS;
-  data[kind]=list.map(function(o){o.kind=kind;o.label=o.name;o.group=o.familyLabel||o.typeLabel||'khác';o.q=norm(o.name+' '+o.group+' '+(o.palette&&o.palette.name||''));return o;});return data[kind];});
+  var R={graphic:['graphics','GRAPHICS'],chart:['charts','CHARTS'],motion:['motion','MOTIONS'],anim:['animations','ANIMATIONS'],mockup:['mockups','MOCKUPS'],shape:['shapes','SHAPES'],palette:['brand','BRAND_PALETTES'],gradient:['gradients','GRADIENTS']}[kind];
+  if(kind==='font')return get(BASE+'fonts.json').then(function(j){data.font=j.map(function(o){return{kind:'font',id:o.f,label:o.f,family:o.f,cat:o.c,w:o.w,vi:o.v,group:o.c||'khác',q:norm(o.f+' '+(o.c||'')+(o.v?' tieng viet vietnamese':''))};});return data.font;});
+  var list=req(R[0])[R[1]];
+  data[kind]=list.map(function(o){o.kind=kind;o.label=o.name;o.group=o.familyLabel||o.typeLabel||o.schemeLabel||o.mood||'khác';o.q=norm(o.name+' '+o.group+' '+(o.palette&&o.palette.name||'')+' '+(o.tags||[]).join(' '));return o;});return data[kind];});
 }
-function svgOf(r){var m;if(r.kind==='icon')return iconSvg(r,'#1f2937',96);if(r.kind==='graphic')return req('graphics').graphicSvg(r);if(r.kind==='chart')return req('charts').chartSvg(r);if(r.kind==='anim')return req('animations').animationSvg(r);return '';}
+function svgOf(r){if(r.kind==='icon')return iconSvg(r,'#1f2937',96);if(r.kind==='graphic')return req('graphics').graphicSvg(r);if(r.kind==='chart')return req('charts').chartSvg(r);if(r.kind==='anim')return req('animations').animationSvg(r);if(r.kind==='palette')return req('brand').paletteSvg(r);if(r.kind==='gradient')return req('gradients').gradientBlock(r);if(r.kind==='mockup')return req('mockups').mockupSvg(r);if(r.kind==='shape')return req('shapes').shapeSvg(r);return '';}
 function uri(s){return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s.replace(/\s+/g,' '));}
 function $(id){return card.querySelector('#cv300-'+id);}
 var card=null;
@@ -1047,6 +1970,7 @@ function cell(r){
  var b=d.createElement('button');b.type='button';b.className='cv300-item';b.setAttribute('aria-pressed','false');b.title=r.label;
  var art=d.createElement('div');art.className='cv300-art';
  if(r.kind==='motion'){var s=d.createElement('i');s.className='cv300-dot';art.appendChild(s);b.addEventListener('mouseenter',function(){play(s,r);});}
+ else if(r.kind==='font'){var ft=d.createElement('div');ft.className='cv300-font';ft.textContent='Aa';ft.style.fontFamily='"'+r.family+'",system-ui,sans-serif';art.appendChild(ft);}
  else{var im=d.createElement('img');im.loading='lazy';im.decoding='async';im.alt='';im.referrerPolicy='no-referrer';im.src=r.kind==='photo'?r.thumb:uri(svgOf(r));im.onerror=function(){art.textContent='·';};art.appendChild(im);}
  var n=d.createElement('span');n.textContent=r.label;b.appendChild(art);b.appendChild(n);
  b.addEventListener('click',function(){card.querySelectorAll('.cv300-item[aria-pressed="true"]').forEach(function(x){x.setAttribute('aria-pressed','false');});b.setAttribute('aria-pressed','true');choose(r);});
@@ -1062,14 +1986,18 @@ function run(){
 }
 function groups(){load(tab).then(function(all){var c={},o=['<option value="all">Mọi nhóm</option>'];all.forEach(function(r){c[r.group]=(c[r.group]||0)+1;});Object.keys(c).sort().forEach(function(k){o.push('<option value="'+k.replace(/[&<>"]/g,'')+'">'+k.replace(/[&<>"]/g,'')+' ('+c[k]+')</option>');});$('grp').innerHTML=o.join('');});}
 function setTab(t){tab=t;if(t==='photo')say('Ảnh được tải trực tiếp từ nguồn gốc (Flickr, Wikimedia…) khi bạn mở tab này.');sel=null;$('edit').hidden=true;card.querySelectorAll('.cv300-tabs button').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.tab===t));});$('q').value='';$('grp').innerHTML='<option value="all">Mọi nhóm</option>';groups();run();}
-function licenseText(r){if(r.kind==='photo'){var l=r.license==='CC0'||r.license==='PDM'?r.license:'CC '+r.license;return 'Ảnh: '+r.author+' · '+l+' · '+r.source;}if(r.kind==='icon')return 'Icon: '+r.author+' · '+r.license+' · '+r.source;return 'Do CANVIO/TalentCraft sinh bằng mã · dùng tự do';}
+function licLabel(l){l=String(l||'');if(/^(BY|BY-SA)$/.test(l))return 'CC '+l;return l;}
+function licKey(l){l=String(l||'');if(/^(CC0|PDM|PUBLIC DOMAIN)/i.test(l))return 'cc0';if(/BY-SA/i.test(l))return 'cc-by-sa';if(/^(CC )?BY/i.test(l))return 'cc-by';if(/^MIT$/i.test(l))return 'mit';if(/^Apache/i.test(l))return 'apache-2.0';if(/^ISC$/i.test(l))return 'isc';return 'own';}
+function needCredit(r){return(r.kind==='photo'||r.kind==='icon')&&/^(CC )?BY/i.test(String(r.license||''));}
+function licenseText(r){if(r.kind==='photo')return 'Ảnh: '+r.author+' · '+licLabel(r.license)+' · '+r.source;if(r.kind==='icon')return 'Icon: '+r.author+' · '+r.license+' · '+r.source;if(r.kind==='font')return 'Font Google (SIL OFL / Apache) · '+r.cat+(r.vi?' · hỗ trợ tiếng Việt':'');return 'Do CANVIO/TalentCraft sinh bằng mã · dùng tự do';}
 function choose(r){
  sel=r;var e=$('edit');e.hidden=false;var pv=$('preview');pv.replaceChildren();
  if(r.kind==='motion'){var s=d.createElement('i');s.className='cv300-dot big';pv.appendChild(s);play(s,r);}
+ else if(r.kind==='font'){loadFont(r.family);var ft=d.createElement('div');ft.className='cv300-fontpv';ft.style.fontFamily='"'+r.family+'",system-ui,sans-serif';ft.textContent='Tuyển dụng nhân tài 123';pv.appendChild(ft);}
  else{var im=d.createElement('img');im.alt='';im.referrerPolicy='no-referrer';im.src=r.kind==='photo'?r.thumb:uri(svgOf(r));pv.appendChild(im);}
  $('name').textContent=r.label;$('lic').textContent=licenseText(r);
  var link=$('src');link.hidden=r.kind!=='photo';if(r.kind==='photo'){link.href=r.page;}
- $('colorw').hidden=r.kind!=='icon';$('add').hidden=r.kind==='motion';$('css').hidden=r.kind!=='motion';
+ $('colorw').hidden=r.kind!=='icon';$('add').hidden=r.kind==='motion'||r.kind==='font';$('css').hidden=!(r.kind==='motion'||r.kind==='font');$('css').textContent=r.kind==='font'?'Chép tên + @import':'Chép CSS';
 }
 function toFile(r){
  if(r.kind==='photo'){return w.fetch(r.full,{mode:'cors',credentials:'omit',referrerPolicy:'no-referrer'}).then(function(x){if(!x.ok)throw new Error('Nguồn ảnh không phản hồi');return x.blob();}).then(function(bl){if(!/^image\/(png|jpeg|webp)$/.test(bl.type))throw new Error('Định dạng ảnh không hỗ trợ');return new Promise(function(ok,no){var u=w.URL.createObjectURL(bl),im=new w.Image();im.onload=function(){var k=Math.min(1,1600/Math.max(im.naturalWidth,im.naturalHeight)),c=d.createElement('canvas');c.width=Math.max(1,Math.round(im.naturalWidth*k));c.height=Math.max(1,Math.round(im.naturalHeight*k));c.getContext('2d').drawImage(im,0,0,c.width,c.height);w.URL.revokeObjectURL(u);c.toBlob(function(b2){b2?ok(new w.File([b2],'hr-'+r.id.slice(0,8)+'.jpg',{type:'image/jpeg'})):no(new Error('Không xử lý được ảnh'));},'image/jpeg',.9);};im.onerror=function(){w.URL.revokeObjectURL(u);no(new Error('Ảnh bị lỗi'));};im.src=u;});},function(e){throw new Error('Trình duyệt không cho tải trực tiếp ảnh này ('+(e&&e.message||'CORS')+'). Mở trang gốc để tải tay rồi dùng "Thêm ảnh của tôi".');});}
@@ -1083,18 +2011,19 @@ function add(){
  busy=true;$('add').disabled=true;say('Đang thêm…');
  toFile(r).then(function(f){var before=new Set(assets.list().map(function(a){return String(a.id);}));
   return Promise.resolve(assets.addBlob(f)).then(function(){var a=assets.list().find(function(x){return!before.has(String(x.id));});if(!a)throw new Error('Thư viện không xác nhận đã lưu.');
-   try{var m=JSON.parse(w.localStorage.getItem('canvio145:meta')||'{}');var lic=r.kind==='icon'&&(r.license==='own'||!/^[A-Za-z0-9.-]+$/.test(String(r.license||'')))?'own':r.kind==='photo'?(r.license==='CC0'?'cc0':r.license==='PDM'?'cc0':r.license==='BY'?'cc-by':'cc-by-sa'):r.kind==='icon'?String(r.license||'').toLowerCase():'mit';
+   try{var m=JSON.parse(w.localStorage.getItem('canvio145:meta')||'{}');var lic=licKey(r.license);
     m[a.id]={license:lic,source:r.kind==='photo'?r.page:(r.source||'CANVIO · Kho HR'),author:r.author||'TalentCraft Studio',packId:'canvio-hr-'+r.kind,tags:[r.group,r.kind]};w.localStorage.setItem('canvio145:meta',JSON.stringify(m));}
    catch(e){return Promise.resolve(assets.remove(a.id)).then(function(){throw new Error('Không lưu được thông tin giấy phép; đã hoàn tác.');});}
-   say('Đã thêm vào Asset Library'+(r.kind==='photo'&&r.license!=='CC0'&&r.license!=='PDM'?' · nhớ ghi công: '+licenseText(r):'')+'.');});
+   say('Đã thêm vào Asset Library'+(needCredit(r)?' · nhớ ghi công: '+licenseText(r):'')+'.');});
  }).catch(function(e){say(e.message||'Không thêm được.');}).then(function(){busy=false;$('add').disabled=false;});
 }
-function copyCss(){if(!sel||sel.kind!=='motion')return;var t=req('motion').motionCss(sel);(w.navigator.clipboard&&w.navigator.clipboard.writeText?w.navigator.clipboard.writeText(t):Promise.reject()).then(function(){say('Đã chép CSS.');},function(){var a=d.createElement('textarea');a.value=t;d.body.appendChild(a);a.select();try{d.execCommand('copy');say('Đã chép CSS.');}catch(e){say('Không chép được.');}a.remove();});}
-var CSS='#page-assets#page-assets#page-assets#page-assets#page-assets#page-assets[data-cv264-lib]>#cv300-card{display:block!important;order:-2}.cv300{margin:0 0 12px;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);min-width:0}.cv300-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.cv300-bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}.cv300-bar .input{flex:1 1 180px;min-width:0}.cv300-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(108px,1fr));gap:8px}.cv300-item{display:flex;flex-direction:column;gap:6px;padding:8px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);text-align:left;cursor:pointer;min-width:0}.cv300-item[aria-pressed="true"]{border-color:#2563eb;box-shadow:0 0 0 2px #2563eb33}.cv300-art{aspect-ratio:1;display:grid;place-items:center;overflow:hidden;border-radius:8px;background:var(--bg,#f5f5f7)}.cv300-art img{width:100%;height:100%;object-fit:cover}.cv300-item span{font-size:12px;line-height:1.3;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.cv300-dot{display:block;width:28px;height:28px;border-radius:8px;background:#2563eb}.cv300-dot.big{width:64px;height:64px}.cv300-edit{margin-top:12px;padding:12px;border:1px solid var(--line);border-radius:12px;display:grid;grid-template-columns:120px 1fr;gap:12px;align-items:start}.cv300-edit[hidden],.cv300 [hidden]{display:none!important}.cv300-preview{height:120px;display:grid;place-items:center;border-radius:10px;background:var(--bg,#f5f5f7);overflow:hidden}.cv300-preview img{max-width:100%;max-height:100%}.cv300-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}@media(max-width:560px){.cv300-edit{grid-template-columns:1fr}}';
+var fonts={};function loadFont(fam){if(fonts[fam])return;fonts[fam]=1;var l=d.createElement('link');l.rel='stylesheet';l.referrerPolicy='no-referrer';l.href='https://fonts.googleapis.com/css2?family='+encodeURIComponent(fam).replace(/%20/g,'+')+':wght@400;700&display=swap&subset=vietnamese';d.head.appendChild(l);say('Font được tải từ Google Fonts khi bạn chọn xem thử.');}
+function copyCss(){if(!sel||(sel.kind!=='motion'&&sel.kind!=='font'))return;var t=sel.kind==='font'?"@import url('https://fonts.googleapis.com/css2?family="+encodeURIComponent(sel.family).replace(/%20/g,'+')+":wght@400;700&display=swap');\nfont-family: '"+sel.family+"', sans-serif;":req('motion').motionCss(sel);(w.navigator.clipboard&&w.navigator.clipboard.writeText?w.navigator.clipboard.writeText(t):Promise.reject()).then(function(){say('Đã chép CSS.');},function(){var a=d.createElement('textarea');a.value=t;d.body.appendChild(a);a.select();try{d.execCommand('copy');say('Đã chép CSS.');}catch(e){say('Không chép được.');}a.remove();});}
+var CSS='#page-assets#page-assets#page-assets#page-assets#page-assets#page-assets[data-cv264-lib]>#cv300-card{display:block!important;order:-2}.cv300{margin:0 0 12px;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);min-width:0}.cv300-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.cv300-bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}.cv300-bar .input{flex:1 1 180px;min-width:0}.cv300-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(108px,1fr));gap:8px}.cv300-item{display:flex;flex-direction:column;gap:6px;padding:8px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);text-align:left;cursor:pointer;min-width:0}.cv300-item[aria-pressed="true"]{border-color:#2563eb;box-shadow:0 0 0 2px #2563eb33}.cv300-art{aspect-ratio:1;display:grid;place-items:center;overflow:hidden;border-radius:8px;background:var(--bg,#f5f5f7)}.cv300-art img{width:100%;height:100%;object-fit:cover}.cv300-item span{font-size:12px;line-height:1.3;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.cv300-font{font-size:34px;line-height:1}.cv300-fontpv{font-size:20px;padding:8px;text-align:center}.cv300-dot{display:block;width:28px;height:28px;border-radius:8px;background:#2563eb}.cv300-dot.big{width:64px;height:64px}.cv300-edit{margin-top:12px;padding:12px;border:1px solid var(--line);border-radius:12px;display:grid;grid-template-columns:120px 1fr;gap:12px;align-items:start}.cv300-edit[hidden],.cv300 [hidden]{display:none!important}.cv300-preview{height:120px;display:grid;place-items:center;border-radius:10px;background:var(--bg,#f5f5f7);overflow:hidden}.cv300-preview img{max-width:100%;max-height:100%}.cv300-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}@media(max-width:560px){.cv300-edit{grid-template-columns:1fr}}';
 function mount(){
  var page=d.getElementById('page-assets');if(!page||d.getElementById('cv300-card'))return false;
  card=d.createElement('section');card.id='cv300-card';card.className='cv300';
- card.innerHTML='<b>Kho HR · 6 loại tài nguyên</b><div class="tiny">Ảnh thật · icon · đồ họa · biểu đồ · motion · animation — tìm, xem, thêm vào Asset Library (kèm giấy phép &amp; tác giả)</div><div class="cv300-tabs" role="group" aria-label="Loại tài nguyên HR">'+TABS.map(function(t){return'<button type="button" class="btn btn-soft sm" data-tab="'+t[0]+'" aria-pressed="'+(t[0]===tab)+'">'+t[1]+'</button>';}).join('')+'</div><div class="cv300-bar"><input id="cv300-q" class="input" type="search" placeholder="Tìm: văn phòng, phỏng vấn, biểu đồ cột…" aria-label="Tìm trong Kho HR"><select id="cv300-grp" class="input" aria-label="Nhóm"><option value="all">Mọi nhóm</option></select></div><div id="cv300-status" class="tiny" role="status" aria-live="polite"></div><div id="cv300-grid" class="cv300-grid"></div><div class="cv300-actions"><button type="button" class="btn btn-soft sm" id="cv300-more" hidden>Xem thêm</button></div><div id="cv300-edit" class="cv300-edit" hidden><div id="cv300-preview" class="cv300-preview"></div><div><b id="cv300-name"></b><div id="cv300-lic" class="tiny"></div><label id="cv300-colorw" class="tiny" hidden>Màu <input type="color" id="cv300-color" value="#1f2937" aria-label="Màu icon"></label><div class="cv300-actions"><button type="button" class="btn btn-primary sm" id="cv300-add">Thêm vào thư viện</button><button type="button" class="btn btn-primary sm" id="cv300-css" hidden>Chép CSS</button><a id="cv300-src" class="btn btn-soft sm" target="_blank" rel="noreferrer noopener" hidden>Trang gốc</a></div></div></div>';
+ card.innerHTML='<b>Kho HR · 11 loại tài nguyên</b><div class="tiny">Ảnh thật · icon · đồ họa · biểu đồ · motion · animation — tìm, xem, thêm vào Asset Library (kèm giấy phép &amp; tác giả)</div><div class="cv300-tabs" role="group" aria-label="Loại tài nguyên HR">'+TABS.map(function(t){return'<button type="button" class="btn btn-soft sm" data-tab="'+t[0]+'" aria-pressed="'+(t[0]===tab)+'">'+t[1]+'</button>';}).join('')+'</div><div class="cv300-bar"><input id="cv300-q" class="input" type="search" placeholder="Tìm: văn phòng, phỏng vấn, biểu đồ cột…" aria-label="Tìm trong Kho HR"><select id="cv300-grp" class="input" aria-label="Nhóm"><option value="all">Mọi nhóm</option></select></div><div id="cv300-status" class="tiny" role="status" aria-live="polite"></div><div id="cv300-grid" class="cv300-grid"></div><div class="cv300-actions"><button type="button" class="btn btn-soft sm" id="cv300-more" hidden>Xem thêm</button></div><div id="cv300-edit" class="cv300-edit" hidden><div id="cv300-preview" class="cv300-preview"></div><div><b id="cv300-name"></b><div id="cv300-lic" class="tiny"></div><label id="cv300-colorw" class="tiny" hidden>Màu <input type="color" id="cv300-color" value="#1f2937" aria-label="Màu icon"></label><div class="cv300-actions"><button type="button" class="btn btn-primary sm" id="cv300-add">Thêm vào thư viện</button><button type="button" class="btn btn-primary sm" id="cv300-css" hidden>Chép CSS</button><a id="cv300-src" class="btn btn-soft sm" target="_blank" rel="noreferrer noopener" hidden>Trang gốc</a></div></div></div>';
  var st=d.createElement('style');st.id='cv300-css-style';st.textContent=CSS;d.head.appendChild(st);
  var anchor=page.querySelector('#cv264-card');if(anchor){card.style.marginTop='12px';anchor.appendChild(card);}else page.insertBefore(card,page.firstChild);
  card.querySelectorAll('.cv300-tabs button').forEach(function(b){b.addEventListener('click',function(){setTab(b.dataset.tab);});});
@@ -1105,11 +2034,11 @@ function mount(){
  return true;
 }
 w.CVHrLibraryP300={version:'300.0.0',mount:mount,load:load,tabs:TABS,svgOf:svgOf,okBody:okBody,tests:function(){var t=[];function ck(n,c){t.push([n,!!c]);}
- return Promise.all(['icon','graphic','chart','motion','anim'].map(load)).then(function(){
-  ck('đồ họa 1000',data.graphic.length===1000);ck('biểu đồ 1000',data.chart.length===1000);ck('motion 1000',data.motion.length===1000);ck('animation 1000',data.anim.length===1000);ck('icon có giấy phép',data.icon.length>=900&&data.icon.every(function(r){return r.license;}));
-  ck('svg hợp lệ',['graphic','chart','anim'].every(function(k){return/^<svg[\s\S]*<\/svg>\s*$/.test(svgOf(data[k][7]));}));
+ return Promise.all(['icon','graphic','chart','motion','anim','mockup','shape','palette','gradient','font'].map(load)).then(function(){
+  ck('đồ họa/biểu đồ/animation 5000',data.graphic.length===5000&&data.chart.length===5000&&data.anim.length===5000);ck('motion 2520',data.motion.length===2520);ck('mockup/hình khối 3000',data.mockup.length===3000&&data.shape.length===3000);ck('bộ màu 960, gradient 1152',data.palette.length===960&&data.gradient.length===1152);ck('font >=1900',data.font.length>=1900);ck('icon có giấy phép',data.icon.length>=6000&&data.icon.every(function(r){return r.license;}));
+  ck('svg hợp lệ',['graphic','chart','anim','palette','gradient','mockup','shape'].every(function(k){return/^<svg[\s\S]*<\/svg>\s*$/.test(svgOf(data[k][7]));}));
   ck('chặn icon độc',!okBody('<path onclick="x"/>')&&!okBody('<scr'+'ipt>x<\/scr'+'ipt>')&&!okBody('<path fill="url(http://a)"/>')&&okBody('<path d="M0 0"/>'));
-  return load('photo');}).then(function(){ck('ảnh 1000 có tác giả+giấy phép',data.photo.length===1000&&data.photo.every(function(p){return p.author&&p.license&&/^https:\/\//.test(p.full);}));
+  return load('photo');}).then(function(){ck('ảnh >=3000 có tác giả+giấy phép',data.photo.length>=3000&&data.photo.every(function(p){return p.author&&p.license&&/^https:\/\//.test(p.full);}));
   return{passed:t.filter(function(x){return x[1];}).length,total:t.length,failed:t.filter(function(x){return!x[1];}).map(function(x){return x[0];})};});}};
 function boot(){if(!mount()){var n=0,iv=w.setInterval(function(){if(mount()||++n>60)w.clearInterval(iv);},1000);}}
 if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',boot);else boot();
