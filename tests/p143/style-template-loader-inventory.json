@@ -1,14 +1,14 @@
 {
   "format": "CANVIO_P143_STYLE_TEMPLATE_LOADER_INVENTORY",
   "version": 1,
-  "generatedAt": "2026-12-06T16:35:40.550Z",
+  "generatedAt": "2026-12-08T06:26:24.933Z",
   "source": "restored canonical index.html after all workflow-managed module integration steps",
   "purpose": "Inventory inline styles, template elements, dynamic resource-loader call sites and lexical global-reference ordering candidates. Global references are not a human-reviewed semantic boot-order or runtime data-flow graph.",
-  "htmlBytes": 7346293,
+  "htmlBytes": 7418769,
   "styles": {
-    "blockCount": 137,
-    "inlineStyleAttributeCount": 1821,
-    "totalStyleBytes": 525818,
+    "blockCount": 147,
+    "inlineStyleAttributeCount": 1833,
+    "totalStyleBytes": 527868,
     "blocks": [
       {
         "order": 0,
@@ -4634,9 +4634,9 @@
         "id": null,
         "media": null,
         "type": "text/css",
-        "bytes": 46130,
-        "sha256": "ba809c24abbcab376c40529433ed0862b6e923969fb42ed066634e1c77d46304",
-        "selectorCount": 320,
+        "bytes": 46539,
+        "sha256": "3e77e62bea0db3e05e15c4e6f74d3a985a4f1e6413e186be345f2902fd10d5df",
+        "selectorCount": 323,
         "selectors": [
           ", không observer, không store, không mạng. */ (function(w,d)",
           "'use strict'; if(!w||!d||w.CVContrastFixP297)return; var ID='canvio-p297-css'; var G=':not(#c297a#c297b#c297c#c297d#c297e#c297f)'; function pre(p,list)",
@@ -4949,7 +4949,10 @@
           ",tests:tests,state:function()",
           "return",
           ")(window,document); </script> <style id=\"canvio-p289-css\"> #cv289-card .cv289-bar",
-          "#cv289-card [data-fam][aria-pressed=\"true\"]",
+          "#cv289-card .cv289-lb",
+          "#cv289-card .cv289-sw",
+          "#cv289-card .cv289-sw i",
+          "#cv289-card .cv289-sel",
           "#cv289-card .cv289-g",
           "#cv289-card .cv289-c",
           "#cv289-card .cv289-t",
@@ -4958,6 +4961,135 @@
           "#cv289-card .cv289-b b",
           "#cv289-card .cv289-b small",
           "#cv289-card .cv289-r"
+        ]
+      },
+      {
+        "order": 137,
+        "id": null,
+        "media": null,
+        "type": "text/css",
+        "bytes": 47,
+        "sha256": "191f09abe549fdc7df2772a5560e290e9b44ac294ecb7161a8aa6abac95fe1db",
+        "selectorCount": 1,
+        "selectors": [
+          "to"
+        ]
+      },
+      {
+        "order": 138,
+        "id": null,
+        "media": null,
+        "type": "text/css",
+        "bytes": 93,
+        "sha256": "b4fd9ea0f163b9cd83068a4053be36e7e2b9e8d62c884be344552d094c8cca14",
+        "selectorCount": 3,
+        "selectors": [
+          "0%",
+          "70%",
+          "100%"
+        ]
+      },
+      {
+        "order": 139,
+        "id": null,
+        "media": null,
+        "type": "text/css",
+        "bytes": 58,
+        "sha256": "c1bfa2856e2d973bae222ae043bdbf1787121e3fbdfc5e263dac1a6b2ce960de",
+        "selectorCount": 2,
+        "selectors": [
+          "0%",
+          "100%"
+        ]
+      },
+      {
+        "order": 140,
+        "id": null,
+        "media": null,
+        "type": "text/css",
+        "bytes": 87,
+        "sha256": "b7f2427103ad32ab1d017d0d52cd5242b713b0ce9b319c6e319d75f36a67ebdd",
+        "selectorCount": 2,
+        "selectors": [
+          "0%,60%,100%",
+          "30%"
+        ]
+      },
+      {
+        "order": 141,
+        "id": null,
+        "media": null,
+        "type": "text/css",
+        "bytes": 48,
+        "sha256": "f43ff5c093ebfd48e4162f82b1385b9599eb6a5a2a82bc7615b3543646ea763d",
+        "selectorCount": 3,
+        "selectors": [
+          "0%",
+          "100%",
+          "width:$"
+        ]
+      },
+      {
+        "order": 142,
+        "id": null,
+        "media": null,
+        "type": "text/css",
+        "bytes": 73,
+        "sha256": "2ae6c6f700dd20cc4f0706edc06dc618f9635552dba647d862321c1a1c3ed9b6",
+        "selectorCount": 2,
+        "selectors": [
+          "0%,100%",
+          "50%"
+        ]
+      },
+      {
+        "order": 143,
+        "id": null,
+        "media": null,
+        "type": "text/css",
+        "bytes": 108,
+        "sha256": "a66384d12e17abda9a9ef021915d4452d15ab91390bf62c0fda43802cfc82f78",
+        "selectorCount": 2,
+        "selectors": [
+          "0%",
+          "100%"
+        ]
+      },
+      {
+        "order": 144,
+        "id": null,
+        "media": null,
+        "type": "text/css",
+        "bytes": 47,
+        "sha256": "191f09abe549fdc7df2772a5560e290e9b44ac294ecb7161a8aa6abac95fe1db",
+        "selectorCount": 1,
+        "selectors": [
+          "to"
+        ]
+      },
+      {
+        "order": 145,
+        "id": null,
+        "media": null,
+        "type": "text/css",
+        "bytes": 45,
+        "sha256": "6830dea1c25d597405c94684fa6d7207b9a4eb0034859f327683d3cd15476026",
+        "selectorCount": 1,
+        "selectors": [
+          "to"
+        ]
+      },
+      {
+        "order": 146,
+        "id": null,
+        "media": null,
+        "type": "text/css",
+        "bytes": 79,
+        "sha256": "8f99df9af183225a79d72528da1e06cc063ee1b3d3a927fab19716255c061e81",
+        "selectorCount": 2,
+        "selectors": [
+          "0%",
+          "100%"
         ]
       }
     ],
@@ -15855,8 +15987,8 @@
       {
         "order": 1815,
         "element": "div",
-        "bytes": 147,
-        "sha256": "94a9f251736d3fc690dd1a5203c7346f0bc2ae0c48f519ef36054fa200fea656"
+        "bytes": 155,
+        "sha256": "df8d8f3fbfe8b00e13e7e4715c48aabe667034114653419727ab7712ea3362f8"
       },
       {
         "order": 1816,
@@ -15878,15 +16010,87 @@
       },
       {
         "order": 1819,
+        "element": "img",
+        "bytes": 53,
+        "sha256": "55d0d6f20efb154c9f0f6a09d8d95bdea30e7a325a1d5cc2ab8970d627d680c4"
+      },
+      {
+        "order": 1820,
         "element": "div",
         "bytes": 18,
         "sha256": "20dfc9c6bd08f0abaf9b07b278b722d9f3c2c33affaf1e0613f78dc285d68dd1"
       },
       {
-        "order": 1820,
+        "order": 1821,
+        "element": "i",
+        "bytes": 28,
+        "sha256": "d6b8f6246acfae27290e41db48239d88da6093607ccae0c1f5c3afce0e91949f"
+      },
+      {
+        "order": 1822,
         "element": "p",
         "bytes": 15,
         "sha256": "536fa527ebadfa9a2267b001a8abc075461e58edda808c6a311cbf29debd3d12"
+      },
+      {
+        "order": 1823,
+        "element": "g",
+        "bytes": 93,
+        "sha256": "a55cb415f0a9ffb5348ec3974d2d496c95b0f643658aab1efc8473707132fc6d"
+      },
+      {
+        "order": 1824,
+        "element": "path",
+        "bytes": 66,
+        "sha256": "f491c0eabaef2195e1c689a953e4776f321e77a6444677cd894b64e44dd7b73b"
+      },
+      {
+        "order": 1825,
+        "element": "circle",
+        "bytes": 112,
+        "sha256": "83a28f52fb83ffe9f86c2344d6fbe6f8fa810c2b895e58105e1a1ba27da92000"
+      },
+      {
+        "order": 1826,
+        "element": "circle",
+        "bytes": 93,
+        "sha256": "636c11b75abea48cea76937491c9e261c5d1afbef506f66a8abe3be69386663d"
+      },
+      {
+        "order": 1827,
+        "element": "rect",
+        "bytes": 79,
+        "sha256": "c9845a7de3fc8408416524a1dbadf729d650f805cbf06947628b34d302d30732"
+      },
+      {
+        "order": 1828,
+        "element": "rect",
+        "bytes": 111,
+        "sha256": "153c3c59a4d4ea611f12aa01bef0c6efce629a35ee420befd7a43a2654cb0a7c"
+      },
+      {
+        "order": 1829,
+        "element": "rect",
+        "bytes": 96,
+        "sha256": "b30e2d53ccb1c81d547e93cf3b6bca272c72231b24eaa03be57ccb27ce544805"
+      },
+      {
+        "order": 1830,
+        "element": "g",
+        "bytes": 90,
+        "sha256": "dee0fa0444efa2be5dc814640502e787b196b330456923bfd5627fca7def256b"
+      },
+      {
+        "order": 1831,
+        "element": "path",
+        "bytes": 63,
+        "sha256": "e918d3f28ece429fe699913dfccc1767a149beb89d18e09fb76082de8c0a7a57"
+      },
+      {
+        "order": 1832,
+        "element": "path",
+        "bytes": 64,
+        "sha256": "d10e31e2c61481b6c135cc7121cfb59d4f11d12fd5b5feabfd64935e3fbb1287"
       }
     ]
   },
@@ -15895,11 +16099,11 @@
     "blocks": []
   },
   "dynamicLoaders": {
-    "count": 111,
+    "count": 113,
     "countsByKind": {
       "dynamic-script-element": 4,
       "dedicated-worker": 6,
-      "dynamic-fetch": 76,
+      "dynamic-fetch": 78,
       "document-write": 3,
       "script-src-assignment": 4,
       "dynamic-import": 18
@@ -16681,6 +16885,20 @@
         "scriptId": "canvio-p292",
         "offset": 5181,
         "excerpt": "l,timer=ac?w.setTimeout(function(){ac.abort();},TIMEOUT):0; return w.fetch(url,{method:'GET',mode:'cors',credentials:'omit',headers:headers||undefined,signal:ac?ac.signal:undefined}).then(function(r){ if(!r."
+      },
+      {
+        "kind": "dynamic-fetch",
+        "scriptOrder": 243,
+        "scriptId": "canvio-lot300",
+        "offset": 49012,
+        "excerpt": "(/đ/g,'d').replace(/Đ/g,'D').toLowerCase();} function get(u){return w.fetch(u,{credentials:'same-origin'}).then(function(r){if(!r.ok)throw new Error('Không tải được '+u);return r.json();});} var SAFE=/^(?:<\\/?("
+      },
+      {
+        "kind": "dynamic-fetch",
+        "scriptOrder": 243,
+        "scriptId": "canvio-lot300",
+        "offset": 54878,
+        "excerpt": "kind!=='motion'; } function toFile(r){ if(r.kind==='photo'){return w.fetch(r.full,{mode:'cors',credentials:'omit',referrerPolicy:'no-referrer'}).then(function(x){if(!x.ok)throw new Error('Nguồn ảnh không phản"
       }
     ]
   },
@@ -16693,7 +16911,7 @@
       "unresolvedReferenceCount": 40,
       "sameScriptReferenceCount": 236,
       "ambiguousMultiWriterEdges": 98,
-      "providerGlobals": 326
+      "providerGlobals": 368
     },
     "edges": [
       {

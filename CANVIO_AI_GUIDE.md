@@ -5223,3 +5223,12 @@ Unsplash/Shutterstock/Adobe Stock (cần proxy + khóa trả phí; mẫu Worker 
 - Candidate only until exact-head CI and post-merge generated parity pass. Real Supabase RLS, hosted reload/expiry/revocation, clean-device recovery and physical-device checks remain external acceptance work.
 
 - P131 v131.5.0 also redacts opaque JSON `access_token`/`refresh_token` fields in diagnostic/export text; regression tests verify both values are removed without exposing token contents.
+
+## P300 — Kho HR (6 loại tài nguyên)
+
+- Nguồn: `canvio-p300-hr-library.js` (lot `canvio-lot300`, API `CVHrLibraryP300`), dữ liệu `packs/hr/` (xem `NOTICE.md`). Từ TalentCraft Studio, đã kiểm tra bảo mật.
+- Thẻ "Kho HR" nằm ngay dưới Asset Library (P264) ở trang Tài nguyên; dữ liệu chỉ tải khi thẻ vào màn hình. Rule `#page-assets[data-cv264-lib]>*:not(...){display:none}` của P264 phải được vượt bằng 6 id (`#page-assets#page-assets…>#cv300-card`).
+- Thêm vào thư viện đi qua `CV.assets.addBlob` + `canvio145:meta` (giấy phép, tác giả, nguồn) — không tạo kho riêng. Giới hạn 200 mục như P264.
+- Ảnh là link ngoài: thêm ảnh cần `fetch` có CORS; nếu nguồn chặn thì báo lỗi và đưa link trang gốc. CC BY/BY-SA phải ghi công.
+- Icon chỉ nhận bộ có giấy phép chắc chắn (MIT/Apache/ISC) và qua bộ lọc thẻ/thuộc tính SVG (`okBody`). Muốn thêm bộ icon mới phải xác minh giấy phép trước.
+- Test: `tests/p300/run-p300-browser.py` (+ `CVHrLibraryP300.tests()`).
