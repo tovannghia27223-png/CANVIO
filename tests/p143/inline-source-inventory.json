@@ -1,17 +1,17 @@
 {
   "format": "CANVIO_P143_INLINE_SOURCE_INVENTORY",
   "version": 1,
-  "generatedAt": "2026-12-09T06:21:04.412Z",
+  "generatedAt": "2026-12-09T15:21:12.265Z",
   "source": "restored canonical index.html after hosted workflow integration steps",
   "purpose": "Complete script-tag inventory in browser execution order; known global reference detection is heuristic, not a semantic dependency DAG.",
-  "htmlBytes": 7537733,
-  "scriptTagCount": 245,
-  "inlineScriptCount": 245,
+  "htmlBytes": 7532092,
+  "scriptTagCount": 246,
+  "inlineScriptCount": 246,
   "externalScriptCount": 0,
   "moduleScriptCount": 0,
   "asyncScriptCount": 0,
   "deferScriptCount": 0,
-  "uniqueScriptIds": 242,
+  "uniqueScriptIds": 243,
   "duplicateScriptIds": [],
   "modules": [
     {
@@ -58,8 +58,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 1352,
-      "sha256": "b9037371ad2ce9d98031780eaa95f461cee7016f1997153348b15bb4380a5eb7",
+      "bytes": 1338,
+      "sha256": "bccbcb57749c6f86a6072349996d8278d9b976ac8ad3a32d6647f4ce5ec87c59",
       "exportedGlobals": [
         "CVLibs",
         "__cvNeedLib"
@@ -118,8 +118,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 402387,
-      "sha256": "f96e9e72edbc6af132ede10896c9038a17099faf8b6aefaca3a28c8b6bbfccfc",
+      "bytes": 398431,
+      "sha256": "23e0f239272dfd47ccda3d5cccbcb36a312cf318973df0d6f60b0f78cfe3d908",
       "exportedGlobals": [
         "CV",
         "CV190PosterSamples",
@@ -462,8 +462,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 9280,
-      "sha256": "f57f2d37b8f1760b6a28e9d4c7a1d87ac2c369f22ae1b96a9ef1a022181dd028",
+      "bytes": 9070,
+      "sha256": "7aac23ac8efbdf608fd97a39d3d019abf103e22d6096f1a9cb7da6f04e249c53",
       "exportedGlobals": [
         "GeminiAPI"
       ],
@@ -588,8 +588,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 5883,
-      "sha256": "025e50d048fc96585f8482992968ca638f6f5f7b109d52f86d61e4927b90ab3c",
+      "bytes": 5867,
+      "sha256": "84e273909b6d28ba07e28e932ed7a2fdfe1cc925711672a947bc3a58cfa73f83",
       "exportedGlobals": [
         "CANVIO_PORTFOLIO"
       ],
@@ -642,8 +642,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 9450,
-      "sha256": "143bcc0c484245873c1a6a6053e290a0c0b21b55b7ef1c2e6be91d5ade948972",
+      "bytes": 9292,
+      "sha256": "f3e290ebb1b3782e9d3e77b98a623d74b24f7d12c524abadf447b4484946065b",
       "exportedGlobals": [
         "ArtCraft"
       ],
@@ -706,8 +706,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 13933,
-      "sha256": "92917c8f65d762ac9b9fa110a0ed7b88ab91cb0870036a21bbb58aa3348efc59",
+      "bytes": 13731,
+      "sha256": "c6767f4c0c03fb36f25086c3a8ed35bc8747afa7e871cf571a9f9a0320e07f75",
       "exportedGlobals": [
         "ShotCraft"
       ],
@@ -800,8 +800,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 28993,
-      "sha256": "a9e175cff3fc6176fec69889134b718408b5b73b6547c587111655683046f68d",
+      "bytes": 28744,
+      "sha256": "2f1afd91a7e34bc012b9baff0ebff873d97efc0b6671f7b02d2bee3e34c5d734",
       "exportedGlobals": [
         "CVLocal",
         "HRVisual"
@@ -851,8 +851,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 17062,
-      "sha256": "681991e5474f05ea4fffc6c3f598861c8d256f048d49638864b824a33d8377cf",
+      "bytes": 16913,
+      "sha256": "7f50782673dd353a293ee7c614414756030e081f235d98b2225e3d5512195ccf",
       "exportedGlobals": [],
       "globalDeclarations": [],
       "globalPropertyReads": [
@@ -902,8 +902,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 56921,
-      "sha256": "157145d155a3dcc3efc14828c757900a835adbe66f608f5db9a92fd67e9151b0",
+      "bytes": 56489,
+      "sha256": "634c9ee53ef0e6c609ee4af3a999051e255353d3cd9c1b87ac4373ee81d2889d",
       "exportedGlobals": [
         "CV11",
         "CVAudioMix",
@@ -1078,8 +1078,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 39255,
-      "sha256": "43c78839343f8762cdb09dabf798e1f5a978b81f33c52e88f36b8150cbd9ef13",
+      "bytes": 38956,
+      "sha256": "9ceaf97b6e3d3d60ca461775616979d638a18d20928e7f4d848ff4f914a9566b",
       "exportedGlobals": [
         "CVOne"
       ],
@@ -1172,8 +1172,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 141437,
-      "sha256": "bc49389813aea325938bd708f376127b0331bde178722b49cea47e313b23c3cd",
+      "bytes": 140601,
+      "sha256": "6c16cc8cb319599d63b83eaadc9cba220042a04aa614b2349a734decf156c776",
       "exportedGlobals": [
         "CVAuto",
         "CVHub",
@@ -1357,8 +1357,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 32789,
-      "sha256": "bf87d06f6427d9793259782451720f64d740809c2ad224f0be1b0b04536fbf26",
+      "bytes": 32554,
+      "sha256": "b2ffd87b3e62e736df0eb0c4ddedf76ee4dd67946812a5a131dccac705651f36",
       "exportedGlobals": [
         "CV190TemplateState",
         "CVLot56"
@@ -1505,8 +1505,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 1744,
-      "sha256": "2b94023ad43a7d564b66c0842a72e51e1349bed114fb57a28f561c8f49cfc4b1",
+      "bytes": 1722,
+      "sha256": "9939239cd9cc33c7a26c6a7dcb55e820e32909800358f009dbfd931bf4fc74f4",
       "exportedGlobals": [],
       "globalDeclarations": [],
       "globalPropertyReads": [
@@ -1557,8 +1557,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 9990,
-      "sha256": "b1f750d25cd1260318dfb6518ab0165d060b354d83f6cccf9c932f78804306b1",
+      "bytes": 9898,
+      "sha256": "91a98262e20d4a7e283c46371236af76c25bf40dcc03474dbec9a9596f756fac",
       "exportedGlobals": [],
       "globalDeclarations": [],
       "globalPropertyReads": [
@@ -1627,8 +1627,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 14089,
-      "sha256": "b20f95c4dda8b3009cc5edacd0f5998e8c64c28e6f9d494259d42dedcf5cb882",
+      "bytes": 13985,
+      "sha256": "75faac0e98c8e6ca5d856378e53b7387cc62b49555440ac8b2c4870b7aeb24c8",
       "exportedGlobals": [
         "CVPublish"
       ],
@@ -1740,8 +1740,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 16458,
-      "sha256": "59e9aee214bcde0a24a7165a7ca174d150d83820be26cef40f1a721927f678ce",
+      "bytes": 16320,
+      "sha256": "6ed2081cfcf672123e61946c93ba585c284d106a23e4786cd6a788df8823bfae",
       "exportedGlobals": [
         "CVLot10"
       ],
@@ -1831,8 +1831,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 7588,
-      "sha256": "44bca071afdcaa7e0dd1a2c0e79d709aecf4bd31d33c0fcd03beb5db7eaa9617",
+      "bytes": 7526,
+      "sha256": "e076183b839ca2e0e6e13ff2c7f21cdbbeb24b052f91aebfffd588b5987f4203",
       "exportedGlobals": [
         "CVLot11"
       ],
@@ -1912,8 +1912,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 9211,
-      "sha256": "71b907399e36a32760c61765f340a4f874f2e95358d97def4d20ead576f3494f",
+      "bytes": 9157,
+      "sha256": "5fde4a96d76a0da834e0c08fa9a2a75c0cb9255c666ecc71ce9712dd76dcfec7",
       "exportedGlobals": [
         "CVLot12"
       ],
@@ -1991,8 +1991,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 7323,
-      "sha256": "e85800fb1f8139e0c27e6062174367ccefdebd766611d55ca17167fd26dfba55",
+      "bytes": 7274,
+      "sha256": "ef9cd18e78420c06fcd0e6712262c1c1e97eb329fd6a4537da0f16e650d09bba",
       "exportedGlobals": [
         "CVLot13"
       ],
@@ -2061,8 +2061,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 15318,
-      "sha256": "7de5dcbe573c81b7660414df3613c94d17dde1e8be2409dd5615b25b424dab19",
+      "bytes": 15238,
+      "sha256": "5f1abcdd27277d76fe6dc35ed85e2cfdcc382a707526acb4a2de650b482e63c5",
       "exportedGlobals": [
         "CVLot14"
       ],
@@ -2156,8 +2156,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 39784,
-      "sha256": "4fb69628edf573e4b970c136848a70459e1e89f41ceb5232223789ea6951ab29",
+      "bytes": 39575,
+      "sha256": "246a6c16d41c83cc0e31e8e910a91d36d9e21439d85d0e45da6de1e3b64434c9",
       "exportedGlobals": [
         "CVLot15"
       ],
@@ -2289,8 +2289,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 8526,
-      "sha256": "732e1a21e87d4c6a4bcc889f6e669bcaa1daaa0476580509534864145edac334",
+      "bytes": 8480,
+      "sha256": "c226576aea672f1cf87a16b0fe4efba9fa3626177bb2b4c8f30dd5f08e1c0ff5",
       "exportedGlobals": [
         "CVPages"
       ],
@@ -2354,8 +2354,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 16255,
-      "sha256": "6216eb9ce10a587d758ea38d1d59f57b187b4c0b3e17ce086dd2758ce8f88814",
+      "bytes": 16169,
+      "sha256": "1ba2f4fd234997d5de5ee2b7645d9fc92c652b8ba86a5803f7e15373adb59d04",
       "exportedGlobals": [
         "CVShell"
       ],
@@ -2447,8 +2447,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 9597,
-      "sha256": "cb8771834700f8633b1f7f03a744d20d3cd41a11bd6018e08f10bdd6737c17b3",
+      "bytes": 9536,
+      "sha256": "6ce6a7df737dbbb13695c5d5837c8edcb431dec1aac1a6a33613579100775b24",
       "exportedGlobals": [
         "CANVIO_MAP",
         "CVLot22"
@@ -2571,8 +2571,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 21579,
-      "sha256": "9e7bf002dd3c13bda045b78cb5a83dab26a20d7230363621b1d3c3101cc5e739",
+      "bytes": 21463,
+      "sha256": "cb290abac0b47b5f92c2524536a0648f6fea68c3189890bd6348c0c93b2d460a",
       "exportedGlobals": [
         "CVFonts",
         "CVLot23",
@@ -2717,8 +2717,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 16525,
-      "sha256": "d4522d42122fb061c3d9928a94c5e2e0b7e7487b24029c887d91a8b374f83fe2",
+      "bytes": 16444,
+      "sha256": "cdac688e72a88645e2097600a33f45b3392fe5a7ac804d6b0bb00c58f3159d3e",
       "exportedGlobals": [
         "CVLot24",
         "__paK"
@@ -2820,8 +2820,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 7153,
-      "sha256": "f3e2c50f2be3f07a42e024c60b995f810735a19cfe3b535abf0bcc40ccf27a59",
+      "bytes": 7120,
+      "sha256": "5fb581ad2c2e4f2d70096d69337658a514cf99a573a957a76e96ae22bae2d921",
       "exportedGlobals": [
         "CVLot25"
       ],
@@ -2931,8 +2931,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 16529,
-      "sha256": "f2680bc2bbfad16435d047ea3a8e54965d1960f810b10b60c55f76ac30214cb0",
+      "bytes": 16462,
+      "sha256": "dd5a533cf5e4f9122f7a3428357b01a9ca5928890efa1f9f58b6de11d731552c",
       "exportedGlobals": [
         "CVLot26",
         "__cvImg"
@@ -3068,8 +3068,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 16855,
-      "sha256": "7953e718670f7611cf6f25c053b15fcb05a1b2bdd9cfd597c1df3b2bc7e36a45",
+      "bytes": 16774,
+      "sha256": "f260c0bbeeab4b73cddacc2358ac81521ec675257821f307bf2fbebb334804d2",
       "exportedGlobals": [
         "CVLot27"
       ],
@@ -3225,8 +3225,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 11700,
-      "sha256": "4e40ba0e733b7315219768b7baefc0d326e32784e959d3db1ed7d0e586e4b7a4",
+      "bytes": 11550,
+      "sha256": "e2edeb1b0cca11a21bd120ff6b821baa7b3d604315459fc001088f83af2691b4",
       "exportedGlobals": [
         "CVWS"
       ],
@@ -3293,8 +3293,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 16844,
-      "sha256": "18595d69322270d814bfb1a8c96fdf5dbde59aa317a36445d1b5eead4ac60654",
+      "bytes": 16647,
+      "sha256": "d868da6fcb82ccdfe9a6ba9c55bda2b62f424f0669d421b1fec182af9775be69",
       "exportedGlobals": [
         "CVStore"
       ],
@@ -3392,8 +3392,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 11981,
-      "sha256": "a977045b79e8917dcb1cd2d913f9828c62dd3f3913ad3c8de2120bd8c2a8a4df",
+      "bytes": 11833,
+      "sha256": "77eab4bac4d7299c9f15e6773ab0b39ef620d92259e0bda3179fbab31e1da024",
       "exportedGlobals": [
         "CVExport"
       ],
@@ -3495,8 +3495,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 7732,
-      "sha256": "f687b76daaf69b0c6586c0e11662145428c878adf67ff56ae0df81c820b15c5b",
+      "bytes": 7632,
+      "sha256": "536e877e52f9485de868e3b07adfb24b46469c772b698100c4f541051fb2a055",
       "exportedGlobals": [
         "CVCmd"
       ],
@@ -3610,8 +3610,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 10901,
-      "sha256": "4fdac922b1942e0aa27d5cd34876668b97569bae68a023aa11aed4bdfc01d091",
+      "bytes": 10777,
+      "sha256": "71a35acf4b3cd0abea5917436c78956def31b6b432820999196f1ce10f845e35",
       "exportedGlobals": [
         "CVJobs"
       ],
@@ -3691,8 +3691,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 32680,
-      "sha256": "109f38df16e9d9dd86cc3ea2ea5057618ed8620b23f387f2afb26d4191f47246",
+      "bytes": 32492,
+      "sha256": "6d8edb0df112607a2a171920c31264bd111f0715f05bf4ec0a9dc354e219fb83",
       "exportedGlobals": [
         "CVParts"
       ],
@@ -3771,8 +3771,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 9511,
-      "sha256": "0861eb2a36ad1d708b3f9a3320446aed9982367de1eeac814f79296e2917891d",
+      "bytes": 9424,
+      "sha256": "b89b8246466a92de43595fd62f17b1c5fc8bccb7d9ec74e7be842570aa10f4b3",
       "exportedGlobals": [
         "CANVIO_MAP",
         "CVOnboard"
@@ -3916,8 +3916,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 42793,
-      "sha256": "d88832d75310cb4de794539fa1d9051560cbf8502abc1c47dd4720622e732678",
+      "bytes": 42601,
+      "sha256": "82af9949c1ec36520fb4ff90727b217bb9262498bdacc9331b5b2894be0ce0f2",
       "exportedGlobals": [
         "CVShield"
       ],
@@ -4022,8 +4022,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 24435,
-      "sha256": "bc1f8d42d925d87cb85ad06dad4a1b1da44734cd052b6a32f4d18022927171b5",
+      "bytes": 24309,
+      "sha256": "174cfbdce695cc593c286ade7930e1c44a1e8832bb57d2407084362fe723549b",
       "exportedGlobals": [
         "CVLot38"
       ],
@@ -4105,8 +4105,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 13734,
-      "sha256": "2e4045ccd224beca2775523e97a4886dcda20be48f272609935060ac45ccb99e",
+      "bytes": 13623,
+      "sha256": "7f173932a15f60b13f1a9a0a57c4687677fb95e8088d3982c14c4172c8f82d33",
       "exportedGlobals": [
         "CVLot39"
       ],
@@ -4207,8 +4207,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 1942,
-      "sha256": "34da9d69c8ed8886baeb04342485920aa7fa2ceb3516b442f23a0d2e4ca316dc",
+      "bytes": 1922,
+      "sha256": "2d0d6fbd1efe00e3f0c4039a5ce580ae09c6388a60f7a0b1e87b33a41715b5ce",
       "exportedGlobals": [
         "CVLot40"
       ],
@@ -4263,8 +4263,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 3031,
-      "sha256": "a66c44a06f33a25fdc65ca234cea6083cd5548ff75c5da512ddc3e67d8f308d5",
+      "bytes": 3001,
+      "sha256": "8ab791e669cda4a4bbb686b090bf12dac02d3da85d66c45acb07e2a799b1db95",
       "exportedGlobals": [
         "CVLot41"
       ],
@@ -4319,8 +4319,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 4932,
-      "sha256": "f8398da129e8c63359ec97e926e94bb45741926f4eda262a626448fd6350bea3",
+      "bytes": 4884,
+      "sha256": "bfcfe105186aa101b8cada92175db5bc229a2fd2a83c4d9df5068ad1d6fe0467",
       "exportedGlobals": [
         "CVLot42"
       ],
@@ -4382,8 +4382,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 4172,
-      "sha256": "01a604b8223dfac2fc82b0adb7b9634cb355f16587066b1a9110141a17739bda",
+      "bytes": 4135,
+      "sha256": "d143e57c75ec8a01f2d5ac37f7d18021b74f640ec55f6841d2b59c58afbcaccb",
       "exportedGlobals": [
         "CVLot43"
       ],
@@ -4454,8 +4454,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 2772,
-      "sha256": "012a0b23e38e7410b2811f1f31603faa52d250bbdd3df96a7447cdd11cfc9459",
+      "bytes": 2746,
+      "sha256": "41adc6407383ae4b42f64ff75d1c389f802ff68ef7912f79439a1906f786364d",
       "exportedGlobals": [
         "CVLot44"
       ],
@@ -4540,8 +4540,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 12602,
-      "sha256": "2d133d6fda502a5fd8889bc868ddc24d1c0bc598cb4c7d57281d80d01aa7e8f5",
+      "bytes": 12493,
+      "sha256": "e44c7a099650c3d71d05d53fb57bfb1279ad0b73d819b0c49d48d98e7e5ffa8f",
       "exportedGlobals": [
         "CVLot45"
       ],
@@ -4624,8 +4624,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 6953,
-      "sha256": "5ddeecb6677c24bca06a7db876dc03a669f329f7a2da954ae846a4e201d416d3",
+      "bytes": 6891,
+      "sha256": "2ee27f3ee20231afe453971a60298d207015ac9224e0d8e5add197b259de110b",
       "exportedGlobals": [
         "CVHealth",
         "CVLot46"
@@ -4704,8 +4704,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 4744,
-      "sha256": "500fbb57d1317b75044f8d45e3b3f9fad1795384921a254bfe038faa43beb1a0",
+      "bytes": 4708,
+      "sha256": "ffb9c2bb903c6bcc27d1f0539501f72fa5d9bf575b006732e752ce7283f389d2",
       "exportedGlobals": [
         "CVLot47"
       ],
@@ -4795,8 +4795,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 4978,
-      "sha256": "6c6dfc720e71e261af7ed813e1062ec3a01914189df41e32a70d08c043166644",
+      "bytes": 4932,
+      "sha256": "1a4e22c93439a27cb8009ab233642093d26237d7d20d4ff9c2cb782ac0b2fe9f",
       "exportedGlobals": [
         "CVLot48"
       ],
@@ -4876,8 +4876,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 3306,
-      "sha256": "33764774b7f53fcd1f43174e750d1563aac097b0e04754bc40fe3217ccf95033",
+      "bytes": 3279,
+      "sha256": "5ed0678633a618954a1e034cfb977dae6246ac2c76292209fef1ef8d67196dc0",
       "exportedGlobals": [
         "CVLot49"
       ],
@@ -4980,8 +4980,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 2328,
-      "sha256": "1eae37d771bfeaaab67da0c1b11db4cfded138587c66c2aa734691634e3d134b",
+      "bytes": 2308,
+      "sha256": "b6b519dc48155c658790c9a14f1e147bb062f78a6a8aa034e58fa165c2f2dc85",
       "exportedGlobals": [
         "CVLot50"
       ],
@@ -5047,8 +5047,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 1585,
-      "sha256": "1b4a7eb7f7df01dc76aaa2d2621f3bdb3d8d5bdfeb0e623624a19e7260200449",
+      "bytes": 1567,
+      "sha256": "b2a4680624e18de0bf0628a671e3bb2c6eba39dce14dc71afe0290ccb51491a2",
       "exportedGlobals": [
         "CVLot51",
         "Export",
@@ -5185,8 +5185,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 22349,
-      "sha256": "3406b5d74773c08e4f751d68386f56e6ae7a898c9ad2e90b85487f1222935ab1",
+      "bytes": 22266,
+      "sha256": "3371479faa93667ece11c295e2da706a31203ffddddb1eb49d8bb04b7657ea26",
       "exportedGlobals": [
         "CVLot53",
         "CVWeb"
@@ -5281,8 +5281,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 37603,
-      "sha256": "699fecff6485b8b606d16e079aef58072aadb46b2487758eb75cde45551ad7d0",
+      "bytes": 37288,
+      "sha256": "fd392f3aebd025dac008e402830a22e0eb769670c1b9891a779cbbf4938cae6f",
       "exportedGlobals": [
         "CVStyleDNA"
       ],
@@ -5390,8 +5390,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 24950,
-      "sha256": "4ffa502b80ddba92f052758e637a96917a70e2bab4e7dd5b089ae736e6957c11",
+      "bytes": 24802,
+      "sha256": "cb9440911c8cc329993d1b7e13d9e4d4c16ad1841c2464d7beb64d6abd022bc2",
       "exportedGlobals": [
         "CVGuide"
       ],
@@ -5499,8 +5499,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 29270,
-      "sha256": "b7cbc309a5c7e76c81731b08c7e309cc7d93f89068d5b5c1afecf9d6ce501605",
+      "bytes": 29186,
+      "sha256": "74c5c185dbeff883ae01a913accae5aab33de922d8c16b1f6de08e2a155a7e30",
       "exportedGlobals": [
         "CVCreativeHub"
       ],
@@ -5598,8 +5598,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 30302,
-      "sha256": "f6272d44e0872cb96d1bcfc584079fd0e00144d4a0d1cea03e29c258b95bd742",
+      "bytes": 30113,
+      "sha256": "c5bc80435aaa756753c8e5b8aa8012858895915019efb967855cd263caa3f81d",
       "exportedGlobals": [
         "CVCreativeCore"
       ],
@@ -5721,8 +5721,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 100752,
-      "sha256": "619d36fbbf2a87564cdb6042b391f0cdf8d610468ee3b5ef40c0c4b4633ffd77",
+      "bytes": 100542,
+      "sha256": "2d535f4551cbb22638a2c4909bf7a969a92d3255ed80c9c8cfefd9535035ecf9",
       "exportedGlobals": [
         "CVNativeEngines",
         "CVNativeSuite"
@@ -5895,8 +5895,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 88002,
-      "sha256": "4bcfd8749cc19f4bcbdc1867f162993c78c0dd3bdce266b5b6b64c3c82a84947",
+      "bytes": 87729,
+      "sha256": "7a293e6370a683cb5f68f42c37d6bf90bae362081cc96a12113140d34cd4019f",
       "exportedGlobals": [
         "CVGlobalDesignToolkit",
         "__cvgLayoutRange"
@@ -6045,8 +6045,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 28247,
-      "sha256": "c97322b8a55e802d50e082b3934e72e2e9524528d10e829388bece8378220dac",
+      "bytes": 28141,
+      "sha256": "4b46f80ca2c7b6313f0d0dffd8ede40e844ab080e6a0133e861a055ad1512e27",
       "exportedGlobals": [
         "CVDesignSystem"
       ],
@@ -6158,8 +6158,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 24056,
-      "sha256": "1446a41b0f7aad39be0854ddcdd96d69cadc989139fb9949f0fd47beb82239eb",
+      "bytes": 24003,
+      "sha256": "0e6a898588f779e0bb95672d4fd29cb23f54019599c2daf74e16a31f39203bf0",
       "exportedGlobals": [
         "CVUnifiedLayers"
       ],
@@ -6270,8 +6270,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 32912,
-      "sha256": "fce5eeb5d540a1cf12e70492c8739cda67083a534dfe912ecd842f5973d88ec3",
+      "bytes": 32837,
+      "sha256": "6ae62f775561e38e25d36eef02b5e26d63f495b0d2c5981b4bec5fe8b1e0850a",
       "exportedGlobals": [
         "CANVIOPersistentProjects"
       ],
@@ -6424,8 +6424,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 70327,
-      "sha256": "ee7da870f222afe0416495418cbc6d2de92d7760489a9736d9b3c4785b232763",
+      "bytes": 70098,
+      "sha256": "79c4d0699f0e6823e66291ea5fa659f6fd13577c408ae17e5aab5f6390a21728",
       "exportedGlobals": [
         "CANVIOContextWorkspace"
       ],
@@ -6659,8 +6659,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 43889,
-      "sha256": "3622744c48b0de125d76ef0a6f3ec78c8b26e05cbda20b73fb73e7f94959e6c3",
+      "bytes": 43736,
+      "sha256": "f128ae973f47422a3c353d57cf33dba6f6289a1e0c07e04cc5237fb2c6691f64",
       "exportedGlobals": [
         "CV190Library",
         "CV190TemplateState"
@@ -6791,8 +6791,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 641418,
-      "sha256": "7fa3ea586f0ebc08e6aa0d3cc54ab310e7344082164335cdd9459c8d31b9a376",
+      "bytes": 641232,
+      "sha256": "4bfcd77ba4ac53112b1d4dd91572c2ff2f0c677993d2f824380b4f928fff9ff1",
       "exportedGlobals": [
         "CVShowcaseTemplates"
       ],
@@ -6878,8 +6878,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 171329,
-      "sha256": "cde0510990c9c4f6870d13172e8b1192d7608be4dbe68ba375c86c8810cfc1f8",
+      "bytes": 171119,
+      "sha256": "c101a3665a30f66f6d55c90321713dce3898daf92e48bdb23824d323cae0e597",
       "exportedGlobals": [
         "CVRefSites"
       ],
@@ -6972,8 +6972,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 118855,
-      "sha256": "3148dc8a24a7c7414625ea53ebfb1e36b709e6c2faa1e9363af0b6635582246c",
+      "bytes": 118514,
+      "sha256": "df68a9e77cee74c54a5cd4e11b8a5ec0527fd544b17699c148b13b3e070e7017",
       "exportedGlobals": [
         "CVFaithful"
       ],
@@ -7082,8 +7082,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 43783,
-      "sha256": "912f422b6c1c4e632322d64a605b648374167c5f83fb9627f46b735b9cd9f753",
+      "bytes": 43625,
+      "sha256": "33fa9088cc11c6c079134fe8b2dbe89b911a07e063066a7b88b6c8332c800b98",
       "exportedGlobals": [
         "CANVIOControlPlane",
         "CANVIOUsageGuard",
@@ -7316,8 +7316,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 37379,
-      "sha256": "08bc98f3260bb9d95fcb38b745d38cdd8b17eec141f3de67209a64255803a248",
+      "bytes": 37304,
+      "sha256": "af8197b76a3556f88a8957e8fc3c23f875d94a4dd220a8265c95e7eb847cd762",
       "exportedGlobals": [
         "CANVIOOpsIntelligence"
       ],
@@ -7469,8 +7469,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 4893,
-      "sha256": "70ccb87551545905ade56bd336ce43c0edb21b8cb13623035cfa72af7154c8dc",
+      "bytes": 4828,
+      "sha256": "e7e13572bcae42a2353925ee1d5cad613c9671a601baf4555065884ef7bf4a67",
       "exportedGlobals": [],
       "globalDeclarations": [],
       "globalPropertyReads": [
@@ -7541,8 +7541,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 39033,
-      "sha256": "b8dabdc5b234c6f93035fe70f156652a690d1b7e368416993e84b15240b5b89c",
+      "bytes": 38861,
+      "sha256": "ae9385571c700b1737c2ef1b668e0581394c70555141672d5ef2cab4f884fed2",
       "exportedGlobals": [
         "CANVIODataLayer",
         "CANVIOIntegrationHub",
@@ -7735,8 +7735,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 19732,
-      "sha256": "d88d7030db0e10fcf52fdd4722fa07973cf4b395e41e33667fe3c8b6cd272511",
+      "bytes": 19611,
+      "sha256": "45fa0b515cd8957e1b8f84b63f46c5fa80b955cb45165cb4b40a0b067a4da626",
       "exportedGlobals": [
         "CVToolParity"
       ],
@@ -7816,8 +7816,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 11528,
-      "sha256": "27be8457fff0aaaf8d473a9ea75a3f07d5b01d45fc62ec831d8422f221455112",
+      "bytes": 11430,
+      "sha256": "90478cd9567daaa5e5fed17cd7d943b6493589df2cd2f0ba30a8d3fb1bebb5f2",
       "exportedGlobals": [
         "CVVideoScopes"
       ],
@@ -7884,8 +7884,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 42134,
-      "sha256": "7ad0d7414266cd00d82b57d7b94dcca1af2d4a010fce702349e8271236f88f8f",
+      "bytes": 42007,
+      "sha256": "92b49a58ea4cbcbb4e40aec890932b5c28ec40b63721dfac592a1ea42bbdf9bb",
       "exportedGlobals": [
         "CVDesignTools"
       ],
@@ -7967,8 +7967,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 37191,
-      "sha256": "c97e1c41d04f613308a7bb9894fa907cd55fbcc492e8b97959890cd1d65543eb",
+      "bytes": 37032,
+      "sha256": "79d41394a9b9994bef34c0de8b29ded930a431948394a2f1215796cf9e8599ad",
       "exportedGlobals": [
         "CVPhotoTools"
       ],
@@ -8054,8 +8054,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 292274,
-      "sha256": "dbda8d9850a819c6a481aad4acbb8c870b438a44d3fa753d6714ec5059b57011",
+      "bytes": 290999,
+      "sha256": "5aa8d63843fdae5c18524466e6434435e3ab0b1dc8f1f0f47333471bace44a0a",
       "exportedGlobals": [
         "CANVIO22",
         "CANVIOCreativeSuite",
@@ -8520,8 +8520,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 11742,
-      "sha256": "74ad5a007b355ea1d89bf52b88089b684f586357febf28b7d0337af6dfde434a",
+      "bytes": 11615,
+      "sha256": "69f2f78ae5bc45c3e95956bc6df8af49e54df8c70c484adface18109ea0f4d72",
       "exportedGlobals": [
         "CANVIO_BUILD",
         "CVRenderQueue"
@@ -8591,8 +8591,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 30740,
-      "sha256": "a3b948e535df6acca1fc78ab759abd2f6faca1792073e98e25649f1f2d64a396",
+      "bytes": 30675,
+      "sha256": "b9374d9624f34b50254484d3a3d546041f88de65514ab5669842423593ef428f",
       "exportedGlobals": [
         "CANVIO_BUILD",
         "CVStudioSuite2310"
@@ -8743,8 +8743,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 514271,
-      "sha256": "27ddef266c7efaaed63e52e734ca54b6ae6ad0ee8071d7e05acd9f1808f8585d",
+      "bytes": 512447,
+      "sha256": "540ec6ccb35bc39fcae9b6af6650ba01f6988f1b6ec927b301733ce01e5e35ee",
       "exportedGlobals": [
         "CANVIOPluginRegistryStudio",
         "CANVIO_BUILD",
@@ -9865,8 +9865,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 31773,
-      "sha256": "704bafcd552be67a67e3dbf85440c7b43e7dbb92057344baa352e6f0a290be17",
+      "bytes": 31644,
+      "sha256": "a92b0d540071601bf1387e76b95e8a633ef734e818bbbd2e0d211e3267035dfa",
       "exportedGlobals": [
         "CANVIOPhaseSuite",
         "CANVIOProjectBundle",
@@ -10082,8 +10082,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 20122,
-      "sha256": "182554bc5e27ed0d0a59cbf93eb61a21c1b0790d80678af795df29ce3adf41d2",
+      "bytes": 20003,
+      "sha256": "fce63b2f63aa7a12d7727e7eed835d85434dedff3dc4d5647279e3e51477d546",
       "exportedGlobals": [
         "CANVIOPerformanceBudget",
         "CANVIOProjectIntegrity",
@@ -10186,8 +10186,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 10509,
-      "sha256": "4eda23c51931a6795e0dd92d87eb968511e332d354137253635dc76e9b0cb00e",
+      "bytes": 10409,
+      "sha256": "fff209428297ce7fdcecdf4b44148c55cfa3c4e3cc97e87556833bdecb7a3138",
       "exportedGlobals": [
         "CANVIOArchivePreflight",
         "CANVIO_BUILD"
@@ -10262,8 +10262,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 9001,
-      "sha256": "9d84fff92969d0533dd091710738232e5fa73d9f457483d9703324956c35140f",
+      "bytes": 8806,
+      "sha256": "09bf90a82e4561417227fe043d1afb9a3aa41cfbe5ea9c8c2f7b87347a4de2d1",
       "exportedGlobals": [
         "CANVIOPersistenceAudit"
       ],
@@ -10341,8 +10341,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 4690,
-      "sha256": "bcb4ef0652ae0963b0016bc78f0cbff454c5736f26adb9e0ebc8d3162f3fb7da",
+      "bytes": 4604,
+      "sha256": "d2bdbf57bcba77cf8df6fcb661a415bd72f673295a7b1a33b4e3b576e5a690ef",
       "exportedGlobals": [
         "CANVIOExportAcceptance"
       ],
@@ -10419,8 +10419,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 3164,
-      "sha256": "c07ec4cf71a78b12c798361c9a47db7aa9e154aa68518b60ef235d8fdc3f3571",
+      "bytes": 3108,
+      "sha256": "11f0c2910b5538a3ce9c16810c070b71e93755970c7b6f1d3f088b1e4b3d7d38",
       "exportedGlobals": [
         "CANVIOWhisperAcceptance"
       ],
@@ -10487,8 +10487,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 5502,
-      "sha256": "f78876b4a6f57d55eeea8a7a5b81bc21a9044e8b35da51b2f32f67ddc1fb726e",
+      "bytes": 5404,
+      "sha256": "48e9774824e618d49b6de9eed325e454f0e5b36a4135145a94af8c177fb0ecc6",
       "exportedGlobals": [
         "CANVIOAccessibilityAudit"
       ],
@@ -10547,8 +10547,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 3311,
-      "sha256": "24cb369dd4e1c0bd77c1e3fe37dedf9984657c53112c4580f558e245c7e9f2c5",
+      "bytes": 3258,
+      "sha256": "4288f143db2cd57aa94c5c0a8937555fdad3c3abe1396e7b8d018520381c0d1b",
       "exportedGlobals": [
         "CANVIOHostingSecurityAudit"
       ],
@@ -10615,8 +10615,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 4539,
-      "sha256": "5a955278b5fa33e8dc74400cac56f65b0f25dd577ea87336f2c49b3406b7dec9",
+      "bytes": 4466,
+      "sha256": "70361113a7d4fb2bd4a74aa842d9dc297371137ab1eeb1cb1891cc343a934c65",
       "exportedGlobals": [
         "CANVIOPhase1ReleaseGate",
         "CANVIO_BUILD"
@@ -10734,8 +10734,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 6690,
-      "sha256": "7271d2e9f75c51255f6eb9bc3e6861f29b4110d01d42bfbb066b8b20a94ae760",
+      "bytes": 6615,
+      "sha256": "a8bd3bd4f70c198276614ade8ab6b262ca9a915f91003b6bc32540cbe8e76104",
       "exportedGlobals": [],
       "globalDeclarations": [],
       "globalPropertyReads": [
@@ -11028,8 +11028,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 35043,
-      "sha256": "e93ef6108976694452af2f9380e1ccecb1a5226a0b6397690203f10fe40f5ed9",
+      "bytes": 34803,
+      "sha256": "762b67fe4f071e707506933425786dcfc33b55fe6fccf8d3bec3254d757adb55",
       "exportedGlobals": [
         "CANVIOOffline3D",
         "CANVIOPhase3",
@@ -11163,8 +11163,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 41289,
-      "sha256": "9d3e125dd1485884aa6d4ca19ec8cb0a9100cc3bc679ce7074af8c9f45df7c2e",
+      "bytes": 40778,
+      "sha256": "eb76ab1a39b1c8ccab0ebfd7a0a02da3cd3afbe038791e6c814d1d080ff00041",
       "exportedGlobals": [
         "CANVIOUXSuite",
         "CANVIO_BUILD"
@@ -11259,8 +11259,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 44851,
-      "sha256": "27e9de70ff42c03c8036ac54f66effbcef43d708149fa1c7dea2c0358843181b",
+      "bytes": 44455,
+      "sha256": "1add94ee9c182d60e393371594f55b0fc0a50cd4b46cce42b34b7fe7968192f8",
       "exportedGlobals": [
         "CANVIOVideoUXSuite",
         "CANVIO_BUILD"
@@ -11371,8 +11371,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 21631,
-      "sha256": "327d00ee23b975817ad9cde9ad807e64393cd2c7c7b9914986858fdf69a7a106",
+      "bytes": 21407,
+      "sha256": "e5b8423104c2bd20e918c68d6496df0ed1e34be735603af6e1340be6cd47fc4a",
       "exportedGlobals": [
         "CANVIOKenBurnsSuite",
         "CANVIO_BUILD"
@@ -11449,8 +11449,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 18295,
-      "sha256": "42f5e0c4b77459482fd3c72a2fb3bccdf478d578c2789e36d7170a920f01c176",
+      "bytes": 18134,
+      "sha256": "dcb990f2777557c4d579789914233fbffa0372dc1d11c4cfa2ae3ede0b0a55bc",
       "exportedGlobals": [
         "CANVIO_BUILD",
         "CVATSExport"
@@ -11524,8 +11524,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 36986,
-      "sha256": "7a54d4f94abb09551c7460450bce8cdc68c354de5f9fe00ccf54ef526fc1327a",
+      "bytes": 36642,
+      "sha256": "8dd396d8c1592db28002de7efa1d9bc786072a766f8e270b3839cdf08cf7704b",
       "exportedGlobals": [
         "CANVIOVectorPDF",
         "CANVIO_BUILD"
@@ -11617,8 +11617,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 49954,
-      "sha256": "a4993b42ea35d6252b72c24d86ec44d45b7ff0752bc8f803fc65a2d378d0c1a9",
+      "bytes": 49462,
+      "sha256": "6a075bc081bc141cd80f1d062c467ad028625ba3e781ffb665d7001f62c25ba3",
       "exportedGlobals": [
         "CANVIOBrandDNA",
         "CANVIO_BUILD"
@@ -11777,8 +11777,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 27759,
-      "sha256": "62e02842bcb66ded0ee1391fcd1b7f0569cbf99d59c29a64f6fa240f44092e6a",
+      "bytes": 27482,
+      "sha256": "3d8912a09258949946380eaf5c9587eca2a96fc787a2f42cdb92bf139f657f62",
       "exportedGlobals": [
         "CANVIOLogoStudio",
         "CANVIO_BUILD"
@@ -11937,8 +11937,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 26700,
-      "sha256": "9722187310360312bec97601cfaf0a10cec882aade07afa5707491e09626c9fd",
+      "bytes": 26401,
+      "sha256": "b3d60fac25b87a3132e5d1f1d18a23021e51f929aee83f09a0a200cf2d9024d9",
       "exportedGlobals": [
         "CANVIOWebCodecsExport",
         "CANVIO_BUILD"
@@ -12048,8 +12048,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 4113,
-      "sha256": "d701e34a10dd89427d1aaec3219ea1a4545173ecf03c042fc6ed5ecebb1c7197",
+      "bytes": 4097,
+      "sha256": "d137a87b60ebb88377db85b6437d05c1871269698f2a50f9a0e5445787014021",
       "exportedGlobals": [
         "CANVIOWhisperP80",
         "CANVIO_BUILD"
@@ -12127,8 +12127,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 22526,
-      "sha256": "a64a45baea889b486d5c5bab242cc483c74885a88e14d31040c62205f5992d79",
+      "bytes": 22208,
+      "sha256": "c430a99be1a43f8776d77b7ef8070dd199a4bc02af3be1b4fa679a08ca76bda0",
       "exportedGlobals": [
         "CANVIOP89Suite",
         "CANVIO_BUILD"
@@ -12230,8 +12230,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 13831,
-      "sha256": "b5e078ab41105bd06825b730adc698b650ca93f230d2784bc3c5a41005c747f1",
+      "bytes": 13689,
+      "sha256": "1a9523ffeb6b385f436f2e3ef88d7848a59a73e94ee0fd6f956cba553491089d",
       "exportedGlobals": [
         "CANVIOCVPDF",
         "CANVIO_BUILD"
@@ -12332,8 +12332,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 21306,
-      "sha256": "59bbdf418b201672456f23bf389d6dac763aed025ab57abdbf4e1de2d3361b6e",
+      "bytes": 21085,
+      "sha256": "b1f272d14ff4c7d492c2bd1ecb943b138dc39fa7e1bed011262102d28130cb71",
       "exportedGlobals": [
         "CANVIOMotionChecklistP78",
         "CANVIO_BUILD"
@@ -12434,8 +12434,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 23987,
-      "sha256": "6d55dad9959d1e2b3f04c57b3af4d04abc6eed50a51d7a59e6fa63916a4099c8",
+      "bytes": 23801,
+      "sha256": "603af5d1683e68b414a6693c156366be324089b88bacc44e1edb819c9750d6f5",
       "exportedGlobals": [
         "CANVIOGLBViewerP72",
         "CANVIO_BUILD"
@@ -12593,8 +12593,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 12958,
-      "sha256": "79ede60f9b33d27dde3745c446fbbee35fce2443e7303987d307343114c7cfd4",
+      "bytes": 12886,
+      "sha256": "5386436ca3336a3da4428c3647d4a919ec1f63e5427cc8b724f7e0dc02394b0e",
       "exportedGlobals": [
         "CANVIOP103Sfx",
         "CANVIO_BUILD"
@@ -12761,8 +12761,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 44178,
-      "sha256": "ab8c1e6d8e75c0786814cb59ee25235735977addeb9b71dc3fa6149b083e5ad4",
+      "bytes": 43868,
+      "sha256": "88820b0537c2046f9e19553a7f4bb8519ac9925c7290b057ac0d062ed9bcf4c6",
       "exportedGlobals": [
         "CANVIODepthParallaxP105",
         "CANVIO_BUILD"
@@ -12888,8 +12888,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 2912,
-      "sha256": "c6884cc0133e9b30ecadca5ab37bf8905468bc32513b542308f4102e9cd71471",
+      "bytes": 2873,
+      "sha256": "f6742956d559c1fd8bbbc0e64d9a174d33f45706945fd9e5a1f1f4cf40f73c41",
       "exportedGlobals": [
         "CANVIO_BUILD"
       ],
@@ -13040,8 +13040,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 33673,
-      "sha256": "2e802e29a6a380105692797ad0e06a5f9b64e561c033566d714c0faff48fbea0",
+      "bytes": 33288,
+      "sha256": "dbb08b00229848db0a303184575d42f7b1959d2a9268c3d707f3832aa92ad6d2",
       "exportedGlobals": [
         "CANVIOP85Suite"
       ],
@@ -13138,8 +13138,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 6719,
-      "sha256": "3e3a7fdd023070caa35138b8de1743a3ac04de48fad7ed6781507feb25e12e8b",
+      "bytes": 6656,
+      "sha256": "afa8258faa7de3af4ac2c2018435112bd0ce587e1fcc129c529c7425d0def768",
       "exportedGlobals": [
         "CANVIOStudioSwitcherP109"
       ],
@@ -13232,8 +13232,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 6592,
-      "sha256": "a8a118ff948cae53441e97dad42a57cba71b8afc674bf4f78f11e63ef3da306a",
+      "bytes": 6555,
+      "sha256": "ae1eeccec5ffc20c3d9521b613ef7740d2b8667405097636c8d4e6b99f8b9b79",
       "exportedGlobals": [
         "CANVIOHubP110"
       ],
@@ -13331,8 +13331,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 3804,
-      "sha256": "12fb539c656b84862762dfc8df2c0d4c602f15b4e241b95f1b4de6c815bf070c",
+      "bytes": 3783,
+      "sha256": "b844332856f5ae8e3bf225f5c9a40787528eb487472aa02de5d3cf3580c64714",
       "exportedGlobals": [
         "CANVIOStudioShellP111"
       ],
@@ -13414,8 +13414,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 969,
-      "sha256": "d1969df63aa5ed9e0d2c8a5a32b6b6573893e6fbf1aaaecddd3d197b7b2c1183",
+      "bytes": 959,
+      "sha256": "7dd7b7112fcf80be6e5791426ba403a3e2d7f0805974227bf1a67c910cfa4389",
       "exportedGlobals": [
         "CANVIOStudioSiteP112"
       ],
@@ -13493,8 +13493,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 922,
-      "sha256": "091de1c951963b5593ac7b9b33313d4a14fe8ed662eed62e670a2109b17a36ff",
+      "bytes": 912,
+      "sha256": "02ccc33a4284cead54876c5c61ea031a0bbb2fd7be66d3db8075c3b7f1fdfc11",
       "exportedGlobals": [
         "CANVIOStudioMediaP113"
       ],
@@ -13572,8 +13572,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 1966,
-      "sha256": "3b83d57ff3a61ff64560f2613747cd1acb94b89e3a34bc506f40d44076ccab5d",
+      "bytes": 1953,
+      "sha256": "ceb5c0291feb3d5665a58f2942aa9e70e8862066ae549cc06da270185faa8442",
       "exportedGlobals": [
         "CVNavShellP114"
       ],
@@ -13650,8 +13650,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 5960,
-      "sha256": "f4d683f9cd844896ea407b8c1981668ba62a6a8f61250631c577d9ea2cb2154b",
+      "bytes": 5942,
+      "sha256": "2ccedd1aa4c4862e31739f74ce65c893f78ca452914184434b9e0357fc9c906b",
       "exportedGlobals": [
         "CVTasteP122"
       ],
@@ -13718,8 +13718,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 10618,
-      "sha256": "74bfa97394a9e86009c0acb18a9902ab8190d18f976190fe4f5242f6beddbd66",
+      "bytes": 10593,
+      "sha256": "9ef6eb727274e34db98747fc3f3ed21faf432ba29ed6303d9ea98a4050e650de",
       "exportedGlobals": [
         "CVLayoutsP123"
       ],
@@ -13786,8 +13786,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 7544,
-      "sha256": "5f16308c6e16bfc728291cd6f7c5872956a4ce0650fdaec5e22b6e0687effefd",
+      "bytes": 7530,
+      "sha256": "1b5bcc65332fc5513d6faaab3edfe3744b7e104d7a9ac140120e6302277db449",
       "exportedGlobals": [
         "CVEditPlanP127"
       ],
@@ -13856,8 +13856,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 13634,
-      "sha256": "891d0d43aac22d5a1b6810fb37d8b411cf8c5b3abf3fc22fd8b08288e29981cd",
+      "bytes": 13522,
+      "sha256": "67d5821afbc8b0386e55335a5cb40722db87bcf289e153f1abee72895d1ea81b",
       "exportedGlobals": [
         "CVEditQualityP127"
       ],
@@ -13928,8 +13928,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 9491,
-      "sha256": "eb92fc22124eb62b5a433be06497bc14640a7748507792085023029787e69e29",
+      "bytes": 9378,
+      "sha256": "732e05466183a7b584294c41cfa96f15b295ed759a3c1b3895be792db1a8fd22",
       "exportedGlobals": [
         "CVLoudnessP127"
       ],
@@ -14022,8 +14022,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 6935,
-      "sha256": "c1c07c49662f30e2e7fa0f9fbc3bcbda2715ac17bc7b09f90d51620305ec43e7",
+      "bytes": 6866,
+      "sha256": "fc066299b5b3c9c5bbafe6c85eca3d1a5605a9838f27c12a7986389cca85aa6c",
       "exportedGlobals": [
         "CVTemplatesP127"
       ],
@@ -14311,8 +14311,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 10557,
-      "sha256": "f0340b388c6e20c48bc3e0ddb71ad5d61ec79bb637a2a447f7aac38b883524fc",
+      "bytes": 10484,
+      "sha256": "ed5326b29ec1b37c29040480080ee95b05d49d467451355e1fa0d5d818c632a6",
       "exportedGlobals": [
         "CVSfxP145"
       ],
@@ -14465,8 +14465,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 9017,
-      "sha256": "f8460147eeb00761c830c920159bcd00aca419933463f39b9a16c9f5224f797a",
+      "bytes": 8931,
+      "sha256": "af309aa06131afd11916321915f7fa415933a4c3a55190291bc91075567050b6",
       "exportedGlobals": [
         "CVScopesP134"
       ],
@@ -14517,8 +14517,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 13621,
-      "sha256": "22594cd003c4282731c42827339c191d2b2267cfa9d45b24334f75fb6564f0de",
+      "bytes": 13503,
+      "sha256": "5147ad1e6484fa25af9a38939abd8d93bc49ac50c0f445b305251c067a740720",
       "exportedGlobals": [
         "CVDenoiseP138"
       ],
@@ -14619,8 +14619,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 14397,
-      "sha256": "2bb285e80f3ee7a04867dfb3c1c4d2c6f75f3704def4b23c0277551265e4a952",
+      "bytes": 14310,
+      "sha256": "085d8b1cc1841654eacfd0ca7bb7bb59ed07b67f393cfb6ab4a80c13728eda6c",
       "exportedGlobals": [
         "CVChartsP140"
       ],
@@ -14689,8 +14689,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 16101,
-      "sha256": "e9a96433d1328d693c7119fa1fd582c9fb0e6cec41ad7fa41d4328d5f23d6604",
+      "bytes": 15985,
+      "sha256": "28bf86b4334b64f99464c7cdac9c6fcd32c944496d918d790c6b4c1259787701",
       "exportedGlobals": [
         "CVResilienceP133"
       ],
@@ -14867,8 +14867,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 10536,
-      "sha256": "aa1b2f5dfd532d1472f2c346541b4d9f72c6759bd939dfe9ce19cc8412cfb059",
+      "bytes": 10470,
+      "sha256": "ebf0ea98649aa5c96a372c504c63c0be3624c9e98450004fa122ae1de42a0dd0",
       "exportedGlobals": [
         "CVEasingP119"
       ],
@@ -14911,8 +14911,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 24865,
-      "sha256": "9f232277bb6ddfadf2ca1a0051e23e100c32303a74ab69067a7f6e3fd112ec7a",
+      "bytes": 24656,
+      "sha256": "76c6849aaabcc12bfe297b6739932666877a0406d52dc07031cb86a6eb5f9019",
       "exportedGlobals": [
         "CVWordmarkP118"
       ],
@@ -14973,8 +14973,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 7675,
-      "sha256": "5151dd79201e523418c4d517030d3ff6e4d8fe6ee17f03381aa6742bd138e45d",
+      "bytes": 7626,
+      "sha256": "b5844fc837bda7980b3a97596a449811cb24447998d64188320aaafd81b86513",
       "exportedGlobals": [
         "CVFontsP141"
       ],
@@ -15025,8 +15025,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 8660,
-      "sha256": "8a7818412e039e1d36b28fcf4050604db3bcb83b4346aff3292eeec7e7db6111",
+      "bytes": 8611,
+      "sha256": "5fd8d93ad5022d4c8a6e300812a4add5a741f9790c3031887c12fa35dd270bef",
       "exportedGlobals": [
         "CVOrchestratorP128"
       ],
@@ -15165,8 +15165,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 5535,
-      "sha256": "c50c4ee7c5485c30ebea3f7b509347b3eaa570bd78bfe19ca9ae4a47aaf74f06",
+      "bytes": 5494,
+      "sha256": "08eaedd88bdc195a908320b76c5c6e9ccf567c4e1aaa3602c0aed2ee333f6dfb",
       "exportedGlobals": [
         "CVNavRestoreP114"
       ],
@@ -15362,8 +15362,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 8517,
-      "sha256": "b1a5d074dc47618ea1921fabf456d7a6337172559c00d5c5855792a2c55dadec",
+      "bytes": 8415,
+      "sha256": "5fc440171e20887e6a137d5622c1405ed84ff2aca86b7b13d75b394336371763",
       "exportedGlobals": [
         "CVFramesP137"
       ],
@@ -15424,8 +15424,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 6925,
-      "sha256": "f38878f49d4cca47c320dbcc0b613b5b54302d616d45d6f41459070d6033e7db",
+      "bytes": 6841,
+      "sha256": "2670206dd1870ca28d27967128d25d0d98f9ce461ed0b83dcd188c708ba86e8c",
       "exportedGlobals": [
         "CVAssetStoreP133"
       ],
@@ -15636,8 +15636,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 1937,
-      "sha256": "fc15533a9268b778bba4b1c2ee0f8566d9c4a392da6a01fca839217026902c4a",
+      "bytes": 1912,
+      "sha256": "4699457265c82d8de7f2e7337dc29be65761a3f48246945c64e8defbab91171d",
       "exportedGlobals": [
         "CVA11yLabelsP146"
       ],
@@ -15688,8 +15688,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 6845,
-      "sha256": "659dd43be9ccca4ad57a6e3ba2dc4bbff5d812eebefd9badda86751b0ce5da67",
+      "bytes": 6797,
+      "sha256": "7ba635e7939a8b178d2db90461c9c5218a1631ceff7891036083fc150789fa7e",
       "exportedGlobals": [
         "CVContrastGuardP151"
       ],
@@ -15904,8 +15904,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 11447,
-      "sha256": "b6820b40c6805377d25622bdac20537ca0260a8a8fe44e49e9a6fa0c403f23fc",
+      "bytes": 11346,
+      "sha256": "127eaf95aaccc3a077e5ca4004ec4d079508a0cca53dd6758f3d087f9f347155",
       "exportedGlobals": [
         "CVPanoramaP154"
       ],
@@ -17205,8 +17205,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 1802,
-      "sha256": "7daadc2990a825ffe6ca7e919ae87331933beadbc193b871c82e86d2d66efeeb",
+      "bytes": 1790,
+      "sha256": "6330ee236a763e23dd49f448d00269790b99741d73242df4aaf7bff416f5f475",
       "exportedGlobals": [
         "CANVIOOfflineP115"
       ],
@@ -17265,8 +17265,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 8252,
-      "sha256": "a8aa6e0b0946fa84d6b94c84d6acc49a988cf285e9bde6a9de8cd4c667122f1b",
+      "bytes": 8228,
+      "sha256": "4b496ba81904ddfe5b71ef63c01786388f13a7b023f8e2d97ef074fb959a3d2c",
       "exportedGlobals": [
         "CVUnslopP1222"
       ],
@@ -18564,8 +18564,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 19052,
-      "sha256": "8b3d78a3ba43126ec6a7c8e8895ae9e27b22ece8e305b27a3245e07125444114",
+      "bytes": 18804,
+      "sha256": "45ef2beaebdf1beb6bac2d10cc423d4017e0ea23c919388d9a9ae05a8b1e4c64",
       "exportedGlobals": [
         "CVComfyP120P126"
       ],
@@ -20363,8 +20363,8 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 830,
-      "sha256": "500cc258133a5e7b8a62c85986c43c379627bbd281e324034a554daa94578069",
+      "bytes": 813,
+      "sha256": "fbd3446850e35a340d28c1fe8ce825b5e987e4490ca06913f67ce40a509711fd",
       "exportedGlobals": [],
       "globalDeclarations": [],
       "globalPropertyReads": [],
@@ -20727,8 +20727,34 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 66063,
-      "sha256": "5cd1550a5e390a6616a70550ad7d9699a7cbb2fc18ea0fa437111465ec0b8f75",
+      "bytes": 66096,
+      "sha256": "63ea541303cf9e18ec64ee8a1c53a975afb9313f65aa50751f0ddcaf7d24a10a",
+      "exportedGlobals": [],
+      "globalDeclarations": [],
+      "globalPropertyReads": [],
+      "knownGlobalReads": [],
+      "globalReferenceEvidence": {
+        "propertyReads": [],
+        "knownReads": [],
+        "writes": [],
+        "scannerLimitations": [
+          "Template literal bodies and interpolation expressions are skipped as one lexical region.",
+          "Destructured globals, alias flow, computed property names, eval and dynamically assembled identifiers are not resolved.",
+          "Top-level bindings are detected only for simple var/let/const/function/class declarations.",
+          "This scanner is lexical evidence, not a JavaScript AST or proof of runtime data flow."
+        ]
+      }
+    },
+    {
+      "order": 245,
+      "id": "canvio-lot302",
+      "type": "classic",
+      "src": null,
+      "async": false,
+      "defer": false,
+      "noModule": false,
+      "bytes": 23663,
+      "sha256": "0e85b63d2b8a68f63165610843f0366a7272f8955835788f0f3f8f3417e604fe",
       "exportedGlobals": [],
       "globalDeclarations": [],
       "globalPropertyReads": [],
