@@ -417,7 +417,11 @@
     {
       "source": "canvio-p300-hr-library.js",
       "scriptId": "canvio-lot300"
+    },
+    {
+      "source": "canvio-p301-template-bank.js",
+      "scriptId": "canvio-lot301"
     }
   ],
-  "totalModules": 104
+  "totalModules": 105
 }

@@ -5234,3 +5234,11 @@ Unsplash/Shutterstock/Adobe Stock (cần proxy + khóa trả phí; mẫu Worker 
 - Test: `tests/p300/run-p300-browser.py` (+ `CVHrLibraryP300.tests()`).
 
 - Mở rộng (2026-12-09): ảnh 3.997, icon 7.614, đồ họa/biểu đồ/animation 5.000 mỗi loại, motion 2.520, mockup 3.000, hình khối 3.000, bộ màu 960, gradient 1.152, font 1.961 (`packs/hr/fonts.json`, xem thử tải CSS Google Fonts chỉ khi chọn). Chưa gộp: kho mẫu 1.100 của TalentCraft (khác định dạng CV.poster) và bản icon 14.688 (không có trong zip).
+
+## P301 — Kho mẫu TalentCraft (576 mẫu)
+
+- Nguồn: `canvio-p301-template-bank.js` (lot `canvio-lot301`, API `CVTemplateBankP301`). Thẻ nằm trong thẻ Mẫu của P289 (`#cv289-card`) ở trang Thư viện mẫu.
+- 18 bố cục (poster 5, slide 6, story 3, vuông 4) × 32 bảng màu. Đã loại 18 bảng màu gần trùng (khoảng cách RGB < 26 trên nền/nhấn/mực) và bỏ 200 mẫu web (trùng mục đích với web cuộn 3D của P289).
+- Doc dựng lười; `convert(row)` đổi phần tử TalentCraft (text/shape/image) sang lớp Poster (`CV.designer.mkLayer`): Playfair→`cvDisplay`, Be Vietnam Pro→`cvText`; ảnh stock thay bằng khung giữ chỗ SVG theo bảng màu (không kèm 10 ảnh stock vì không rõ giấy phép). Hiệu ứng `anim` không dùng (poster tĩnh).
+- "Mở trong Poster" = `CV.poster.setDoc`; "Thêm vào cuối bộ trang" (chỉ slide) = đẩy vào `CVPages.pages` (tối đa 60).
+- Test: `tests/p301/run-p301-browser.py`.
