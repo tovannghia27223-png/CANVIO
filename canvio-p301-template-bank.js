@@ -756,7 +756,7 @@ function mount(){
  if(w.IntersectionObserver){var io=new w.IntersectionObserver(function(es){if(es.some(function(e){return e.isIntersecting;})){io.disconnect();run();}});io.observe(card);}else run();
  return true;
 }
-w.CVTemplateBankP301={version:'301.0.0',mount:mount,rows:function(){return ROWS;},convert:convert,open:open,append:append,dropped:function(){return DROPPED.slice();},
+w.CVTemplateBankP301={version:'301.0.0',mount:mount,selected:function(){return sel;},rows:function(){return ROWS;},convert:convert,open:open,append:append,dropped:function(){return DROPPED.slice();},
  tests:function(){var t=[];function ck(n,c){t.push([n,!!c]);}
   ck('đã lọc bảng màu trùng',DROPPED.length>=10&&KEEP.length>=25);ck('không còn mẫu web',ROWS.every(function(r){return r.fmt!=='web';}));
   ck('4 định dạng',['poster','slide','story','square'].every(function(k){return ROWS.some(function(r){return r.fmt===k;});}));

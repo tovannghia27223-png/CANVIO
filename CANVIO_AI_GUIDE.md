@@ -5242,3 +5242,10 @@ Unsplash/Shutterstock/Adobe Stock (cần proxy + khóa trả phí; mẫu Worker 
 - Doc dựng lười; `convert(row)` đổi phần tử TalentCraft (text/shape/image) sang lớp Poster (`CV.designer.mkLayer`): Playfair→`cvDisplay`, Be Vietnam Pro→`cvText`; ảnh stock thay bằng khung giữ chỗ SVG theo bảng màu (không kèm 10 ảnh stock vì không rõ giấy phép). Hiệu ứng `anim` không dùng (poster tĩnh).
 - "Mở trong Poster" = `CV.poster.setDoc`; "Thêm vào cuối bộ trang" (chỉ slide) = đẩy vào `CVPages.pages` (tối đa 60).
 - Test: `tests/p301/run-p301-browser.py`.
+
+## P302 — Web cuộn 3D · Figma · Blender từ mẫu P301
+
+- Nguồn: `canvio-p302-web3d-figma-blender.js` (lot `canvio-lot302`, API `CVWeb3dP302`). Nút nằm trong khung chi tiết của P301 (`#cv301-edit`), cần chọn một mẫu trước.
+- `plan(row)` ghép các mục cùng bảng màu (cover, stats, steps, team, compare, quote). `siteOf` dựng web 3D (animation-timeline, perspective, có `prefers-reduced-motion`); `useSite` đưa vào Web Engine.
+- `figmaSvg`: SVG nhiều khung, chữ tự xuống dòng, không foreignObject. `blenderPy`: script bpy dựng lớp theo chiều sâu + camera chạy qua từng mục (chưa chạy thử trên Blender thật).
+- Test: `tests/p302/run-p302-browser.py`.
