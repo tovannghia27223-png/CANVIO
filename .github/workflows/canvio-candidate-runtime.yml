@@ -1529,7 +1529,7 @@ jobs:
           node <<'NODE'
           const fs=require('node:fs');
           const file='index.html',id='canvio-lot302',source=fs.readFileSync('canvio-p302-web3d-figma-blender.js','utf8').trim();
-          if(!/CVTemplateBankP302/.test(source))throw new Error('P302 web 3D Figma Blender public API contract missing');
+          if(!/CVWeb3dP302/.test(source))throw new Error('P302 web 3D Figma Blender public API contract missing');
           let html=fs.readFileSync(file,'utf8');
           const open='<script id="'+id+'">',close='</script>',tag=open+'\n'+source+'\n'+close;
           const re=new RegExp('(<script\\b(?=[^>]*\\bid="'+id+'"[^>]*)[^>]*>)[\\s\\S]*?(<\\/script\\s*>)','i');
