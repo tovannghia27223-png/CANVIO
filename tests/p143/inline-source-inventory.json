@@ -1,17 +1,17 @@
 {
   "format": "CANVIO_P143_INLINE_SOURCE_INVENTORY",
   "version": 1,
-  "generatedAt": "2026-12-08T20:15:53.625Z",
+  "generatedAt": "2026-12-09T06:21:04.412Z",
   "source": "restored canonical index.html after hosted workflow integration steps",
   "purpose": "Complete script-tag inventory in browser execution order; known global reference detection is heuristic, not a semantic dependency DAG.",
-  "htmlBytes": 7471633,
-  "scriptTagCount": 244,
-  "inlineScriptCount": 244,
+  "htmlBytes": 7537733,
+  "scriptTagCount": 245,
+  "inlineScriptCount": 245,
   "externalScriptCount": 0,
   "moduleScriptCount": 0,
   "asyncScriptCount": 0,
   "deferScriptCount": 0,
-  "uniqueScriptIds": 241,
+  "uniqueScriptIds": 242,
   "duplicateScriptIds": [],
   "modules": [
     {
@@ -20703,6 +20703,32 @@
       "noModule": false,
       "bytes": 118262,
       "sha256": "e29262db6ac8a52d414d084799ea49614d79751e12bc828c153f15073c106e46",
+      "exportedGlobals": [],
+      "globalDeclarations": [],
+      "globalPropertyReads": [],
+      "knownGlobalReads": [],
+      "globalReferenceEvidence": {
+        "propertyReads": [],
+        "knownReads": [],
+        "writes": [],
+        "scannerLimitations": [
+          "Template literal bodies and interpolation expressions are skipped as one lexical region.",
+          "Destructured globals, alias flow, computed property names, eval and dynamically assembled identifiers are not resolved.",
+          "Top-level bindings are detected only for simple var/let/const/function/class declarations.",
+          "This scanner is lexical evidence, not a JavaScript AST or proof of runtime data flow."
+        ]
+      }
+    },
+    {
+      "order": 244,
+      "id": "canvio-lot301",
+      "type": "classic",
+      "src": null,
+      "async": false,
+      "defer": false,
+      "noModule": false,
+      "bytes": 66063,
+      "sha256": "5cd1550a5e390a6616a70550ad7d9699a7cbb2fc18ea0fa437111465ec0b8f75",
       "exportedGlobals": [],
       "globalDeclarations": [],
       "globalPropertyReads": [],
