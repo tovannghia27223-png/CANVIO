@@ -1,10 +1,10 @@
 {
   "format": "CANVIO_P143_STYLE_TEMPLATE_LOADER_INVENTORY",
   "version": 1,
-  "generatedAt": "2026-12-08T20:15:53.854Z",
+  "generatedAt": "2026-12-09T06:21:04.645Z",
   "source": "restored canonical index.html after all workflow-managed module integration steps",
   "purpose": "Inventory inline styles, template elements, dynamic resource-loader call sites and lexical global-reference ordering candidates. Global references are not a human-reviewed semantic boot-order or runtime data-flow graph.",
-  "htmlBytes": 7471633,
+  "htmlBytes": 7537733,
   "styles": {
     "blockCount": 147,
     "inlineStyleAttributeCount": 1833,
