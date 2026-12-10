@@ -1,10 +1,10 @@
 {
   "format": "CANVIO_P143_STYLE_TEMPLATE_LOADER_INVENTORY",
   "version": 1,
-  "generatedAt": "2026-12-09T15:21:12.559Z",
+  "generatedAt": "2026-12-10T03:55:23.974Z",
   "source": "restored canonical index.html after all workflow-managed module integration steps",
   "purpose": "Inventory inline styles, template elements, dynamic resource-loader call sites and lexical global-reference ordering candidates. Global references are not a human-reviewed semantic boot-order or runtime data-flow graph.",
-  "htmlBytes": 7532092,
+  "htmlBytes": 7531392,
   "styles": {
     "blockCount": 147,
     "inlineStyleAttributeCount": 1838,
@@ -16927,7 +16927,7 @@
         "kind": "dynamic-fetch",
         "scriptOrder": 243,
         "scriptId": "canvio-lot300",
-        "offset": 106047,
+        "offset": 105941,
         "excerpt": "ort':'Chép CSS'; } function toFile(r){ if(r.kind==='photo'){return w.fetch(r.full,{mode:'cors',credentials:'omit',referrerPolicy:'no-referrer'}).then(function(x){if(!x.ok)throw new Error('Nguồn ảnh không phản"
       }
     ]
