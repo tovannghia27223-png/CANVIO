@@ -1564,7 +1564,7 @@ jobs:
           node <<'NODE'
           const fs=require('node:fs');
           const file='index.html',id='canvio-lot299',source=fs.readFileSync('canvio-p299-ux-standard.js','utf8').trim();
-          if(!/CVWeb3dP299/.test(source))throw new Error('P299 UX standard public API contract missing');
+          if(!/CVUxStandardP299/.test(source))throw new Error('P299 UX standard public API contract missing');
           let html=fs.readFileSync(file,'utf8');
           const open='<script id="'+id+'">',close='</script>',tag=open+'\n'+source+'\n'+close;
           const re=new RegExp('(<script\\b(?=[^>]*\\bid="'+id+'"[^>]*)[^>]*>)[\\s\\S]*?(<\\/script\\s*>)','i');
