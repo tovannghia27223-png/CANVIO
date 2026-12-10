@@ -12,7 +12,7 @@ with sync_playwright() as p:
     pg.route('**/*',lambda r:r.continue_() if r.request.url.startswith('http://127.0.0.1') or r.request.url.startswith('data:') else r.abort())
     pg.goto('http://127.0.0.1:%d/index.html'%h.server_address[1],wait_until='commit');pg.wait_for_function('!!(window.CV&&window.CVUxStandardP299)',timeout=120000);pg.wait_for_timeout(6500)
     ck('có CSS chuẩn UX',pg.evaluate("!!document.getElementById('canvio-p299-css')"))
-    ck('nút hồng được đổi sang xanh',pg.evaluate("/data-c299k=.b.\]\{background:#2563eb/.test(document.getElementById('canvio-p299-css').textContent)"))
+    ck('theme graffiti dùng màu nhấn xanh',pg.evaluate("getComputedStyle(document.body).getPropertyValue('--cv-accent').trim().toLowerCase()==='#2563eb'"))
     ck('không còn nút nền hồng nhìn thấy',pg.evaluate("[...document.querySelectorAll('header.top button,.page.active button')].filter(e=>{const c=getComputedStyle(e).backgroundColor.match(/\\d+/g);return e.offsetParent&&c&&+c[0]>180&&+c[1]<130&&+c[2]>70&&+c[2]<220&&c[0]-c[1]>110}).length")==0)
     ck('không lỗi JavaScript',not errs)
     b.close()

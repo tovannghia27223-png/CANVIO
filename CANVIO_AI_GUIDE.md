@@ -5252,5 +5252,5 @@ Unsplash/Shutterstock/Adobe Stock (cần proxy + khóa trả phí; mẫu Worker 
 
 ## P299 — Đổi nút hồng sang xanh
 
-- Nguồn: `canvio-p299-ux-standard.js` (lot `canvio-lot299`, API `CVUxStandardP299`). Chỉ đổi màu: nút/chữ/viền hồng được gắn `data-c299k/t/o` và đổi sang xanh `#2563eb` (cố định, vì theme graffiti có màu nhấn hồng).
+- Nguồn: `canvio-p299-ux-standard.js` (lot `canvio-lot299`, API `CVUxStandardP299`). Chỉ đổi màu: ghi đè biến màu của theme Graffiti (hồng) sang xanh `#2563eb`; P282 tự áp màu nhấn này cho mọi nút.
 - Test: `tests/p299/run-p299-browser.py`.
