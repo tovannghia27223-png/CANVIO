@@ -5250,7 +5250,7 @@ Unsplash/Shutterstock/Adobe Stock (cần proxy + khóa trả phí; mẫu Worker 
 - `figmaSvg`: SVG nhiều khung, chữ tự xuống dòng, không foreignObject. `blenderPy`: script bpy dựng lớp theo chiều sâu + camera chạy qua từng mục (chưa chạy thử trên Blender thật).
 - Test: `tests/p302/run-p302-browser.py`.
 
-## P299 — Chuẩn UX + đổi nút hồng sang xanh
+## P299 — Đổi nút hồng sang xanh
 
-- Nguồn: `canvio-p299-ux-standard.js` (lot `canvio-lot299`, API `CVUxStandardP299`). Thêm CSS focus, vùng chạm, nhãn truy cập; nút/chữ/viền hồng được gắn `data-c299k/t/o` và đổi sang xanh `#2563eb` (cố định, vì theme graffiti có màu nhấn hồng).
+- Nguồn: `canvio-p299-ux-standard.js` (lot `canvio-lot299`, API `CVUxStandardP299`). Chỉ đổi màu: nút/chữ/viền hồng được gắn `data-c299k/t/o` và đổi sang xanh `#2563eb` (cố định, vì theme graffiti có màu nhấn hồng).
 - Test: `tests/p299/run-p299-browser.py`.
