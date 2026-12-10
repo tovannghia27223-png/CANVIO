@@ -156,7 +156,7 @@
   function slug(s) { return String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-zA-Z0-9]+/g, '-').replace(/^-|-$/g, '').toLowerCase() || 'canvio'; }
   function copy(t) { return (w.navigator.clipboard && w.navigator.clipboard.writeText ? w.navigator.clipboard.writeText(t) : Promise.reject()).then(function () { return true; }, function () { var a = d.createElement('textarea'); a.value = t; d.body.appendChild(a); a.select(); var ok = false; try { ok = d.execCommand('copy'); } catch (e) { ok = false; } a.remove(); return ok; }); }
   function cur() { var B = P(); return B && B.selected ? B.selected() : null; }
-  function doFigma(row, mode) { var pl = plan(row || cur()); if (!pl) { say('Chọn một mẫu trước'); return Promise.resolve(false); } var s = figmaSvg(pl); if (mode === 'copy') return copy(s).then(function (ok) { say(ok ? 'Đã chép SVG. Mở Figma → dán (Ctrl+V) để có các khung chỉnh sửa được.' : 'Không chép được — hãy dùng nút tải.'); return ok; }); dl('canvio-' + slug(pl.name) + '-figma.svg', s, 'image/svg+xml'); say('Đã tải SVG. Figma: kéo thả file vào canvas.'); return Promise.resolve(true); }
+  function doFigma(row, mode) { var pl = plan(row || cur()); if (!pl) { say('Chọn một mẫu trước'); return Promise.resolve(false); } var s = figmaSvg(pl); if (mode === 'copy') return copy(s).then(function (ok) { if (ok) { say('Đã chép SVG. Mở Figma → dán (Ctrl+V).'); return true; } dl('canvio-' + slug(pl.name) + '-figma.svg', s, 'image/svg+xml'); say('Không chép được nên đã tải SVG. Figma: kéo thả file vào canvas.'); return true; }); dl('canvio-' + slug(pl.name) + '-figma.svg', s, 'image/svg+xml'); say('Đã tải SVG. Figma: kéo thả file vào canvas.'); return Promise.resolve(true); }
   function doBlender(row) { var pl = plan(row || cur()); if (!pl) { say('Chọn một mẫu trước'); return false; } dl('canvio-' + slug(pl.name) + '-blender.py', blenderPy(pl), 'text/x-python'); say('Đã tải script. Blender: Scripting → Open → Run Script.'); return true; }
 
   /* ---------- giao diện: thêm nút vào thẻ chi tiết của P301 ---------- */
@@ -166,14 +166,13 @@
     if (d.getElementById('cv302-row')) return true;
     var st = d.createElement('style'); st.id = 'cv302-css'; st.textContent = CSS; d.head.appendChild(st);
     var row = d.createElement('div'); row.id = 'cv302-row'; row.className = 'cv302-row';
-    row.innerHTML = '<button type="button" class="btn btn-primary sm" id="cv302-web">Dựng web cuộn 3D</button><button type="button" class="btn btn-soft sm" id="cv302-fig">Chép SVG cho Figma</button><button type="button" class="btn btn-soft sm" id="cv302-figd">Tải SVG</button><button type="button" class="btn btn-soft sm" id="cv302-bl">Tải script Blender</button>';
+    row.innerHTML = '<button type="button" class="btn btn-primary sm" id="cv302-web">Dựng web cuộn 3D</button><button type="button" class="btn btn-soft sm" id="cv302-fig">Figma</button><button type="button" class="btn btn-soft sm" id="cv302-bl">Blender</button>';
     var hint = d.createElement('div'); hint.className = 'tiny cv302-hint'; hint.id = 'cv302-status'; hint.setAttribute('role', 'status'); hint.setAttribute('aria-live', 'polite');
-    hint.textContent = 'Từ mẫu đã chọn, ghép 6–7 mục cùng bảng màu: web cuộn 3D, khung Figma, cảnh Blender.';
+    hint.textContent = 'Từ mẫu đã chọn: web cuộn 3D · SVG dán vào Figma · script Blender.';
     host.appendChild(row); host.appendChild(hint);
     row.querySelector('#cv302-web').addEventListener('click', function () { useSite(); });
     row.querySelector('#cv302-fig').addEventListener('click', function () { doFigma(null, 'copy'); });
-    row.querySelector('#cv302-figd').addEventListener('click', function () { doFigma(null, 'file'); });
-    row.querySelector('#cv302-bl').addEventListener('click', function () { doBlender(); });
+        row.querySelector('#cv302-bl').addEventListener('click', function () { doBlender(); });
     return true;
   }
   w.CVWeb3dP302 = {
