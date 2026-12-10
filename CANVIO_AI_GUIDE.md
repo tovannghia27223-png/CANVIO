@@ -5249,3 +5249,8 @@ Unsplash/Shutterstock/Adobe Stock (cần proxy + khóa trả phí; mẫu Worker 
 - `plan(row)` ghép các mục cùng bảng màu (cover, stats, steps, team, compare, quote). `siteOf` dựng web 3D (animation-timeline, perspective, có `prefers-reduced-motion`); `useSite` đưa vào Web Engine.
 - `figmaSvg`: SVG nhiều khung, chữ tự xuống dòng, không foreignObject. `blenderPy`: script bpy dựng lớp theo chiều sâu + camera chạy qua từng mục (chưa chạy thử trên Blender thật).
 - Test: `tests/p302/run-p302-browser.py`.
+
+## P299 — Đổi nút hồng sang xanh
+
+- Nguồn: `canvio-p299-ux-standard.js` (lot `canvio-lot299`, API `CVUxStandardP299`). Chỉ đổi màu: ghi đè biến màu của theme Graffiti (hồng) sang xanh `#2563eb`; P282 tự áp màu nhấn này cho mọi nút.
+- Test: `tests/p299/run-p299-browser.py`.

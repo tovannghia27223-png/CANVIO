@@ -21,3 +21,6 @@
 | piper-phonemize WebAssembly (@diffusionstudio/piper-wasm 1.0.0) | MIT, **contains eSpeak NG (GPL-3.0-or-later)** | Self-hosted under `assets/tts/piper/`, run unmodified in a separate worker; source: https://github.com/espeak-ng/espeak-ng and https://github.com/rhasspy/piper-phonemize |
 
 The voice model card states it was fine-tuned from `en_US-lessac-medium`, whose underlying Lessac / Blizzard 2013 data is published for research use. Review this before commercial use. Full notices: `assets/tts/P252-TTS-NOTICE.md` and `assets/tts/licenses/`.
+
+## P299 — Chuẩn UX
+Luật vùng chạm, focus, nhãn truy cập, cỡ chữ ô nhập, chuyển động tham khảo từ ui-ux-pro-max-skill (MIT, nextlevelbuilder). Màu hồng của nút được đổi sang xanh #2563eb cho khớp phần còn lại.
