@@ -7,7 +7,7 @@ if(root.CVAccentStandardP282)return;
 var doc=root.document;if(!doc)return;
 var P281=function(){return root.CVTypeStandardP281&&root.CVTypeStandardP281.contentSelector||'';};
 /* decorative colour-coded tiles and pickers keep their own colour */
-var KEEP='.l50p,[data-cv-swatch],.swatch,.sw,.cv-swatch,.palette,.gjs-editor,.cs-icon>i,i.ico,i[class*="tile"],.side :is(a,button),#ws-nav button,.wsn button,[data-ws],.cv229-route,[data-cv229-theme],[data-cv229-dock],[data-cv229-action]';
+var KEEP='.cv153-chip,.l50p,[data-cv-swatch],.swatch,.sw,.cv-swatch,.palette,.gjs-editor,.cs-icon>i,i.ico,i[class*="tile"],.side :is(a,button),#ws-nav button,.wsn button,[data-ws],.cv229-route,[data-cv229-theme],[data-cv229-dock],[data-cv229-action]';
 var PRIMARY=['.btn-primary','.btn.btn-primary','.sh-b.pri','.mkBtn','#mkBtn','#ws-export','#ws-jgo','button[data-variant="primary"]','button[data-tone="primary"]'];
 function rgb(v){var m=String(v).match(/rgba?\(([\d.]+),\s*([\d.]+),\s*([\d.]+)(?:,\s*([\d.]+))?/);return m?[+m[1],+m[2],+m[3],m[4]===undefined?1:+m[4]]:null;}
 function hsl(c){var r=c[0]/255,g=c[1]/255,b=c[2]/255,M=Math.max(r,g,b),m=Math.min(r,g,b),l=(M+m)/2;if(M===m)return[0,0,l];
@@ -113,8 +113,14 @@ function batch(list,tok,round){
   if(later.length&&(round||0)<4)root.setTimeout(function(){batch(later.filter(function(e){return e.isConnected;}),tokenSet(),(round||0)+1);},450);
   return plan.length;
 }
+function liveNodes(scope){
+  /* P303: hidden pages are skipped; they are styled when the page opens (see watchPages) */
+  var out=[];if(!scope||!scope.querySelectorAll)return out;
+  var tw=doc.createTreeWalker(scope,1,{acceptNode:function(n){return n!==scope&&n.tagName==='SECTION'&&n.classList.contains('page')&&!n.classList.contains('active')?2:1;}});
+  for(var n=tw.nextNode();n;n=tw.nextNode())out.push(n);return out;
+}
 function apply(scope,small){
-  var tok=tokenSet(),kids=scope.querySelectorAll?scope.querySelectorAll('*'):[];
+  var tok=tokenSet(),kids=liveNodes(scope);
   /* a class toggled on one control only restyles that control and its few children */
   if(small&&kids.length>40)kids=[];
   return batch([scope].concat(Array.prototype.slice.call(kids)),tok);
@@ -122,12 +128,12 @@ function apply(scope,small){
 /* a whole-page pass runs in short slices so the page (and P281) stay responsive on slow devices */
 var runId=0;
 function themeSig(){return doc.body.className+'|'+doc.documentElement.getAttribute('data-skin');}
-function applyAsync(scope){
-  var id=++runId,tok=tokenSet(),sig0=themeSig(),list=[scope].concat(Array.prototype.slice.call(scope.querySelectorAll('*'))),i=0;
+function applyAsync(scope,keep){
+  var id=keep?runId:++runId,tok=tokenSet(),sig0=themeSig(),list=[scope].concat(liveNodes(scope)),i=0;
   (function step(){
-    if(id!==runId)return;
+    if(!keep&&id!==runId)return;
     /* the theme changed while this pass was running: its tokens are stale, the theme watcher starts a fresh pass */
-    if(themeSig()!==sig0){root.setTimeout(function(){if(id===runId){css();applyAsync(doc.body);}},250);return;}
+    if(themeSig()!==sig0){if(!keep)root.setTimeout(function(){if(id===runId){css();applyAsync(doc.body);}},250);return;}
     var t0=root.performance.now(),chunk=[];
     while(i<list.length&&root.performance.now()-t0<6){chunk.push(list[i++]);if(chunk.length>=120)break;}
     batch(chunk.filter(function(e){return e.isConnected;}),tok);
@@ -154,6 +160,8 @@ function start(){
   },1500);
   /* a control that changes state on a click is judged again a moment later */
   doc.addEventListener('click',function(e){var t=e.target;if(t&&t.nodeType===1)settle(t.closest('button,a,[role=tab],.btn,.chip,.tab')||t);},true);
+  var po=new root.MutationObserver(function(ms){ms.forEach(function(m){var p=m.target;if(p.classList&&p.classList.contains('active'))applyAsync(p,true);});});
+  Array.prototype.forEach.call(doc.querySelectorAll('section.page'),function(p){po.observe(p,{attributes:true,attributeFilter:['class']});});
   root.setTimeout(function(){css();applyAsync(doc.body);},1500);root.setTimeout(function(){css();applyAsync(doc.body);},4000);
 }
 root.CVAccentStandardP282=api;
