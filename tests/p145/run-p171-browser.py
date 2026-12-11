@@ -27,6 +27,7 @@ with sync_playwright() as p:
     checks['backdrop_click_closes']=not pg.is_visible('#side')
     pg.evaluate("CVNavShellP114.setMode('v16')"); pg.wait_for_timeout(300)
     before=pg.evaluate("document.body.classList.contains('rail')"); pg.click('header.top .railBtn'); pg.wait_for_timeout(300)
-    checks['classic_mode_keeps_rail_toggle']=pg.evaluate("document.body.classList.contains('rail')")!=before and pg.is_visible('#side')
+    toggled=pg.evaluate("document.body.classList.contains('rail')")!=before; hidden_when_collapsed=(not pg.is_visible('#side')) if toggled and not before else True; pg.click('header.top .railBtn'); pg.wait_for_timeout(300)
+    checks['classic_mode_keeps_rail_toggle']=toggled and hidden_when_collapsed and pg.evaluate("document.body.classList.contains('rail')")==before and pg.is_visible('#side')
     b.close()
 bad=[k for k,v in checks.items() if not v]; print(json.dumps({'checks':checks,'pageErrors':errs,'failed':bad},ensure_ascii=False,indent=1)); raise SystemExit(1 if bad or errs else 0)

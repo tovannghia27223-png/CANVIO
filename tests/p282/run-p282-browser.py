@@ -9,7 +9,7 @@ srv=socketserver.ThreadingTCPServer(('127.0.0.1',0),functools.partial(Q,director
 threading.Thread(target=srv.serve_forever,daemon=True).start();BASE='http://127.0.0.1:%d'%srv.server_address[1]
 THEMES=sys.argv[1].split(',') if len(sys.argv)>1 else ['indigo','midnight','neonlight','graffiti']
 CHROME='button,a,.btn,.chip,.tab,[role=tab],.side *,.top *,.eyebrow,.badgeSoft,.cv11-chip,input,select'
-AUDIT='''([chrome,keep])=>{const P=CVAccentStandardP282;P.flush();P.apply(document.body);
+AUDIT='''([chrome,keep])=>{const P=CVAccentStandardP282;P.flush();P.apply(document.body);document.querySelectorAll('section.page').forEach(p=>P.apply(p));
 const probe=document.createElement('i');document.body.appendChild(probe);
 const col=v=>{probe.style.color='var('+v+')';return getComputedStyle(probe).color};
 const ok=new Set([col('--cv-accent'),col('--cv-accent-ink'),col('--cv-accent-soft'),col('--cv-accent-line')]);probe.remove();

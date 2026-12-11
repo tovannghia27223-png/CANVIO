@@ -60,8 +60,14 @@ function eligible(el){
   /* never restyle a wrapper that a design area would inherit from */
   return field||!el.querySelector(CONTENT.replace(',svg,canvas,iframe',''));
 }
+function liveNodes(scope){
+  /* P303: hidden pages are skipped; they are styled when the page opens (see watchPages) */
+  var out=[];if(!scope||!scope.querySelectorAll)return out;
+  var tw=doc.createTreeWalker(scope,1,{acceptNode:function(n){return n!==scope&&n.tagName==='SECTION'&&n.classList.contains('page')&&!n.classList.contains('active')?2:1;}});
+  for(var n=tw.nextNode();n;n=tw.nextNode())out.push(n);return out;
+}
 function apply(scope){
-  var list=[scope].concat(Array.prototype.slice.call(scope.querySelectorAll?scope.querySelectorAll('*'):[])),plan=[];
+  var list=[scope].concat(liveNodes(scope)),plan=[];
   /* read every authored style first, then write, so one change cannot influence the next decision */
   list.forEach(function(el){
     if(!eligible(el))return;
@@ -77,6 +83,11 @@ function apply(scope){
 var queue=[],pending=0;
 function flush(){pending=0;var q=queue.splice(0);q.forEach(function(n){if(n.isConnected)apply(n);});}
 function schedule(n){if(queue.indexOf(n)<0)queue.push(n);if(!pending)pending=root.setTimeout(flush,60);}
+function watchPages(){
+  /* a page that opens is styled before it is painted */
+  var o=new root.MutationObserver(function(ms){ms.forEach(function(m){var p=m.target;if(p.classList&&p.classList.contains('active')&&!p.hasAttribute('data-cv303'))apply(p);if(p.classList&&p.classList.contains('active'))p.setAttribute('data-cv303','1');});});
+  Array.prototype.forEach.call(doc.querySelectorAll('section.page'),function(p){o.observe(p,{attributes:true,attributeFilter:['class']});});
+}
 function start(){
   css();apply(doc.body);
   new root.MutationObserver(function(muts){muts.forEach(function(m){
@@ -85,6 +96,7 @@ function start(){
   });}).observe(doc.body,{childList:true,subtree:true,characterData:true});
   /* modules that inject their stylesheet late are covered by one more pass */
   root.setTimeout(function(){apply(doc.body);},1500);
+  watchPages();
 }
 api.apply=apply;api.flush=flush;
 if(doc.readyState==='loading')doc.addEventListener('DOMContentLoaded',start);else start();

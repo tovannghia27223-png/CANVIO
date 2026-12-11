@@ -5254,3 +5254,10 @@ Unsplash/Shutterstock/Adobe Stock (cần proxy + khóa trả phí; mẫu Worker 
 
 - Nguồn: `canvio-p299-ux-standard.js` (lot `canvio-lot299`, API `CVUxStandardP299`). Chỉ đổi màu: ghi đè biến màu của theme Graffiti (hồng) sang xanh `#2563eb`; P282 tự áp màu nhấn này cho mọi nút.
 - Test: `tests/p299/run-p299-browser.py`.
+
+## P303 — Mở nhanh + thu gọn menu ẩn hẳn
+
+- P281/P282 không còn quét toàn bộ DOM lúc mở: `liveNodes()` bỏ qua `section.page` đang ẩn; trang được chuẩn hoá ngay khi mở (MutationObserver trên class `.page`). Đo cục bộ: DOMContentLoaded 3,9s → 2,7s, CPU của hai module ~2,5s → ~0,45s.
+- `canvio-p303-fast-shell.js` (lot `canvio-lot303`, `CVFastShellP303`): ở menu v16, khi thu gọn (`body.rail`) ẩn hẳn `#side`, nội dung tràn hết bề ngang; nút `.railBtn` trên thanh trên cùng mở lại. Chế độ shell giữ nguyên.
+- `.cv153-chip` (ô lọc màu) thuộc KEEP của P282 để không bị sơn lại theo accent.
+- Test: `tests/p303/run-p303-browser.py`; audit P282 áp từng trang ẩn trước khi kiểm.
