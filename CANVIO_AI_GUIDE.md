@@ -5264,6 +5264,6 @@ Unsplash/Shutterstock/Adobe Stock (cần proxy + khóa trả phí; mẫu Worker 
 
 ## P304 — Nút "!" gom ghi chú
 
-- `canvio-p304-note-badge.js` (lot `canvio-lot304`, `CVNoteBadgeP304`): ghi chú dài (≥70 ký tự) trong `.tiny/.hint/.note/.muted/small/.help` của trang đang mở được thay bằng nút "!" (vàng = cảnh báo, xanh = hướng dẫn); bấm để xem, Esc hoặc bấm ngoài để đóng. Ghi chú gốc chỉ ẩn bằng CSS (`.cv304-hold`), không xoá.
+- `canvio-p304-note-badge.js` (lot `canvio-lot304`, `CVNoteBadgeP304`): ghi chú dài (≥70 ký tự) trong `.tiny/.hint/.note/.muted/small/.help` của trang đang mở được gom theo từng khung thành một nút "!" đặt cạnh tiêu đề khung (vàng = cảnh báo, xanh = hướng dẫn); bấm để xem, Esc hoặc bấm ngoài để đóng. Ghi chú gốc chỉ ẩn bằng CSS (`.cv304-hold`), không xoá.
 - Bỏ qua: vùng trạng thái/lỗi (`role=status`, `aria-live`, `.err`), khung thiết kế, ghi chú có nút/ô nhập/liên kết. Muốn một ghi chú luôn hiện thì thêm class `cv304-keep`.
 - Test: `tests/p304/run-p304-browser.py`.
