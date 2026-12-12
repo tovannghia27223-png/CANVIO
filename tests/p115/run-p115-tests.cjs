@@ -14,7 +14,7 @@ check('PWA manifest has install metadata and local icon',()=>{assert.equal(manif
 check('PWA icon is included in app shell cache',()=>assert.ok(sw.includes("'./assets/icons/canvio-icon.svg'")));
 check('Service worker only caches same-origin resources',()=>assert.ok(sw.includes('url.origin!==scopeUrl.origin')));
 check('Service worker excludes API and model paths',()=>{assert.ok(sw.includes("url.pathname.includes('/api/')"));assert.ok(sw.includes("url.pathname.includes('/models/')"))});
-check('Service worker uses network-first navigation with app shell fallback',()=>{assert.ok(sw.includes("req.mode==='navigate'"));assert.ok(sw.includes('cache.match(shellUrl)'))});
+check('Service worker shows the cached app shell at once and refreshes it in the background',()=>{assert.ok(sw.includes("req.mode==='navigate'"));assert.ok(sw.includes('cache.match(shellUrl)'));assert.ok(sw.includes('event.waitUntil(refresh)'))});
 check('Service worker caches only static file extensions at runtime',()=>assert.ok(sw.includes('js|mjs|css|wasm|json|webmanifest|svg|png|webp|woff2?')));
 check('Asset Pack requests refresh same-origin content before offline fallback',()=>{const i=sw.indexOf("url.pathname.includes('/packs/')");assert.ok(i>=0);const route=sw.slice(i,sw.indexOf("if(!/",i));assert.ok(route.indexOf("fetch(req,{cache:'no-store'})")>=0);assert.ok(route.indexOf("fetch(req,{cache:'no-store'})")<route.indexOf("cache.match(req)"));});
 check('PWA registration is HTTPS/localhost only and optional',()=>{assert.ok(html.includes("locationRef.protocol==='https:'"));assert.ok(html.includes("'./canvio-sw.js'"));assert.ok(html.includes('serviceWorkerOptional:true'))});
