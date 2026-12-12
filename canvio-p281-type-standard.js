@@ -89,7 +89,9 @@ function watchPages(){
   Array.prototype.forEach.call(doc.querySelectorAll('section.page'),function(p){o.observe(p,{attributes:true,attributeFilter:['class']});});
 }
 function start(){
-  css();apply(doc.body);
+  css();
+  /* P305: the first full pass waits for an idle moment so the page can paint first */
+  if(root.requestIdleCallback)root.requestIdleCallback(function(){apply(doc.body);},{timeout:500});else root.setTimeout(function(){apply(doc.body);},0);
   new root.MutationObserver(function(muts){muts.forEach(function(m){
     if(m.type==='characterData'){if(m.target.parentElement)schedule(m.target.parentElement);return;}
     Array.prototype.forEach.call(m.addedNodes,function(n){if(n.nodeType===1)schedule(n);else if(n.nodeType===3&&m.target.nodeType===1)schedule(m.target);});
