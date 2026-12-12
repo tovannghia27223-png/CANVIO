@@ -1,6 +1,6 @@
 /* CANVIO P115 · Same-origin app shell cache. User data, APIs and remote models are never cached. */
 'use strict';
-const CACHE='canvio-shell-p115-v1';
+const CACHE='canvio-shell-p115-v2';
 const CORE=['./','./index.html','./canvio.webmanifest','./assets/icons/canvio-icon.svg','./assets/vendor/CANVIO-VENDOR-MANIFEST.json'];
 const scopeUrl=new URL(self.registration.scope);
 const shellUrl=new URL('./index.html',scopeUrl).href;
@@ -19,7 +19,13 @@ self.addEventListener('fetch',event=>{
   const url=new URL(req.url);if(url.origin!==scopeUrl.origin||!url.href.startsWith(scopeUrl.href))return;
   if(url.pathname.includes('/api/')||url.pathname.endsWith('/api')||url.pathname.includes('/models/'))return;
   if(req.mode==='navigate'){
-    event.respondWith((async()=>{const cache=await caches.open(CACHE);try{const response=await fetch(req);if(response.ok)await cache.put(req,response.clone());return response;}catch(_e){return(await cache.match(req))||(await cache.match(shellUrl))||Response.error();}})());return;
+    /* P306: show the cached app shell at once and refresh it in the background (next open gets the new version). First visit and offline still work. */
+    event.respondWith((async()=>{
+      const cache=await caches.open(CACHE),hit=(await cache.match(req))||(await cache.match(shellUrl));
+      const refresh=(async()=>{try{const response=await fetch(req,{cache:'no-cache'});if(response.ok){await cache.put(shellUrl,response.clone());await cache.put(req,response.clone());}return response;}catch(_e){return null;}})();
+      if(hit){event.waitUntil(refresh);return hit;}
+      const fresh=await refresh;return fresh||Response.error();
+    })());return;
   }
   /* Asset Pack requests are explicitly user-triggered. Refresh same-origin content first so updates are not hidden by stale cache. */
   if(url.pathname.includes('/packs/')){

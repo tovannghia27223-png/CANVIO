@@ -5274,3 +5274,6 @@ Unsplash/Shutterstock/Adobe Stock (cần proxy + khóa trả phí; mẫu Worker 
 - P304 (bản 304.1): không còn nút "!" từng khung; ghi chú/mô tả dài (≥40 ký tự, kể cả mô tả dưới tiêu đề trang) được ẩn bằng `.cv304-hold` (vẫn nằm trong DOM). Một ghi chú luôn hiện: thêm class `cv304-keep`.
 - Mở nhanh: màn chờ `#cv305-splash` hiện ngay khi trang bắt đầu tải, tự tắt khi app sẵn sàng (có hạn 15s); lần quét chuẩn chữ P281 đầu tiên chờ lúc rảnh (`requestIdleCallback`). Đo cục bộ: DOMContentLoaded 3,8s → 2,1s.
 - Test: `tests/p304`, `tests/p305`.
+
+## P306 — Mở lại tức thì (service worker)
+`canvio-sw.js` trả vỏ app đã lưu ngay (stale-while-revalidate) rồi tải bản mới ngầm; cache `canvio-shell-p115-v2`. Sau mỗi lần deploy, lần mở đầu hiện bản cũ, lần sau là bản mới. Test: `tests/p306/run-p306-browser.py`.
