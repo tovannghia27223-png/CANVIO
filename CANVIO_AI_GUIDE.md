@@ -5267,3 +5267,10 @@ Unsplash/Shutterstock/Adobe Stock (cần proxy + khóa trả phí; mẫu Worker 
 - `canvio-p304-note-badge.js` (lot `canvio-lot304`, `CVNoteBadgeP304`): ghi chú dài (≥70 ký tự) trong `.tiny/.hint/.note/.muted/small/.help` của trang đang mở được gom theo từng khung thành một nút "!" đặt cạnh tiêu đề khung (vàng = cảnh báo, xanh = hướng dẫn); bấm để xem, Esc hoặc bấm ngoài để đóng. Ghi chú gốc chỉ ẩn bằng CSS (`.cv304-hold`), không xoá.
 - Bỏ qua: vùng trạng thái/lỗi (`role=status`, `aria-live`, `.err`), khung thiết kế, ghi chú có nút/ô nhập/liên kết. Muốn một ghi chú luôn hiện thì thêm class `cv304-keep`.
 - Test: `tests/p304/run-p304-browser.py`.
+
+## P305 — Nút "?" hướng dẫn + giao diện gọn chữ + mở nhanh
+
+- `canvio-p305-help-mode.js` (lot `canvio-lot305`, `CVHelpModeP305`): nút "?" ở thanh trên (cạnh "Thêm tuỳ chọn"). Bật lên rồi bấm chức năng nào thì hiện hướng dẫn chức năng đó (chức năng không chạy); Esc để thoát. Nguồn mô tả: `data-help` > bảng mô tả trong module > tooltip/aria-label > ghi chú của khung > câu mặc định. Muốn mô tả riêng cho một nút, thêm `data-help="..."`.
+- P304 (bản 304.1): không còn nút "!" từng khung; ghi chú/mô tả dài (≥40 ký tự, kể cả mô tả dưới tiêu đề trang) được ẩn bằng `.cv304-hold` (vẫn nằm trong DOM). Một ghi chú luôn hiện: thêm class `cv304-keep`.
+- Mở nhanh: màn chờ `#cv305-splash` hiện ngay khi trang bắt đầu tải, tự tắt khi app sẵn sàng (có hạn 15s); lần quét chuẩn chữ P281 đầu tiên chờ lúc rảnh (`requestIdleCallback`). Đo cục bộ: DOMContentLoaded 3,8s → 2,1s.
+- Test: `tests/p304`, `tests/p305`.
