@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Figma canvas · Ấn phẩm tuyển dụng — CANVIO</title>
+<meta name="description" content="Bố cục kiểu Figma: toolbar, layer, artboard 3D, bảng design token cho ấn phẩm tuyển dụng.">
+<link rel="stylesheet" href="orra-fonts.css">
+<style>:root{--bg:#F4F3F1;--ink:#1B1B1A;--acc:#8A6A3B;--mid:#9C9A94;--mid-soft:color-mix(in srgb,#9C9A94 34%,transparent);--line:color-mix(in srgb,#1B1B1A 14%,transparent);--card:rgba(255,255,255,.62)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:'DM Sans',-apple-system,'Segoe UI',system-ui,sans-serif;
+  line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+::selection{background:var(--acc);color:#fff}
+.wrap{width:min(1200px,92vw);margin:0 auto;position:relative}
+.grain{position:fixed;inset:0;z-index:90;pointer-events:none;opacity:.30;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E")}
+.progress{position:fixed;left:0;right:0;top:0;height:2px;z-index:95;background:transparent}
+.progress i{display:block;height:100%;background:var(--acc);transform:scaleX(0);transform-origin:0 50%;transition:transform .08s linear}
+header{position:fixed;inset:0 0 auto 0;z-index:70;border-bottom:1px solid var(--line);
+  background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(18px) saturate(1.2)}
+header .bar{display:flex;align-items:center;justify-content:space-between;height:66px;gap:18px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:700;letter-spacing:.16em;font-size:.72rem;text-transform:uppercase}
+.brand b{width:9px;height:9px;border-radius:3px;background:var(--acc);display:block}
+nav{display:flex;gap:26px;font-size:.8rem;color:var(--ink);opacity:.68}
+nav a{transition:.25s}
+nav a:hover{opacity:1;color:var(--acc)}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;
+  padding:9px 18px;font-size:.76rem;font-weight:600;letter-spacing:.02em;transition:.3s}
+.pill:hover{background:var(--ink);color:var(--bg);border-color:var(--ink);transform:translateY(-1px)}
+h1.display,h2.display{font-family:'Crimson Text',Georgia,serif;font-weight:700;letter-spacing:-.022em;line-height:.98}
+h1.display{font-size:clamp(2.6rem,6.6vw,5.4rem)}
+h2.display{font-size:clamp(1.75rem,3.8vw,2.9rem);line-height:1.06}
+h3{font-size:1.02rem;line-height:1.35;font-weight:700;letter-spacing:-.01em}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:.68rem;letter-spacing:.28em;
+  text-transform:uppercase;font-weight:700;color:var(--acc)}
+.eyebrow::before{content:'';width:26px;height:1px;background:currentColor;opacity:.7}
+.sub{font-size:1.01rem;line-height:1.8;opacity:.72;max-width:54ch}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:var(--bg);
+  padding:15px 28px;border-radius:999px;font-weight:600;font-size:.9rem;letter-spacing:.01em;
+  transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s;box-shadow:0 20px 38px -26px rgba(0,0,0,.7);will-change:transform}
+.btn:hover{transform:translateY(-3px);box-shadow:0 28px 46px -24px rgba(0,0,0,.55)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.btn.ghost:hover{background:color-mix(in srgb,var(--ink) 8%,transparent)}
+.btn .arw{transition:transform .35s}
+.btn:hover .arw{transform:translateX(4px)}
+section{position:relative;padding:clamp(60px,8.5vw,110px) 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;
+  backdrop-filter:blur(8px);transition:border-color .35s,box-shadow .45s}
+.card:hover{border-color:color-mix(in srgb,var(--acc) 55%,var(--line));box-shadow:0 30px 60px -46px rgba(0,0,0,.8)}
+.photo{border-radius:22px;overflow:hidden;box-shadow:0 44px 80px -46px rgba(0,0,0,.6);will-change:transform}
+.photo img{width:100%;height:100%;object-fit:cover}
+.grid{display:grid;gap:20px}
+.reveal{opacity:0;transform:translateY(42px);transition:opacity .95s cubic-bezier(.22,1,.36,1),transform .95s cubic-bezier(.22,1,.36,1);
+  transition-delay:calc(var(--i,0) * 65ms);will-change:transform,opacity}
+.reveal.in{opacity:1;transform:none}
+.scene{perspective:1400px;transform-style:preserve-3d}
+.footer{padding:56px 0 70px;border-top:1px solid var(--line);font-size:.78rem;opacity:.6;line-height:1.9}
+.cursor{position:fixed;left:0;top:0;width:26px;height:26px;border:1px solid var(--acc);border-radius:50%;
+  pointer-events:none;z-index:99;transform:translate(-50%,-50%);transition:width .25s,height .25s,opacity .25s,background .25s;opacity:0}
+@media(hover:hover){.cursor{opacity:.55}}
+.cursor.big{width:64px;height:64px;background:color-mix(in srgb,var(--acc) 12%,transparent)}
+@media(max-width:900px){
+  nav{display:none}
+  .sub{font-size:.96rem}
+  .footer{padding:44px 0 56px}
+}
+@media(prefers-reduced-motion:reduce){
+  .reveal{opacity:1;transform:none;transition:none}
+}
+/* ORRA v3 — bảng màu hẹp, 2 họ chữ, nút vuông, đường kẻ mảnh */
+body{font-family:'DM Sans',-apple-system,'Segoe UI',system-ui,sans-serif}
+h1.display,h2.display{font-family:'Crimson Text',Georgia,'Times New Roman',serif;font-weight:400;letter-spacing:-.02em;line-height:.96}
+h1.display{font-size:clamp(2.8rem,7vw,6rem)}
+h1.display em,h2.display em{font-style:italic}
+.eyebrow{font-size:.68rem;letter-spacing:.2em;font-weight:500;color:inherit;opacity:.65}
+.eyebrow::before{width:28px;opacity:.7}
+.brand{font-family:'Crimson Text',Georgia,serif;font-style:italic;font-weight:400;letter-spacing:0;font-size:1.5rem;text-transform:none}
+.brand b{display:none}
+nav{font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;font-weight:500;opacity:.7}
+.pill,.btn,.btn.ghost{border-radius:0;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;font-weight:500;box-shadow:none}
+.pill{padding:11px 20px}
+.btn{padding:17px 34px}
+.btn:hover{transform:none;box-shadow:none;background:var(--acc);color:#fff}
+.card{border-radius:4px;backdrop-filter:none}
+.photo{border-radius:4px;box-shadow:0 40px 70px -48px rgba(20,17,15,.55)}
+h3{font-weight:600}
+.grain{opacity:.16}
+.cursor{border-radius:50%}
+.sub{font-size:1rem;opacity:.7}
+
+.fg-hero{padding-top:120px;display:grid;grid-template-columns:1.02fr .98fr;gap:46px;align-items:end}
+.fg-shell{margin-top:44px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card);
+  box-shadow:0 60px 100px -70px rgba(0,0,0,.6)}
+.fg-toolbar{display:flex;align-items:center;gap:12px;padding:9px 14px;border-bottom:1px solid var(--line);
+  font-size:.66rem;letter-spacing:.03em}
+.fg-logo{width:19px;height:19px;border-radius:5px;background:var(--ink);color:var(--bg);display:grid;place-items:center;
+  font-weight:700;font-size:.6rem}
+.fg-tools{display:flex;gap:13px;margin-left:10px;opacity:.55;font-size:.72rem}
+.fg-tools b{font-weight:500;padding:2px 6px;border-radius:4px;background:color-mix(in srgb,var(--acc) 16%,transparent);color:var(--acc)}
+.fg-right-tool{margin-left:auto;display:flex;gap:9px;align-items:center;opacity:.55;font-size:.68rem}
+.av{width:20px;height:20px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-size:.55rem;font-weight:700}
+.fg-body{display:grid;grid-template-columns:186px 1fr 200px;min-height:520px}
+.fg-side{padding:13px 11px;border-right:1px solid var(--line);font-size:.66rem}
+.fg-side h6{font-size:.55rem;letter-spacing:.18em;text-transform:uppercase;opacity:.4;margin:10px 0 7px;font-weight:700}
+.layer{display:flex;align-items:center;gap:7px;padding:5px 7px;border-radius:6px;opacity:.78}
+.layer i{width:9px;height:9px;border-radius:2px;border:1px solid currentColor;display:block;font-style:normal}
+.layer.on{background:color-mix(in srgb,var(--acc) 18%,transparent);color:var(--acc);opacity:1}
+.fg-right{border-right:0;border-left:1px solid var(--line);padding:14px 13px;font-size:.64rem}
+.row{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed var(--line);opacity:.75}
+.row b{font-weight:600;opacity:.95}
+.swatches{display:flex;gap:6px;margin-top:8px}
+.swatches i{width:22px;height:22px;border-radius:5px;display:block;border:1px solid rgba(0,0,0,.12)}
+.fg-canvas{position:relative;padding:34px 20px;transform-style:preserve-3d;display:flex;gap:20px;align-items:center;justify-content:center;
+  perspective:1500px;overflow:hidden;
+  background-image:radial-gradient(color-mix(in srgb,var(--ink) 14%,transparent) 1px,transparent 1px);background-size:18px 18px}
+.art-slot{flex:0 0 auto;transform-style:preserve-3d;will-change:transform}
+.art-slot:first-child{width:33%}.art-slot:nth-child(2){width:27%}.art-slot:nth-child(3){width:31%}
+.art{position:relative;width:100%;background:var(--bg);border:1px solid var(--line);border-radius:9px;overflow:hidden;
+  box-shadow:0 34px 60px -44px rgba(0,0,0,.75);transform-style:preserve-3d;transition:transform .6s cubic-bezier(.22,1,.36,1)}
+.art-slot:first-child .art{transform:rotateY(-11deg) rotateX(3deg)}
+.art-slot:nth-child(2) .art{transform:rotateY(0deg) rotateX(4deg) translateZ(38px)}
+.art-slot:nth-child(3) .art{transform:rotateY(11deg) rotateX(3deg)}
+.art:hover{transform:rotateY(0deg) rotateX(0deg) translateZ(60px)}
+.art img{width:100%;object-fit:cover;display:block}
+.art:first-child img{aspect-ratio:4/5}.art:nth-child(2) img{aspect-ratio:9/16}.art:nth-child(3) img{aspect-ratio:16/10}
+.art .ab{padding:9px 10px 12px}
+.art .ab b{display:block;font-size:.62rem;line-height:1.32;letter-spacing:.01em;margin-bottom:4px}
+.art .ab span{font-size:.53rem;opacity:.55;line-height:1.5;display:block}
+.art-tag{position:absolute;top:-15px;left:0;font-size:.53rem;letter-spacing:.09em;color:var(--acc);font-weight:700;white-space:nowrap}
+.art .sel{position:absolute;inset:-1px;border:1px solid var(--acc);pointer-events:none;border-radius:9px}
+.art .hd{position:absolute;width:5px;height:5px;background:var(--bg);border:1px solid var(--acc)}
+.fg-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:26px}
+.chip{padding:18px;border-radius:14px;border:1px solid var(--line);background:var(--card)}
+.chip b{display:block;font-family:'DM Sans',sans-serif;font-size:1.5rem;margin-bottom:4px}
+.chip span{font-size:.72rem;opacity:.6}
+.aa{font-family:'DM Sans',sans-serif;font-size:2.6rem;line-height:1;letter-spacing:-.03em}
+.tokens{display:grid;grid-template-columns:1.1fr .9fr;gap:26px;align-items:center}
+.type-row{display:flex;align-items:baseline;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.type-row span:first-child{font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;opacity:.4;width:74px;flex:0 0 auto}
+@media(max-width:980px){
+  .fg-hero{grid-template-columns:1fr;gap:20px}
+  .fg-body{grid-template-columns:1fr}
+  .fg-side,.fg-right{display:none}
+  .fg-canvas{padding:26px 12px;gap:10px}
+  .art:first-child{width:40%}.art:nth-child(2){width:28%}.art:nth-child(3){width:32%}
+  .fg-strip{grid-template-columns:1fr 1fr}
+  .tokens{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="wrap fg-hero">
+  <div class="reveal">
+    <span class="eyebrow">Figma system · HR</span>
+    <h1 class="display">Thiết kế ấn phẩm<br>tuyển dụng như một<br>designer thật</h1>
+    <p class="sub" style="margin-top:20px">Artboard, layer, token, component — cùng một hệ thống cho tin tuyển dụng,
+    story, banner LinkedIn và email mời phỏng vấn. Sửa một chỗ, cả bộ theo.</p>
+  </div>
+  <div class="reveal" style="--i:1">
+    <p class="sub" style="font-size:.88rem;opacity:.62">Bộ khung bên dưới là bản xem trước tĩnh của hệ thống —
+    bấm vào mẫu trong thư viện để mở đúng khung vẽ và kéo thả thật.</p>
+    <div class="cta"><a class="btn" href="#token">Xem design tokens <span class="arw">→</span></a></div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="fg-shell reveal">
+    <div class="fg-toolbar">
+      <span class="fg-logo">Tc</span>
+      <span class="fg-tools"><b>Move</b><span>Frame</span><span>Pen</span><span>Text</span><span>Component</span></span>
+      <span class="fg-right-tool"><span>HR / Tuyển dụng 2026</span><span class="av">MA</span></span>
+    </div>
+    <div class="fg-body">
+      <div class="fg-side">
+        <h6>Layers</h6>
+        <div class="layer on"><i></i>Job post · 1080×1350</div>
+        <div class="layer"><i></i>Ảnh nền</div>
+        <div class="layer"><i></i>Tiêu đề / Display</div>
+        <div class="layer"><i></i>Nhóm lợi ích</div>
+        <div class="layer"><i></i>Nút CTA</div>
+        <h6>Pages</h6>
+        <div class="layer"><i></i>Story 9:16</div>
+        <div class="layer"><i></i>Banner LinkedIn</div>
+        <div class="layer"><i></i>Email mời</div>
+        <div class="layer"><i></i>Chứng nhận</div>
+      </div>
+      <div class="fg-canvas">
+        <div class="art-slot" data-depth="0.24"><div class="art">
+          <span class="art-tag">Job post · 1080×1350</span><img src="img/p7.jpg" alt="Ảnh HR thật" loading="lazy" class="" style="">
+          <div class="ab"><b>Tuyển Senior Recruiter</b><span>TP.HCM · Hybrid · 13 tháng lương</span></div>
+          <span class="sel"></span>
+        </div></div>
+        <div class="art-slot" data-depth="0.36"><div class="art">
+          <span class="art-tag">Story · 1080×1920</span><img src="img/p12.jpg" alt="Ảnh HR thật" loading="lazy" class="" style="">
+          <div class="ab"><b>3 ngày nữa đóng hồ sơ</b><span>Ứng tuyển trong 2 phút</span></div>
+        </div></div>
+        <div class="art-slot" data-depth="0.18"><div class="art">
+          <span class="art-tag">Banner · 1584×396</span><img src="img/p18.jpg" alt="Ảnh HR thật" loading="lazy" class="" style="">
+          <div class="ab"><b>Chúng tôi đang mở 4 vị trí</b><span>talentcraft.vn/tuyen-dung</span></div>
+        </div></div>
+      </div>
+      <div class="fg-right">
+        <h6 style="font-size:.55rem;letter-spacing:.18em;text-transform:uppercase;opacity:.4;margin-bottom:8px">Design</h6>
+        <div class="row"><span>W</span><b>1080</b></div>
+        <div class="row"><span>H</span><b>1350</b></div>
+        <div class="row"><span>Fill</span><b>#F6F2EA</b></div>
+        <div class="row"><span>Radius</span><b>18</b></div>
+        <h6 style="font-size:.55rem;letter-spacing:.18em;text-transform:uppercase;opacity:.4;margin:14px 0 8px">Bảng màu</h6>
+        <div class="swatches"><i style="background:var(--bg)"></i><i style="background:var(--ink)"></i>
+          <i style="background:var(--acc)"></i><i style="background:var(--mid)"></i></div>
+        <h6 style="font-size:.55rem;letter-spacing:.18em;text-transform:uppercase;opacity:.4;margin:14px 0 6px">Chữ</h6>
+        <div class="row"><span>Display</span><b>Crimson</b></div>
+        <div class="row"><span>Body</span><b>DM Sans</b></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section id="token">
+  <div class="wrap">
+    <span class="eyebrow">Design tokens</span>
+    <h2 class="display" style="margin:14px 0 30px">Một hệ, bốn tỉ lệ</h2>
+    <div class="tokens">
+      <div class="reveal">
+        <div class="type-row"><span>Display</span><span class="aa">Aa</span><span style="opacity:.5;font-size:.72rem">Crimson Text · 400</span></div>
+        <div class="type-row"><span>Heading</span><span style="font-size:1.5rem;font-weight:700">Tuyển dụng</span><span style="opacity:.5;font-size:.72rem">DM Sans · 500</span></div>
+        <div class="type-row"><span>Body</span><span style="font-size:.95rem">Mô tả công việc rõ ràng</span><span style="opacity:.5;font-size:.72rem">DM Sans · 400</span></div>
+        <div class="type-row"><span>Mono</span><span style="font-family:'DM Sans';font-size:.95rem;letter-spacing:.04em">JOB-2026-014</span><span style="opacity:.5;font-size:.72rem">DM Sans · 500</span></div>
+      </div>
+      <div class="reveal" style="--i:1">
+        <div class="fg-strip" style="grid-template-columns:1fr 1fr;margin-top:0">
+          <div class="chip"><b>18</b><span>bo góc chuẩn</span></div>
+          <div class="chip"><b>8px</b><span>lưới khoảng cách</span></div>
+          <div class="chip"><b>4</b><span>tỉ lệ khung</span></div>
+          <div class="chip"><b>1</b><span>hệ màu duy nhất</span></div>
+        </div>
+        <p class="sub" style="font-size:.82rem;margin-top:18px;opacity:.6">Mọi mẫu trong thư viện đều sinh từ cùng bộ token này —
+        đổi màu thương hiệu một lần là toàn bộ ấn phẩm đổi theo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var depth = [].slice.call(document.querySelectorAll('[data-depth]'));
+  var tilts = [].slice.call(document.querySelectorAll('[data-tilt]'));
+  var rots  = [].slice.call(document.querySelectorAll('[data-rot]'));
+  var cubes = [].slice.call(document.querySelectorAll('[data-cube]'));
+  var bar = document.querySelector('.progress i');
+  var raf = 0;
+
+  function scrollY(){ return window.pageYOffset || document.documentElement.scrollTop || 0; }
+
+  function frame(){
+    raf = 0;
+    var vh = window.innerHeight, y = scrollY(), i, el, r, t, d;
+
+    if (bar){
+      var max = document.body.scrollHeight - vh;
+      bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, y / max) : 0).toFixed(4) + ')';
+    }
+
+    if (!reduce){
+      for (i = 0; i < depth.length; i++){
+        el = depth[i]; r = el.getBoundingClientRect();
+        if (r.bottom < -240 || r.top > vh + 240) continue;
+        t = (r.top + r.height / 2 - vh / 2) / vh;
+        d = parseFloat(el.getAttribute('data-depth')) || 0;
+        el.style.transform = 'translate3d(0,' + (-t * d * 70).toFixed(2) + 'px,' + (t * d * 120).toFixed(2) + 'px)';
+      }
+      for (i = 0; i < tilts.length; i++){
+        el = tilts[i]; r = el.getBoundingClientRect();
+        if (r.bottom < -300 || r.top > vh + 300) continue;
+        t = (r.top + r.height / 2 - vh / 2) / vh;
+        d = parseFloat(el.getAttribute('data-tilt')) || 12;
+        el.style.transform = 'perspective(1200px) rotateY(' + (t * d).toFixed(2) + 'deg) rotateX(' + (t * d * 0.3).toFixed(2) + 'deg)';
+      }
+      for (i = 0; i < rots.length; i++){
+        el = rots[i]; r = el.getBoundingClientRect();
+        if (r.bottom < -300 || r.top > vh + 300) continue;
+        t = (r.top + r.height / 2 - vh / 2) / vh;
+        d = parseFloat(el.getAttribute('data-rot')) || 34;
+        el.style.transform = 'rotateY(' + (t * d).toFixed(2) + 'deg) rotateX(' + (t * d * 0.22).toFixed(2) + 'deg)';
+      }
+      for (i = 0; i < cubes.length; i++){
+        el = cubes[i];
+        var host = el.parentElement, hr = host.getBoundingClientRect();
+        var p = Math.min(1, Math.max(0, (vh * 0.85 - hr.top) / (hr.height + vh * 0.55)));
+        var steps = parseFloat(el.getAttribute('data-cube')) || 4;
+        el.style.transform = 'translateZ(-160px) rotateY(' + (-p * steps * 90).toFixed(2) + 'deg) rotateX(' + (Math.sin(p * 3.14) * 6).toFixed(2) + 'deg)';
+      }
+      [].forEach.call(document.querySelectorAll('[data-horiz]'), function(sec){
+        var track = sec.querySelector('.track'); if (!track) return;
+        var sr = sec.getBoundingClientRect();
+        var p = Math.min(1, Math.max(0, -sr.top / Math.max(1, sr.height - vh)));
+        var dist = Math.max(0, track.scrollWidth - window.innerWidth + 40);
+        track.style.transform = 'translate3d(' + (-p * dist).toFixed(1) + 'px,0,0)';
+        for (var k = 0; k < track.children.length; k++){
+          var off = Math.abs(p - k / Math.max(1, track.children.length - 1));
+          track.children[k].style.transform = 'translateZ(' + (-off * 150).toFixed(1) + 'px) rotateY(' + ((0.4 - p) * 26).toFixed(2) + 'deg)';
+        }
+      });
+    }
+  }
+
+  function onScroll(){ if (!raf) raf = requestAnimationFrame(frame); }
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', onScroll);
+  frame();
+
+  if ('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.14, rootMargin: '0px 0px -6% 0px' });
+    [].forEach.call(document.querySelectorAll('.reveal'), function(el, n){
+      if (!el.style.getPropertyValue('--i') && el.parentElement && el.parentElement.children.length > 1){
+        var idx = [].indexOf.call(el.parentElement.children, el);
+        el.style.setProperty('--i', idx > 8 ? 8 : idx);
+      }
+      io.observe(el);
+    });
+
+    var counted = new WeakSet();
+    var io2 = new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if (!e.isIntersecting || counted.has(e.target)) return;
+        counted.add(e.target);
+        var node = e.target, target = parseFloat(node.getAttribute('data-count')) || 0;
+        var suffix = node.getAttribute('data-suffix') || '', dec = (String(target).split('.')[1] || '').length;
+        var t0 = performance.now(), dur = 1300;
+        (function tick(now){
+          var p = Math.min(1, (now - t0) / dur), ease = 1 - Math.pow(1 - p, 3);
+          node.textContent = (target * ease).toFixed(dec) + suffix;
+          if (p < 1) requestAnimationFrame(tick);
+        })(t0);
+      });
+    }, { threshold: 0.5 });
+    [].forEach.call(document.querySelectorAll('[data-count]'), function(el){ io2.observe(el); });
+  }
+
+  var cur = document.querySelector('.cursor');
+  if (cur && matchMedia('(hover:hover)').matches){
+    var cx = 0, cy = 0, tx = 0, ty = 0, live = false;
+    addEventListener('pointermove', function(e){
+      tx = e.clientX; ty = e.clientY;
+      if (!live){ live = true; loop(); }
+    }, { passive: true });
+    function loop(){
+      cx += (tx - cx) * 0.18; cy += (ty - cy) * 0.18;
+      cur.style.left = cx + 'px'; cur.style.top = cy + 'px';
+      if (Math.abs(tx - cx) + Math.abs(ty - cy) > 0.4) requestAnimationFrame(loop); else live = false;
+    }
+    [].forEach.call(document.querySelectorAll('a,button,.card,.tile'), function(el){
+      el.addEventListener('pointerenter', function(){ cur.classList.add('big'); });
+      el.addEventListener('pointerleave', function(){ cur.classList.remove('big'); });
+    });
+  }
+})();
+</script>
+
+</body>
+</html>

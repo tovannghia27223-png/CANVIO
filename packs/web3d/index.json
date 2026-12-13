@@ -1,0 +1,2252 @@
+[
+ {
+  "id": "portfolio-giay-muc",
+  "title": "Portfolio 3D · giay muc",
+  "desc": "Trang portfolio cá nhân: hero nghiêng 3D, dự án trôi theo cuộn, số liệu bật lên.",
+  "design": "portfolio",
+  "palette": "giay-muc",
+  "colors": [
+   "#F5F2EC",
+   "#14110F",
+   "#1E3B2F",
+   "#C9A46A"
+  ],
+  "file": "web3d/portfolio-giay-muc.html",
+  "tags": [
+   "portfolio",
+   "3d",
+   "scroll",
+   "web"
+  ]
+ },
+ {
+  "id": "portfolio-bien-dem",
+  "title": "Portfolio 3D · bien dem",
+  "desc": "Trang portfolio cá nhân: hero nghiêng 3D, dự án trôi theo cuộn, số liệu bật lên.",
+  "design": "portfolio",
+  "palette": "bien-dem",
+  "colors": [
+   "#EEF0EE",
+   "#17201E",
+   "#2F5D50",
+   "#A9B8B0"
+  ],
+  "file": "web3d/portfolio-bien-dem.html",
+  "tags": [
+   "portfolio",
+   "3d",
+   "scroll",
+   "web"
+  ]
+ },
+ {
+  "id": "portfolio-rung-thong",
+  "title": "Portfolio 3D · rung thong",
+  "desc": "Trang portfolio cá nhân: hero nghiêng 3D, dự án trôi theo cuộn, số liệu bật lên.",
+  "design": "portfolio",
+  "palette": "rung-thong",
+  "colors": [
+   "#F1F0E8",
+   "#1A211C",
+   "#1E3B2F",
+   "#B79A62"
+  ],
+  "file": "web3d/portfolio-rung-thong.html",
+  "tags": [
+   "portfolio",
+   "3d",
+   "scroll",
+   "web"
+  ]
+ },
+ {
+  "id": "portfolio-ruou-vang",
+  "title": "Portfolio 3D · ruou vang",
+  "desc": "Trang portfolio cá nhân: hero nghiêng 3D, dự án trôi theo cuộn, số liệu bật lên.",
+  "design": "portfolio",
+  "palette": "ruou-vang",
+  "colors": [
+   "#F5EEEA",
+   "#2A1517",
+   "#7A2E34",
+   "#C9A46A"
+  ],
+  "file": "web3d/portfolio-ruou-vang.html",
+  "tags": [
+   "portfolio",
+   "3d",
+   "scroll",
+   "web"
+  ]
+ },
+ {
+  "id": "portfolio-than-chi",
+  "title": "Portfolio 3D · than chi",
+  "desc": "Trang portfolio cá nhân: hero nghiêng 3D, dự án trôi theo cuộn, số liệu bật lên.",
+  "design": "portfolio",
+  "palette": "than-chi",
+  "colors": [
+   "#F4F3F1",
+   "#1B1B1A",
+   "#8A6A3B",
+   "#9C9A94"
+  ],
+  "file": "web3d/portfolio-than-chi.html",
+  "tags": [
+   "portfolio",
+   "3d",
+   "scroll",
+   "web"
+  ]
+ },
+ {
+  "id": "portfolio-ngoc-lam",
+  "title": "Portfolio 3D · ngoc lam",
+  "desc": "Trang portfolio cá nhân: hero nghiêng 3D, dự án trôi theo cuộn, số liệu bật lên.",
+  "design": "portfolio",
+  "palette": "ngoc-lam",
+  "colors": [
+   "#EFF2EF",
+   "#12261F",
+   "#2E6B5A",
+   "#C2B48F"
+  ],
+  "file": "web3d/portfolio-ngoc-lam.html",
+  "tags": [
+   "portfolio",
+   "3d",
+   "scroll",
+   "web"
+  ]
+ },
+ {
+  "id": "tuyen-dung-giay-muc",
+  "title": "Landing tuyển dụng 3D · giay muc",
+  "desc": "Landing tuyển dụng có ảnh thật, thẻ lợi ích nghiêng 3D và CTA nổi.",
+  "design": "tuyen-dung",
+  "palette": "giay-muc",
+  "colors": [
+   "#F5F2EC",
+   "#14110F",
+   "#1E3B2F",
+   "#C9A46A"
+  ],
+  "file": "web3d/tuyen-dung-giay-muc.html",
+  "tags": [
+   "tuyen-dung",
+   "3d",
+   "scroll",
+   "web"
+  ]
+ },
+ {
+  "id": "tuyen-dung-bien-dem",
+  "title": "Landing tuyển dụng 3D · bien dem",
+  "desc": "Landing tuyển dụng có ảnh thật, thẻ lợi ích nghiêng 3D và CTA nổi.",
+  "design": "tuyen-dung",
+  "palette": "bien-dem",
+  "colors": [
+   "#EEF0EE",
+   "#17201E",
+   "#2F5D50",
+   "#A9B8B0"
+  ],
+  "file": "web3d/tuyen-dung-bien-dem.html",
+  "tags": [
+   "tuyen-dung",
+   "3d",
+   "scroll",
+   "web"
+  ]
+ },
+ {
+  "id": "tuyen-dung-rung-thong",
+  "title": "Landing tuyển dụng 3D · rung thong",
+  "desc": "Landing tuyển dụng có ảnh thật, thẻ lợi ích nghiêng 3D và CTA nổi.",
+  "design": "tuyen-dung",
+  "palette": "rung-thong",
+  "colors": [
+   "#F1F0E8",
+   "#1A211C",
+   "#1E3B2F",
+   "#B79A62"
+  ],
+  "file": "web3d/tuyen-dung-rung-thong.html",
+  "tags": [
+   "tuyen-dung",
+   "3d",
+   "scroll",
+   "web"
+  ]
+ },
+ {
+  "id": "tuyen-dung-ruou-vang",
+  "title": "Landing tuyển dụng 3D · ruou vang",
+  "desc": "Landing tuyển dụng có ảnh thật, thẻ lợi ích nghiêng 3D và CTA nổi.",
+  "design": "tuyen-dung",
+  "palette": "ruou-vang",
+  "colors": [
+   "#F5EEEA",
+   "#2A1517",
+   "#7A2E34",
+   "#C9A46A"
+  ],
+  "file": "web3d/tuyen-dung-ruou-vang.html",
+  "tags": [
+   "tuyen-dung",
+   "3d",
+   "scroll",
+   "web"
+  ]
+ },
+ {
+  "id": "tuyen-dung-than-chi",
+  "title": "Landing tuyển dụng 3D · than chi",
+  "desc": "Landing tuyển dụng có ảnh thật, thẻ lợi ích nghiêng 3D và CTA nổi.",
+  "design": "tuyen-dung",
+  "palette": "than-chi",
+  "colors": [
+   "#F4F3F1",
+   "#1B1B1A",
+   "#8A6A3B",
+   "#9C9A94"
+  ],
+  "file": "web3d/tuyen-dung-than-chi.html",
+  "tags": [
+   "tuyen-dung",
+   "3d",
+   "scroll",
+   "web"
+  ]
+ },
+ {
+  "id": "tuyen-dung-ngoc-lam",
+  "title": "Landing tuyển dụng 3D · ngoc lam",
+  "desc": "Landing tuyển dụng có ảnh thật, thẻ lợi ích nghiêng 3D và CTA nổi.",
+  "design": "tuyen-dung",
+  "palette": "ngoc-lam",
+  "colors": [
+   "#EFF2EF",
+   "#12261F",
+   "#2E6B5A",
+   "#C2B48F"
+  ],
+  "file": "web3d/tuyen-dung-ngoc-lam.html",
+  "tags": [
+   "tuyen-dung",
+   "3d",
+   "scroll",
+   "web"
+  ]
+ },
+ {
+  "id": "gallery-giay-muc",
+  "title": "Gallery cuộn ngang 3D · giay muc",
+  "desc": "Cuộn dọc biến thành dải ảnh chạy ngang trong không gian 3D — dùng cho album sự kiện.",
+  "design": "gallery",
+  "palette": "giay-muc",
+  "colors": [
+   "#F5F2EC",
+   "#14110F",
+   "#1E3B2F",
+   "#C9A46A"
+  ],
+  "file": "web3d/gallery-giay-muc.html",
+  "tags": [
+   "gallery",
+   "3d",
+   "scroll",
+   "web"
+  ]
+ },
+ {
+  "id": "gallery-bien-dem",
+  "title": "Gallery cuộn ngang 3D · bien dem",
+  "desc": "Cuộn dọc biến thành dải ảnh chạy ngang trong không gian 3D — dùng cho album sự kiện.",
+  "design": "gallery",
+  "palette": "bien-dem",
+  "colors": [
+   "#EEF0EE",
+   "#17201E",
+   "#2F5D50",
+   "#A9B8B0"
+  ],
+  "file": "web3d/gallery-bien-dem.html",
+  "tags": [
+   "gallery",
+   "3d",
+   "scroll",
+   "web"
+  ]
+ },
+ {
+  "id": "gallery-rung-thong",
+  "title": "Gallery cuộn ngang 3D · rung thong",
+  "desc": "Cuộn dọc biến thành dải ảnh chạy ngang trong không gian 3D — dùng cho album sự kiện.",
+  "design": "gallery",
+  "palette": "rung-thong",
+  "colors": [
+   "#F1F0E8",
+   "#1A211C",
+   "#1E3B2F",
+   "#B79A62"
+  ],
+  "file": "web3d/gallery-rung-thong.html",
+  "tags": [
+   "gallery",
+   "3d",
+   "scroll",
+   "web"
+  ]
+ },
+ {
+  "id": "gallery-ruou-vang",
+  "title": "Gallery cuộn ngang 3D · ruou vang",
+  "desc": "Cuộn dọc biến thành dải ảnh chạy ngang trong không gian 3D — dùng cho album sự kiện.",
+  "design": "gallery",
+  "palette": "ruou-vang",
+  "colors": [
+   "#F5EEEA",
+   "#2A1517",
+   "#7A2E34",
+   "#C9A46A"
+  ],
+  "file": "web3d/gallery-ruou-vang.html",
+  "tags": [
+   "gallery",
+   "3d",
+   "scroll",
+   "web"
+  ]
+ },
+ {
+  "id": "gallery-than-chi",
+  "title": "Gallery cuộn ngang 3D · than chi",
+  "desc": "Cuộn dọc biến thành dải ảnh chạy ngang trong không gian 3D — dùng cho album sự kiện.",
+  "design": "gallery",
+  "palette": "than-chi",
+  "colors": [
+   "#F4F3F1",
+   "#1B1B1A",
+   "#8A6A3B",
+   "#9C9A94"
+  ],
+  "file": "web3d/gallery-than-chi.html",
+  "tags": [
+   "gallery",
+   "3d",
+   "scroll",
+   "web"
+  ]
+ },
+ {
+  "id": "gallery-ngoc-lam",
+  "title": "Gallery cuộn ngang 3D · ngoc lam",
+  "desc": "Cuộn dọc biến thành dải ảnh chạy ngang trong không gian 3D — dùng cho album sự kiện.",
+  "design": "gallery",
+  "palette": "ngoc-lam",
+  "colors": [
+   "#EFF2EF",
+   "#12261F",
+   "#2E6B5A",
+   "#C2B48F"
+  ],
+  "file": "web3d/gallery-ngoc-lam.html",
+  "tags": [
+   "gallery",
+   "3d",
+   "scroll",
+   "web"
+  ]
+ },
+ {
+  "id": "van-hoa-giay-muc",
+  "title": "Văn hoá công ty 3D · giay muc",
+  "desc": "Trang văn hoá với ảnh lớn parallax, khối chữ trượt và dải số liệu.",
+  "design": "van-hoa",
+  "palette": "giay-muc",
+  "colors": [
+   "#F5F2EC",
+   "#14110F",
+   "#1E3B2F",
+   "#C9A46A"
+  ],
+  "file": "web3d/van-hoa-giay-muc.html",
+  "tags": [
+   "van-hoa",
+   "3d",
+   "scroll",
+   "web"
+  ]
+ },
+ {
+  "id": "van-hoa-bien-dem",
+  "title": "Văn hoá công ty 3D · bien dem",
+  "desc": "Trang văn hoá với ảnh lớn parallax, khối chữ trượt và dải số liệu.",
+  "design": "van-hoa",
+  "palette": "bien-dem",
+  "colors": [
+   "#EEF0EE",
+   "#17201E",
+   "#2F5D50",
+   "#A9B8B0"
+  ],
+  "file": "web3d/van-hoa-bien-dem.html",
+  "tags": [
+   "van-hoa",
+   "3d",
+   "scroll",
+   "web"
+  ]
+ },
+ {
+  "id": "van-hoa-rung-thong",
+  "title": "Văn hoá công ty 3D · rung thong",
+  "desc": "Trang văn hoá với ảnh lớn parallax, khối chữ trượt và dải số liệu.",
+  "design": "van-hoa",
+  "palette": "rung-thong",
+  "colors": [
+   "#F1F0E8",
+   "#1A211C",
+   "#1E3B2F",
+   "#B79A62"
+  ],
+  "file": "web3d/van-hoa-rung-thong.html",
+  "tags": [
+   "van-hoa",
+   "3d",
+   "scroll",
+   "web"
+  ]
+ },
+ {
+  "id": "van-hoa-ruou-vang",
+  "title": "Văn hoá công ty 3D · ruou vang",
+  "desc": "Trang văn hoá với ảnh lớn parallax, khối chữ trượt và dải số liệu.",
+  "design": "van-hoa",
+  "palette": "ruou-vang",
+  "colors": [
+   "#F5EEEA",
+   "#2A1517",
+   "#7A2E34",
+   "#C9A46A"
+  ],
+  "file": "web3d/van-hoa-ruou-vang.html",
+  "tags": [
+   "van-hoa",
+   "3d",
+   "scroll",
+   "web"
+  ]
+ },
+ {
+  "id": "van-hoa-than-chi",
+  "title": "Văn hoá công ty 3D · than chi",
+  "desc": "Trang văn hoá với ảnh lớn parallax, khối chữ trượt và dải số liệu.",
+  "design": "van-hoa",
+  "palette": "than-chi",
+  "colors": [
+   "#F4F3F1",
+   "#1B1B1A",
+   "#8A6A3B",
+   "#9C9A94"
+  ],
+  "file": "web3d/van-hoa-than-chi.html",
+  "tags": [
+   "van-hoa",
+   "3d",
+   "scroll",
+   "web"
+  ]
+ },
+ {
+  "id": "van-hoa-ngoc-lam",
+  "title": "Văn hoá công ty 3D · ngoc lam",
+  "desc": "Trang văn hoá với ảnh lớn parallax, khối chữ trượt và dải số liệu.",
+  "design": "van-hoa",
+  "palette": "ngoc-lam",
+  "colors": [
+   "#EFF2EF",
+   "#12261F",
+   "#2E6B5A",
+   "#C2B48F"
+  ],
+  "file": "web3d/van-hoa-ngoc-lam.html",
+  "tags": [
+   "van-hoa",
+   "3d",
+   "scroll",
+   "web"
+  ]
+ },
+ {
+  "id": "su-kien-giay-muc",
+  "title": "Sự kiện / hội thảo 3D · giay muc",
+  "desc": "Trang sự kiện: vé 3D, lịch trình trượt, diễn giả xoay nghiêng theo cuộn.",
+  "design": "su-kien",
+  "palette": "giay-muc",
+  "colors": [
+   "#F5F2EC",
+   "#14110F",
+   "#1E3B2F",
+   "#C9A46A"
+  ],
+  "file": "web3d/su-kien-giay-muc.html",
+  "tags": [
+   "su-kien",
+   "3d",
+   "scroll",
+   "web"
+  ]
+ },
+ {
+  "id": "su-kien-bien-dem",
+  "title": "Sự kiện / hội thảo 3D · bien dem",
+  "desc": "Trang sự kiện: vé 3D, lịch trình trượt, diễn giả xoay nghiêng theo cuộn.",
+  "design": "su-kien",
+  "palette": "bien-dem",
+  "colors": [
+   "#EEF0EE",
+   "#17201E",
+   "#2F5D50",
+   "#A9B8B0"
+  ],
+  "file": "web3d/su-kien-bien-dem.html",
+  "tags": [
+   "su-kien",
+   "3d",
+   "scroll",
+   "web"
+  ]
+ },
+ {
+  "id": "su-kien-rung-thong",
+  "title": "Sự kiện / hội thảo 3D · rung thong",
+  "desc": "Trang sự kiện: vé 3D, lịch trình trượt, diễn giả xoay nghiêng theo cuộn.",
+  "design": "su-kien",
+  "palette": "rung-thong",
+  "colors": [
+   "#F1F0E8",
+   "#1A211C",
+   "#1E3B2F",
+   "#B79A62"
+  ],
+  "file": "web3d/su-kien-rung-thong.html",
+  "tags": [
+   "su-kien",
+   "3d",
+   "scroll",
+   "web"
+  ]
+ },
+ {
+  "id": "su-kien-ruou-vang",
+  "title": "Sự kiện / hội thảo 3D · ruou vang",
+  "desc": "Trang sự kiện: vé 3D, lịch trình trượt, diễn giả xoay nghiêng theo cuộn.",
+  "design": "su-kien",
+  "palette": "ruou-vang",
+  "colors": [
+   "#F5EEEA",
+   "#2A1517",
+   "#7A2E34",
+   "#C9A46A"
+  ],
+  "file": "web3d/su-kien-ruou-vang.html",
+  "tags": [
+   "su-kien",
+   "3d",
+   "scroll",
+   "web"
+  ]
+ },
+ {
+  "id": "su-kien-than-chi",
+  "title": "Sự kiện / hội thảo 3D · than chi",
+  "desc": "Trang sự kiện: vé 3D, lịch trình trượt, diễn giả xoay nghiêng theo cuộn.",
+  "design": "su-kien",
+  "palette": "than-chi",
+  "colors": [
+   "#F4F3F1",
+   "#1B1B1A",
+   "#8A6A3B",
+   "#9C9A94"
+  ],
+  "file": "web3d/su-kien-than-chi.html",
+  "tags": [
+   "su-kien",
+   "3d",
+   "scroll",
+   "web"
+  ]
+ },
+ {
+  "id": "su-kien-ngoc-lam",
+  "title": "Sự kiện / hội thảo 3D · ngoc lam",
+  "desc": "Trang sự kiện: vé 3D, lịch trình trượt, diễn giả xoay nghiêng theo cuộn.",
+  "design": "su-kien",
+  "palette": "ngoc-lam",
+  "colors": [
+   "#EFF2EF",
+   "#12261F",
+   "#2E6B5A",
+   "#C2B48F"
+  ],
+  "file": "web3d/su-kien-ngoc-lam.html",
+  "tags": [
+   "su-kien",
+   "3d",
+   "scroll",
+   "web"
+  ]
+ },
+ {
+  "id": "studio3d-dem-sau",
+  "title": "Studio 3D · đêm sâu",
+  "desc": "Viewport kiểu Blender: khối hình 3D WebGL xoay theo cuộn, HUD, lưới phối cảnh, bộ render ảnh thật.",
+  "design": "studio3d",
+  "label": "Blender viewport 3D",
+  "palette": "dem-sau",
+  "colors": [
+   "#14110F",
+   "#F5F2EC",
+   "#C9A46A",
+   "#26211C"
+  ],
+  "file": "web3d/studio3d-dem-sau.html",
+  "tags": [
+   "studio3d",
+   "3d",
+   "scroll",
+   "web",
+   "hr"
+  ]
+ },
+ {
+  "id": "studio3d-hon-da",
+  "title": "Studio 3D · hòn đá",
+  "desc": "Viewport kiểu Blender: khối hình 3D WebGL xoay theo cuộn, HUD, lưới phối cảnh, bộ render ảnh thật.",
+  "design": "studio3d",
+  "label": "Blender viewport 3D",
+  "palette": "hon-da",
+  "colors": [
+   "#1C1916",
+   "#F2EDE4",
+   "#D1B07A",
+   "#2B2621"
+  ],
+  "file": "web3d/studio3d-hon-da.html",
+  "tags": [
+   "studio3d",
+   "3d",
+   "scroll",
+   "web",
+   "hr"
+  ]
+ },
+ {
+  "id": "studio3d-than-chi",
+  "title": "Studio 3D · than chì",
+  "desc": "Viewport kiểu Blender: khối hình 3D WebGL xoay theo cuộn, HUD, lưới phối cảnh, bộ render ảnh thật.",
+  "design": "studio3d",
+  "label": "Blender viewport 3D",
+  "palette": "than-chi",
+  "colors": [
+   "#F4F3F1",
+   "#1B1B1A",
+   "#8A6A3B",
+   "#9C9A94"
+  ],
+  "file": "web3d/studio3d-than-chi.html",
+  "tags": [
+   "studio3d",
+   "3d",
+   "scroll",
+   "web",
+   "hr"
+  ]
+ },
+ {
+  "id": "figma-hr-giay-muc",
+  "title": "Figma canvas · giấy mực",
+  "desc": "Bố cục kiểu Figma: toolbar, layer, artboard 3D, bảng design token cho ấn phẩm tuyển dụng.",
+  "design": "figma-hr",
+  "label": "Figma canvas",
+  "palette": "giay-muc",
+  "colors": [
+   "#F5F2EC",
+   "#14110F",
+   "#1E3B2F",
+   "#C9A46A"
+  ],
+  "file": "web3d/figma-hr-giay-muc.html",
+  "tags": [
+   "figma-hr",
+   "3d",
+   "scroll",
+   "web",
+   "hr"
+  ]
+ },
+ {
+  "id": "figma-hr-bien-dem",
+  "title": "Figma canvas · biển đêm",
+  "desc": "Bố cục kiểu Figma: toolbar, layer, artboard 3D, bảng design token cho ấn phẩm tuyển dụng.",
+  "design": "figma-hr",
+  "label": "Figma canvas",
+  "palette": "bien-dem",
+  "colors": [
+   "#EEF0EE",
+   "#17201E",
+   "#2F5D50",
+   "#A9B8B0"
+  ],
+  "file": "web3d/figma-hr-bien-dem.html",
+  "tags": [
+   "figma-hr",
+   "3d",
+   "scroll",
+   "web",
+   "hr"
+  ]
+ },
+ {
+  "id": "figma-hr-ngoc-lam",
+  "title": "Figma canvas · ngọc lam",
+  "desc": "Bố cục kiểu Figma: toolbar, layer, artboard 3D, bảng design token cho ấn phẩm tuyển dụng.",
+  "design": "figma-hr",
+  "label": "Figma canvas",
+  "palette": "ngoc-lam",
+  "colors": [
+   "#EFF2EF",
+   "#12261F",
+   "#2E6B5A",
+   "#C2B48F"
+  ],
+  "file": "web3d/figma-hr-ngoc-lam.html",
+  "tags": [
+   "figma-hr",
+   "3d",
+   "scroll",
+   "web",
+   "hr"
+  ]
+ },
+ {
+  "id": "figma-hr-than-chi",
+  "title": "Figma canvas · than chì",
+  "desc": "Bố cục kiểu Figma: toolbar, layer, artboard 3D, bảng design token cho ấn phẩm tuyển dụng.",
+  "design": "figma-hr",
+  "label": "Figma canvas",
+  "palette": "than-chi",
+  "colors": [
+   "#F4F3F1",
+   "#1B1B1A",
+   "#8A6A3B",
+   "#9C9A94"
+  ],
+  "file": "web3d/figma-hr-than-chi.html",
+  "tags": [
+   "figma-hr",
+   "3d",
+   "scroll",
+   "web",
+   "hr"
+  ]
+ },
+ {
+  "id": "career-ring-giay-muc",
+  "title": "Vòng ảnh 3D · giấy mực",
+  "desc": "Vòng ảnh trụ tròn xoay theo cuộn, ảnh thật đóng gói sẵn, dùng cho hero và trang văn hoá.",
+  "design": "career-ring",
+  "label": "Vòng ảnh 3D",
+  "palette": "giay-muc",
+  "colors": [
+   "#F5F2EC",
+   "#14110F",
+   "#1E3B2F",
+   "#C9A46A"
+  ],
+  "file": "web3d/career-ring-giay-muc.html",
+  "tags": [
+   "career-ring",
+   "3d",
+   "scroll",
+   "web",
+   "hr"
+  ]
+ },
+ {
+  "id": "career-ring-rung-thong",
+  "title": "Vòng ảnh 3D · rừng thông",
+  "desc": "Vòng ảnh trụ tròn xoay theo cuộn, ảnh thật đóng gói sẵn, dùng cho hero và trang văn hoá.",
+  "design": "career-ring",
+  "label": "Vòng ảnh 3D",
+  "palette": "rung-thong",
+  "colors": [
+   "#F1F0E8",
+   "#1A211C",
+   "#1E3B2F",
+   "#B79A62"
+  ],
+  "file": "web3d/career-ring-rung-thong.html",
+  "tags": [
+   "career-ring",
+   "3d",
+   "scroll",
+   "web",
+   "hr"
+  ]
+ },
+ {
+  "id": "career-ring-ruou-vang",
+  "title": "Vòng ảnh 3D · rượu vang",
+  "desc": "Vòng ảnh trụ tròn xoay theo cuộn, ảnh thật đóng gói sẵn, dùng cho hero và trang văn hoá.",
+  "design": "career-ring",
+  "label": "Vòng ảnh 3D",
+  "palette": "ruou-vang",
+  "colors": [
+   "#F5EEEA",
+   "#2A1517",
+   "#7A2E34",
+   "#C9A46A"
+  ],
+  "file": "web3d/career-ring-ruou-vang.html",
+  "tags": [
+   "career-ring",
+   "3d",
+   "scroll",
+   "web",
+   "hr"
+  ]
+ },
+ {
+  "id": "career-ring-ngoc-lam",
+  "title": "Vòng ảnh 3D · ngọc lam",
+  "desc": "Vòng ảnh trụ tròn xoay theo cuộn, ảnh thật đóng gói sẵn, dùng cho hero và trang văn hoá.",
+  "design": "career-ring",
+  "label": "Vòng ảnh 3D",
+  "palette": "ngoc-lam",
+  "colors": [
+   "#EFF2EF",
+   "#12261F",
+   "#2E6B5A",
+   "#C2B48F"
+  ],
+  "file": "web3d/career-ring-ngoc-lam.html",
+  "tags": [
+   "career-ring",
+   "3d",
+   "scroll",
+   "web",
+   "hr"
+  ]
+ },
+ {
+  "id": "career-ring-dem-sau",
+  "title": "Vòng ảnh 3D · đêm sâu",
+  "desc": "Vòng ảnh trụ tròn xoay theo cuộn, ảnh thật đóng gói sẵn, dùng cho hero và trang văn hoá.",
+  "design": "career-ring",
+  "label": "Vòng ảnh 3D",
+  "palette": "dem-sau",
+  "colors": [
+   "#14110F",
+   "#F5F2EC",
+   "#C9A46A",
+   "#26211C"
+  ],
+  "file": "web3d/career-ring-dem-sau.html",
+  "tags": [
+   "career-ring",
+   "3d",
+   "scroll",
+   "web",
+   "hr"
+  ]
+ },
+ {
+  "id": "job-deck-bien-dem",
+  "title": "Bộ bài vị trí · biển đêm",
+  "desc": "Thẻ tin tuyển dụng xếp lớp mở dần theo cuộn, kèm danh sách vị trí và thanh tiến độ.",
+  "design": "job-deck",
+  "label": "Bộ bài tuyển dụng",
+  "palette": "bien-dem",
+  "colors": [
+   "#EEF0EE",
+   "#17201E",
+   "#2F5D50",
+   "#A9B8B0"
+  ],
+  "file": "web3d/job-deck-bien-dem.html",
+  "tags": [
+   "job-deck",
+   "3d",
+   "scroll",
+   "web",
+   "hr"
+  ]
+ },
+ {
+  "id": "job-deck-than-chi",
+  "title": "Bộ bài vị trí · than chì",
+  "desc": "Thẻ tin tuyển dụng xếp lớp mở dần theo cuộn, kèm danh sách vị trí và thanh tiến độ.",
+  "design": "job-deck",
+  "label": "Bộ bài tuyển dụng",
+  "palette": "than-chi",
+  "colors": [
+   "#F4F3F1",
+   "#1B1B1A",
+   "#8A6A3B",
+   "#9C9A94"
+  ],
+  "file": "web3d/job-deck-than-chi.html",
+  "tags": [
+   "job-deck",
+   "3d",
+   "scroll",
+   "web",
+   "hr"
+  ]
+ },
+ {
+  "id": "job-deck-hon-da",
+  "title": "Bộ bài vị trí · hòn đá",
+  "desc": "Thẻ tin tuyển dụng xếp lớp mở dần theo cuộn, kèm danh sách vị trí và thanh tiến độ.",
+  "design": "job-deck",
+  "label": "Bộ bài tuyển dụng",
+  "palette": "hon-da",
+  "colors": [
+   "#1C1916",
+   "#F2EDE4",
+   "#D1B07A",
+   "#2B2621"
+  ],
+  "file": "web3d/job-deck-hon-da.html",
+  "tags": [
+   "job-deck",
+   "3d",
+   "scroll",
+   "web",
+   "hr"
+  ]
+ },
+ {
+  "id": "job-deck-giay-muc",
+  "title": "Bộ bài vị trí · giấy mực",
+  "desc": "Thẻ tin tuyển dụng xếp lớp mở dần theo cuộn, kèm danh sách vị trí và thanh tiến độ.",
+  "design": "job-deck",
+  "label": "Bộ bài tuyển dụng",
+  "palette": "giay-muc",
+  "colors": [
+   "#F5F2EC",
+   "#14110F",
+   "#1E3B2F",
+   "#C9A46A"
+  ],
+  "file": "web3d/job-deck-giay-muc.html",
+  "tags": [
+   "job-deck",
+   "3d",
+   "scroll",
+   "web",
+   "hr"
+  ]
+ },
+ {
+  "id": "culture-cinema-ruou-vang",
+  "title": "Văn hoá · rượu vang",
+  "desc": "Khung hình điện ảnh letterbox, ảnh lớn parallax, chương truyện và trích dẫn cỡ lớn.",
+  "design": "culture-cinema",
+  "label": "Điện ảnh parallax",
+  "palette": "ruou-vang",
+  "colors": [
+   "#F5EEEA",
+   "#2A1517",
+   "#7A2E34",
+   "#C9A46A"
+  ],
+  "file": "web3d/culture-cinema-ruou-vang.html",
+  "tags": [
+   "culture-cinema",
+   "3d",
+   "scroll",
+   "web",
+   "hr"
+  ]
+ },
+ {
+  "id": "culture-cinema-than-chi",
+  "title": "Văn hoá · than chì",
+  "desc": "Khung hình điện ảnh letterbox, ảnh lớn parallax, chương truyện và trích dẫn cỡ lớn.",
+  "design": "culture-cinema",
+  "label": "Điện ảnh parallax",
+  "palette": "than-chi",
+  "colors": [
+   "#F4F3F1",
+   "#1B1B1A",
+   "#8A6A3B",
+   "#9C9A94"
+  ],
+  "file": "web3d/culture-cinema-than-chi.html",
+  "tags": [
+   "culture-cinema",
+   "3d",
+   "scroll",
+   "web",
+   "hr"
+  ]
+ },
+ {
+  "id": "culture-cinema-dem-sau",
+  "title": "Văn hoá · đêm sâu",
+  "desc": "Khung hình điện ảnh letterbox, ảnh lớn parallax, chương truyện và trích dẫn cỡ lớn.",
+  "design": "culture-cinema",
+  "label": "Điện ảnh parallax",
+  "palette": "dem-sau",
+  "colors": [
+   "#14110F",
+   "#F5F2EC",
+   "#C9A46A",
+   "#26211C"
+  ],
+  "file": "web3d/culture-cinema-dem-sau.html",
+  "tags": [
+   "culture-cinema",
+   "3d",
+   "scroll",
+   "web",
+   "hr"
+  ]
+ },
+ {
+  "id": "culture-cinema-rung-thong",
+  "title": "Văn hoá · rừng thông",
+  "desc": "Khung hình điện ảnh letterbox, ảnh lớn parallax, chương truyện và trích dẫn cỡ lớn.",
+  "design": "culture-cinema",
+  "label": "Điện ảnh parallax",
+  "palette": "rung-thong",
+  "colors": [
+   "#F1F0E8",
+   "#1A211C",
+   "#1E3B2F",
+   "#B79A62"
+  ],
+  "file": "web3d/culture-cinema-rung-thong.html",
+  "tags": [
+   "culture-cinema",
+   "3d",
+   "scroll",
+   "web",
+   "hr"
+  ]
+ },
+ {
+  "id": "team-grid-ngoc-lam",
+  "title": "Lưới đội ngũ 3D · ngọc lam",
+  "desc": "Lưới ảnh đội ngũ nghiêng 3D, chạy chữ tên, ba biến thể dùng cho web và slide.",
+  "design": "team-grid",
+  "label": "Lưới đội ngũ 3D",
+  "palette": "ngoc-lam",
+  "colors": [
+   "#EFF2EF",
+   "#12261F",
+   "#2E6B5A",
+   "#C2B48F"
+  ],
+  "file": "web3d/team-grid-ngoc-lam.html",
+  "tags": [
+   "team-grid",
+   "3d",
+   "scroll",
+   "web",
+   "hr"
+  ]
+ },
+ {
+  "id": "team-grid-giay-muc",
+  "title": "Lưới đội ngũ 3D · giấy mực",
+  "desc": "Lưới ảnh đội ngũ nghiêng 3D, chạy chữ tên, ba biến thể dùng cho web và slide.",
+  "design": "team-grid",
+  "label": "Lưới đội ngũ 3D",
+  "palette": "giay-muc",
+  "colors": [
+   "#F5F2EC",
+   "#14110F",
+   "#1E3B2F",
+   "#C9A46A"
+  ],
+  "file": "web3d/team-grid-giay-muc.html",
+  "tags": [
+   "team-grid",
+   "3d",
+   "scroll",
+   "web",
+   "hr"
+  ]
+ },
+ {
+  "id": "team-grid-hon-da",
+  "title": "Lưới đội ngũ 3D · hòn đá",
+  "desc": "Lưới ảnh đội ngũ nghiêng 3D, chạy chữ tên, ba biến thể dùng cho web và slide.",
+  "design": "team-grid",
+  "label": "Lưới đội ngũ 3D",
+  "palette": "hon-da",
+  "colors": [
+   "#1C1916",
+   "#F2EDE4",
+   "#D1B07A",
+   "#2B2621"
+  ],
+  "file": "web3d/team-grid-hon-da.html",
+  "tags": [
+   "team-grid",
+   "3d",
+   "scroll",
+   "web",
+   "hr"
+  ]
+ },
+ {
+  "id": "team-grid-bien-dem",
+  "title": "Lưới đội ngũ 3D · biển đêm",
+  "desc": "Lưới ảnh đội ngũ nghiêng 3D, chạy chữ tên, ba biến thể dùng cho web và slide.",
+  "design": "team-grid",
+  "label": "Lưới đội ngũ 3D",
+  "palette": "bien-dem",
+  "colors": [
+   "#EEF0EE",
+   "#17201E",
+   "#2F5D50",
+   "#A9B8B0"
+  ],
+  "file": "web3d/team-grid-bien-dem.html",
+  "tags": [
+   "team-grid",
+   "3d",
+   "scroll",
+   "web",
+   "hr"
+  ]
+ },
+ {
+  "id": "onboarding-cube-dem-sau",
+  "title": "Onboarding · đêm sâu",
+  "desc": "Khối lập phương 3D xoay theo cuộn, bốn mặt là bốn mốc onboarding 90 ngày.",
+  "design": "onboarding-cube",
+  "label": "Khối lập phương 3D",
+  "palette": "dem-sau",
+  "colors": [
+   "#14110F",
+   "#F5F2EC",
+   "#C9A46A",
+   "#26211C"
+  ],
+  "file": "web3d/onboarding-cube-dem-sau.html",
+  "tags": [
+   "onboarding-cube",
+   "3d",
+   "scroll",
+   "web",
+   "hr"
+  ]
+ },
+ {
+  "id": "onboarding-cube-bien-dem",
+  "title": "Onboarding · biển đêm",
+  "desc": "Khối lập phương 3D xoay theo cuộn, bốn mặt là bốn mốc onboarding 90 ngày.",
+  "design": "onboarding-cube",
+  "label": "Khối lập phương 3D",
+  "palette": "bien-dem",
+  "colors": [
+   "#EEF0EE",
+   "#17201E",
+   "#2F5D50",
+   "#A9B8B0"
+  ],
+  "file": "web3d/onboarding-cube-bien-dem.html",
+  "tags": [
+   "onboarding-cube",
+   "3d",
+   "scroll",
+   "web",
+   "hr"
+  ]
+ },
+ {
+  "id": "onboarding-cube-rung-thong",
+  "title": "Onboarding · rừng thông",
+  "desc": "Khối lập phương 3D xoay theo cuộn, bốn mặt là bốn mốc onboarding 90 ngày.",
+  "design": "onboarding-cube",
+  "label": "Khối lập phương 3D",
+  "palette": "rung-thong",
+  "colors": [
+   "#F1F0E8",
+   "#1A211C",
+   "#1E3B2F",
+   "#B79A62"
+  ],
+  "file": "web3d/onboarding-cube-rung-thong.html",
+  "tags": [
+   "onboarding-cube",
+   "3d",
+   "scroll",
+   "web",
+   "hr"
+  ]
+ },
+ {
+  "id": "metrics3d-than-chi",
+  "title": "People analytics · than chì",
+  "desc": "Cột biểu đồ đứng trên mặt phẳng 3D, số liệu đếm thật, dùng chiếu báo cáo nhân sự.",
+  "design": "metrics3d",
+  "label": "Biểu đồ 3D",
+  "palette": "than-chi",
+  "colors": [
+   "#F4F3F1",
+   "#1B1B1A",
+   "#8A6A3B",
+   "#9C9A94"
+  ],
+  "file": "web3d/metrics3d-than-chi.html",
+  "tags": [
+   "metrics3d",
+   "3d",
+   "scroll",
+   "web",
+   "hr"
+  ]
+ },
+ {
+  "id": "metrics3d-rung-thong",
+  "title": "People analytics · rừng thông",
+  "desc": "Cột biểu đồ đứng trên mặt phẳng 3D, số liệu đếm thật, dùng chiếu báo cáo nhân sự.",
+  "design": "metrics3d",
+  "label": "Biểu đồ 3D",
+  "palette": "rung-thong",
+  "colors": [
+   "#F1F0E8",
+   "#1A211C",
+   "#1E3B2F",
+   "#B79A62"
+  ],
+  "file": "web3d/metrics3d-rung-thong.html",
+  "tags": [
+   "metrics3d",
+   "3d",
+   "scroll",
+   "web",
+   "hr"
+  ]
+ },
+ {
+  "id": "metrics3d-dem-sau",
+  "title": "People analytics · đêm sâu",
+  "desc": "Cột biểu đồ đứng trên mặt phẳng 3D, số liệu đếm thật, dùng chiếu báo cáo nhân sự.",
+  "design": "metrics3d",
+  "label": "Biểu đồ 3D",
+  "palette": "dem-sau",
+  "colors": [
+   "#14110F",
+   "#F5F2EC",
+   "#C9A46A",
+   "#26211C"
+  ],
+  "file": "web3d/metrics3d-dem-sau.html",
+  "tags": [
+   "metrics3d",
+   "3d",
+   "scroll",
+   "web",
+   "hr"
+  ]
+ },
+ {
+  "id": "metrics3d-ngoc-lam",
+  "title": "People analytics · ngọc lam",
+  "desc": "Cột biểu đồ đứng trên mặt phẳng 3D, số liệu đếm thật, dùng chiếu báo cáo nhân sự.",
+  "design": "metrics3d",
+  "label": "Biểu đồ 3D",
+  "palette": "ngoc-lam",
+  "colors": [
+   "#EFF2EF",
+   "#12261F",
+   "#2E6B5A",
+   "#C2B48F"
+  ],
+  "file": "web3d/metrics3d-ngoc-lam.html",
+  "tags": [
+   "metrics3d",
+   "3d",
+   "scroll",
+   "web",
+   "hr"
+  ]
+ },
+ {
+  "id": "timeline-z-giay-muc",
+  "title": "Timeline 3D · giấy mực",
+  "desc": "Dòng thời gian trượt theo trục Z, mỗi mốc kèm ảnh thật và đoạn kể ngắn.",
+  "design": "timeline-z",
+  "label": "Timeline trục Z",
+  "palette": "giay-muc",
+  "colors": [
+   "#F5F2EC",
+   "#14110F",
+   "#1E3B2F",
+   "#C9A46A"
+  ],
+  "file": "web3d/timeline-z-giay-muc.html",
+  "tags": [
+   "timeline-z",
+   "3d",
+   "scroll",
+   "web",
+   "hr"
+  ]
+ },
+ {
+  "id": "timeline-z-ruou-vang",
+  "title": "Timeline 3D · rượu vang",
+  "desc": "Dòng thời gian trượt theo trục Z, mỗi mốc kèm ảnh thật và đoạn kể ngắn.",
+  "design": "timeline-z",
+  "label": "Timeline trục Z",
+  "palette": "ruou-vang",
+  "colors": [
+   "#F5EEEA",
+   "#2A1517",
+   "#7A2E34",
+   "#C9A46A"
+  ],
+  "file": "web3d/timeline-z-ruou-vang.html",
+  "tags": [
+   "timeline-z",
+   "3d",
+   "scroll",
+   "web",
+   "hr"
+  ]
+ },
+ {
+  "id": "timeline-z-hon-da",
+  "title": "Timeline 3D · hòn đá",
+  "desc": "Dòng thời gian trượt theo trục Z, mỗi mốc kèm ảnh thật và đoạn kể ngắn.",
+  "design": "timeline-z",
+  "label": "Timeline trục Z",
+  "palette": "hon-da",
+  "colors": [
+   "#1C1916",
+   "#F2EDE4",
+   "#D1B07A",
+   "#2B2621"
+  ],
+  "file": "web3d/timeline-z-hon-da.html",
+  "tags": [
+   "timeline-z",
+   "3d",
+   "scroll",
+   "web",
+   "hr"
+  ]
+ },
+ {
+  "id": "timeline-z-bien-dem",
+  "title": "Timeline 3D · biển đêm",
+  "desc": "Dòng thời gian trượt theo trục Z, mỗi mốc kèm ảnh thật và đoạn kể ngắn.",
+  "design": "timeline-z",
+  "label": "Timeline trục Z",
+  "palette": "bien-dem",
+  "colors": [
+   "#EEF0EE",
+   "#17201E",
+   "#2F5D50",
+   "#A9B8B0"
+  ],
+  "file": "web3d/timeline-z-bien-dem.html",
+  "tags": [
+   "timeline-z",
+   "3d",
+   "scroll",
+   "web",
+   "hr"
+  ]
+ },
+ {
+  "id": "magazine-than-chi",
+  "title": "Tạp chí nội bộ · than chì",
+  "desc": "Bố cục tạp chí: drop-cap, cột đôi, mục lục dính, ảnh lớn — dùng cho newsletter và báo cáo.",
+  "design": "magazine",
+  "label": "Tạp chí biên tập",
+  "palette": "than-chi",
+  "colors": [
+   "#F4F3F1",
+   "#1B1B1A",
+   "#8A6A3B",
+   "#9C9A94"
+  ],
+  "file": "web3d/magazine-than-chi.html",
+  "tags": [
+   "magazine",
+   "3d",
+   "scroll",
+   "web",
+   "hr"
+  ]
+ },
+ {
+  "id": "magazine-giay-muc",
+  "title": "Tạp chí nội bộ · giấy mực",
+  "desc": "Bố cục tạp chí: drop-cap, cột đôi, mục lục dính, ảnh lớn — dùng cho newsletter và báo cáo.",
+  "design": "magazine",
+  "label": "Tạp chí biên tập",
+  "palette": "giay-muc",
+  "colors": [
+   "#F5F2EC",
+   "#14110F",
+   "#1E3B2F",
+   "#C9A46A"
+  ],
+  "file": "web3d/magazine-giay-muc.html",
+  "tags": [
+   "magazine",
+   "3d",
+   "scroll",
+   "web",
+   "hr"
+  ]
+ },
+ {
+  "id": "magazine-ruou-vang",
+  "title": "Tạp chí nội bộ · rượu vang",
+  "desc": "Bố cục tạp chí: drop-cap, cột đôi, mục lục dính, ảnh lớn — dùng cho newsletter và báo cáo.",
+  "design": "magazine",
+  "label": "Tạp chí biên tập",
+  "palette": "ruou-vang",
+  "colors": [
+   "#F5EEEA",
+   "#2A1517",
+   "#7A2E34",
+   "#C9A46A"
+  ],
+  "file": "web3d/magazine-ruou-vang.html",
+  "tags": [
+   "magazine",
+   "3d",
+   "scroll",
+   "web",
+   "hr"
+  ]
+ },
+ {
+  "id": "magazine-hon-da",
+  "title": "Tạp chí nội bộ · hòn đá",
+  "desc": "Bố cục tạp chí: drop-cap, cột đôi, mục lục dính, ảnh lớn — dùng cho newsletter và báo cáo.",
+  "design": "magazine",
+  "label": "Tạp chí biên tập",
+  "palette": "hon-da",
+  "colors": [
+   "#1C1916",
+   "#F2EDE4",
+   "#D1B07A",
+   "#2B2621"
+  ],
+  "file": "web3d/magazine-hon-da.html",
+  "tags": [
+   "magazine",
+   "3d",
+   "scroll",
+   "web",
+   "hr"
+  ]
+ },
+ {
+  "id": "job-fair-hon-da",
+  "title": "Job fair · hòn đá",
+  "desc": "Trang sự kiện cỡ lớn: chữ khổng lồ, vé 3D nghiêng, lịch trình 4 khung giờ.",
+  "design": "job-fair",
+  "label": "Job fair / sự kiện",
+  "palette": "hon-da",
+  "colors": [
+   "#1C1916",
+   "#F2EDE4",
+   "#D1B07A",
+   "#2B2621"
+  ],
+  "file": "web3d/job-fair-hon-da.html",
+  "tags": [
+   "job-fair",
+   "3d",
+   "scroll",
+   "web",
+   "hr"
+  ]
+ },
+ {
+  "id": "job-fair-bien-dem",
+  "title": "Job fair · biển đêm",
+  "desc": "Trang sự kiện cỡ lớn: chữ khổng lồ, vé 3D nghiêng, lịch trình 4 khung giờ.",
+  "design": "job-fair",
+  "label": "Job fair / sự kiện",
+  "palette": "bien-dem",
+  "colors": [
+   "#EEF0EE",
+   "#17201E",
+   "#2F5D50",
+   "#A9B8B0"
+  ],
+  "file": "web3d/job-fair-bien-dem.html",
+  "tags": [
+   "job-fair",
+   "3d",
+   "scroll",
+   "web",
+   "hr"
+  ]
+ },
+ {
+  "id": "job-fair-ruou-vang",
+  "title": "Job fair · rượu vang",
+  "desc": "Trang sự kiện cỡ lớn: chữ khổng lồ, vé 3D nghiêng, lịch trình 4 khung giờ.",
+  "design": "job-fair",
+  "label": "Job fair / sự kiện",
+  "palette": "ruou-vang",
+  "colors": [
+   "#F5EEEA",
+   "#2A1517",
+   "#7A2E34",
+   "#C9A46A"
+  ],
+  "file": "web3d/job-fair-ruou-vang.html",
+  "tags": [
+   "job-fair",
+   "3d",
+   "scroll",
+   "web",
+   "hr"
+  ]
+ },
+ {
+  "id": "split-scroll-ngoc-lam",
+  "title": "Split scroll · ngọc lam",
+  "desc": "Cột trái dính, cột phải cuộn — giữ mạch đọc cho trang tuyển dụng nội dung dài.",
+  "design": "split-scroll",
+  "label": "Split scroll sticky",
+  "palette": "ngoc-lam",
+  "colors": [
+   "#EFF2EF",
+   "#12261F",
+   "#2E6B5A",
+   "#C2B48F"
+  ],
+  "file": "web3d/split-scroll-ngoc-lam.html",
+  "tags": [
+   "split-scroll",
+   "3d",
+   "scroll",
+   "web",
+   "hr"
+  ]
+ },
+ {
+  "id": "split-scroll-giay-muc",
+  "title": "Split scroll · giấy mực",
+  "desc": "Cột trái dính, cột phải cuộn — giữ mạch đọc cho trang tuyển dụng nội dung dài.",
+  "design": "split-scroll",
+  "label": "Split scroll sticky",
+  "palette": "giay-muc",
+  "colors": [
+   "#F5F2EC",
+   "#14110F",
+   "#1E3B2F",
+   "#C9A46A"
+  ],
+  "file": "web3d/split-scroll-giay-muc.html",
+  "tags": [
+   "split-scroll",
+   "3d",
+   "scroll",
+   "web",
+   "hr"
+  ]
+ },
+ {
+  "id": "split-scroll-dem-sau",
+  "title": "Split scroll · đêm sâu",
+  "desc": "Cột trái dính, cột phải cuộn — giữ mạch đọc cho trang tuyển dụng nội dung dài.",
+  "design": "split-scroll",
+  "label": "Split scroll sticky",
+  "palette": "dem-sau",
+  "colors": [
+   "#14110F",
+   "#F5F2EC",
+   "#C9A46A",
+   "#26211C"
+  ],
+  "file": "web3d/split-scroll-dem-sau.html",
+  "tags": [
+   "split-scroll",
+   "3d",
+   "scroll",
+   "web",
+   "hr"
+  ]
+ },
+ {
+  "id": "orbit-jobs-giay-muc",
+  "title": "Quỹ đạo vị trí · giấy mực",
+  "desc": "Vòng thẻ vị trí xoay 3D theo cuộn: mỗi thẻ là một job đang mở, thẻ gần sáng rõ, thẻ xa mờ đi.",
+  "design": "orbit-jobs",
+  "label": "Quỹ đạo vị trí 3D",
+  "palette": "giay-muc",
+  "colors": [
+   "#F5F2EC",
+   "#14110F",
+   "#1E3B2F",
+   "#C9A46A"
+  ],
+  "file": "web3d/orbit-jobs-giay-muc.html",
+  "tags": [
+   "orbit-jobs",
+   "3d",
+   "scroll",
+   "web",
+   "hr"
+  ]
+ },
+ {
+  "id": "orbit-jobs-bien-dem",
+  "title": "Quỹ đạo vị trí · biển đêm",
+  "desc": "Vòng thẻ vị trí xoay 3D theo cuộn: mỗi thẻ là một job đang mở, thẻ gần sáng rõ, thẻ xa mờ đi.",
+  "design": "orbit-jobs",
+  "label": "Quỹ đạo vị trí 3D",
+  "palette": "bien-dem",
+  "colors": [
+   "#EEF0EE",
+   "#17201E",
+   "#2F5D50",
+   "#A9B8B0"
+  ],
+  "file": "web3d/orbit-jobs-bien-dem.html",
+  "tags": [
+   "orbit-jobs",
+   "3d",
+   "scroll",
+   "web",
+   "hr"
+  ]
+ },
+ {
+  "id": "orbit-jobs-rung-thong",
+  "title": "Quỹ đạo vị trí · rừng thông",
+  "desc": "Vòng thẻ vị trí xoay 3D theo cuộn: mỗi thẻ là một job đang mở, thẻ gần sáng rõ, thẻ xa mờ đi.",
+  "design": "orbit-jobs",
+  "label": "Quỹ đạo vị trí 3D",
+  "palette": "rung-thong",
+  "colors": [
+   "#F1F0E8",
+   "#1A211C",
+   "#1E3B2F",
+   "#B79A62"
+  ],
+  "file": "web3d/orbit-jobs-rung-thong.html",
+  "tags": [
+   "orbit-jobs",
+   "3d",
+   "scroll",
+   "web",
+   "hr"
+  ]
+ },
+ {
+  "id": "orbit-jobs-dem-sau",
+  "title": "Quỹ đạo vị trí · đêm sâu",
+  "desc": "Vòng thẻ vị trí xoay 3D theo cuộn: mỗi thẻ là một job đang mở, thẻ gần sáng rõ, thẻ xa mờ đi.",
+  "design": "orbit-jobs",
+  "label": "Quỹ đạo vị trí 3D",
+  "palette": "dem-sau",
+  "colors": [
+   "#14110F",
+   "#F5F2EC",
+   "#C9A46A",
+   "#26211C"
+  ],
+  "file": "web3d/orbit-jobs-dem-sau.html",
+  "tags": [
+   "orbit-jobs",
+   "3d",
+   "scroll",
+   "web",
+   "hr"
+  ]
+ },
+ {
+  "id": "depth-stack-giay-muc",
+  "title": "Xếp lớp chiều sâu · giấy mực",
+  "desc": "Năm lớp thẻ chồng theo trục Z, cuộn là lớp trước lùi lại — kể lộ trình 90 ngày đầu.",
+  "design": "depth-stack",
+  "label": "Xếp lớp chiều sâu",
+  "palette": "giay-muc",
+  "colors": [
+   "#F5F2EC",
+   "#14110F",
+   "#1E3B2F",
+   "#C9A46A"
+  ],
+  "file": "web3d/depth-stack-giay-muc.html",
+  "tags": [
+   "depth-stack",
+   "3d",
+   "scroll",
+   "web",
+   "hr"
+  ]
+ },
+ {
+  "id": "depth-stack-than-chi",
+  "title": "Xếp lớp chiều sâu · than chì",
+  "desc": "Năm lớp thẻ chồng theo trục Z, cuộn là lớp trước lùi lại — kể lộ trình 90 ngày đầu.",
+  "design": "depth-stack",
+  "label": "Xếp lớp chiều sâu",
+  "palette": "than-chi",
+  "colors": [
+   "#F4F3F1",
+   "#1B1B1A",
+   "#8A6A3B",
+   "#9C9A94"
+  ],
+  "file": "web3d/depth-stack-than-chi.html",
+  "tags": [
+   "depth-stack",
+   "3d",
+   "scroll",
+   "web",
+   "hr"
+  ]
+ },
+ {
+  "id": "depth-stack-ruou-vang",
+  "title": "Xếp lớp chiều sâu · rượu vang",
+  "desc": "Năm lớp thẻ chồng theo trục Z, cuộn là lớp trước lùi lại — kể lộ trình 90 ngày đầu.",
+  "design": "depth-stack",
+  "label": "Xếp lớp chiều sâu",
+  "palette": "ruou-vang",
+  "colors": [
+   "#F5EEEA",
+   "#2A1517",
+   "#7A2E34",
+   "#C9A46A"
+  ],
+  "file": "web3d/depth-stack-ruou-vang.html",
+  "tags": [
+   "depth-stack",
+   "3d",
+   "scroll",
+   "web",
+   "hr"
+  ]
+ },
+ {
+  "id": "depth-stack-bien-dem",
+  "title": "Xếp lớp chiều sâu · biển đêm",
+  "desc": "Năm lớp thẻ chồng theo trục Z, cuộn là lớp trước lùi lại — kể lộ trình 90 ngày đầu.",
+  "design": "depth-stack",
+  "label": "Xếp lớp chiều sâu",
+  "palette": "bien-dem",
+  "colors": [
+   "#EEF0EE",
+   "#17201E",
+   "#2F5D50",
+   "#A9B8B0"
+  ],
+  "file": "web3d/depth-stack-bien-dem.html",
+  "tags": [
+   "depth-stack",
+   "3d",
+   "scroll",
+   "web",
+   "hr"
+  ]
+ },
+ {
+  "id": "coverflow-hr-ngoc-lam",
+  "title": "Coverflow · ngọc lam",
+  "desc": "Dải ảnh coverflow lật theo cuộn, ảnh giữa nét, hai bên nghiêng và mờ — dùng cho tour văn phòng.",
+  "design": "coverflow-hr",
+  "label": "Coverflow văn hoá",
+  "palette": "ngoc-lam",
+  "colors": [
+   "#EFF2EF",
+   "#12261F",
+   "#2E6B5A",
+   "#C2B48F"
+  ],
+  "file": "web3d/coverflow-hr-ngoc-lam.html",
+  "tags": [
+   "coverflow-hr",
+   "3d",
+   "scroll",
+   "web",
+   "hr"
+  ]
+ },
+ {
+  "id": "coverflow-hr-than-chi",
+  "title": "Coverflow · than chì",
+  "desc": "Dải ảnh coverflow lật theo cuộn, ảnh giữa nét, hai bên nghiêng và mờ — dùng cho tour văn phòng.",
+  "design": "coverflow-hr",
+  "label": "Coverflow văn hoá",
+  "palette": "than-chi",
+  "colors": [
+   "#F4F3F1",
+   "#1B1B1A",
+   "#8A6A3B",
+   "#9C9A94"
+  ],
+  "file": "web3d/coverflow-hr-than-chi.html",
+  "tags": [
+   "coverflow-hr",
+   "3d",
+   "scroll",
+   "web",
+   "hr"
+  ]
+ },
+ {
+  "id": "coverflow-hr-hon-da",
+  "title": "Coverflow · hòn đá",
+  "desc": "Dải ảnh coverflow lật theo cuộn, ảnh giữa nét, hai bên nghiêng và mờ — dùng cho tour văn phòng.",
+  "design": "coverflow-hr",
+  "label": "Coverflow văn hoá",
+  "palette": "hon-da",
+  "colors": [
+   "#1C1916",
+   "#F2EDE4",
+   "#D1B07A",
+   "#2B2621"
+  ],
+  "file": "web3d/coverflow-hr-hon-da.html",
+  "tags": [
+   "coverflow-hr",
+   "3d",
+   "scroll",
+   "web",
+   "hr"
+  ]
+ },
+ {
+  "id": "coverflow-hr-ruou-vang",
+  "title": "Coverflow · rượu vang",
+  "desc": "Dải ảnh coverflow lật theo cuộn, ảnh giữa nét, hai bên nghiêng và mờ — dùng cho tour văn phòng.",
+  "design": "coverflow-hr",
+  "label": "Coverflow văn hoá",
+  "palette": "ruou-vang",
+  "colors": [
+   "#F5EEEA",
+   "#2A1517",
+   "#7A2E34",
+   "#C9A46A"
+  ],
+  "file": "web3d/coverflow-hr-ruou-vang.html",
+  "tags": [
+   "coverflow-hr",
+   "3d",
+   "scroll",
+   "web",
+   "hr"
+  ]
+ },
+ {
+  "id": "zoom-dive-dem-sau",
+  "title": "Zoom dive · đêm sâu",
+  "desc": "Ảnh phóng to dần tới khi phủ kín màn hình rồi chữ hiện lên — kể chuyện theo chương.",
+  "design": "zoom-dive",
+  "label": "Phóng vào ảnh",
+  "palette": "dem-sau",
+  "colors": [
+   "#14110F",
+   "#F5F2EC",
+   "#C9A46A",
+   "#26211C"
+  ],
+  "file": "web3d/zoom-dive-dem-sau.html",
+  "tags": [
+   "zoom-dive",
+   "3d",
+   "scroll",
+   "web",
+   "hr"
+  ]
+ },
+ {
+  "id": "zoom-dive-giay-muc",
+  "title": "Zoom dive · giấy mực",
+  "desc": "Ảnh phóng to dần tới khi phủ kín màn hình rồi chữ hiện lên — kể chuyện theo chương.",
+  "design": "zoom-dive",
+  "label": "Phóng vào ảnh",
+  "palette": "giay-muc",
+  "colors": [
+   "#F5F2EC",
+   "#14110F",
+   "#1E3B2F",
+   "#C9A46A"
+  ],
+  "file": "web3d/zoom-dive-giay-muc.html",
+  "tags": [
+   "zoom-dive",
+   "3d",
+   "scroll",
+   "web",
+   "hr"
+  ]
+ },
+ {
+  "id": "zoom-dive-bien-dem",
+  "title": "Zoom dive · biển đêm",
+  "desc": "Ảnh phóng to dần tới khi phủ kín màn hình rồi chữ hiện lên — kể chuyện theo chương.",
+  "design": "zoom-dive",
+  "label": "Phóng vào ảnh",
+  "palette": "bien-dem",
+  "colors": [
+   "#EEF0EE",
+   "#17201E",
+   "#2F5D50",
+   "#A9B8B0"
+  ],
+  "file": "web3d/zoom-dive-bien-dem.html",
+  "tags": [
+   "zoom-dive",
+   "3d",
+   "scroll",
+   "web",
+   "hr"
+  ]
+ },
+ {
+  "id": "zoom-dive-rung-thong",
+  "title": "Zoom dive · rừng thông",
+  "desc": "Ảnh phóng to dần tới khi phủ kín màn hình rồi chữ hiện lên — kể chuyện theo chương.",
+  "design": "zoom-dive",
+  "label": "Phóng vào ảnh",
+  "palette": "rung-thong",
+  "colors": [
+   "#F1F0E8",
+   "#1A211C",
+   "#1E3B2F",
+   "#B79A62"
+  ],
+  "file": "web3d/zoom-dive-rung-thong.html",
+  "tags": [
+   "zoom-dive",
+   "3d",
+   "scroll",
+   "web",
+   "hr"
+  ]
+ },
+ {
+  "id": "iso-map-bien-dem",
+  "title": "Bản đồ isometric · biển đêm",
+  "desc": "Mặt bằng văn phòng dựng khối isometric, xoay và nâng bàn theo cuộn — dùng cho tour văn phòng.",
+  "design": "iso-map",
+  "label": "Bản đồ isometric",
+  "palette": "bien-dem",
+  "colors": [
+   "#EEF0EE",
+   "#17201E",
+   "#2F5D50",
+   "#A9B8B0"
+  ],
+  "file": "web3d/iso-map-bien-dem.html",
+  "tags": [
+   "iso-map",
+   "3d",
+   "scroll",
+   "web",
+   "hr"
+  ]
+ },
+ {
+  "id": "iso-map-giay-muc",
+  "title": "Bản đồ isometric · giấy mực",
+  "desc": "Mặt bằng văn phòng dựng khối isometric, xoay và nâng bàn theo cuộn — dùng cho tour văn phòng.",
+  "design": "iso-map",
+  "label": "Bản đồ isometric",
+  "palette": "giay-muc",
+  "colors": [
+   "#F5F2EC",
+   "#14110F",
+   "#1E3B2F",
+   "#C9A46A"
+  ],
+  "file": "web3d/iso-map-giay-muc.html",
+  "tags": [
+   "iso-map",
+   "3d",
+   "scroll",
+   "web",
+   "hr"
+  ]
+ },
+ {
+  "id": "iso-map-rung-thong",
+  "title": "Bản đồ isometric · rừng thông",
+  "desc": "Mặt bằng văn phòng dựng khối isometric, xoay và nâng bàn theo cuộn — dùng cho tour văn phòng.",
+  "design": "iso-map",
+  "label": "Bản đồ isometric",
+  "palette": "rung-thong",
+  "colors": [
+   "#F1F0E8",
+   "#1A211C",
+   "#1E3B2F",
+   "#B79A62"
+  ],
+  "file": "web3d/iso-map-rung-thong.html",
+  "tags": [
+   "iso-map",
+   "3d",
+   "scroll",
+   "web",
+   "hr"
+  ]
+ },
+ {
+  "id": "glass-board-ngoc-lam",
+  "title": "Bảng kính · ngọc lam",
+  "desc": "Thẻ kính mờ nghiêng theo con trỏ chuột, có vệt sáng chạy theo tay — bảng việc làm hiện đại.",
+  "design": "glass-board",
+  "label": "Bảng kính nghiêng",
+  "palette": "ngoc-lam",
+  "colors": [
+   "#EFF2EF",
+   "#12261F",
+   "#2E6B5A",
+   "#C2B48F"
+  ],
+  "file": "web3d/glass-board-ngoc-lam.html",
+  "tags": [
+   "glass-board",
+   "3d",
+   "scroll",
+   "web",
+   "hr"
+  ]
+ },
+ {
+  "id": "glass-board-dem-sau",
+  "title": "Bảng kính · đêm sâu",
+  "desc": "Thẻ kính mờ nghiêng theo con trỏ chuột, có vệt sáng chạy theo tay — bảng việc làm hiện đại.",
+  "design": "glass-board",
+  "label": "Bảng kính nghiêng",
+  "palette": "dem-sau",
+  "colors": [
+   "#14110F",
+   "#F5F2EC",
+   "#C9A46A",
+   "#26211C"
+  ],
+  "file": "web3d/glass-board-dem-sau.html",
+  "tags": [
+   "glass-board",
+   "3d",
+   "scroll",
+   "web",
+   "hr"
+  ]
+ },
+ {
+  "id": "glass-board-giay-muc",
+  "title": "Bảng kính · giấy mực",
+  "desc": "Thẻ kính mờ nghiêng theo con trỏ chuột, có vệt sáng chạy theo tay — bảng việc làm hiện đại.",
+  "design": "glass-board",
+  "label": "Bảng kính nghiêng",
+  "palette": "giay-muc",
+  "colors": [
+   "#F5F2EC",
+   "#14110F",
+   "#1E3B2F",
+   "#C9A46A"
+  ],
+  "file": "web3d/glass-board-giay-muc.html",
+  "tags": [
+   "glass-board",
+   "3d",
+   "scroll",
+   "web",
+   "hr"
+  ]
+ },
+ {
+  "id": "glass-board-hon-da",
+  "title": "Bảng kính · hòn đá",
+  "desc": "Thẻ kính mờ nghiêng theo con trỏ chuột, có vệt sáng chạy theo tay — bảng việc làm hiện đại.",
+  "design": "glass-board",
+  "label": "Bảng kính nghiêng",
+  "palette": "hon-da",
+  "colors": [
+   "#1C1916",
+   "#F2EDE4",
+   "#D1B07A",
+   "#2B2621"
+  ],
+  "file": "web3d/glass-board-hon-da.html",
+  "tags": [
+   "glass-board",
+   "3d",
+   "scroll",
+   "web",
+   "hr"
+  ]
+ },
+ {
+  "id": "marquee-3d-than-chi",
+  "title": "Marquee 3D · than chì",
+  "desc": "Hai dải chữ lớn trượt ngược chiều kèm ảnh thật, nghiêng nhẹ theo cuộn — bìa landing tuyển dụng.",
+  "design": "marquee-3d",
+  "label": "Marquee 3D",
+  "palette": "than-chi",
+  "colors": [
+   "#F4F3F1",
+   "#1B1B1A",
+   "#8A6A3B",
+   "#9C9A94"
+  ],
+  "file": "web3d/marquee-3d-than-chi.html",
+  "tags": [
+   "marquee-3d",
+   "3d",
+   "scroll",
+   "web",
+   "hr"
+  ]
+ },
+ {
+  "id": "marquee-3d-ruou-vang",
+  "title": "Marquee 3D · rượu vang",
+  "desc": "Hai dải chữ lớn trượt ngược chiều kèm ảnh thật, nghiêng nhẹ theo cuộn — bìa landing tuyển dụng.",
+  "design": "marquee-3d",
+  "label": "Marquee 3D",
+  "palette": "ruou-vang",
+  "colors": [
+   "#F5EEEA",
+   "#2A1517",
+   "#7A2E34",
+   "#C9A46A"
+  ],
+  "file": "web3d/marquee-3d-ruou-vang.html",
+  "tags": [
+   "marquee-3d",
+   "3d",
+   "scroll",
+   "web",
+   "hr"
+  ]
+ },
+ {
+  "id": "marquee-3d-hon-da",
+  "title": "Marquee 3D · hòn đá",
+  "desc": "Hai dải chữ lớn trượt ngược chiều kèm ảnh thật, nghiêng nhẹ theo cuộn — bìa landing tuyển dụng.",
+  "design": "marquee-3d",
+  "label": "Marquee 3D",
+  "palette": "hon-da",
+  "colors": [
+   "#1C1916",
+   "#F2EDE4",
+   "#D1B07A",
+   "#2B2621"
+  ],
+  "file": "web3d/marquee-3d-hon-da.html",
+  "tags": [
+   "marquee-3d",
+   "3d",
+   "scroll",
+   "web",
+   "hr"
+  ]
+ },
+ {
+  "id": "marquee-3d-ngoc-lam",
+  "title": "Marquee 3D · ngọc lam",
+  "desc": "Hai dải chữ lớn trượt ngược chiều kèm ảnh thật, nghiêng nhẹ theo cuộn — bìa landing tuyển dụng.",
+  "design": "marquee-3d",
+  "label": "Marquee 3D",
+  "palette": "ngoc-lam",
+  "colors": [
+   "#EFF2EF",
+   "#12261F",
+   "#2E6B5A",
+   "#C2B48F"
+  ],
+  "file": "web3d/marquee-3d-ngoc-lam.html",
+  "tags": [
+   "marquee-3d",
+   "3d",
+   "scroll",
+   "web",
+   "hr"
+  ]
+ },
+ {
+  "id": "hiring-funnel-than-chi",
+  "title": "Phễu tuyển dụng · than chì",
+  "desc": "Phễu 5 bước xếp lớp 3D hẹp dần, có thanh tiến trình chạy theo cuộn và bảng số liệu thật.",
+  "design": "hiring-funnel",
+  "label": "Phễu tuyển dụng 3D",
+  "palette": "than-chi",
+  "colors": [
+   "#F4F3F1",
+   "#1B1B1A",
+   "#8A6A3B",
+   "#9C9A94"
+  ],
+  "file": "web3d/hiring-funnel-than-chi.html",
+  "tags": [
+   "hiring-funnel",
+   "3d",
+   "scroll",
+   "web",
+   "hr"
+  ]
+ },
+ {
+  "id": "hiring-funnel-bien-dem",
+  "title": "Phễu tuyển dụng · biển đêm",
+  "desc": "Phễu 5 bước xếp lớp 3D hẹp dần, có thanh tiến trình chạy theo cuộn và bảng số liệu thật.",
+  "design": "hiring-funnel",
+  "label": "Phễu tuyển dụng 3D",
+  "palette": "bien-dem",
+  "colors": [
+   "#EEF0EE",
+   "#17201E",
+   "#2F5D50",
+   "#A9B8B0"
+  ],
+  "file": "web3d/hiring-funnel-bien-dem.html",
+  "tags": [
+   "hiring-funnel",
+   "3d",
+   "scroll",
+   "web",
+   "hr"
+  ]
+ },
+ {
+  "id": "hiring-funnel-giay-muc",
+  "title": "Phễu tuyển dụng · giấy mực",
+  "desc": "Phễu 5 bước xếp lớp 3D hẹp dần, có thanh tiến trình chạy theo cuộn và bảng số liệu thật.",
+  "design": "hiring-funnel",
+  "label": "Phễu tuyển dụng 3D",
+  "palette": "giay-muc",
+  "colors": [
+   "#F5F2EC",
+   "#14110F",
+   "#1E3B2F",
+   "#C9A46A"
+  ],
+  "file": "web3d/hiring-funnel-giay-muc.html",
+  "tags": [
+   "hiring-funnel",
+   "3d",
+   "scroll",
+   "web",
+   "hr"
+  ]
+ }
+]

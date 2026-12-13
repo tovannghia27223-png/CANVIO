@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Portfolio 3D — CANVIO</title>
+<meta name="description" content="Trang portfolio cá nhân: hero nghiêng 3D, dự án trôi theo cuộn, số liệu bật lên.">
+<link rel="stylesheet" href="orra-fonts.css">
+<style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{background:#F4F3F1;color:#1B1B1A;font-family:'DM Sans','Segoe UI',system-ui,sans-serif;overflow-x:hidden}
+    a{color:inherit;text-decoration:none}
+    .wrap{width:min(1180px,92vw);margin:0 auto}
+    header{position:fixed;top:0;left:0;right:0;z-index:20;backdrop-filter:blur(14px);background:#F4F3F1cc;border-bottom:1px solid #1B1B1A14}
+    header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+    .brand{font-weight:700;letter-spacing:.14em;font-size:.78rem;text-transform:uppercase}
+    nav{display:flex;gap:22px;font-size:.82rem;opacity:.72}
+    nav a:hover{opacity:1;color:#8A6A3B}
+    .hero{padding:150px 0 90px;position:relative;overflow:hidden}
+    .kicker{font-size:.74rem;letter-spacing:.24em;text-transform:uppercase;color:#8A6A3B;font-weight:700}
+    h1{font-weight:400;letter-spacing:-.02em;font-family:'Crimson Text',Georgia,serif;font-size:clamp(2.6rem,6.6vw,5.2rem);line-height:1.03;margin:.24em 0 .3em}
+    .sub{font-size:1.02rem;line-height:1.75;max-width:52ch;opacity:.75}
+    .scene{perspective:1300px;transform-style:preserve-3d}
+    .stack{display:grid;grid-template-columns:1.05fr .95fr;gap:54px;align-items:center}
+    .photo{border-radius:4px;overflow:hidden;box-shadow:0 40px 70px -40px #1B1B1A88;will-change:transform;transition:transform .12s linear}
+    .photo img{display:block;width:100%;height:100%;object-fit:cover;aspect-ratio:4/5}
+    .btn{display:inline-flex;align-items:center;gap:10px;margin-top:34px;background:#8A6A3B;color:#fff;padding:15px 30px;border-radius:0;font-weight:500;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;box-shadow:0 20px 40px -22px #8A6A3B}
+    section{padding:96px 0;position:relative}
+    h2{font-weight:400;font-family:'Crimson Text',Georgia,serif;font-size:clamp(1.7rem,3.4vw,2.6rem);margin-bottom:34px}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;transform-style:preserve-3d}
+    .card{background:#F4F3F1;border:1px solid #1B1B1A16;border-radius:4px;overflow:hidden;will-change:transform;transition:transform .14s linear;box-shadow:0 24px 50px -38px #1B1B1A}
+    .card img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+    .card .body{padding:18px 20px 24px}
+    .card h3{font-size:1.02rem;margin-bottom:8px}
+    .card p{font-size:.84rem;line-height:1.65;opacity:.62}
+    .reveal{opacity:0;transform:translateY(46px) scale(.97);transition:opacity .8s cubic-bezier(.22,1,.36,1),transform .8s cubic-bezier(.22,1,.36,1)}
+    .reveal.in{opacity:1;transform:none}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .stat{padding:30px 26px;border-radius:4px;background:#1B1B1A;color:#F4F3F1;transform-style:preserve-3d;will-change:transform}
+    .stat b{display:block;font-size:2.6rem;font-family:'Crimson Text',Georgia,serif}
+    .stat span{font-size:.8rem;opacity:.62}
+    .band{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+    .band img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:4px}
+    footer{padding:70px 0;border-top:1px solid #1B1B1A14;font-size:.82rem;opacity:.6}
+    .track-wrap{height:260vh;position:relative}
+    .sticky{position:sticky;top:0;height:100vh;display:flex;align-items:center;overflow:hidden;perspective:1400px}
+    .track{display:flex;gap:26px;padding-left:6vw;will-change:transform;transform-style:preserve-3d}
+    .track .card{width:340px;flex:0 0 auto;background:#F4F3F1}
+    .track .card img{aspect-ratio:3/4}
+    @media(max-width:860px){
+      .stack{grid-template-columns:1fr;gap:28px}
+      .grid{grid-template-columns:1fr}
+      .stats{grid-template-columns:1fr}
+      .band{grid-template-columns:repeat(2,1fr)}
+      nav{display:none}
+    }
+    </style>
+</head>
+<body>
+<header><div class="wrap">
+  <span class="brand">CANVIO</span>
+  <nav><a href="#Dự án">Dự án</a><a href="#Kinh nghiệm">Kinh nghiệm</a><a href="#Liên hệ">Liên hệ</a></nav>
+</div></header>
+
+    <section style="padding-top:130px"><div class="wrap scene">
+      <div class="stack">
+        <div class="reveal">
+          <p class="kicker">PORTFOLIO 2026</p>
+          <h1>Nguyễn Minh Anh</h1>
+          <p class="sub">Chuyên viên Tuyển dụng & Thương hiệu nhà tuyển dụng. 6 năm biến tin tuyển dụng thành câu chuyện.</p>
+          <a class="btn" href="#du-an">Xem dự án →</a>
+        </div>
+        <div class="photo" data-tilt="14" data-depth="0.5"><img class="" src="img/p13.jpg" alt="ảnh thật" loading="lazy" referrerpolicy="no-referrer" style="aspect-ratio:4/5"></div>
+      </div>
+    </div></section>
+    <section id="du-an"><div class="wrap"><h2 class="reveal">Dự án tiêu biểu</h2><div class="grid">
+      <div class="card reveal" data-tilt="12"><img class="" src="img/p1.jpg" alt="ảnh thật" loading="lazy" referrerpolicy="no-referrer" ><div class="body"><h3>Chiến dịch tuyển 50 kỹ sư</h3><p>2025 · Công ty ABC</p></div></div><div class="card reveal" data-tilt="12"><img class="" src="img/p10.jpg" alt="ảnh thật" loading="lazy" referrerpolicy="no-referrer" ><div class="body"><h3>Chương trình đào tạo nội bộ</h3><p>2024 · Công ty XYZ</p></div></div><div class="card reveal" data-tilt="12"><img class="" src="img/p11.jpg" alt="ảnh thật" loading="lazy" referrerpolicy="no-referrer" ><div class="body"><h3>Rebrand thương hiệu tuyển dụng</h3><p>2024 · Startup Fintech</p></div></div>
+    </div></div></section>
+    <section><div class="wrap stats">
+      <div class="stat reveal" data-tilt="8"><b>128</b><span>hồ sơ / chiến dịch</span></div>
+      <div class="stat reveal" data-tilt="8"><b>-35%</b><span>thời gian tuyển</span></div>
+      <div class="stat reveal" data-tilt="8"><b>6 năm</b><span>kinh nghiệm</span></div>
+    </div></section>
+    <section><div class="wrap"><h2 class="reveal">Kinh nghiệm</h2>
+      <div class="card reveal" data-tilt="6" style="padding:8px 0"><div class="body">
+        <p style="font-size:.95rem;line-height:2.1;opacity:.85">2023 – nay · Trưởng nhóm Tuyển dụng, Công ty ABC<br>2020 – 2023 · Chuyên viên Tuyển dụng, Công ty XYZ<br>2019 – 2020 · Thực tập sinh Nhân sự</p>
+      </div></div>
+    </div></section>
+    
+<footer><div class="wrap">Mẫu web 3D · CANVIO · Ảnh: Wikimedia Commons (CC) — thay bằng ảnh của bạn trước khi dùng thật.</div></footer>
+<script>
+const layers = [...document.querySelectorAll('[data-depth]')];
+const tilt = [...document.querySelectorAll('[data-tilt]')];
+let raf = 0;
+function frame() {
+  raf = 0;
+  const vh = innerHeight;
+  layers.forEach(el => {
+    const r = el.getBoundingClientRect();
+    const t = (r.top + r.height / 2 - vh / 2) / vh;
+    const d = parseFloat(el.dataset.depth) || 0;
+    el.style.transform = `translate3d(0, ${(-t * d * 90).toFixed(2)}px, ${(t * d * 120).toFixed(2)}px)`;
+  });
+  tilt.forEach(el => {
+    const r = el.getBoundingClientRect();
+    const t = (r.top + r.height / 2 - vh / 2) / vh;
+    const max = parseFloat(el.dataset.tilt) || 14;
+    el.style.transform = `perspective(1100px) rotateY(${(t * max).toFixed(2)}deg) rotateX(${(t * max * 0.35).toFixed(2)}deg)`;
+  });
+  if (window.__horiz) {
+    const track = document.querySelector('.track');
+    if (track) {
+      const sec = track.parentElement;
+      const r = sec.getBoundingClientRect();
+      const p = Math.min(1, Math.max(0, -r.top / (r.height - vh)));
+      track.style.transform = `translate3d(${-p * (track.scrollWidth - innerWidth)}px,0,0)`;
+      track.querySelectorAll('.card').forEach((c, i) => {
+        c.style.transform = `rotateY(${(18 - i * 2) * (0.35 - p) * 2}deg) translateZ(${Math.abs(p - i / 6) * -160}px)`;
+      });
+    }
+  }
+}
+function onScroll() { if (!raf) raf = requestAnimationFrame(frame); }
+addEventListener('scroll', onScroll, { passive: true });
+addEventListener('resize', onScroll);
+onScroll();
+
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+}, { threshold: 0.18 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
