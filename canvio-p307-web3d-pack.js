@@ -51,6 +51,98 @@
       w.setTimeout(function () { w.URL.revokeObjectURL(a.href); }, 4000); say('Đã tải file ' + a.download + ' (độc lập, mở được không cần mạng).'); return true;
     }, function () { say('Không tải được mẫu'); return false; });
   }
+
+  /* ---------- đọc bố cục trang thật để xuất Figma / Blender ---------- */
+  var cvx = null;
+  function norm(c) {
+    if (!cvx) cvx = d.createElement('canvas').getContext('2d');
+    cvx.clearRect(0, 0, 1, 1); cvx.fillStyle = '#000'; cvx.fillStyle = c; cvx.fillRect(0, 0, 1, 1);
+    var p = cvx.getImageData(0, 0, 1, 1).data;
+    return { hex: '#' + [p[0], p[1], p[2]].map(function (v) { return ('0' + v.toString(16)).slice(-2); }).join(''), a: p[3] / 255 };
+  }
+  function r1(n) { return Math.round(n * 10) / 10; }
+  function extract(html) {
+    return new Promise(function (ok, no) {
+      var fr = d.createElement('iframe'); fr.setAttribute('sandbox', 'allow-same-origin'); fr.style.cssText = 'position:fixed;left:-99999px;top:0;width:1440px;height:900px;border:0';
+      fr.onload = function () {
+        var doc = fr.contentDocument, win = fr.contentWindow;
+        (doc.fonts && doc.fonts.ready ? doc.fonts.ready : Promise.resolve()).then(function () {
+          try { ok(read(doc, win)); } catch (e) { no(e); } finally { fr.remove(); }
+        });
+      };
+      fr.onerror = no; fr.srcdoc = html; d.body.appendChild(fr);
+    });
+  }
+  function read(doc, win) {
+    var body = doc.body, W = 1440, bodyBg = norm(win.getComputedStyle(body).backgroundColor), root = norm(win.getComputedStyle(doc.documentElement).backgroundColor);
+    var accRaw = win.getComputedStyle(doc.documentElement).getPropertyValue('--acc').trim(), inkRaw = win.getComputedStyle(doc.documentElement).getPropertyValue('--ink').trim();
+    var acc = accRaw ? norm(accRaw).hex : '#1E3B2F', ink = inkRaw ? norm(inkRaw).hex : '#14110F';
+    var frames = [].slice.call(body.children).filter(function (el) {
+      var cs = win.getComputedStyle(el); return !/^(SCRIPT|STYLE|LINK)$/.test(el.tagName) && cs.position !== 'fixed' && cs.display !== 'none' && el.getBoundingClientRect().height >= 80;
+    });
+    function bgOf(el) { for (var e = el; e && e.nodeType === 1; e = e.parentElement) { var c = norm(win.getComputedStyle(e).backgroundColor); if (c.a > .5) return c.hex; } return (bodyBg.a > .5 ? bodyBg : root.a > .5 ? root : { hex: '#FFFFFF' }).hex; }
+    var secs = frames.map(function (fe, k) {
+      var sr = fe.getBoundingClientRect(), layers = [];
+      function walk(el, depth) {
+        if (layers.length > 700 || depth > 14) return;
+        var cs = win.getComputedStyle(el), tag = el.tagName;
+        if (/^(SCRIPT|STYLE|LINK|NOSCRIPT|BR)$/.test(tag) || cs.display === 'none' || cs.visibility === 'hidden' || cs.position === 'fixed') return;
+        var r = el.getBoundingClientRect();
+        if (r.width < 2 || r.height < 2 || r.right < -40 || r.left > W + 40) return;
+        var x = r1(r.left), y = r1(r.top - sr.top), w1 = r1(r.width), h1 = r1(r.height);
+        if (/^(IMG|VIDEO|CANVAS|SVG|svg)$/.test(tag) || (cs.backgroundImage && /url\(/.test(cs.backgroundImage))) {
+          layers.push({ type: 'image', x: x, y: y, w: w1, h: h1, opacity: 1, rotate: 0, radius: Math.min(parseFloat(cs.borderTopLeftRadius) || 0, 400) }); return;
+        }
+        var bg = norm(cs.backgroundColor), bw = parseFloat(cs.borderTopWidth) || 0;
+        if (el !== fe && (bg.a > .03 || bw > 0)) {
+          var rad = Math.min(parseFloat(cs.borderTopLeftRadius) || 0, 400), round = rad >= Math.min(w1, h1) / 2 - .5 && Math.abs(w1 - h1) < 2;
+          var col = bg.a > .03 ? bg : norm(cs.borderTopColor);
+          layers.push({ type: round ? 'ellipse' : 'rect', x: x, y: y, w: w1, h: h1, bg: col.hex, opacity: Math.round((bg.a > .03 ? bg.a : Math.min(col.a, .4)) * 100) / 100, rotate: 0, radius: rad });
+        }
+        var kids = [].slice.call(el.children), txt = (el.innerText || '').replace(/ /g, ' ').trim();
+        var leaf = txt && kids.every(function (c) { var dd = win.getComputedStyle(c).display; return c.tagName === 'BR' || /^inline/.test(dd) && !/^(IMG|svg|SVG)$/.test(c.tagName); });
+        if (leaf) {
+          var fs = parseFloat(cs.fontSize) || 16, lh = parseFloat(cs.lineHeight), c = norm(cs.color);
+          var fill = c.a < .05 ? acc : c.hex, serif = /Crimson|Georgia|serif/i.test(cs.fontFamily.split(',')[0]) && !/sans/i.test(cs.fontFamily.split(',')[0]);
+          layers.push({ type: 'text', x: x, y: y, w: w1, h: h1, text: txt, size: Math.round(fs), weight: parseInt(cs.fontWeight, 10) || 400, color: fill, opacity: c.a < .05 ? 1 : Math.round(c.a * 100) / 100, rotate: 0,
+            align: /center/.test(cs.textAlign) ? 'center' : /right|end/.test(cs.textAlign) ? 'right' : 'left', lineHeight: lh ? Math.round(lh / fs * 100) / 100 : 1.3, font: serif ? 'orraSerif' : 'orraSans', spacing: parseFloat(cs.letterSpacing) || 0 });
+          return;
+        }
+        kids.forEach(function (c) { walk(c, depth + 1); });
+      }
+      walk(fe, 0);
+      var name = (fe.querySelector('h1,h2,h3') || {}).innerText || fe.className || ('Mục ' + (k + 1));
+      return { row: { name: String(name).replace(/\s+/g, ' ').trim().slice(0, 40) || ('Mục ' + (k + 1)), t: { doc: { bg: bgOf(fe) } } }, doc: { w: W, h: Math.round(sr.height), layers: layers } };
+    });
+    return { sections: secs, acc: acc, ink: ink };
+  }
+  function dl(name, text, mime) {
+    var b = new w.Blob([text], { type: mime || 'text/plain' }), a = d.createElement('a');
+    a.href = w.URL.createObjectURL(b); a.download = name; d.body.appendChild(a); a.click(); a.remove(); w.setTimeout(function () { w.URL.revokeObjectURL(a.href); }, 4000);
+  }
+  function plan307(row) {
+    return standalone(row).then(extract).then(function (x) {
+      var secs = x.sections.filter(function (s) { return s.doc.layers.length; });
+      if (!secs.length) throw new Error('empty');
+      return { name: row.title, sections: secs };
+    });
+  }
+  function toFigma() {
+    var r = cur = pick(); if (!r || !w.CVWeb3dP302) return Promise.resolve(false);
+    say('Đang đọc bố cục để xuất Figma…');
+    return plan307(r).then(function (pl) {
+      var svg = w.CVWeb3dP302.figmaSvg(pl), n = pl.sections.length;
+      var cp = w.navigator.clipboard && w.navigator.clipboard.writeText ? w.navigator.clipboard.writeText(svg) : Promise.reject();
+      return cp.then(function () { say('Đã chép SVG (' + n + ' khung). Mở Figma → dán (Ctrl+V).'); return true; }, function () { dl('canvio-' + r.id + '-figma.svg', svg, 'image/svg+xml'); say('Đã tải SVG (' + n + ' khung). Figma: kéo thả file vào canvas.'); return true; });
+    }, function () { say('Không đọc được bố cục mẫu này'); return false; });
+  }
+  function toBlender() {
+    var r = cur = pick(); if (!r || !w.CVWeb3dP302) return Promise.resolve(false);
+    say('Đang đọc bố cục để xuất Blender…');
+    return plan307(r).then(function (pl) {
+      dl('canvio-' + r.id + '-blender.py', w.CVWeb3dP302.blenderPy(pl), 'text/x-python'); say('Đã tải script (' + pl.sections.length + ' mục). Blender: Scripting → Open → Run Script.'); return true;
+    }, function () { say('Không đọc được bố cục mẫu này'); return false; });
+  }
   function openKit() {
     var b = $('open'); b.disabled = true; say('Đang tải danh sách…');
     return getText(BASE + 'index.json').then(function (t) {
@@ -69,15 +161,15 @@
     var st = d.createElement('style'); st.id = 'cv307-css'; st.textContent = CSS; d.head.appendChild(st);
     var c = d.createElement('div'); c.id = 'cv307-card'; c.className = 'cv307';
     c.innerHTML = '<b>Web cuộn 3D · 105 mẫu</b><div class="cv307-bar"><button type="button" class="btn btn-primary sm" id="cv307-open">Mở kho web 3D</button></div>'
-      + '<div id="cv307-ctl" hidden><div class="cv307-bar"><select id="cv307-dsg" class="input" aria-label="Kiểu web"></select><select id="cv307-pal" class="input" aria-label="Bảng màu"></select><button type="button" class="btn btn-primary sm" id="cv307-pv">Xem trước</button><button type="button" class="btn btn-soft sm" id="cv307-dl">Tải .html</button></div><iframe id="cv307-frame" class="cv307-frame" title="Xem trước web 3D" sandbox="allow-scripts" hidden></iframe></div>'
+      + '<div id="cv307-ctl" hidden><div class="cv307-bar"><select id="cv307-dsg" class="input" aria-label="Kiểu web"></select><select id="cv307-pal" class="input" aria-label="Bảng màu"></select><button type="button" class="btn btn-primary sm" id="cv307-pv">Xem trước</button><button type="button" class="btn btn-soft sm" id="cv307-dl">Tải .html</button><button type="button" class="btn btn-soft sm" id="cv307-fig">Figma</button><button type="button" class="btn btn-soft sm" id="cv307-bl">Blender</button></div><iframe id="cv307-frame" class="cv307-frame" title="Xem trước web 3D" sandbox="allow-scripts" hidden></iframe></div>'
       + '<div id="cv307-st" class="tiny" role="status" aria-live="polite"></div>';
     host.appendChild(c);
     $('open').addEventListener('click', openKit); $('dsg').addEventListener('change', fillPal);
-    $('pv').addEventListener('click', preview); $('dl').addEventListener('click', download);
+    $('pv').addEventListener('click', preview); $('dl').addEventListener('click', download); $('fig').addEventListener('click', toFigma); $('bl').addEventListener('click', toBlender);
     return true;
   }
   w.CVWeb3dPackP307 = {
-    version: '307.0.0', mount: mount, open: openKit, preview: preview, download: download, standalone: standalone, rows: function () { return rows || []; },
+    version: '307.0.0', mount: mount, open: openKit, preview: preview, download: download, standalone: standalone, extract: extract, plan: plan307, figma: toFigma, blender: toBlender, rows: function () { return rows || []; },
     tests: function () {
       var t = []; function ck(n, c) { t.push([n, !!c]); }
       ck('thẻ đã gắn vào Kho mẫu', !!d.getElementById('cv307-card') && d.getElementById('cv301-card').contains(d.getElementById('cv307-card')));
