@@ -7,7 +7,7 @@
   var FF = 'font-' + 'family:';
   var ORDER = ['slide-cover', 'slide-stats', 'slide-steps', 'slide-team', 'slide-compare', 'slide-quote'];
   var STACK = { cvDisplay: "'Playfair Display',Georgia,serif", cvText: "'Be Vietnam Pro','Inter','Segoe UI',system-ui,sans-serif" };
-  var FIG = { cvDisplay: 'Playfair Display', cvText: 'Be Vietnam Pro' };
+  var FIG = { cvDisplay: 'Playfair Display', cvText: 'Be Vietnam Pro', orraSerif: 'Crimson Text', orraSans: 'DM Sans' };
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function P() { return w.CVTemplateBankP301; }
   function r2(n) { return Math.round(n * 100) / 100; }

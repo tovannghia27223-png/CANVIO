@@ -2,10 +2,10 @@
   "format": "CANVIO_DELIVERY_MANIFEST",
   "schemaVersion": 2,
   "candidate": "23.3.112-p239-p248-studio-pro",
-  "generatedAt": "2026-12-13T17:55:16.355Z",
+  "generatedAt": "2026-12-13T18:55:57.143Z",
   "hashAlgorithm": "SHA-256",
-  "indexSha256": "7133165d81071fcfed5e27816b3d74e8c1b37cf231d349b9f75028de088abad1",
-  "indexBytes": 7554892,
+  "indexSha256": "39b891b7b4e31f48a719ad5d078b12b0f3fc135e41cb5e242aeef64b3c713c1f",
+  "indexBytes": 7562263,
   "fileCount": 3212,
   "releaseCertified": false,
   "releaseStatus": "BLOCKED_PENDING_REAL_WORLD_ACCEPTANCE",
@@ -1417,13 +1417,13 @@
     },
     {
       "path": "CANVIO_AI_GUIDE.md",
-      "bytes": 621088,
-      "sha256": "7818c5b7560f585224fcc4dddb1c9c71d5e7884ffdf93d9e07ffd31e7d1e76df"
+      "bytes": 621432,
+      "sha256": "fdb86488fd0da42c2e698be7b10417f8d9020bbd9321e523e7348e10bbf90cf8"
     },
     {
       "path": "CANVIO_ALL_P_COMPLETION_TRACKER.md",
-      "bytes": 73240,
-      "sha256": "04b61570d49a17a218f8716ed64f5484b4d77d2314c8c23b75432d7e1c06a9c9"
+      "bytes": 73568,
+      "sha256": "0d34adca4d98dd988c6c8369e6d4a050321c43efa255ace4af1a46b3d883d2a0"
     },
     {
       "path": "CANVIO_BASELINE_AUDIT.md",
@@ -1507,8 +1507,8 @@
     },
     {
       "path": "CANVIO_SESSION_SUMMARY_2026-11-21.md",
-      "bytes": 69334,
-      "sha256": "8ef84eb54e3a1a41252e65fbcd08fb9135c158880606879076f33eebdb338a6e"
+      "bytes": 69807,
+      "sha256": "9de8f7240528e64d9416f0cef5ac345f74d2c24ef2390c62ad289cb8610f9907"
     },
     {
       "path": "CANVIO_STABLE_COMPLETION_PLAN.md",
@@ -2152,8 +2152,8 @@
     },
     {
       "path": "canvio-p302-web3d-figma-blender.js",
-      "bytes": 23508,
-      "sha256": "b2cee7bf01c2c0a426ba4b59ae8fadb746ca3ee0e58445cbf7cfe1f81e02f5eb"
+      "bytes": 23556,
+      "sha256": "8b2dea511af4f2073a9f733e43a9b87910ace431a25f60102925869805a71646"
     },
     {
       "path": "canvio-p303-fast-shell.js",
@@ -2172,8 +2172,8 @@
     },
     {
       "path": "canvio-p307-web3d-pack.js",
-      "bytes": 7229,
-      "sha256": "be3cbc2f451aa22f67f7c29c45ab8b7804ea7d3a0eaa245860f5e6b48166ba15"
+      "bytes": 14552,
+      "sha256": "c7df0df865facee6c2a34fdd3e8be5fbadb253afc510ebd6f6019075e74d1331"
     },
     {
       "path": "canvio-p63-p67.js",
@@ -2237,8 +2237,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 7554892,
-      "sha256": "7133165d81071fcfed5e27816b3d74e8c1b37cf231d349b9f75028de088abad1"
+      "bytes": 7562263,
+      "sha256": "39b891b7b4e31f48a719ad5d078b12b0f3fc135e41cb5e242aeef64b3c713c1f"
     },
     {
       "path": "p295.css",
@@ -14888,7 +14888,7 @@
     {
       "path": "tests/hosted/hosted-runtime-report.json",
       "bytes": 18368,
-      "sha256": "aae38556dc396517eea080ec61c849f94a45468d6e86ac62d9cd2a663d824a59"
+      "sha256": "6fbaa9fd579f956dcb34bc0f8bde2fa8ae7c3dadd8cc3f6a5e0a96c4ba4ba5c7"
     },
     {
       "path": "tests/hosted/integrated-source-contracts.cjs",
@@ -15247,8 +15247,8 @@
     },
     {
       "path": "tests/p143/inline-source-inventory.json",
-      "bytes": 535870,
-      "sha256": "082d91be6f5c41296ca34cafd070c847c4a6f9d90a715ca21421c87257df1d1d"
+      "bytes": 535871,
+      "sha256": "4d695604b6d56a8bd3b702f4b99efda5dc634eb9c3ea85246fd4bd85484cfaae"
     },
     {
       "path": "tests/p143/js-global-scanner.cjs",
@@ -15273,7 +15273,7 @@
     {
       "path": "tests/p143/style-template-loader-inventory.json",
       "bytes": 1026482,
-      "sha256": "b7aa87eefed4a2eea0884f73729102e16a6e26768fd9c361c2c582d2cf9a1015"
+      "sha256": "73baf8c64e82123cbb791d62cf2a7c537d73a3fbc35e7453cad135e0ea277d4f"
     },
     {
       "path": "tests/p143/verify-style-template-inventory.cjs",
@@ -15897,8 +15897,8 @@
     },
     {
       "path": "tests/p307/run-p307-browser.py",
-      "bytes": 3284,
-      "sha256": "ab06154ecc2a73fba5c617c2fd26a09da971dc77a72d57a409377eb4c5f64859"
+      "bytes": 4378,
+      "sha256": "61bc72ce35a9028fc5885c9e04a467b370d4dd22ceed67a41a478ec4a3acf6ec"
     },
     {
       "path": "tests/p47/fixtures/restore-fixture-corrupt.zip",
