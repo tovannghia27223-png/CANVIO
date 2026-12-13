@@ -5277,3 +5277,7 @@ Unsplash/Shutterstock/Adobe Stock (cần proxy + khóa trả phí; mẫu Worker 
 
 ## P306 — Mở lại tức thì (service worker)
 `canvio-sw.js` trả vỏ app đã lưu ngay (stale-while-revalidate) rồi tải bản mới ngầm; cache `canvio-shell-p115-v2`. Sau mỗi lần deploy, lần mở đầu hiện bản cũ, lần sau là bản mới. Test: `tests/p306/run-p306-browser.py`.
+
+## P307 — Kho web cuộn 3D kiểu ORRA v3
+`canvio-p307-web3d-pack.js` (lot307, `CVWeb3dPackP307`) thêm thẻ "Web cuộn 3D · 105 mẫu" bên trong thẻ Kho mẫu (`#cv301-card`). Dữ liệu ở `packs/web3d/` (html, `img/`, `index.json`, `orra-fonts.css`), chỉ tải khi bấm "Mở kho web 3D". Xem trước trong iframe sandbox; "Tải .html" nhúng sẵn phông (Crimson Text + DM Sans, SIL OFL) và ảnh cục bộ. Bảng màu hẹp (kem, mực, xanh rừng, đồng), nút vuông, nhãn nhỏ. Test: `tests/p307/run-p307-browser.py`.
+Icon kho HR nay 15.645 (thêm 8.031 từ icons_2.json; bộ `bi`, `zondicons` MIT).

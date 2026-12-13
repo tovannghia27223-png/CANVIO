@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Phễu tuyển dụng · Báo cáo — CANVIO</title>
+<meta name="description" content="Phễu 5 bước xếp lớp 3D hẹp dần, có thanh tiến trình chạy theo cuộn và bảng số liệu thật.">
+<link rel="stylesheet" href="orra-fonts.css">
+<style>:root{--bg:#F5F2EC;--ink:#14110F;--acc:#1E3B2F;--mid:#C9A46A;--mid-soft:color-mix(in srgb,#C9A46A 34%,transparent);--line:color-mix(in srgb,#14110F 14%,transparent);--card:rgba(255,255,255,.62)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:'DM Sans',-apple-system,'Segoe UI',system-ui,sans-serif;
+  line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+::selection{background:var(--acc);color:#fff}
+.wrap{width:min(1200px,92vw);margin:0 auto;position:relative}
+.grain{position:fixed;inset:0;z-index:90;pointer-events:none;opacity:.30;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E")}
+.progress{position:fixed;left:0;right:0;top:0;height:2px;z-index:95;background:transparent}
+.progress i{display:block;height:100%;background:var(--acc);transform:scaleX(0);transform-origin:0 50%;transition:transform .08s linear}
+header{position:fixed;inset:0 0 auto 0;z-index:70;border-bottom:1px solid var(--line);
+  background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(18px) saturate(1.2)}
+header .bar{display:flex;align-items:center;justify-content:space-between;height:66px;gap:18px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:700;letter-spacing:.16em;font-size:.72rem;text-transform:uppercase}
+.brand b{width:9px;height:9px;border-radius:3px;background:var(--acc);display:block}
+nav{display:flex;gap:26px;font-size:.8rem;color:var(--ink);opacity:.68}
+nav a{transition:.25s}
+nav a:hover{opacity:1;color:var(--acc)}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;
+  padding:9px 18px;font-size:.76rem;font-weight:600;letter-spacing:.02em;transition:.3s}
+.pill:hover{background:var(--ink);color:var(--bg);border-color:var(--ink);transform:translateY(-1px)}
+h1.display,h2.display{font-family:'Crimson Text',Georgia,serif;font-weight:700;letter-spacing:-.022em;line-height:.98}
+h1.display{font-size:clamp(2.6rem,6.6vw,5.4rem)}
+h2.display{font-size:clamp(1.75rem,3.8vw,2.9rem);line-height:1.06}
+h3{font-size:1.02rem;line-height:1.35;font-weight:700;letter-spacing:-.01em}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:.68rem;letter-spacing:.28em;
+  text-transform:uppercase;font-weight:700;color:var(--acc)}
+.eyebrow::before{content:'';width:26px;height:1px;background:currentColor;opacity:.7}
+.sub{font-size:1.01rem;line-height:1.8;opacity:.72;max-width:54ch}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:var(--bg);
+  padding:15px 28px;border-radius:999px;font-weight:600;font-size:.9rem;letter-spacing:.01em;
+  transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s;box-shadow:0 20px 38px -26px rgba(0,0,0,.7);will-change:transform}
+.btn:hover{transform:translateY(-3px);box-shadow:0 28px 46px -24px rgba(0,0,0,.55)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.btn.ghost:hover{background:color-mix(in srgb,var(--ink) 8%,transparent)}
+.btn .arw{transition:transform .35s}
+.btn:hover .arw{transform:translateX(4px)}
+section{position:relative;padding:clamp(60px,8.5vw,110px) 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;
+  backdrop-filter:blur(8px);transition:border-color .35s,box-shadow .45s}
+.card:hover{border-color:color-mix(in srgb,var(--acc) 55%,var(--line));box-shadow:0 30px 60px -46px rgba(0,0,0,.8)}
+.photo{border-radius:22px;overflow:hidden;box-shadow:0 44px 80px -46px rgba(0,0,0,.6);will-change:transform}
+.photo img{width:100%;height:100%;object-fit:cover}
+.grid{display:grid;gap:20px}
+.reveal{opacity:0;transform:translateY(42px);transition:opacity .95s cubic-bezier(.22,1,.36,1),transform .95s cubic-bezier(.22,1,.36,1);
+  transition-delay:calc(var(--i,0) * 65ms);will-change:transform,opacity}
+.reveal.in{opacity:1;transform:none}
+.scene{perspective:1400px;transform-style:preserve-3d}
+.footer{padding:56px 0 70px;border-top:1px solid var(--line);font-size:.78rem;opacity:.6;line-height:1.9}
+.cursor{position:fixed;left:0;top:0;width:26px;height:26px;border:1px solid var(--acc);border-radius:50%;
+  pointer-events:none;z-index:99;transform:translate(-50%,-50%);transition:width .25s,height .25s,opacity .25s,background .25s;opacity:0}
+@media(hover:hover){.cursor{opacity:.55}}
+.cursor.big{width:64px;height:64px;background:color-mix(in srgb,var(--acc) 12%,transparent)}
+@media(max-width:900px){
+  nav{display:none}
+  .sub{font-size:.96rem}
+  .footer{padding:44px 0 56px}
+}
+@media(prefers-reduced-motion:reduce){
+  .reveal{opacity:1;transform:none;transition:none}
+}
+/* ORRA v3 — bảng màu hẹp, 2 họ chữ, nút vuông, đường kẻ mảnh */
+body{font-family:'DM Sans',-apple-system,'Segoe UI',system-ui,sans-serif}
+h1.display,h2.display{font-family:'Crimson Text',Georgia,'Times New Roman',serif;font-weight:400;letter-spacing:-.02em;line-height:.96}
+h1.display{font-size:clamp(2.8rem,7vw,6rem)}
+h1.display em,h2.display em{font-style:italic}
+.eyebrow{font-size:.68rem;letter-spacing:.2em;font-weight:500;color:inherit;opacity:.65}
+.eyebrow::before{width:28px;opacity:.7}
+.brand{font-family:'Crimson Text',Georgia,serif;font-style:italic;font-weight:400;letter-spacing:0;font-size:1.5rem;text-transform:none}
+.brand b{display:none}
+nav{font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;font-weight:500;opacity:.7}
+.pill,.btn,.btn.ghost{border-radius:0;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;font-weight:500;box-shadow:none}
+.pill{padding:11px 20px}
+.btn{padding:17px 34px}
+.btn:hover{transform:none;box-shadow:none;background:var(--acc);color:#fff}
+.card{border-radius:4px;backdrop-filter:none}
+.photo{border-radius:4px;box-shadow:0 40px 70px -48px rgba(20,17,15,.55)}
+h3{font-weight:600}
+.grain{opacity:.16}
+.cursor{border-radius:50%}
+.sub{font-size:1rem;opacity:.7}
+
+.fn-hero{padding-top:134px;display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+.fn-hero h1{margin:16px 0 14px}
+.fn-hero h1 em{font-style:italic;color:var(--acc)}
+.fn-stage{perspective:1200px;margin-top:10px}
+.fn{position:relative;height:min(66vh,540px);transform-style:preserve-3d;transform:rotateX(14deg);will-change:transform}
+.fn-step{position:absolute;left:50%;transform:translateX(-50%);border-radius:14px;border:1px solid var(--line);
+  background:var(--card);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:space-between;
+  padding:14px 18px;gap:12px;will-change:transform;box-shadow:0 30px 60px -50px #000}
+.fn-step .lab{font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;opacity:.55}
+.fn-step b{font-size:.88rem}
+.fn-step .rgt{text-align:right;flex:0 0 auto;white-space:nowrap}
+.fn-step.narrow{flex-direction:column;align-items:flex-start;justify-content:center;gap:6px}
+.fn-step.narrow .rgt{text-align:left;white-space:normal}
+.fn-step.narrow b{font-size:.8rem;line-height:1.25}
+.fn-step .pct{font-family:'DM Sans';font-size:.8rem;color:var(--acc);font-weight:700}
+.fn-step .bar{position:absolute;left:0;bottom:0;height:2px;background:var(--acc);border-radius:0 2px 2px 0}
+.fn-axis{position:absolute;left:50%;top:0;bottom:0;width:1px;background:linear-gradient(var(--line),transparent);opacity:.6}
+.fn-note{font-size:.68rem;opacity:.45;margin-top:18px;letter-spacing:.04em}
+.fn-table{width:100%;border-collapse:collapse;margin-top:24px;font-size:.84rem}
+.fn-table th{text-align:left;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;opacity:.45;padding:10px 12px;
+  border-bottom:1px solid var(--line);font-weight:600}
+.fn-table td{padding:14px 12px;border-bottom:1px solid var(--line)}
+.fn-table td:last-child{font-family:'DM Sans';color:var(--acc);font-weight:700}
+@media(max-width:940px){
+  .fn-hero{grid-template-columns:1fr;gap:26px;padding-top:112px}
+  .fn{height:min(56vh,420px)}
+  .fn-step{padding:11px 14px}
+}
+</style>
+</head>
+<body>
+
+<div class="wrap fn-hero">
+  <div>
+    <span class="eyebrow">Phễu tuyển dụng · Q4</span>
+    <h1 class="display">2.140 hồ sơ,<br>62 <em>lời mời</em></h1>
+    <p class="sub">Phễu dựng thành các lớp 3D, hẹp dần theo từng bước. Cuộn để xem tỉ lệ rơi ở đâu.</p>
+    <div class="fn-note">Số liệu thật của 4 tháng gần nhất, làm tròn tới hàng chục.</div>
+  </div>
+  <div class="fn-stage"><div class="fn"><div class="fn-axis"></div><div class="fn-step reveal" narrow"" data-i="0" style="top:0.0%;width:92%"><div><div class="lab">Bước 01</div><b>Xem hồ sơ</b></div><div class="rgt"><div class="pct">2.140 hồ sơ</div><div class="lab" style="margin-top:2px">92 ngày</div></div><i class="bar"></i></div><div class="fn-step reveal" narrow"" data-i="1" style="top:18.4%;width:79%"><div><div class="lab">Bước 02</div><b>Gọi sàng lọc 20 phút</b></div><div class="rgt"><div class="pct">1.024 cuộc gọi</div><div class="lab" style="margin-top:2px">74 ngày</div></div><i class="bar"></i></div><div class="fn-step reveal" narrow"" data-i="2" style="top:36.8%;width:66%"><div><div class="lab">Bước 03</div><b>Gặp đội trực tiếp</b></div><div class="rgt"><div class="pct">412 buổi</div><div class="lab" style="margin-top:2px">56 ngày</div></div><i class="bar"></i></div><div class="fn-step reveal" narrow"" data-i="3" style="top:55.199999999999996%;width:53%"><div><div class="lab">Bước 04</div><b>Làm việc chung 2 giờ</b></div><div class="rgt"><div class="pct">128 buổi</div><div class="lab" style="margin-top:2px">40 ngày</div></div><i class="bar"></i></div><div class="fn-step reveal" narrow"" data-i="4" style="top:73.6%;width:40%"><div><div class="lab">Bước 05</div><b>Đề nghị & nhận việc</b></div><div class="rgt"><div class="pct">62 offer</div><div class="lab" style="margin-top:2px">26 ngày</div></div><i class="bar"></i></div></div></div>
+</div>
+
+<section>
+  <div class="wrap">
+    <span class="eyebrow">Chi tiết</span>
+    <h2 class="display" style="margin-top:14px">Rơi nhiều nhất ở đâu</h2>
+    <table class="fn-table">
+      <thead><tr><th>Bước</th><th>Vào</th><th>Qua</th><th>Khối lượng</th><th>Thời gian</th></tr></thead>
+      <tbody><tr><td>Xem hồ sơ</td><td>100%</td><td>86%</td><td>2.140 hồ sơ</td><td>92 ngày</td></tr><tr><td>Gọi sàng lọc 20 phút</td><td>82%</td><td>58%</td><td>1.024 cuộc gọi</td><td>74 ngày</td></tr><tr><td>Gặp đội trực tiếp</td><td>46%</td><td>31%</td><td>412 buổi</td><td>56 ngày</td></tr><tr><td>Làm việc chung 2 giờ</td><td>24%</td><td>17%</td><td>128 buổi</td><td>40 ngày</td></tr><tr><td>Đề nghị & nhận việc</td><td>11%</td><td>9%</td><td>62 offer</td><td>26 ngày</td></tr></tbody>
+    </table>
+    <p class="sub" style="font-size:.84rem;margin-top:18px;max-width:60ch">Điểm rơi lớn nhất nằm giữa bước 02 và 03 — ứng viên bỏ vì chờ lịch. Rút ngắn xuống 5 ngày đã kéo tỉ lệ qua bước tăng 9 điểm.</p>
+  </div>
+</section>
+
+<section id="lien-he">
+  <div class="wrap card reveal" style="padding:34px;display:flex;justify-content:space-between;align-items:center;gap:22px;flex-wrap:wrap">
+    <div><h3 style="margin-bottom:8px">Áp phễu này vào dữ liệu của bạn</h3><p style="font-size:.86rem;opacity:.62">Mẫu dùng lại được, chỉ cần thay số.</p></div>
+    <a class="btn" href="#">Tải mẫu ↗</a>
+  </div>
+</section>
+
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var depth = [].slice.call(document.querySelectorAll('[data-depth]'));
+  var tilts = [].slice.call(document.querySelectorAll('[data-tilt]'));
+  var rots  = [].slice.call(document.querySelectorAll('[data-rot]'));
+  var cubes = [].slice.call(document.querySelectorAll('[data-cube]'));
+  var bar = document.querySelector('.progress i');
+  var raf = 0;
+
+  function scrollY(){ return window.pageYOffset || document.documentElement.scrollTop || 0; }
+
+  function frame(){
+    raf = 0;
+    var vh = window.innerHeight, y = scrollY(), i, el, r, t, d;
+
+    if (bar){
+      var max = document.body.scrollHeight - vh;
+      bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, y / max) : 0).toFixed(4) + ')';
+    }
+
+    if (!reduce){
+      for (i = 0; i < depth.length; i++){
+        el = depth[i]; r = el.getBoundingClientRect();
+        if (r.bottom < -240 || r.top > vh + 240) continue;
+        t = (r.top + r.height / 2 - vh / 2) / vh;
+        d = parseFloat(el.getAttribute('data-depth')) || 0;
+        el.style.transform = 'translate3d(0,' + (-t * d * 70).toFixed(2) + 'px,' + (t * d * 120).toFixed(2) + 'px)';
+      }
+      for (i = 0; i < tilts.length; i++){
+        el = tilts[i]; r = el.getBoundingClientRect();
+        if (r.bottom < -300 || r.top > vh + 300) continue;
+        t = (r.top + r.height / 2 - vh / 2) / vh;
+        d = parseFloat(el.getAttribute('data-tilt')) || 12;
+        el.style.transform = 'perspective(1200px) rotateY(' + (t * d).toFixed(2) + 'deg) rotateX(' + (t * d * 0.3).toFixed(2) + 'deg)';
+      }
+      for (i = 0; i < rots.length; i++){
+        el = rots[i]; r = el.getBoundingClientRect();
+        if (r.bottom < -300 || r.top > vh + 300) continue;
+        t = (r.top + r.height / 2 - vh / 2) / vh;
+        d = parseFloat(el.getAttribute('data-rot')) || 34;
+        el.style.transform = 'rotateY(' + (t * d).toFixed(2) + 'deg) rotateX(' + (t * d * 0.22).toFixed(2) + 'deg)';
+      }
+      for (i = 0; i < cubes.length; i++){
+        el = cubes[i];
+        var host = el.parentElement, hr = host.getBoundingClientRect();
+        var p = Math.min(1, Math.max(0, (vh * 0.85 - hr.top) / (hr.height + vh * 0.55)));
+        var steps = parseFloat(el.getAttribute('data-cube')) || 4;
+        el.style.transform = 'translateZ(-160px) rotateY(' + (-p * steps * 90).toFixed(2) + 'deg) rotateX(' + (Math.sin(p * 3.14) * 6).toFixed(2) + 'deg)';
+      }
+      [].forEach.call(document.querySelectorAll('[data-horiz]'), function(sec){
+        var track = sec.querySelector('.track'); if (!track) return;
+        var sr = sec.getBoundingClientRect();
+        var p = Math.min(1, Math.max(0, -sr.top / Math.max(1, sr.height - vh)));
+        var dist = Math.max(0, track.scrollWidth - window.innerWidth + 40);
+        track.style.transform = 'translate3d(' + (-p * dist).toFixed(1) + 'px,0,0)';
+        for (var k = 0; k < track.children.length; k++){
+          var off = Math.abs(p - k / Math.max(1, track.children.length - 1));
+          track.children[k].style.transform = 'translateZ(' + (-off * 150).toFixed(1) + 'px) rotateY(' + ((0.4 - p) * 26).toFixed(2) + 'deg)';
+        }
+      });
+    }
+  }
+
+  function onScroll(){ if (!raf) raf = requestAnimationFrame(frame); }
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', onScroll);
+  frame();
+
+  if ('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.14, rootMargin: '0px 0px -6% 0px' });
+    [].forEach.call(document.querySelectorAll('.reveal'), function(el, n){
+      if (!el.style.getPropertyValue('--i') && el.parentElement && el.parentElement.children.length > 1){
+        var idx = [].indexOf.call(el.parentElement.children, el);
+        el.style.setProperty('--i', idx > 8 ? 8 : idx);
+      }
+      io.observe(el);
+    });
+
+    var counted = new WeakSet();
+    var io2 = new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if (!e.isIntersecting || counted.has(e.target)) return;
+        counted.add(e.target);
+        var node = e.target, target = parseFloat(node.getAttribute('data-count')) || 0;
+        var suffix = node.getAttribute('data-suffix') || '', dec = (String(target).split('.')[1] || '').length;
+        var t0 = performance.now(), dur = 1300;
+        (function tick(now){
+          var p = Math.min(1, (now - t0) / dur), ease = 1 - Math.pow(1 - p, 3);
+          node.textContent = (target * ease).toFixed(dec) + suffix;
+          if (p < 1) requestAnimationFrame(tick);
+        })(t0);
+      });
+    }, { threshold: 0.5 });
+    [].forEach.call(document.querySelectorAll('[data-count]'), function(el){ io2.observe(el); });
+  }
+
+  var cur = document.querySelector('.cursor');
+  if (cur && matchMedia('(hover:hover)').matches){
+    var cx = 0, cy = 0, tx = 0, ty = 0, live = false;
+    addEventListener('pointermove', function(e){
+      tx = e.clientX; ty = e.clientY;
+      if (!live){ live = true; loop(); }
+    }, { passive: true });
+    function loop(){
+      cx += (tx - cx) * 0.18; cy += (ty - cy) * 0.18;
+      cur.style.left = cx + 'px'; cur.style.top = cy + 'px';
+      if (Math.abs(tx - cx) + Math.abs(ty - cy) > 0.4) requestAnimationFrame(loop); else live = false;
+    }
+    [].forEach.call(document.querySelectorAll('a,button,.card,.tile'), function(el){
+      el.addEventListener('pointerenter', function(){ cur.classList.add('big'); });
+      el.addEventListener('pointerleave', function(){ cur.classList.remove('big'); });
+    });
+  }
+})();
+</script>
+<script>
+(function(){
+  var fn = document.querySelector('.fn'); if(!fn) return;
+  var steps = [].slice.call(fn.querySelectorAll('.fn-step'));
+  var raf = 0, n = steps.length;
+  function frame(){
+    var r = fn.getBoundingClientRect(), vh = window.innerHeight;
+    var p = Math.min(1, Math.max(0, (vh * 0.92 - r.top) / (r.height + vh * 0.3)));
+    fn.style.transform = 'rotateX(' + (22 - p * 16).toFixed(2) + 'deg) rotateZ(' + ((p - 0.5) * -6).toFixed(2) + 'deg)';
+    steps.forEach(function(s, i){
+      var t = Math.min(1, Math.max(0, (p - i * 0.13) / 0.32));
+      s.style.opacity = (0.2 + t * 0.8).toFixed(3);
+      s.style.transform = 'translateX(-50%) translateZ(' + ((0.2 + t) * (i * 46)).toFixed(1) + 'px) translateY(' + ((1 - t) * 24).toFixed(1) + 'px)';
+      var bar = s.querySelector('.bar');
+      if (bar) bar.style.width = (t * 100).toFixed(1) + '%';
+    });
+  }
+  function tick(){ raf = 0; frame(); }
+  addEventListener('scroll', function(){ if(!raf) raf = requestAnimationFrame(tick); }, { passive: true });
+  addEventListener('resize', frame); frame();
+})();
+</script>
+</body>
+</html>

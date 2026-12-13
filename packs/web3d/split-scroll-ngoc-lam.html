@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Split scroll · Nội dung dài — CANVIO</title>
+<meta name="description" content="Cột trái dính, cột phải cuộn — giữ mạch đọc cho trang tuyển dụng nội dung dài.">
+<link rel="stylesheet" href="orra-fonts.css">
+<style>:root{--bg:#EFF2EF;--ink:#12261F;--acc:#2E6B5A;--mid:#C2B48F;--mid-soft:color-mix(in srgb,#C2B48F 34%,transparent);--line:color-mix(in srgb,#12261F 14%,transparent);--card:rgba(255,255,255,.62)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:'DM Sans',-apple-system,'Segoe UI',system-ui,sans-serif;
+  line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+::selection{background:var(--acc);color:#fff}
+.wrap{width:min(1200px,92vw);margin:0 auto;position:relative}
+.grain{position:fixed;inset:0;z-index:90;pointer-events:none;opacity:.30;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E")}
+.progress{position:fixed;left:0;right:0;top:0;height:2px;z-index:95;background:transparent}
+.progress i{display:block;height:100%;background:var(--acc);transform:scaleX(0);transform-origin:0 50%;transition:transform .08s linear}
+header{position:fixed;inset:0 0 auto 0;z-index:70;border-bottom:1px solid var(--line);
+  background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(18px) saturate(1.2)}
+header .bar{display:flex;align-items:center;justify-content:space-between;height:66px;gap:18px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:700;letter-spacing:.16em;font-size:.72rem;text-transform:uppercase}
+.brand b{width:9px;height:9px;border-radius:3px;background:var(--acc);display:block}
+nav{display:flex;gap:26px;font-size:.8rem;color:var(--ink);opacity:.68}
+nav a{transition:.25s}
+nav a:hover{opacity:1;color:var(--acc)}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;
+  padding:9px 18px;font-size:.76rem;font-weight:600;letter-spacing:.02em;transition:.3s}
+.pill:hover{background:var(--ink);color:var(--bg);border-color:var(--ink);transform:translateY(-1px)}
+h1.display,h2.display{font-family:'Crimson Text',Georgia,serif;font-weight:700;letter-spacing:-.022em;line-height:.98}
+h1.display{font-size:clamp(2.6rem,6.6vw,5.4rem)}
+h2.display{font-size:clamp(1.75rem,3.8vw,2.9rem);line-height:1.06}
+h3{font-size:1.02rem;line-height:1.35;font-weight:700;letter-spacing:-.01em}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:.68rem;letter-spacing:.28em;
+  text-transform:uppercase;font-weight:700;color:var(--acc)}
+.eyebrow::before{content:'';width:26px;height:1px;background:currentColor;opacity:.7}
+.sub{font-size:1.01rem;line-height:1.8;opacity:.72;max-width:54ch}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:var(--bg);
+  padding:15px 28px;border-radius:999px;font-weight:600;font-size:.9rem;letter-spacing:.01em;
+  transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s;box-shadow:0 20px 38px -26px rgba(0,0,0,.7);will-change:transform}
+.btn:hover{transform:translateY(-3px);box-shadow:0 28px 46px -24px rgba(0,0,0,.55)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.btn.ghost:hover{background:color-mix(in srgb,var(--ink) 8%,transparent)}
+.btn .arw{transition:transform .35s}
+.btn:hover .arw{transform:translateX(4px)}
+section{position:relative;padding:clamp(60px,8.5vw,110px) 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;
+  backdrop-filter:blur(8px);transition:border-color .35s,box-shadow .45s}
+.card:hover{border-color:color-mix(in srgb,var(--acc) 55%,var(--line));box-shadow:0 30px 60px -46px rgba(0,0,0,.8)}
+.photo{border-radius:22px;overflow:hidden;box-shadow:0 44px 80px -46px rgba(0,0,0,.6);will-change:transform}
+.photo img{width:100%;height:100%;object-fit:cover}
+.grid{display:grid;gap:20px}
+.reveal{opacity:0;transform:translateY(42px);transition:opacity .95s cubic-bezier(.22,1,.36,1),transform .95s cubic-bezier(.22,1,.36,1);
+  transition-delay:calc(var(--i,0) * 65ms);will-change:transform,opacity}
+.reveal.in{opacity:1;transform:none}
+.scene{perspective:1400px;transform-style:preserve-3d}
+.footer{padding:56px 0 70px;border-top:1px solid var(--line);font-size:.78rem;opacity:.6;line-height:1.9}
+.cursor{position:fixed;left:0;top:0;width:26px;height:26px;border:1px solid var(--acc);border-radius:50%;
+  pointer-events:none;z-index:99;transform:translate(-50%,-50%);transition:width .25s,height .25s,opacity .25s,background .25s;opacity:0}
+@media(hover:hover){.cursor{opacity:.55}}
+.cursor.big{width:64px;height:64px;background:color-mix(in srgb,var(--acc) 12%,transparent)}
+@media(max-width:900px){
+  nav{display:none}
+  .sub{font-size:.96rem}
+  .footer{padding:44px 0 56px}
+}
+@media(prefers-reduced-motion:reduce){
+  .reveal{opacity:1;transform:none;transition:none}
+}
+/* ORRA v3 — bảng màu hẹp, 2 họ chữ, nút vuông, đường kẻ mảnh */
+body{font-family:'DM Sans',-apple-system,'Segoe UI',system-ui,sans-serif}
+h1.display,h2.display{font-family:'Crimson Text',Georgia,'Times New Roman',serif;font-weight:400;letter-spacing:-.02em;line-height:.96}
+h1.display{font-size:clamp(2.8rem,7vw,6rem)}
+h1.display em,h2.display em{font-style:italic}
+.eyebrow{font-size:.68rem;letter-spacing:.2em;font-weight:500;color:inherit;opacity:.65}
+.eyebrow::before{width:28px;opacity:.7}
+.brand{font-family:'Crimson Text',Georgia,serif;font-style:italic;font-weight:400;letter-spacing:0;font-size:1.5rem;text-transform:none}
+.brand b{display:none}
+nav{font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;font-weight:500;opacity:.7}
+.pill,.btn,.btn.ghost{border-radius:0;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;font-weight:500;box-shadow:none}
+.pill{padding:11px 20px}
+.btn{padding:17px 34px}
+.btn:hover{transform:none;box-shadow:none;background:var(--acc);color:#fff}
+.card{border-radius:4px;backdrop-filter:none}
+.photo{border-radius:4px;box-shadow:0 40px 70px -48px rgba(20,17,15,.55)}
+h3{font-weight:600}
+.grain{opacity:.16}
+.cursor{border-radius:50%}
+.sub{font-size:1rem;opacity:.7}
+
+.sp-hero{padding-top:120px;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.sp-split{display:grid;grid-template-columns:.86fr 1.14fr;gap:60px;align-items:start;padding-top:30px}
+.sp-left{position:sticky;top:96px}
+.sp-hint{display:flex;align-items:center;gap:10px;margin-top:26px;font-size:.6rem;letter-spacing:.22em;
+  text-transform:uppercase;opacity:.4}
+.sp-hint i{display:block;width:1px;height:34px;background:var(--acc);opacity:.7;animation:spd 1.8s ease-in-out infinite}
+@keyframes spd{0%,100%{transform:scaleY(.4);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}}
+.sp-left .idx{display:grid;gap:10px;margin-top:28px;font-size:.8rem}
+.sp-left .idx a{display:flex;gap:12px;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--line);
+  opacity:.5;transition:.3s}
+.sp-left .idx a.on,.sp-left .idx a:hover{opacity:1;color:var(--acc)}
+.sp-left .idx b{font-family:'DM Sans';font-size:.64rem;letter-spacing:.14em}
+.sp-right{display:grid;gap:64px}
+.blk{position:relative}
+.blk .num{font-family:'DM Sans';font-size:.62rem;letter-spacing:.22em;opacity:.45;margin-bottom:10px}
+.blk h3{font-family:'Crimson Text',serif;font-size:clamp(1.35rem,2.6vw,2rem);line-height:1.15;margin-bottom:12px}
+.blk p{font-size:.9rem;line-height:1.85;opacity:.68}
+.blk .media{margin-top:22px;border-radius:18px;overflow:hidden;box-shadow:0 46px 80px -54px rgba(0,0,0,.75)}
+.blk .media img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.blk.tall .media img{aspect-ratio:4/5}
+.blk .cap{font-size:.68rem;opacity:.45;margin-top:8px}
+.result{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px}
+.result div{padding:16px;border:1px solid var(--line);border-radius:12px;text-align:center}
+.result b{display:block;font-family:'DM Sans';font-size:1.35rem;color:var(--acc)}
+.result span{font-size:.66rem;opacity:.55;line-height:1.4;display:block;margin-top:4px}
+@media(max-width:960px){.sp-hero,.sp-split{grid-template-columns:1fr;gap:26px}
+  .sp-left{position:static}.sp-right{gap:44px}.result{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+
+<div class="wrap sp-hero">
+  <div class="reveal">
+    <span class="eyebrow">Tuyển dụng 2026</span>
+    <h1 class="display" style="margin:16px 0 14px">Một trang,<br>ba điều cần nói</h1>
+    <p class="sub">Cột trái đứng yên, cột phải cuộn. Cách đọc này giữ được sự chú ý lâu hơn một trang dài liền mạch.</p>
+    <div class="cta"><a class="btn" href="#noi-dung">Đọc tiếp <span class="arw">→</span></a></div>
+  </div>
+  <div class="photo reveal" style="--i:1" data-tilt="9"><img src="img/p13.jpg" alt="Ảnh HR thật" loading="lazy" class="" style="aspect-ratio:4/5"></div>
+</div>
+
+<div class="wrap sp-split" id="noi-dung">
+  <div class="sp-left reveal">
+    <span class="eyebrow">Nội dung</span>
+    <div class="idx">
+      <a href="#" class="on"><b>01</b><span>Tin tuyển dụng ngắn</span></a>
+      <a href="#"><b>02</b><span>Ảnh thật</span></a>
+      <a href="#"><b>03</b><span>Phỏng vấn nhẹ</span></a>
+    </div>
+    <div class="sp-hint"><i></i>cuộn để đọc tiếp</div>
+    <div class="result">
+      <div><b data-count="42" data-suffix="s">0</b><span>thời gian đọc</span></div>
+      <div><b data-count="3" data-suffix="">0</b><span>dòng quan trọng</span></div>
+      <div><b data-count="11" data-suffix="">0</b><span>điểm chạm</span></div>
+      <div><b data-count="90" data-suffix="%">0</b><span>đọc hết trang</span></div>
+    </div>
+  </div>
+  <div class="sp-right"><div class="blk  reveal">
+        <div class="num">01</div><h3>Tin tuyển dụng không cần dài</h3><p>Ứng viên đọc trung bình 42 giây. Ba dòng đầu phải trả lời: làm gì, ở đâu, bao nhiêu.</p>
+        <div class="media" data-depth="0.18"><img src="img/p6.jpg" alt="Ảnh HR thật" loading="lazy" class="" style="aspect-ratio:16/10"></div>
+        <div class="cap">Ảnh thật · CC · thay bằng ảnh công ty bạn</div></div><div class="blk tall reveal">
+        <div class="num">02</div><h3>Ảnh thật thay ảnh mua</h3><p>Một khung ảnh văn phòng thật khiến ứng viên tin hơn mười câu 'môi trường trẻ trung, năng động'.</p>
+        <div class="media" data-depth="0.18"><img src="img/p11.jpg" alt="Ảnh HR thật" loading="lazy" class="" style="aspect-ratio:4/5"></div>
+        <div class="cap">Ảnh thật · CC · thay bằng ảnh công ty bạn</div></div><div class="blk  reveal">
+        <div class="num">03</div><h3>Phỏng vấn như một cuộc nói chuyện</h3><p>Bỏ câu hỏi đánh đố. Hỏi về việc họ đã làm, không hỏi về điều họ sẽ làm trong giả định.</p>
+        <div class="media" data-depth="0.18"><img src="img/p20.jpg" alt="Ảnh HR thật" loading="lazy" class="" style="aspect-ratio:16/10"></div>
+        <div class="cap">Ảnh thật · CC · thay bằng ảnh công ty bạn</div></div></div>
+</div>
+
+<section>
+  <div class="wrap">
+    <div class="card reveal" style="padding:30px;display:flex;justify-content:space-between;align-items:center;gap:22px;flex-wrap:wrap">
+      <div><h3 style="margin-bottom:6px">Dùng mẫu này cho chiến dịch của bạn</h3>
+      <p style="font-size:.84rem;opacity:.6">Toàn bộ là HTML tĩnh, không phụ thuộc thư viện ngoài.</p></div>
+      <a class="btn" href="#lien-he">Ứng tuyển <span class="arw">→</span></a>
+    </div>
+  </div>
+</section>
+
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var depth = [].slice.call(document.querySelectorAll('[data-depth]'));
+  var tilts = [].slice.call(document.querySelectorAll('[data-tilt]'));
+  var rots  = [].slice.call(document.querySelectorAll('[data-rot]'));
+  var cubes = [].slice.call(document.querySelectorAll('[data-cube]'));
+  var bar = document.querySelector('.progress i');
+  var raf = 0;
+
+  function scrollY(){ return window.pageYOffset || document.documentElement.scrollTop || 0; }
+
+  function frame(){
+    raf = 0;
+    var vh = window.innerHeight, y = scrollY(), i, el, r, t, d;
+
+    if (bar){
+      var max = document.body.scrollHeight - vh;
+      bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, y / max) : 0).toFixed(4) + ')';
+    }
+
+    if (!reduce){
+      for (i = 0; i < depth.length; i++){
+        el = depth[i]; r = el.getBoundingClientRect();
+        if (r.bottom < -240 || r.top > vh + 240) continue;
+        t = (r.top + r.height / 2 - vh / 2) / vh;
+        d = parseFloat(el.getAttribute('data-depth')) || 0;
+        el.style.transform = 'translate3d(0,' + (-t * d * 70).toFixed(2) + 'px,' + (t * d * 120).toFixed(2) + 'px)';
+      }
+      for (i = 0; i < tilts.length; i++){
+        el = tilts[i]; r = el.getBoundingClientRect();
+        if (r.bottom < -300 || r.top > vh + 300) continue;
+        t = (r.top + r.height / 2 - vh / 2) / vh;
+        d = parseFloat(el.getAttribute('data-tilt')) || 12;
+        el.style.transform = 'perspective(1200px) rotateY(' + (t * d).toFixed(2) + 'deg) rotateX(' + (t * d * 0.3).toFixed(2) + 'deg)';
+      }
+      for (i = 0; i < rots.length; i++){
+        el = rots[i]; r = el.getBoundingClientRect();
+        if (r.bottom < -300 || r.top > vh + 300) continue;
+        t = (r.top + r.height / 2 - vh / 2) / vh;
+        d = parseFloat(el.getAttribute('data-rot')) || 34;
+        el.style.transform = 'rotateY(' + (t * d).toFixed(2) + 'deg) rotateX(' + (t * d * 0.22).toFixed(2) + 'deg)';
+      }
+      for (i = 0; i < cubes.length; i++){
+        el = cubes[i];
+        var host = el.parentElement, hr = host.getBoundingClientRect();
+        var p = Math.min(1, Math.max(0, (vh * 0.85 - hr.top) / (hr.height + vh * 0.55)));
+        var steps = parseFloat(el.getAttribute('data-cube')) || 4;
+        el.style.transform = 'translateZ(-160px) rotateY(' + (-p * steps * 90).toFixed(2) + 'deg) rotateX(' + (Math.sin(p * 3.14) * 6).toFixed(2) + 'deg)';
+      }
+      [].forEach.call(document.querySelectorAll('[data-horiz]'), function(sec){
+        var track = sec.querySelector('.track'); if (!track) return;
+        var sr = sec.getBoundingClientRect();
+        var p = Math.min(1, Math.max(0, -sr.top / Math.max(1, sr.height - vh)));
+        var dist = Math.max(0, track.scrollWidth - window.innerWidth + 40);
+        track.style.transform = 'translate3d(' + (-p * dist).toFixed(1) + 'px,0,0)';
+        for (var k = 0; k < track.children.length; k++){
+          var off = Math.abs(p - k / Math.max(1, track.children.length - 1));
+          track.children[k].style.transform = 'translateZ(' + (-off * 150).toFixed(1) + 'px) rotateY(' + ((0.4 - p) * 26).toFixed(2) + 'deg)';
+        }
+      });
+    }
+  }
+
+  function onScroll(){ if (!raf) raf = requestAnimationFrame(frame); }
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', onScroll);
+  frame();
+
+  if ('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.14, rootMargin: '0px 0px -6% 0px' });
+    [].forEach.call(document.querySelectorAll('.reveal'), function(el, n){
+      if (!el.style.getPropertyValue('--i') && el.parentElement && el.parentElement.children.length > 1){
+        var idx = [].indexOf.call(el.parentElement.children, el);
+        el.style.setProperty('--i', idx > 8 ? 8 : idx);
+      }
+      io.observe(el);
+    });
+
+    var counted = new WeakSet();
+    var io2 = new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if (!e.isIntersecting || counted.has(e.target)) return;
+        counted.add(e.target);
+        var node = e.target, target = parseFloat(node.getAttribute('data-count')) || 0;
+        var suffix = node.getAttribute('data-suffix') || '', dec = (String(target).split('.')[1] || '').length;
+        var t0 = performance.now(), dur = 1300;
+        (function tick(now){
+          var p = Math.min(1, (now - t0) / dur), ease = 1 - Math.pow(1 - p, 3);
+          node.textContent = (target * ease).toFixed(dec) + suffix;
+          if (p < 1) requestAnimationFrame(tick);
+        })(t0);
+      });
+    }, { threshold: 0.5 });
+    [].forEach.call(document.querySelectorAll('[data-count]'), function(el){ io2.observe(el); });
+  }
+
+  var cur = document.querySelector('.cursor');
+  if (cur && matchMedia('(hover:hover)').matches){
+    var cx = 0, cy = 0, tx = 0, ty = 0, live = false;
+    addEventListener('pointermove', function(e){
+      tx = e.clientX; ty = e.clientY;
+      if (!live){ live = true; loop(); }
+    }, { passive: true });
+    function loop(){
+      cx += (tx - cx) * 0.18; cy += (ty - cy) * 0.18;
+      cur.style.left = cx + 'px'; cur.style.top = cy + 'px';
+      if (Math.abs(tx - cx) + Math.abs(ty - cy) > 0.4) requestAnimationFrame(loop); else live = false;
+    }
+    [].forEach.call(document.querySelectorAll('a,button,.card,.tile'), function(el){
+      el.addEventListener('pointerenter', function(){ cur.classList.add('big'); });
+      el.addEventListener('pointerleave', function(){ cur.classList.remove('big'); });
+    });
+  }
+})();
+</script>
+
+</body>
+</html>

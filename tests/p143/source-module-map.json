@@ -441,7 +441,11 @@
     {
       "source": "canvio-p305-help-mode.js",
       "scriptId": "canvio-lot305"
+    },
+    {
+      "source": "canvio-p307-web3d-pack.js",
+      "scriptId": "canvio-lot307"
     }
   ],
-  "totalModules": 110
+  "totalModules": 111
 }
