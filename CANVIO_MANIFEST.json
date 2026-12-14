@@ -2,11 +2,11 @@
   "format": "CANVIO_DELIVERY_MANIFEST",
   "schemaVersion": 2,
   "candidate": "23.3.112-p239-p248-studio-pro",
-  "generatedAt": "2026-12-14T04:55:26.599Z",
+  "generatedAt": "2026-12-14T05:35:35.680Z",
   "hashAlgorithm": "SHA-256",
-  "indexSha256": "a9ec60c3f67b2c207975745a6ca9c718201e1014423fadb36c2fd523b9649a7b",
-  "indexBytes": 7564564,
-  "fileCount": 3212,
+  "indexSha256": "0e8189b12e94b35f99c97ab264475bcf5c4c43a8b6d5052836c1b8c3ed7c521c",
+  "indexBytes": 7565077,
+  "fileCount": 3199,
   "releaseCertified": false,
   "releaseStatus": "BLOCKED_PENDING_REAL_WORLD_ACCEPTANCE",
   "p70ManualGates": {
@@ -1417,13 +1417,13 @@
     },
     {
       "path": "CANVIO_AI_GUIDE.md",
-      "bytes": 621432,
-      "sha256": "fdb86488fd0da42c2e698be7b10417f8d9020bbd9321e523e7348e10bbf90cf8"
+      "bytes": 621769,
+      "sha256": "636eb1f644cdcc5cea405ad4e0c0918a4c7be565009ff2493660c6adc137acdd"
     },
     {
       "path": "CANVIO_ALL_P_COMPLETION_TRACKER.md",
-      "bytes": 73896,
-      "sha256": "73862f61589728f5ff395a6b426e39d46239400f20a3f4ad30c5cbc1a877c373"
+      "bytes": 74224,
+      "sha256": "b52db71649086d77cc8a86c28258fa8d785bb2dd95742eb57b7a16cb96eab9fe"
     },
     {
       "path": "CANVIO_BASELINE_AUDIT.md",
@@ -1507,8 +1507,8 @@
     },
     {
       "path": "CANVIO_SESSION_SUMMARY_2026-11-21.md",
-      "bytes": 70280,
-      "sha256": "1ac5f8c5b78ca16737798af8706592d8d76b4562bd2c4c7ed8a445aa05148db9"
+      "bytes": 70753,
+      "sha256": "30f3dd52ca40bd18eb52b07dc996c7686b038fa656a719ef7dbea858f6dc2280"
     },
     {
       "path": "CANVIO_STABLE_COMPLETION_PLAN.md",
@@ -2152,8 +2152,8 @@
     },
     {
       "path": "canvio-p302-web3d-figma-blender.js",
-      "bytes": 24904,
-      "sha256": "a4a1c054fdcb5de25e88f01b4e52ece78f6dbc7568f4835ec524a6a60452da39"
+      "bytes": 25417,
+      "sha256": "62c918cfea313905f340d202b1704fdf4bc982d4812490f6eef28a9985f988a5"
     },
     {
       "path": "canvio-p303-fast-shell.js",
@@ -2237,8 +2237,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 7564564,
-      "sha256": "a9ec60c3f67b2c207975745a6ca9c718201e1014423fadb36c2fd523b9649a7b"
+      "bytes": 7565077,
+      "sha256": "0e8189b12e94b35f99c97ab264475bcf5c4c43a8b6d5052836c1b8c3ed7c521c"
     },
     {
       "path": "p295.css",
@@ -14087,138 +14087,138 @@
     },
     {
       "path": "packs/web3d/career-ring-dem-sau.html",
-      "bytes": 17536,
-      "sha256": "fab0f336b05c73174d597ec671dc5ecc41b5db39bf950932a48dd1e441efdff3"
+      "bytes": 17535,
+      "sha256": "3fb7f4115af282b8f5499ab81ae076808857931868f72b5230b271f42fcb7c75"
     },
     {
       "path": "packs/web3d/career-ring-giay-muc.html",
-      "bytes": 17577,
-      "sha256": "d338d7c72c4c0c5b3de5b0d23f437569305fc8636ec31a4a669b5c0fc28dd913"
+      "bytes": 17576,
+      "sha256": "46464410557e790d32784e7fbb8b955cb85343cde9fac09da7f11e3310251c37"
     },
     {
       "path": "packs/web3d/career-ring-ngoc-lam.html",
-      "bytes": 17577,
-      "sha256": "e77c57618f55a1846b6a05ddf36f1fee8a629ecfe34c0f2e3dffa817bc1ba3e9"
+      "bytes": 17576,
+      "sha256": "7584556e44902577329156c3da83e8641edf6f6ae91b78c8e64d5c7062e8769c"
     },
     {
       "path": "packs/web3d/career-ring-rung-thong.html",
-      "bytes": 17577,
-      "sha256": "f15010b567c3c96533c8074a998f922dbce060003da6666707e97a3c8d702163"
+      "bytes": 17576,
+      "sha256": "69730353c19dda66deb0f13f78d6617cc232f949ad4e1a2a798bd1206cd242e2"
     },
     {
       "path": "packs/web3d/career-ring-ruou-vang.html",
-      "bytes": 17577,
-      "sha256": "08c9441a7829bd3c168f7a1e42aa4894b1e9ddd3e844d51768fd5ff664bfff25"
+      "bytes": 17576,
+      "sha256": "6738af810665d5bc4fbce6068d508eaddcaddd6a7558730faafd308115a1ddb8"
     },
     {
       "path": "packs/web3d/coverflow-hr-hon-da.html",
-      "bytes": 18733,
-      "sha256": "011802839580dbef82f7120126553dc21d5dc227eab84071a3974d818f3df1d9"
+      "bytes": 18732,
+      "sha256": "56575260b99ab49bcff506f61add1f3d92659a592c55aeeba2f55f982187a07e"
     },
     {
       "path": "packs/web3d/coverflow-hr-ngoc-lam.html",
-      "bytes": 18774,
-      "sha256": "9fbd41ee4e7cf7afcc7f172f4a105e0a4fead43e245d2b4d5c388c199e44e702"
+      "bytes": 18773,
+      "sha256": "7127034fee232cbc1fa8df003d0c996c6965e30227e7e91fee8e0b3ca9a69678"
     },
     {
       "path": "packs/web3d/coverflow-hr-ruou-vang.html",
-      "bytes": 18774,
-      "sha256": "3d3e17147f80167fd818d0c41b6aeff9b18076e1e252445ec22a986844e47c02"
+      "bytes": 18773,
+      "sha256": "a7851a5168416b1c2d5993afc97d7a2d296439743970301c13e701b3c1177168"
     },
     {
       "path": "packs/web3d/coverflow-hr-than-chi.html",
-      "bytes": 18774,
-      "sha256": "e78b7a4e75acdea4a939d304c24d11a79c178c517619a7af237e780713e54e94"
+      "bytes": 18773,
+      "sha256": "b75a8c30ead93e3e5573cb8c06dafd82034124d8e72e1cf42ce7792279384e91"
     },
     {
       "path": "packs/web3d/culture-cinema-dem-sau.html",
       "bytes": 17432,
-      "sha256": "163bfac1e9b87e0c8cbb520d7b4dbe3963e9cd9ae5b973166789ca682062f125"
+      "sha256": "cbb772fa588ae8b72907c4bc368da189c7abfb285aab2bc3bda67f3494868f1e"
     },
     {
       "path": "packs/web3d/culture-cinema-rung-thong.html",
       "bytes": 17473,
-      "sha256": "8b2916a4583b30ff036f38d39d8da9827560465cd5136997d4c7ec2d64e0072f"
+      "sha256": "7556adb108393094f099f5aecb5a4bfc5a9a967b787aefaedf18ba6bbf69cf8c"
     },
     {
       "path": "packs/web3d/culture-cinema-ruou-vang.html",
       "bytes": 17473,
-      "sha256": "afc832101c5309e75d0e6809c2cd978afaf32125a8456886ebc15834b209a4d0"
+      "sha256": "28f61ea3f56cd4f9ebbd1ffec59fe2158d93a3353fd280ccb454414f8beb7566"
     },
     {
       "path": "packs/web3d/culture-cinema-than-chi.html",
       "bytes": 17473,
-      "sha256": "e92e9d16790884910d005f67062ff645da9b601a35efe932acb6f59a84a121ab"
+      "sha256": "8e095b3817bb1fefa8bd6df0eb798a61fd21ef50c766661ab42dface9773c771"
     },
     {
       "path": "packs/web3d/depth-stack-bien-dem.html",
-      "bytes": 19996,
-      "sha256": "04019b854396b305f53bc263b198c22414f902ce8255eabe521cb19b2feb3c9d"
+      "bytes": 19994,
+      "sha256": "37141eb41a9cf3caa418fcf71c2f8130b0ef74cb5ebc6f8f785a83febafa418c"
     },
     {
       "path": "packs/web3d/depth-stack-giay-muc.html",
-      "bytes": 19996,
-      "sha256": "5c01071475ac8f5ee8f5d76299a39f87f2ca72933926eebe35370fee0d6a958d"
+      "bytes": 19994,
+      "sha256": "1eec2aef28de9010d66d6f4406b5d6952474eb15ae035917409c425c1070f2e9"
     },
     {
       "path": "packs/web3d/depth-stack-ruou-vang.html",
-      "bytes": 19996,
-      "sha256": "ca3f6cca30f4d6d557b11f5cff8942dbc7c78cc14a46b62069dcc5728e31182c"
+      "bytes": 19994,
+      "sha256": "378309e6684b3f41f4751bbb855b6f88672e41123a220057c394d09017e5e43d"
     },
     {
       "path": "packs/web3d/depth-stack-than-chi.html",
-      "bytes": 19996,
-      "sha256": "72b008b1b5fd59c5bdd80f18f87227f4e2f4625bf5c46b47bd61793eb2412f18"
+      "bytes": 19994,
+      "sha256": "5023a2ec6949835b2518341df835d505854e820bdc1548934af500664d6ea03e"
     },
     {
       "path": "packs/web3d/figma-hr-bien-dem.html",
       "bytes": 22876,
-      "sha256": "801901674e207550d6b62173aa0858310c96204756badde2d20f339c7f9b0875"
+      "sha256": "a094da569efbcad08315f5d8baa39f97497cb4d42a7af376a63af36fe560917a"
     },
     {
       "path": "packs/web3d/figma-hr-giay-muc.html",
       "bytes": 22876,
-      "sha256": "6c8c9ce314179054e799f41b6bec520713dac231e9a01a2964d783cdfdcf5e7d"
+      "sha256": "3a463b4c31647acb3ddc2aa9c0273a983859c7deb806a3953772a568e2de43f7"
     },
     {
       "path": "packs/web3d/figma-hr-ngoc-lam.html",
       "bytes": 22876,
-      "sha256": "fcabb10bb79ffcc32d2c6ff20b08f6387cca52200610b0cba24ac19f44d0857b"
+      "sha256": "d2452c9a1271df477d59542b42c9aaa38ab4c40b72c8dbc7e67620a435e186b6"
     },
     {
       "path": "packs/web3d/figma-hr-than-chi.html",
       "bytes": 22876,
-      "sha256": "f453ac1274232d931b0d30d2aa7d9f51869a6b2a49009e146fa07a9e637f6f97"
+      "sha256": "ca07a16bb1b4a59923f7e16f1db11f45647d6a09d545c959e3a3a2e9990a65ec"
     },
     {
       "path": "packs/web3d/gallery-bien-dem.html",
-      "bytes": 8613,
-      "sha256": "dac44c1c0ce3b8862ea299879e7df1e66ab14847a204fb3e9d90208cb4a08052"
+      "bytes": 8609,
+      "sha256": "dfd5fcc23322829dd5424abc6bf0db11a07dad589ea7f53425d02458719a515e"
     },
     {
       "path": "packs/web3d/gallery-giay-muc.html",
-      "bytes": 8613,
-      "sha256": "7278c8499c9c53a896888a27e7df7897f7e59bf2563e5cbbc98777ca4008c70d"
+      "bytes": 8609,
+      "sha256": "fa208816835de3280bba3d12005f98c2db2eb5602e0fc3fbfcd1dec3198f5a51"
     },
     {
       "path": "packs/web3d/gallery-ngoc-lam.html",
-      "bytes": 8613,
-      "sha256": "2a08d323c0e28c6a819e399c522539af27c32aba70e78c5733c72c50ae22df28"
+      "bytes": 8609,
+      "sha256": "fd65550dae69a932c141b4e338bcf2f99e5a75e0e21e860f2d5ab7a536cf4a3e"
     },
     {
       "path": "packs/web3d/gallery-rung-thong.html",
-      "bytes": 8613,
-      "sha256": "0b54015da7d86742314a84e9f003ea93db1ee80e7217551f177eed58311b5093"
+      "bytes": 8609,
+      "sha256": "286a610e69dc9137669d9527d1b118dffc8d626bf05429f78c1fa7a48a0a959c"
     },
     {
       "path": "packs/web3d/gallery-ruou-vang.html",
-      "bytes": 8613,
-      "sha256": "2209e6eeadc4c89131aa1429739ee7fe37144e7935168277f522c19fbec2d809"
+      "bytes": 8609,
+      "sha256": "0eb44dd23c1e403c4479fe71df7a04ca4b3ddfd4d942fc7c421f840992498162"
     },
     {
       "path": "packs/web3d/gallery-than-chi.html",
-      "bytes": 8613,
-      "sha256": "ffe23237bea6c597104490e8537bb2eda05faa54cc833b43b9ad9a9e215b5593"
+      "bytes": 8609,
+      "sha256": "4ce161619cf2060d594375cac6ce19b95028a7ee1b267a980a6b9d55e1b6937c"
     },
     {
       "path": "packs/web3d/glass-board-dem-sau.html",
@@ -14242,38 +14242,18 @@
     },
     {
       "path": "packs/web3d/hiring-funnel-bien-dem.html",
-      "bytes": 19096,
-      "sha256": "2229270e465ab628a3e412611b2eb2dea20f9fe3f23aefdeee631371fee36ecc"
+      "bytes": 20522,
+      "sha256": "3bf47980b0fa80f83f901841722f91da775462d7ae04ed43200c107481e85a83"
     },
     {
       "path": "packs/web3d/hiring-funnel-giay-muc.html",
-      "bytes": 19096,
-      "sha256": "04227b2083febe599b53434e91743c880c41da6c1685558fd95c9ce82878da6f"
+      "bytes": 20524,
+      "sha256": "c0115c1d16f16ece10cdd25072c6dafe07ecc9ef168c674c9b2313bb9ada5dd9"
     },
     {
       "path": "packs/web3d/hiring-funnel-than-chi.html",
-      "bytes": 19096,
-      "sha256": "4b0160f5847f124cf9623f6346fda3e1db10bf87b6c1c49118e375357b85fbc2"
-    },
-    {
-      "path": "packs/web3d/img/p1.jpg",
-      "bytes": 201224,
-      "sha256": "62e69d7e321004c0ec2dbfd455ff0a98fc1a32d02020d311de412d5f2aed6418"
-    },
-    {
-      "path": "packs/web3d/img/p10.jpg",
-      "bytes": 174059,
-      "sha256": "0b41f288b3619095afe7d717f5b0c7d34eb1b59b31ede4d40c2115d4c4201d4e"
-    },
-    {
-      "path": "packs/web3d/img/p11.jpg",
-      "bytes": 265851,
-      "sha256": "70ab304942bafcb17abf6947d8bab1ba435f6f814ba5865b8eeeeb33ab3680a7"
-    },
-    {
-      "path": "packs/web3d/img/p12.jpg",
-      "bytes": 149708,
-      "sha256": "7f5d261fcf7d8e86d73449611d225807ea0444a3e0b883d4562774fd043949a8"
+      "bytes": 20522,
+      "sha256": "48363655ae1c6cedbc9892a72bf0e25e69edc7422cf86ddd0d6bff8fa1f5ebc4"
     },
     {
       "path": "packs/web3d/img/p13.jpg",
@@ -14286,31 +14266,6 @@
       "sha256": "9805853ac55e81f88cca59e82eb0d2c23a7379de5597b4f1e25c94f0ce7386a1"
     },
     {
-      "path": "packs/web3d/img/p15.jpg",
-      "bytes": 504500,
-      "sha256": "fcc0b008fc7bd7543e9a4a948563f97976de165719beef63ffcf1879a638ab48"
-    },
-    {
-      "path": "packs/web3d/img/p16.jpg",
-      "bytes": 204230,
-      "sha256": "152f393ae6e4406901b056837bf2e6848298c096c55dfac33f412d679a8ee9ca"
-    },
-    {
-      "path": "packs/web3d/img/p17.jpg",
-      "bytes": 213933,
-      "sha256": "45b580e51ad4c1af35b107323261a8f63b4ccc1a539e6489ee242b3b21574db2"
-    },
-    {
-      "path": "packs/web3d/img/p18.jpg",
-      "bytes": 105123,
-      "sha256": "b879cbbdfa08959f67c4e2dcd6b1c3f225fa666edf35c1d2288a0403686fd847"
-    },
-    {
-      "path": "packs/web3d/img/p19.jpg",
-      "bytes": 128888,
-      "sha256": "43f57c0f0f183989c7b2bac93ba66ef121277bbee2613fc49f447d3381af55e2"
-    },
-    {
       "path": "packs/web3d/img/p2.jpg",
       "bytes": 83469,
       "sha256": "fc73eb18dc6b17ef65ac5d23e9233ccc118f72fad11e7187d5252cec9fbafa85"
@@ -14319,16 +14274,6 @@
       "path": "packs/web3d/img/p20.jpg",
       "bytes": 154396,
       "sha256": "41b1edd2b9244e9aa09ddfbf7e7f8a0fa83b611b5edcc4ea8ad84afa2d496c5d"
-    },
-    {
-      "path": "packs/web3d/img/p21.jpg",
-      "bytes": 154904,
-      "sha256": "e6fecb0b36b32ecfbaf513406e23d025205e38554e2bc7910212820780e28ef9"
-    },
-    {
-      "path": "packs/web3d/img/p22.jpg",
-      "bytes": 234388,
-      "sha256": "61b375213e8d3b5a96fb3ea66f158754861900f6cfa18588d06b91442fa9fd91"
     },
     {
       "path": "packs/web3d/img/p23.jpg",
@@ -14361,16 +14306,6 @@
       "sha256": "a0a30ca2fbae7d87f9eb28ab893a0d7a6393409d5e340d06a963ab9fd9a32db5"
     },
     {
-      "path": "packs/web3d/img/p7.jpg",
-      "bytes": 152292,
-      "sha256": "03eb9b356ae02e15f7288706486938ed98577a782abe5fa17600a83afe015af2"
-    },
-    {
-      "path": "packs/web3d/img/p8.jpg",
-      "bytes": 221457,
-      "sha256": "8f1026a4553cdca400a13f90e5656ec13d373971a4ca2eb0de9cc74b54e58c86"
-    },
-    {
       "path": "packs/web3d/img/p9.jpg",
       "bytes": 315174,
       "sha256": "a7eb04d0ec706f36c71cd9508348da5ee4b02a9389966d9619a9085c534ed385"
@@ -14382,38 +14317,38 @@
     },
     {
       "path": "packs/web3d/iso-map-bien-dem.html",
-      "bytes": 19246,
-      "sha256": "16e43d948e9adb2261ab7e794fe1da39ec37b5b5e634d512016e90fb89964f5d"
+      "bytes": 20674,
+      "sha256": "79eb1683d57388b114ec47feb5b4952e1bb5d881e68145653c08e42e5dd4c65e"
     },
     {
       "path": "packs/web3d/iso-map-giay-muc.html",
-      "bytes": 19246,
-      "sha256": "ab6b29c018d819ff6e4884256c1da1b375ecf93990b66309c24f9b9a23ff81ff"
+      "bytes": 20673,
+      "sha256": "126b1383b419a4890e6da4b0babfb5c1b67d1dd3312bcc12bb68bc34663330e2"
     },
     {
       "path": "packs/web3d/iso-map-rung-thong.html",
-      "bytes": 19246,
-      "sha256": "c4f0d7af48aa760f35971d94e75ed07bccdb6cf6d852fd564e49a5209d876f02"
+      "bytes": 20674,
+      "sha256": "1237e49f29543ebd5bd2310952a1a83ce62651752b3ba67ce470f0e3baf2096c"
     },
     {
       "path": "packs/web3d/job-deck-bien-dem.html",
-      "bytes": 19562,
-      "sha256": "a2c8f34dc42483ea2f9deb298689982f2b4ab6c0d1ef187c81b90a009ccb56cf"
+      "bytes": 20990,
+      "sha256": "11ae281e6de93b915a22a3f43fb541c25f732879e4913714540e74ad163ec8a6"
     },
     {
       "path": "packs/web3d/job-deck-giay-muc.html",
-      "bytes": 19562,
-      "sha256": "37ec558cb0d3678ed692ce50c780da12c4d41814773999dd770311fdd097ff1c"
+      "bytes": 20990,
+      "sha256": "a9f664438d80cb90d3bdc5ce2cbeec2941360a48cbf32b3211b9aa83f0027ca1"
     },
     {
       "path": "packs/web3d/job-deck-hon-da.html",
-      "bytes": 19521,
-      "sha256": "7e9554e4e2562e357af69ffc4b12baa18a4b48f53a8f1b3d82034b382fe67899"
+      "bytes": 20949,
+      "sha256": "8f3e88df3f9b4ac1eeb26fe86c0f698a75a05828c6caffaefa2d9c7e8824db47"
     },
     {
       "path": "packs/web3d/job-deck-than-chi.html",
-      "bytes": 19562,
-      "sha256": "5c0494fdd2849c584f7dd81919ef798a3f419848279cc5b5fa4a34c0273591cf"
+      "bytes": 20990,
+      "sha256": "c866261789403d6ab003993bb1cc364732b637f3cfbc4a4114ac1b143aa4b2dc"
     },
     {
       "path": "packs/web3d/job-fair-bien-dem.html",
@@ -14433,97 +14368,97 @@
     {
       "path": "packs/web3d/magazine-giay-muc.html",
       "bytes": 19532,
-      "sha256": "765a56c4d7278743bcd13f21da99dd88136a404deac59e1fe807d98e3cd6b9c4"
+      "sha256": "b00e10b032c739d1b5e643ad34f0102f80eec6e9224d8d56030bf8aa5f174956"
     },
     {
       "path": "packs/web3d/magazine-hon-da.html",
       "bytes": 19491,
-      "sha256": "25c2918a74893aa2e74a433118e06df52345e918085658982b147faf28e878cb"
+      "sha256": "15eb371179fd5da48cda01f9276d271de3709b0bc737fdc506d647641bce0b4e"
     },
     {
       "path": "packs/web3d/magazine-ruou-vang.html",
       "bytes": 19532,
-      "sha256": "1d7d9061c48f7de4cd96dc71c5e2bb81119c53c3ce4d4cffb823a68564e2ef4a"
+      "sha256": "bfe80eb13980e8715a6a393186331e2a0c893137dc3ca43e3f79fc8fc6e3312c"
     },
     {
       "path": "packs/web3d/magazine-than-chi.html",
       "bytes": 19532,
-      "sha256": "fec597cfb6347952e0501fd3b4be79f3dae6e9993cd33ef4393904c442f23557"
+      "sha256": "47e3bb39fa7ee70e7623d5806fab50f8a65d03afbb0dac3c2b60b612e9d30db8"
     },
     {
       "path": "packs/web3d/marquee-3d-hon-da.html",
-      "bytes": 19876,
-      "sha256": "f25fdcdae48409b817552d3ce79daf539d9409ab608550e3476969a6698b44d3"
+      "bytes": 19874,
+      "sha256": "e4d79831c46469331fcd96b8a89baf2f7d2f7c59edc49d05d3f7fcda82a8e54a"
     },
     {
       "path": "packs/web3d/marquee-3d-ngoc-lam.html",
-      "bytes": 19917,
-      "sha256": "45ee97e2d8afb07bb7c6c3c26e685907b2f015e340df9fda3800d30a1b4ce96a"
+      "bytes": 19915,
+      "sha256": "bd3ecc39649e6ab1f66cceefc81addf975b5507c4ebcfb4ef8af6b13523eb6d6"
     },
     {
       "path": "packs/web3d/marquee-3d-ruou-vang.html",
-      "bytes": 19917,
-      "sha256": "96a3f4054ed5cfabccbf5a1f0a549ea77985881fb279fcd86d35fe60eaf98652"
+      "bytes": 19915,
+      "sha256": "585af847c6983defe860f162a29d40f081e886109904ba6f139f5c36ca2172f8"
     },
     {
       "path": "packs/web3d/marquee-3d-than-chi.html",
-      "bytes": 19917,
-      "sha256": "23bc51cfc4e8b9ef39451fac479cf71bb6a6b4e13f0857dc5550bc265dfacd5d"
+      "bytes": 19915,
+      "sha256": "ca5ac82df789b18f3fd4023e0c2fc55d9abc158102f5889afa18e716e89cc72a"
     },
     {
       "path": "packs/web3d/metrics3d-dem-sau.html",
-      "bytes": 19484,
-      "sha256": "5725c94380e4569c45c270d246fa293097ebff2fbb0b2b7c45031ab0b2df5a14"
+      "bytes": 20911,
+      "sha256": "25fa5dafef25fe3e50ac9001fddc16eaf3a149eeca43a26dd9d2251ba401f4cf"
     },
     {
       "path": "packs/web3d/metrics3d-ngoc-lam.html",
-      "bytes": 19525,
-      "sha256": "01c0d84ac1da03b7745a3fd5c1b57f869096a422bb4e3b0992e259da294fa5db"
+      "bytes": 20951,
+      "sha256": "5492514e5bfe87765defd8563ad21b1301549e152b2e87e47246d828f6f326fa"
     },
     {
       "path": "packs/web3d/metrics3d-rung-thong.html",
-      "bytes": 19525,
-      "sha256": "01078430fdf28e20f308625cae3e697e22432639ea487739d985272d91e6d573"
+      "bytes": 20953,
+      "sha256": "c1df03d4d9321d43787e21fdbf0917eddf43ef2b961f65ef6d3512b679047d31"
     },
     {
       "path": "packs/web3d/metrics3d-than-chi.html",
-      "bytes": 19525,
-      "sha256": "925501c419bf23b2ba239c79b3518a03c24aeb9e73707db84cba5f43c3d79ede"
+      "bytes": 20953,
+      "sha256": "161b0dda40a0984c36367db44875bf22efbfdb6a4511c4df02b63af150b06183"
     },
     {
       "path": "packs/web3d/onboarding-cube-bien-dem.html",
-      "bytes": 17276,
-      "sha256": "db018c1d191b9d0298d4437698bb4ab2d20ce1f90f030d27cefdb6c7b7e7ad96"
+      "bytes": 17275,
+      "sha256": "a341140ce08eb9f171f47368dafb3fab99d16063de93af35da2e37fbeff00e24"
     },
     {
       "path": "packs/web3d/onboarding-cube-dem-sau.html",
-      "bytes": 17235,
-      "sha256": "df02e6eab872b4e94e4d29afbccab95f0d345389eebff418a48d5e5654e553df"
+      "bytes": 17234,
+      "sha256": "3ba6101148d027159efa1a423bdc3d5bfd47ce745aab9e6717e1cb5ea510696d"
     },
     {
       "path": "packs/web3d/onboarding-cube-rung-thong.html",
-      "bytes": 17276,
-      "sha256": "3ed32071fef296fc9edc581dd3e903eb0868a43694732a08a77de8606ddb2e8c"
+      "bytes": 17275,
+      "sha256": "4d4c75842b77708e7b3cf3be28b1fb6d2b2eb7e1aec3525d8cf361eb62ba9633"
     },
     {
       "path": "packs/web3d/orbit-jobs-bien-dem.html",
-      "bytes": 21508,
-      "sha256": "58f3c0d14def82b9bf30c9746fdca8c4a54ac03f0f48e9be4005b8f18f4e43ab"
+      "bytes": 22935,
+      "sha256": "9b39a0c0ac39c53c267dcb9304df7049fc3891a25a6782ed0e85ce0c5cae983c"
     },
     {
       "path": "packs/web3d/orbit-jobs-dem-sau.html",
-      "bytes": 21467,
-      "sha256": "fe5304ead3575ae516095f558f61dbb92313b54b7fb18681d895aa841e2e9e0e"
+      "bytes": 22893,
+      "sha256": "dcc1b912b301b5dfc14cecbeeb52263f8b067203810fb2e61b220c4e7591bd96"
     },
     {
       "path": "packs/web3d/orbit-jobs-giay-muc.html",
-      "bytes": 21508,
-      "sha256": "51386d7a6a35df87a97ea0b7afd1565d7aaa2c9fe6997caf872330c24658bba8"
+      "bytes": 22936,
+      "sha256": "70f14d0d22ef8e9f2693cbf2b39e2360551ec6bead2ed1eb960d2090f72bf39a"
     },
     {
       "path": "packs/web3d/orbit-jobs-rung-thong.html",
-      "bytes": 21508,
-      "sha256": "77bb052779c6555a7c6e24d1b514f294d8d689d72932ee6d23b0c0075e1e0543"
+      "bytes": 22935,
+      "sha256": "481feb11be7a70c752aeb65cca5932ca052ee22e54610bd5eb099957782cb054"
     },
     {
       "path": "packs/web3d/orra-fonts.css",
@@ -14532,193 +14467,193 @@
     },
     {
       "path": "packs/web3d/portfolio-bien-dem.html",
-      "bytes": 8550,
-      "sha256": "ccb06246f1c14d2adf9b91611e75e68053b9610d6aee333fcf55b7e45e383a84"
+      "bytes": 8549,
+      "sha256": "6bcef125439f8199b725e99fc4fcbe29ac671406b22d41911ee3e95b85e08fcc"
     },
     {
       "path": "packs/web3d/portfolio-giay-muc.html",
-      "bytes": 8550,
-      "sha256": "c82ef09f2cf19f173be2c47aa3feb7d3868935e71dde07e095fcd4eda9fd6771"
+      "bytes": 8549,
+      "sha256": "ec4248ee0bbc94ffb859422780672089dd1b2eafa97c20655579c6b6dd6b90ea"
     },
     {
       "path": "packs/web3d/portfolio-ngoc-lam.html",
-      "bytes": 8550,
-      "sha256": "7b58cecac8a6306eb92582f3fa430fc3e1fd940325496804135719f05b209148"
+      "bytes": 8549,
+      "sha256": "948176590d0dabeb4b0b097818d8bff5d48256058145dc6e2b8dcbb0ff54d006"
     },
     {
       "path": "packs/web3d/portfolio-rung-thong.html",
-      "bytes": 8550,
-      "sha256": "26a358cc21081eed89790743b978fee67d85c28a012e6c918e6fa06d7db35db8"
+      "bytes": 8549,
+      "sha256": "b9713cd171b9910804a383d04ffde66044484554b56197b9e8a40c89d8bc8f06"
     },
     {
       "path": "packs/web3d/portfolio-ruou-vang.html",
-      "bytes": 8550,
-      "sha256": "f69094e03ca30dabadcbbf1f6e59e25983114f1a08504afd9787e3545649e72a"
+      "bytes": 8549,
+      "sha256": "a6be51e703ff3f9a0bd966201d530b676f709157614f39eb736173955855826f"
     },
     {
       "path": "packs/web3d/portfolio-than-chi.html",
-      "bytes": 8550,
-      "sha256": "1088fe86bd5970d89707249293035433053a56b402acb7d819edce26d854ded2"
+      "bytes": 8549,
+      "sha256": "680e49f6e236bb33af5a996709b21cfe78b749297f9b27d84480f3dc81427a83"
     },
     {
       "path": "packs/web3d/split-scroll-dem-sau.html",
-      "bytes": 17911,
-      "sha256": "96c03fc15f70c0f1f5718805c184f4a2ca55a9a08d9d13140a19a99409b2a92d"
+      "bytes": 17910,
+      "sha256": "900e2f6ba09c91eb80cde5b172280d433828df6dcfd695bdb63be8039bac9b73"
     },
     {
       "path": "packs/web3d/split-scroll-giay-muc.html",
-      "bytes": 17952,
-      "sha256": "1351c124ed6a7eb02b53d6c34af7a8c9c544e77a240abd3b0d3fe1d422e49833"
+      "bytes": 17951,
+      "sha256": "10e0fd616922fbf53eb55ae5727d73b41518ad5262a3badcc02e31a6cefed2ee"
     },
     {
       "path": "packs/web3d/split-scroll-ngoc-lam.html",
-      "bytes": 17952,
-      "sha256": "1571c28b550f6db4efc15e9a06f58da2986f226db7b80c25a40a48e109e7b966"
+      "bytes": 17951,
+      "sha256": "fe4aec85188f386781eb9387727980feb94b7239b16d1c95a89043b51f5f17e4"
     },
     {
       "path": "packs/web3d/studio3d-dem-sau.html",
-      "bytes": 27078,
-      "sha256": "7e2194dcb176d7145d923855777ce60fa8aad21e42be46c3d6e173cf2144bb8b"
+      "bytes": 27080,
+      "sha256": "0a5d808523ff652434628a60fb8c75d854dd9ab54efc3f45140f8a8842a96c10"
     },
     {
       "path": "packs/web3d/studio3d-hon-da.html",
-      "bytes": 27078,
-      "sha256": "08d16d1ccb466cb6684c214a5a13efb89a1211b9179547d9abf038a34a5bdd8b"
+      "bytes": 27080,
+      "sha256": "c137d10531813e5cb7c1c6feedb2bacb202fc1500131538b730d0fa202ed770d"
     },
     {
       "path": "packs/web3d/studio3d-than-chi.html",
-      "bytes": 27119,
-      "sha256": "8f3f3f1d14d894ca871eef88cf1912e89882ba1f0fbac02c009e95322b2a4c25"
+      "bytes": 27121,
+      "sha256": "c22121fbab718f9a2d398642e350e5b01d9db17d5d17631d2a44542faf7986d1"
     },
     {
       "path": "packs/web3d/su-kien-bien-dem.html",
-      "bytes": 8892,
-      "sha256": "8bc0c6ac9fa4c09b5266dbb738268d042a6a458752d49347b6f44e6ffb0fb430"
+      "bytes": 8891,
+      "sha256": "e1214bcd5aaa20fb2b0b5a8ba68cb5467755240674fec5b303a9cb5a27690193"
     },
     {
       "path": "packs/web3d/su-kien-giay-muc.html",
-      "bytes": 8892,
-      "sha256": "6ebdbe6e00b304be45b17a471dd9b732b4eeded1edc228f123fbe9603384d300"
+      "bytes": 8891,
+      "sha256": "3563493fa89f8cb59c4019b560c7089930b3073c2cf24c9a7217a8541d676a50"
     },
     {
       "path": "packs/web3d/su-kien-ngoc-lam.html",
-      "bytes": 8892,
-      "sha256": "1047274cc29a38fc800afd74a8f2d82cdb916664a81ba4fad228fe8f1de3a3d0"
+      "bytes": 8891,
+      "sha256": "3101e47ffba5321bc5af32d01e59b12b00a60840843f6cc047eb9474e140cc4c"
     },
     {
       "path": "packs/web3d/su-kien-rung-thong.html",
-      "bytes": 8892,
-      "sha256": "635c664e41f672ec8d6141e3d68e5db28f60bc3497d1d497eaf46f8005d638bb"
+      "bytes": 8891,
+      "sha256": "e725dd7fb0d5e49ef1ee29bd9c7c895d52b6daba767181bcc00a610f0ef50103"
     },
     {
       "path": "packs/web3d/su-kien-ruou-vang.html",
-      "bytes": 8892,
-      "sha256": "5d0d16f2315e1da6625de49c801ca5c4a5058f76fd7aa7d2794dcdd9e1ba99da"
+      "bytes": 8891,
+      "sha256": "62c3b041e6d0448687cde55b653715b233ce94f2f8bbf8cdeb0902befa15ea43"
     },
     {
       "path": "packs/web3d/su-kien-than-chi.html",
-      "bytes": 8892,
-      "sha256": "be50d852c3e683d8e43d117b77a28f90650b75675c14afdcd498463fa1483a43"
+      "bytes": 8891,
+      "sha256": "fde44bee9dccc39546ac2bbd59165cc4b7e5bfc7ed6ab9a0e569f05cdb4b991b"
     },
     {
       "path": "packs/web3d/team-grid-bien-dem.html",
-      "bytes": 17441,
-      "sha256": "d9ee5b67a7a8fb8cb2b7159545c2e7b200d971aabbed5616cab99df010776c0d"
+      "bytes": 17442,
+      "sha256": "36d30421de6eb15afc14c553cfbe9ceab9b7ea2c88e23b4d55a6e917e6ba7a97"
     },
     {
       "path": "packs/web3d/team-grid-giay-muc.html",
-      "bytes": 17441,
-      "sha256": "518c0d50e16ff776ee167d1a3819af072c86e200f3dd2bec1a7fed73b5e158f2"
+      "bytes": 17442,
+      "sha256": "aa395fd47d3df390361f3645829d63998565e74d7df429b5f7b7c30624e2d9e4"
     },
     {
       "path": "packs/web3d/team-grid-hon-da.html",
-      "bytes": 17400,
-      "sha256": "907a16c0f93939b4bd8ead5f657db788f7e5409fb3afa24b4322608204cd838e"
+      "bytes": 17401,
+      "sha256": "2ee3c387650edef0d2ea297d4560ba0bbd7f01fe9362fbe780d79904b1669d8f"
     },
     {
       "path": "packs/web3d/team-grid-ngoc-lam.html",
-      "bytes": 17441,
-      "sha256": "364546e9f4d7a9e1a03ec7cd585453da5b8c6d08d9a865cd4089f2fc6d0313d9"
+      "bytes": 17442,
+      "sha256": "9f04854fe5b57ac6f871a25d30c725515604904047a584b9f6db4d9be449e101"
     },
     {
       "path": "packs/web3d/timeline-z-bien-dem.html",
-      "bytes": 16337,
-      "sha256": "1fee7e2209f1ed677e6c7d5fdbeeb0ba5c610311eb4369f1d80ab0c17bc4daee"
+      "bytes": 16336,
+      "sha256": "3cf08917256f06ecee46dead2dcb6dab51c9b2c1375d6614ff578312c10a183c"
     },
     {
       "path": "packs/web3d/timeline-z-giay-muc.html",
-      "bytes": 16337,
-      "sha256": "7cf2316bb58aee0e54904b79ab6cd2a8cf8eb01a1d96a31d2753942641d54deb"
+      "bytes": 16336,
+      "sha256": "270a6b08659d1f2d377a7a85c56c5adfb9ce812ab46329e2acf4202318906c68"
     },
     {
       "path": "packs/web3d/timeline-z-hon-da.html",
-      "bytes": 16296,
-      "sha256": "5b662f79dc0335f6001d09396442e711d31d73634f0a7b0bfac7c0b9362b9b8d"
+      "bytes": 16295,
+      "sha256": "f27111c788bb6dc261d1187943572f56293f5b171146d8cc02ffb4bc400cb272"
     },
     {
       "path": "packs/web3d/timeline-z-ruou-vang.html",
-      "bytes": 16337,
-      "sha256": "66d71533b2f2373faa147107ba89492edac5e556c7398fc9babeab1b5c0a9ebb"
+      "bytes": 16336,
+      "sha256": "9e40b3addcc45bf52aa8a30213784ba1ed152aaa1d3226c23b6d0b98e7dc1f0c"
     },
     {
       "path": "packs/web3d/tuyen-dung-bien-dem.html",
-      "bytes": 9116,
-      "sha256": "342ad4b400ae309c5d5a677cf5b1126e22aa9bae093cb420126dba3ff338191d"
+      "bytes": 9113,
+      "sha256": "cd1c3785596dd311c5841d2109ac7117296c1beea86794949fb5f09b498597c1"
     },
     {
       "path": "packs/web3d/tuyen-dung-giay-muc.html",
-      "bytes": 9116,
-      "sha256": "f2ac5df02560f81b287b4d6400788b6a287e6b351a81ca61a28217a6de4130e6"
+      "bytes": 9113,
+      "sha256": "bb9399865362df4af2cd30c72eb5a8b9e0e1981353aa75da6210f663499d3c62"
     },
     {
       "path": "packs/web3d/tuyen-dung-ngoc-lam.html",
-      "bytes": 9116,
-      "sha256": "9e13f0598c277c3e8634865d6dbc337e6393d048bdc354f73c8145ff2bd4eb89"
+      "bytes": 9113,
+      "sha256": "6677391702037b001f301387081bb03b52518805f5f66d2cae89b61ef4136530"
     },
     {
       "path": "packs/web3d/tuyen-dung-rung-thong.html",
-      "bytes": 9116,
-      "sha256": "d924b0688e3323145950c368c9b4342b4cee96705272a76286043f9d6dab1e0d"
+      "bytes": 9113,
+      "sha256": "925418a078a5a9c372b1c57c329d8beaa07e1ac9c140ddc045944edde84997ac"
     },
     {
       "path": "packs/web3d/tuyen-dung-ruou-vang.html",
-      "bytes": 9116,
-      "sha256": "316eb9ada9f965bc38e13c0fa5b82a3a74dab6ac8a037dcb5eeb4534e4c84fc5"
+      "bytes": 9113,
+      "sha256": "bedeee2f08f5930ccb3eea23cc6cd964baa5c3509770aa88692191436befe2f7"
     },
     {
       "path": "packs/web3d/tuyen-dung-than-chi.html",
-      "bytes": 9116,
-      "sha256": "f40a8e52f73f1a2608e06bc9c7b470628433834392d0f47b081bbea698569285"
+      "bytes": 9113,
+      "sha256": "77101dad7182b91ec48b1d824ec6b77a5409bd305fea64c6e219be2d07a7ba06"
     },
     {
       "path": "packs/web3d/van-hoa-bien-dem.html",
-      "bytes": 8717,
-      "sha256": "1e2bdaa33b6b78bd0ca46ba0c78546d10663d4e5eb03a1eee6c2219e1b0bba04"
+      "bytes": 8714,
+      "sha256": "3c70e8b7c6bdb7a149fc570d85cfd45f3243a86119071224606327616fa57040"
     },
     {
       "path": "packs/web3d/van-hoa-giay-muc.html",
-      "bytes": 8717,
-      "sha256": "18e005531f5ed1cb366653fe02b3f2e0edc3b0d900b4d7cc6ffcf9ad789bcccf"
+      "bytes": 8714,
+      "sha256": "745200c95cacafa96e49c60356cf8a9be21d01237d0aa5cb14669fb81fc594b4"
     },
     {
       "path": "packs/web3d/van-hoa-ngoc-lam.html",
-      "bytes": 8717,
-      "sha256": "4b8ab5f39e114915b43b34972687d13a55e402294e1ca19ac2d8f7b53f636ccd"
+      "bytes": 8714,
+      "sha256": "81497b711bff911591d5d6bacdd3bae837e7710547a1930be2ca82747c6f764c"
     },
     {
       "path": "packs/web3d/van-hoa-rung-thong.html",
-      "bytes": 8717,
-      "sha256": "44a2127843e0569d29454bc969cb4f657ce329011f4d9cdd23ae19bd124a6dfa"
+      "bytes": 8714,
+      "sha256": "eaec6be3f4b1b6ca18f8a23e9daff669bb8c9e06778320724de742e4ea59b98f"
     },
     {
       "path": "packs/web3d/van-hoa-ruou-vang.html",
-      "bytes": 8717,
-      "sha256": "58b84d392b2a1a4026423cac829f62dc46a7d2c082c8d54b0c634d6dddfc36fa"
+      "bytes": 8714,
+      "sha256": "bc7f846cdb7fe981148cc46a54031bbfd0f5ff6fbba04b1ca1d97d8efb811784"
     },
     {
       "path": "packs/web3d/van-hoa-than-chi.html",
-      "bytes": 8717,
-      "sha256": "d5a5d3a4ea6facb7d3e7b1b3745f89993a0633c6d11cd37362c5cf19d9a03ecd"
+      "bytes": 8714,
+      "sha256": "d9937a5ccaa97745032d7213b2a04016d3c36c508e6be53088a51111dfe8fff4"
     },
     {
       "path": "packs/web3d/zoom-dive-bien-dem.html",
@@ -14888,7 +14823,7 @@
     {
       "path": "tests/hosted/hosted-runtime-report.json",
       "bytes": 18368,
-      "sha256": "e2ba6c53f0e0621ebab56a4d3788b30fec593d4e0377a86c5c54bdba016a9180"
+      "sha256": "8400f973349d67217f186cf2b9ecb1d657b37385ea26c0f92c173f4a9be5a13e"
     },
     {
       "path": "tests/hosted/integrated-source-contracts.cjs",
@@ -15248,7 +15183,7 @@
     {
       "path": "tests/p143/inline-source-inventory.json",
       "bytes": 535871,
-      "sha256": "88d5a15fffb3f3ccbb000d0362416bdacdbdf67d955af887e2eb7aa211e26b6a"
+      "sha256": "9b5d76566419645f0fc7088bda94d38d6c479b4ac6c59eb36c8cb1658df7d6bf"
     },
     {
       "path": "tests/p143/js-global-scanner.cjs",
@@ -15273,7 +15208,7 @@
     {
       "path": "tests/p143/style-template-loader-inventory.json",
       "bytes": 1026449,
-      "sha256": "36ad50c503b5efd3ff9ac81085124f766c81c0bd3e817b2d75fc0724fa5a97da"
+      "sha256": "dc0629c0067a9c13a8bb9d225f73e6d1239873540d8468f09a9f60ae2c96acd1"
     },
     {
       "path": "tests/p143/verify-style-template-inventory.cjs",
@@ -15897,8 +15832,8 @@
     },
     {
       "path": "tests/p307/run-p307-browser.py",
-      "bytes": 5206,
-      "sha256": "72f906ba01f5b53734cb2fc4244ab675ee6a797d45f604b736950d48413b0204"
+      "bytes": 5627,
+      "sha256": "d05000d5514aae48d2134f1f491db03129f521cdee7651b6c77a6579b46c9eb4"
     },
     {
       "path": "tests/p47/fixtures/restore-fixture-corrupt.zip",
