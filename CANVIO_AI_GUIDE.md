@@ -5283,3 +5283,6 @@ Unsplash/Shutterstock/Adobe Stock (cần proxy + khóa trả phí; mẫu Worker 
 Icon kho HR nay 15.645 (thêm 8.031 từ icons_2.json; bộ `bi`, `zondicons` MIT).
 P307 cũng có nút **Figma** (chép SVG nhiều khung) và **Blender** (script bpy có camera chạy qua từng mục): trang được dựng trong iframe sandbox không script, đọc vị trí/chữ/màu thật rồi dùng lại `CVWeb3dP302.figmaSvg/blenderPy`. Mục chạy ngang (data-horiz) chỉ xuất phần nằm trong khung 1440px.
 P307d: mọi mẫu web 3D đều có ảnh (5 kiểu trước đây thiếu ảnh được thêm dải ảnh "Con người"); chỉ giữ 11 ảnh hợp chủ đề tuyển dụng trong `packs/web3d/img/`. Xuất Blender có hoạt hình: từng lớp nảy ra (scale 0→1) khi camera tới mục. Figma/SVG không chứa hoạt hình.
+
+## P308 — Ảnh động (tự tạo clip từ ảnh)
+`canvio-p308-motion-photo.js` (lot308, `CVMotionPhotoP308`) thêm thẻ "Ảnh động" trong thẻ Kho mẫu: chọn 1 trong 11 ảnh hợp chủ đề (`packs/web3d/img`, tải khi bấm mở) hoặc ảnh của bạn, 6 kiểu chuyển động (zoom, lia ngang, chia lát, phủ màu, nhịp thở, trượt dọc), khung 16:9/9:16/1:1, chữ tuỳ chọn, tải clip 6 giây `.webm` quay từ canvas (MediaRecorder). Miễn phí, chạy trên máy. Test: `tests/p308/run-p308-browser.py`.
