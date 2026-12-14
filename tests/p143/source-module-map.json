@@ -445,7 +445,11 @@
     {
       "source": "canvio-p307-web3d-pack.js",
       "scriptId": "canvio-lot307"
+    },
+    {
+      "source": "canvio-p308-motion-photo.js",
+      "scriptId": "canvio-lot308"
     }
   ],
-  "totalModules": 111
+  "totalModules": 112
 }
