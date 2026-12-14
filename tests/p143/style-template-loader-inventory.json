@@ -1,14 +1,14 @@
 {
   "format": "CANVIO_P143_STYLE_TEMPLATE_LOADER_INVENTORY",
   "version": 1,
-  "generatedAt": "2026-12-13T18:20:29.477Z",
+  "generatedAt": "2026-12-14T04:23:58.760Z",
   "source": "restored canonical index.html after all workflow-managed module integration steps",
   "purpose": "Inventory inline styles, template elements, dynamic resource-loader call sites and lexical global-reference ordering candidates. Global references are not a human-reviewed semantic boot-order or runtime data-flow graph.",
-  "htmlBytes": 7562263,
+  "htmlBytes": 7564564,
   "styles": {
     "blockCount": 149,
     "inlineStyleAttributeCount": 1838,
-    "totalStyleBytes": 647173,
+    "totalStyleBytes": 648521,
     "blocks": [
       {
         "order": 0,
@@ -5113,8 +5113,8 @@
         "id": null,
         "media": null,
         "type": "text/css",
-        "bytes": 121609,
-        "sha256": "4ff718940b4509bbf3db7bbacf9611eebc7d1851a15d7d571adb139ffcf6a75e",
+        "bytes": 122957,
+        "sha256": "d20421f1dbb34662bd1e7c71281fa11d27c2abb9d56b39a65555e6716917dcd6",
         "selectorCount": 500,
         "selectors": [
           "function load(kind)",
@@ -5570,6 +5570,7 @@
           "var tr = L.rotate ? ' transform=\"rotate(' + L.rotate + ' ' + r2(L.x + L.w / 2) + ' ' + r2(L.y + L.h / 2) + ')\"' : '', op = L.opacity < 1 ? ' opacity=\"' + L.opacity + '\"' : ''; if (L.type === 'text')",
           "var lines = wrapText(L.text, L.size, L.w, L.lineHeight), anchor = L.align === 'center' ? 'middle' : L.align === 'right' ? 'end' : 'start', ax = L.align === 'center' ? L.x + L.w / 2 : L.align === 'right' ? L.x + L.w : L.x; g += '<text id=\"Ch",
           "else if (L.type === 'image')",
+          "if (L.data)",
           "else if (L.type === 'ellipse')",
           "function lin(hex)",
           "var h = String(hex || '#000000'); if (h.length === 4) h = '#' + h[1] + h[1] + h[2] + h[2] + h[3] + h[3]; var c = [1, 3, 5].map(function (i)",
@@ -5615,8 +5616,7 @@
           "'use strict'; if (!w || !d || w.CVFastShellP303) return; var SID = 'canvio-p303-css'; function css()",
           "if (d.getElementById(SID)) return; var st = d.createElement('style'); st.id = SID; st.textContent = 'html[data-nav=v16] body.rail #side#side#side",
           "' + 'html[data-nav=v16] body.rail .app.app.app",
-          "' + 'html[data-nav=v16] body.rail .app>main,html[data-nav=v16] body.rail main.main",
-          "' + 'html[data-nav=v16] body.rail .page.page"
+          "' + 'html[data-nav=v16] body.rail .app>main,html[data-nav=v16] body.rail main.main"
         ]
       }
     ],

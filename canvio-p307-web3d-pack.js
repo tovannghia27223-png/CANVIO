@@ -73,6 +73,17 @@
       fr.onerror = no; fr.srcdoc = html; d.body.appendChild(fr);
     });
   }
+  function shot(img, w1, h1, fit) {
+    try {
+      var nw = img.naturalWidth, nh = img.naturalHeight; if (!nw || !nh) return '';
+      var tw = Math.max(16, Math.min(720, Math.round(w1))), th = Math.max(16, Math.round(tw * h1 / w1)), cv = d.createElement('canvas'), g = cv.getContext('2d');
+      cv.width = tw; cv.height = th;
+      if (fit === 'fill' || !fit) { g.drawImage(img, 0, 0, tw, th); } else {
+        var sc = Math.max(tw / nw, th / nh), sw = tw / sc, sh = th / sc; g.drawImage(img, (nw - sw) / 2, (nh - sh) / 2, sw, sh, 0, 0, tw, th);
+      }
+      return cv.toDataURL('image/jpeg', .78);
+    } catch (e) { return ''; }
+  }
   function read(doc, win) {
     var body = doc.body, W = 1440, bodyBg = norm(win.getComputedStyle(body).backgroundColor), root = norm(win.getComputedStyle(doc.documentElement).backgroundColor);
     var accRaw = win.getComputedStyle(doc.documentElement).getPropertyValue('--acc').trim(), inkRaw = win.getComputedStyle(doc.documentElement).getPropertyValue('--ink').trim();
@@ -91,7 +102,9 @@
         if (r.width < 2 || r.height < 2 || r.right < -40 || r.left > W + 40) return;
         var x = r1(r.left), y = r1(r.top - sr.top), w1 = r1(r.width), h1 = r1(r.height);
         if (/^(IMG|VIDEO|CANVAS|SVG|svg)$/.test(tag) || (cs.backgroundImage && /url\(/.test(cs.backgroundImage))) {
-          layers.push({ type: 'image', x: x, y: y, w: w1, h: h1, opacity: 1, rotate: 0, radius: Math.min(parseFloat(cs.borderTopLeftRadius) || 0, 400) }); return;
+          var rad0 = parseFloat(cs.borderTopLeftRadius) || 0;
+          for (var pe = el.parentElement, hop = 0; !rad0 && pe && hop < 3; pe = pe.parentElement, hop++) { var pc = win.getComputedStyle(pe); if (/hidden|clip/.test(pc.overflow)) rad0 = parseFloat(pc.borderTopLeftRadius) || 0; }
+          layers.push({ type: 'image', x: x, y: y, w: w1, h: h1, opacity: 1, rotate: 0, radius: Math.min(rad0, 400), data: tag === 'IMG' ? shot(el, w1, h1, cs.objectFit) : '' }); return;
         }
         var bg = norm(cs.backgroundColor), bw = parseFloat(cs.borderTopWidth) || 0;
         if (el !== fe && (bg.a > .03 || bw > 0)) {
