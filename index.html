@@ -51107,7 +51107,7 @@ w.CVUxStandardP299={version:'299.2.0',css:css,accent:'#2563eb'};
     if (cache[row.id]) return Promise.resolve(cache[row.id]);
     return Promise.all([getText(BASE + row.file.replace(/^web3d\//, '')), fonts ? Promise.resolve(fonts) : getText(BASE + 'orra-fonts.css')]).then(function (a) {
       fonts = a[1]; var html = a[0].replace(/<link rel="stylesheet" href="orra-fonts\.css">/, function () { return '<style>' + fonts + '</style>'; });
-      var imgs = {}; (html.match(/img\/p\d+\.jpg/g) || []).forEach(function (m) { imgs[m] = 1; });
+      var imgs = {}; (html.match(/img\/[po]\d+\.jpg/g) || []).forEach(function (m) { imgs[m] = 1; });
       var keys = Object.keys(imgs);
       return Promise.all(keys.map(function (k) { return dataUrl(BASE + k).then(function (u) { return [k, u]; }, function () { return [k, '']; }); })).then(function (pairs) {
         pairs.forEach(function (p) { if (p[1]) html = html.split(p[0]).join(p[1]); });
@@ -51284,12 +51284,12 @@ w.CVUxStandardP299={version:'299.2.0',css:css,accent:'#2563eb'};
 </script>
 <script id="canvio-lot308">
 /* CANVIO P308 · Ảnh động: biến một ảnh thành clip chuyển động chuyên nghiệp (6 kiểu), xem ngay và tải .webm.
- * Ảnh lấy từ bộ 11 ảnh hợp chủ đề trong packs/web3d/img (tải khi mở) hoặc ảnh của người dùng. Chạy hoàn toàn trên máy, miễn phí. */
+ * Ảnh lấy từ bộ 6 ảnh đã chỉnh màu thống nhất trong packs/web3d/img (tải khi mở) hoặc ảnh của người dùng. Chạy hoàn toàn trên máy, miễn phí. */
 (function (w, d) {
   'use strict';
   if (w.CVMotionPhotoP308) return;
   var BASE = 'packs/web3d/img/', SECS = 6, FPS = 30;
-  var PH = [['p13', 'Văn phòng mở'], ['p14', 'Không gian làm việc'], ['p2', 'Bắt tay'], ['p20', 'Lớp học'], ['p23', 'Sự kiện'], ['p24', 'Chân dung'], ['p3', 'Thuyết trình'], ['p4', 'Quản lý'], ['p5', 'Giám đốc'], ['p6', 'Bàn thiết kế'], ['p9', 'Pha cà phê']];
+  var PH = [['o1', 'Phòng họp'], ['o2', 'Bàn làm việc'], ['o3', 'Toà nhà'], ['o4', 'Văn phòng mở'], ['o5', 'Thành phố'], ['o6', 'Lễ tân'], ['o7', 'Báo cáo'], ['o8', 'Họp nhóm'], ['p13', 'Ảnh: văn phòng'], ['p2', 'Bắt tay'], ['p4', 'Quản lý'], ['p5', 'Giám đốc'], ['p9', 'Pha cà phê'], ['p24', 'Chân dung']];
   var FX = [['zoom', 'Zoom chậm'], ['pan', 'Lia ngang'], ['slice', 'Chia lát mở ra'], ['tint', 'Phủ màu rồi lộ ảnh'], ['breathe', 'Nhịp thở'], ['rise', 'Trượt dọc']];
   var SZ = { '16:9': [1280, 720], '9:16': [720, 1280], '1:1': [900, 900] };
   var img = null, raf = 0, t0 = 0, rec = null, busy = false, cv = null, ctx = null;
