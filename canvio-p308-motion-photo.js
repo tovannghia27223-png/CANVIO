@@ -4,7 +4,7 @@
   'use strict';
   if (w.CVMotionPhotoP308) return;
   var BASE = 'packs/web3d/img/', SECS = 6, FPS = 30;
-  var PH = [['p13', 'Văn phòng mở'], ['p2', 'Bắt tay'], ['p4', 'Quản lý'], ['p5', 'Giám đốc'], ['p9', 'Pha cà phê'], ['p24', 'Chân dung']];
+  var PH = [['o1', 'Phòng họp'], ['o2', 'Bàn làm việc'], ['o3', 'Toà nhà'], ['o4', 'Văn phòng mở'], ['o5', 'Thành phố'], ['o6', 'Lễ tân'], ['o7', 'Báo cáo'], ['o8', 'Họp nhóm'], ['p13', 'Ảnh: văn phòng'], ['p2', 'Bắt tay'], ['p4', 'Quản lý'], ['p5', 'Giám đốc'], ['p9', 'Pha cà phê'], ['p24', 'Chân dung']];
   var FX = [['zoom', 'Zoom chậm'], ['pan', 'Lia ngang'], ['slice', 'Chia lát mở ra'], ['tint', 'Phủ màu rồi lộ ảnh'], ['breathe', 'Nhịp thở'], ['rise', 'Trượt dọc']];
   var SZ = { '16:9': [1280, 720], '9:16': [720, 1280], '1:1': [900, 900] };
   var img = null, raf = 0, t0 = 0, rec = null, busy = false, cv = null, ctx = null;
