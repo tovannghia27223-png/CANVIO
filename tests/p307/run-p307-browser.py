@@ -10,7 +10,7 @@ idx=json.load(open(ROOT+'/packs/web3d/index.json'))
 ck('105 mẫu trong gói',len(idx)==105)
 ck('không còn phông/thương hiệu cũ',not any(s in open(ROOT+'/packs/web3d/'+r['file'].split('/',1)[1],encoding='utf8').read() for r in idx for s in ('Playfair','Space Grotesk','Be Vietnam','TalentCraft','googleapis')))
 import os
-ck('mọi mẫu đều có ảnh thật còn tồn tại',all('img/p' in open(ROOT+'/packs/web3d/'+r['file'].split('/',1)[1],encoding='utf8').read() for r in idx) and all(os.path.exists(ROOT+'/packs/web3d/img/'+m+'.jpg') for r in idx for m in __import__('re').findall(r'img/(p\d+)\.jpg',open(ROOT+'/packs/web3d/'+r['file'].split('/',1)[1],encoding='utf8').read())))
+ck('mọi mẫu đều có ảnh thật còn tồn tại',all('img/' in open(ROOT+'/packs/web3d/'+r['file'].split('/',1)[1],encoding='utf8').read() for r in idx) and all(os.path.exists(ROOT+'/packs/web3d/img/'+m+'.jpg') for r in idx for m in __import__('re').findall(r'img/([po]\d+)\.jpg',open(ROOT+'/packs/web3d/'+r['file'].split('/',1)[1],encoding='utf8').read())))
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path=shutil.which('google-chrome') or shutil.which('chromium'),headless=True,args=['--no-sandbox','--disable-gpu'])
     pg=b.new_page(viewport={'width':1360,'height':860});errs=[];reqs=[];pg.on('pageerror',lambda e:errs.append(str(e)))

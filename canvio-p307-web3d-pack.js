@@ -19,7 +19,7 @@
     if (cache[row.id]) return Promise.resolve(cache[row.id]);
     return Promise.all([getText(BASE + row.file.replace(/^web3d\//, '')), fonts ? Promise.resolve(fonts) : getText(BASE + 'orra-fonts.css')]).then(function (a) {
       fonts = a[1]; var html = a[0].replace(/<link rel="stylesheet" href="orra-fonts\.css">/, function () { return '<style>' + fonts + '</style>'; });
-      var imgs = {}; (html.match(/img\/p\d+\.jpg/g) || []).forEach(function (m) { imgs[m] = 1; });
+      var imgs = {}; (html.match(/img\/[po]\d+\.jpg/g) || []).forEach(function (m) { imgs[m] = 1; });
       var keys = Object.keys(imgs);
       return Promise.all(keys.map(function (k) { return dataUrl(BASE + k).then(function (u) { return [k, u]; }, function () { return [k, '']; }); })).then(function (pairs) {
         pairs.forEach(function (p) { if (p[1]) html = html.split(p[0]).join(p[1]); });

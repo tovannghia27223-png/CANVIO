@@ -5285,4 +5285,8 @@ P307 cũng có nút **Figma** (chép SVG nhiều khung) và **Blender** (script 
 P307d: mọi mẫu web 3D đều có ảnh (5 kiểu trước đây thiếu ảnh được thêm dải ảnh "Con người"); chỉ giữ 11 ảnh hợp chủ đề tuyển dụng trong `packs/web3d/img/`. Xuất Blender có hoạt hình: từng lớp nảy ra (scale 0→1) khi camera tới mục. Figma/SVG không chứa hoạt hình.
 
 ## P308 — Ảnh động (tự tạo clip từ ảnh)
-`canvio-p308-motion-photo.js` (lot308, `CVMotionPhotoP308`) thêm thẻ "Ảnh động" trong thẻ Kho mẫu: chọn 1 trong 11 ảnh hợp chủ đề (`packs/web3d/img`, tải khi bấm mở) hoặc ảnh của bạn, 6 kiểu chuyển động (zoom, lia ngang, chia lát, phủ màu, nhịp thở, trượt dọc), khung 16:9/9:16/1:1, chữ tuỳ chọn, tải clip 6 giây `.webm` quay từ canvas (MediaRecorder). Miễn phí, chạy trên máy. Test: `tests/p308/run-p308-browser.py`.
+`canvio-p308-motion-photo.js` (lot308, `CVMotionPhotoP308`) thêm thẻ "Ảnh động" trong thẻ Kho mẫu: chọn 1 trong 6 ảnh hợp chủ đề (`packs/web3d/img`, tải khi bấm mở) hoặc ảnh của bạn, 6 kiểu chuyển động (zoom, lia ngang, chia lát, phủ màu, nhịp thở, trượt dọc), khung 16:9/9:16/1:1, chữ tuỳ chọn, tải clip 6 giây `.webm` quay từ canvas (MediaRecorder). Miễn phí, chạy trên máy. Test: `tests/p308/run-p308-browser.py`.
+
+
+P309: `packs/web3d/img/` chỉ giữ 6 ảnh đẹp nhất (p13, p2, p4, p5, p9, p24), chỉnh màu thống nhất (giảm bão hoà, tương phản nhẹ, highlight ấm, shadow lạnh, làm nét nhẹ). 104 mẫu web 3D được ánh xạ lại ảnh, mỗi trang dùng ảnh khác nhau. Ảnh của bạn vẫn cho kết quả tốt nhất.
+P310: thêm 8 ảnh minh hoạ văn phòng business (o1–o8: phòng họp, bàn làm việc, toà nhà, văn phòng mở, thành phố, lễ tân, báo cáo, họp nhóm) cùng bảng màu ORRA; 104 mẫu web 3D dùng bộ này, bộ ảnh động có 14 ảnh.
