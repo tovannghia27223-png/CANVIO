@@ -15,7 +15,7 @@ with sync_playwright() as p:
     ck('thẻ ảnh động nằm trong Kho mẫu',pg.evaluate("document.getElementById('cv301-card').contains(document.getElementById('cv308-card'))"))
     ck('chưa tải ảnh khi chưa bấm',not any('web3d/img' in u for u in reqs))
     pg.evaluate("document.getElementById('cv308-open').click()");pg.wait_for_function('!document.getElementById("cv308-ctl").hidden&&/Đang phát/.test(document.getElementById("cv308-st").textContent)',timeout=20000)
-    ck('mở bộ ảnh: 11 ảnh, 6 kiểu',pg.evaluate("document.getElementById('cv308-ph').options.length===11&&document.getElementById('cv308-fx').options.length===6"))
+    ck('mở bộ ảnh: 6 ảnh, 6 kiểu',pg.evaluate("document.getElementById('cv308-ph').options.length===6&&document.getElementById('cv308-fx').options.length===6"))
     pg.wait_for_timeout(500)
     var=pg.evaluate("(()=>{const c=document.getElementById('cv308-cv').getContext('2d').getImageData(0,0,1280,720).data;let s=0,m=0;for(let i=0;i<c.length;i+=400){s+=c[i];m=Math.max(m,c[i])}return m>40})()")
     ck('khung phát có hình thật (không đen)',var)
