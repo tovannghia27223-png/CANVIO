@@ -5291,3 +5291,4 @@ P307d: mọi mẫu web 3D đều có ảnh (5 kiểu trước đây thiếu ản
 - Ảnh trong `packs/web3d/img/`: 8 minh hoạ văn phòng business `o1–o8` (bảng màu ORRA, dùng cho 104 mẫu) và 6 ảnh thật đã chỉnh màu `p2, p4, p5, p9, p13, p24` (chỉ dùng trong Ảnh động, 14 ảnh tổng).
 - `career-ring` và `zoom-dive`: chữ nằm trong khung nền đặc, không đè lên ảnh.
 - Cảnh báo/giới hạn nằm trong nút "?" (bảng `DICT` trong `canvio-p305-help-mode.js`), không ghi lên giao diện. Giới hạn đã biết: Figma/Blender và clip `.webm` chưa kiểm tra trên phần mềm thật; ảnh động là hiệu ứng, không phải video AI.
+- Trang Thư viện mẫu: hai khối phụ "Học phong cách từ link" (`#dna-card`) và "Giới thiệu thư viện mẫu" (`#cv190-template-intro`) được gập trong `<details class="cv308-fold">` (mặc định đóng, không xoá gì). Thêm khối cần gập: sửa mảng `FOLD` trong `canvio-p308-motion-photo.js`.

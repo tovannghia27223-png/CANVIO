@@ -82,7 +82,23 @@
     var u = w.URL.createObjectURL(f); load(u).then(function () { say('Đang phát ảnh của bạn.'); play(); }, function () { say('Không đọc được ảnh'); });
   }
   var CSS = '.cv308{margin-top:12px;padding:12px;border:1px solid var(--line);border-radius:12px;min-width:0}.cv308 [hidden]{display:none!important}.cv308-bar{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.cv308-bar .input{flex:1 1 130px;min-width:0}.cv308-cv{width:100%;height:auto;max-height:420px;object-fit:contain;border-radius:8px;background:var(--surface);display:block}';
+  var FOLD = [['dna-card', 'Học phong cách từ link'], ['cv190-template-intro', 'Giới thiệu thư viện mẫu']];
+  function fold() {
+    FOLD.forEach(function (x) {
+      var el = d.getElementById(x[0]); if (!el || (el.parentNode && el.parentNode.classList && el.parentNode.classList.contains('cv308-fold-body'))) return;
+      var det = d.createElement('details'); det.className = 'cv308-fold';
+      var sm = d.createElement('summary'); sm.textContent = x[1];
+      var body = d.createElement('div'); body.className = 'cv308-fold-body';
+      el.parentNode.insertBefore(det, el); det.appendChild(sm); det.appendChild(body); body.appendChild(el);
+    });
+    if (!d.getElementById('cv308-fold-css')) {
+      var s = d.createElement('style'); s.id = 'cv308-fold-css';
+      s.textContent = '.cv308-fold{margin:12px 0;border:1px solid var(--line);border-radius:12px;background:var(--surface,transparent)}.cv308-fold>summary{cursor:pointer;padding:12px 16px;font-size:14px;font-weight:600;list-style:none}.cv308-fold>summary::-webkit-details-marker{display:none}.cv308-fold>summary::after{content:"+";float:right;opacity:.6}.cv308-fold[open]>summary::after{content:"–"}.cv308-fold-body{padding:0 8px 8px}';
+      d.head.appendChild(s);
+    }
+  }
   function mount() {
+    fold();
     var host = d.getElementById('cv301-card'); if (!host) return false;
     if (d.getElementById('cv308-card')) return true;
     var st = d.createElement('style'); st.id = 'cv308-css'; st.textContent = CSS; d.head.appendChild(st);
@@ -100,7 +116,7 @@
     return true;
   }
   w.CVMotionPhotoP308 = {
-    version: '308.0.0', mount: mount, download: download, effects: FX.map(function (x) { return x[0]; }), seconds: SECS,
+    version: '308.1.0', mount: mount, download: download, effects: FX.map(function (x) { return x[0]; }), seconds: SECS,
     snapshot: function (fx, p) { var s = d.createElement('canvas'); s.width = 160; s.height = 90; if (!img) return null; frame(s.getContext('2d'), 160, 90, p, fx, ''); return s.getContext('2d').getImageData(0, 0, 160, 90).data; },
     tests: function () { var t = []; function ck(n, c) { t.push([n, !!c]); } ck('thẻ nằm trong Kho mẫu', !!d.getElementById('cv308-card') && d.getElementById('cv301-card').contains(d.getElementById('cv308-card'))); ck('6 kiểu chuyển động', FX.length === 6); return { passed: t.filter(function (x) { return x[1]; }).length, total: t.length, failed: t.filter(function (x) { return !x[1]; }).map(function (x) { return x[0]; }) }; }
   };
