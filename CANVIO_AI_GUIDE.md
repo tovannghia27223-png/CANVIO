@@ -5291,3 +5291,5 @@ P307d: mọi mẫu web 3D đều có ảnh (5 kiểu trước đây thiếu ản
 P309: `packs/web3d/img/` chỉ giữ 6 ảnh đẹp nhất (p13, p2, p4, p5, p9, p24), chỉnh màu thống nhất (giảm bão hoà, tương phản nhẹ, highlight ấm, shadow lạnh, làm nét nhẹ). 104 mẫu web 3D được ánh xạ lại ảnh, mỗi trang dùng ảnh khác nhau. Ảnh của bạn vẫn cho kết quả tốt nhất.
 P310: thêm 8 ảnh minh hoạ văn phòng business (o1–o8: phòng họp, bàn làm việc, toà nhà, văn phòng mở, thành phố, lễ tân, báo cáo, họp nhóm) cùng bảng màu ORRA; 104 mẫu web 3D dùng bộ này, bộ ảnh động có 14 ảnh.
 P311: chỉnh lại ảnh o2 (bàn làm việc) và o6 (lễ tân): thêm tấm ốp tường, đèn thả, tranh, thảm; không đổi tên ảnh.
+
+P313: cảnh báo và giới hạn nằm trong nút Hướng dẫn (?) ở thanh trên, không ghi lên giao diện. Giới hạn đã biết: xuất Figma/Blender và clip .webm chưa kiểm tra trên phần mềm thật; ảnh động là hiệu ứng chuyển động, không phải video AI; ảnh trong mẫu web 3D là minh hoạ vector. Thêm cảnh báo mới: sửa bảng DICT trong canvio-p305-help-mode.js.
