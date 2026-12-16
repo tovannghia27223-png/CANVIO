@@ -2,7 +2,7 @@
   "format": "CANVIO_DELIVERY_MANIFEST",
   "schemaVersion": 2,
   "candidate": "23.3.112-p239-p248-studio-pro",
-  "generatedAt": "2026-12-15T13:33:22.392Z",
+  "generatedAt": "2026-12-16T07:44:26.869Z",
   "hashAlgorithm": "SHA-256",
   "indexSha256": "70899b69515a24c44815bb89e172741b4d925180946339bf61be1cc6d9863a29",
   "indexBytes": 7575451,
@@ -1422,8 +1422,8 @@
     },
     {
       "path": "CANVIO_ALL_P_COMPLETION_TRACKER.md",
-      "bytes": 75208,
-      "sha256": "ebba2ab52967374a95aa695b422c672a0c63b6d73ecb033690e4ea80c033e9fe"
+      "bytes": 75536,
+      "sha256": "3b3df0761948a940d60689df5fee6fc015ab4be9762fe60e5897e3906971b0de"
     },
     {
       "path": "CANVIO_BASELINE_AUDIT.md",
@@ -1507,8 +1507,8 @@
     },
     {
       "path": "CANVIO_SESSION_SUMMARY_2026-11-21.md",
-      "bytes": 72172,
-      "sha256": "12c9ca0c56aacf310143ad4e98410f7a86df9442a9a81fb8b36e12f38cf7688c"
+      "bytes": 72645,
+      "sha256": "dc13c43b27053f6b3c3e245a3cde17bfe9221f305856ff3b707cb74238f0cce0"
     },
     {
       "path": "CANVIO_STABLE_COMPLETION_PLAN.md",
@@ -14092,28 +14092,28 @@
     },
     {
       "path": "packs/web3d/career-ring-dem-sau.html",
-      "bytes": 17533,
-      "sha256": "3db1384637de048b91c5da73666c7b79db088719df97dcd4e1284b914e68eb7c"
+      "bytes": 17708,
+      "sha256": "cd7d2dfb9efec509618bc5fcccd016d506dca53cd4bff1f638c4b8daa648b10a"
     },
     {
       "path": "packs/web3d/career-ring-giay-muc.html",
-      "bytes": 17574,
-      "sha256": "ceaa1a08643de5dc21cd6bb5c1cd9dcbc6e4314c0bcd295b442eaa4c8e475e54"
+      "bytes": 17749,
+      "sha256": "10dded2e44c4656304510f0facbd0a223f3110133e120f2ab5d29e5a05371516"
     },
     {
       "path": "packs/web3d/career-ring-ngoc-lam.html",
-      "bytes": 17574,
-      "sha256": "4ba83f97ab53025ced664e141f9f267468972c862a44a14eaf1cc4361f211179"
+      "bytes": 17749,
+      "sha256": "ec87544c1f1edcee68e07a1b89f675ecad1b9ef15a76d7b65892bcc185c67a21"
     },
     {
       "path": "packs/web3d/career-ring-rung-thong.html",
-      "bytes": 17574,
-      "sha256": "cfd367ff1956ed0a9f9e52ebc8cf4f25cb81f1eca6f42e85f30af7f1072c81f7"
+      "bytes": 17749,
+      "sha256": "7e0906432fe086b69811ca35bd0cccaa9d791aa1d507c222ab0c44a1cdbc3a27"
     },
     {
       "path": "packs/web3d/career-ring-ruou-vang.html",
-      "bytes": 17574,
-      "sha256": "4b5cd32a202e0c9434ef2a143604ec69f54310fcc926cd13ecf71ff32d23e206"
+      "bytes": 17749,
+      "sha256": "1dc631fa03891ff43c3237237bd69bed8570a9767257040ba1b3e4740cbfe956"
     },
     {
       "path": "packs/web3d/coverflow-hr-hon-da.html",
@@ -14677,23 +14677,23 @@
     },
     {
       "path": "packs/web3d/zoom-dive-bien-dem.html",
-      "bytes": 18940,
-      "sha256": "c4700178e8cc16798bd2308dbe2b0663ba7dc65222ba19fa301c8c9d1d869652"
+      "bytes": 19140,
+      "sha256": "f5d5cbd0ed4d783933dc6419e912d2b5865e5cdcb51f2cde1219783a494704b7"
     },
     {
       "path": "packs/web3d/zoom-dive-dem-sau.html",
-      "bytes": 18899,
-      "sha256": "4972d24c3aea700af95e101aa9abb172a9a9a8ad16c874fd8a016564e5d796b0"
+      "bytes": 19099,
+      "sha256": "92eda1812888658fea3d300f90b4558fd7ca4bda1da1a9e88d48704c4c0e2797"
     },
     {
       "path": "packs/web3d/zoom-dive-giay-muc.html",
-      "bytes": 18940,
-      "sha256": "eee66ed5c7657e9031b27921c42d03b0f8ebe23c4bd0d2e9afedea827553eb3f"
+      "bytes": 19140,
+      "sha256": "b792db5016730c58e61d228060782c111d511dc9a41ffdcb49dafbc9a1c0bc6b"
     },
     {
       "path": "packs/web3d/zoom-dive-rung-thong.html",
-      "bytes": 18940,
-      "sha256": "a07bc88e2672eef9140e73d6ec370e3d1ae048f302b8c7587fca343f4106f3c5"
+      "bytes": 19140,
+      "sha256": "9265be55db8452fc945431e1aa6a51ca4d388caddd133f7b7f200d04afeab3cb"
     },
     {
       "path": "patches/canvio-p42-r6.patch",
@@ -14843,7 +14843,7 @@
     {
       "path": "tests/hosted/hosted-runtime-report.json",
       "bytes": 18368,
-      "sha256": "2c20c0f95f755d27e303176858601c9bea15e5435b3380403649b56607cd6712"
+      "sha256": "7008a3be8ecf3a6dff7ccbd9f2563f8919e685c95edd81143e1e2f2ec8031f26"
     },
     {
       "path": "tests/hosted/integrated-source-contracts.cjs",
@@ -15203,7 +15203,7 @@
     {
       "path": "tests/p143/inline-source-inventory.json",
       "bytes": 536875,
-      "sha256": "3f03361aee1ebfb861f1aeaf439f6ebf2b5164a15cdc4143ca23009314254c6f"
+      "sha256": "87c3694997213afa13dd7e074bb2be99f3df5372df9e07551d7bf0cc0e28085b"
     },
     {
       "path": "tests/p143/js-global-scanner.cjs",
@@ -15228,7 +15228,7 @@
     {
       "path": "tests/p143/style-template-loader-inventory.json",
       "bytes": 1026449,
-      "sha256": "bd61b61449a4a14db2e362c937534ea04aa3f53dc8209122831aec6bdadb04dc"
+      "sha256": "aa4b84930c8b1a783da5e76e1d4cc825743332148a3cdeb74800eb5937f0230f"
     },
     {
       "path": "tests/p143/verify-style-template-inventory.cjs",
