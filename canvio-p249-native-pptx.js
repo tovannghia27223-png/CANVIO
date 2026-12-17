@@ -85,7 +85,7 @@ function buildParts(slides,meta){
   for(var im=0;im<images.length;im++){
    var item=typeof images[im]==='string'?{dataUrl:images[im]}:images[im]||{},decoded=decodeImage(item.dataUrl||item.src||'');
    imageTotal+=decoded.bytes.length;if(imageTotal>MAX_IMAGES_TOTAL)throw new Error('Tổng ảnh PPTX vượt giới hạn 20 MB.');
-   var file='image'+(types.length+1)+'.'+decoded.ext,rid='rId'+(im+2),x=item.x==null?700:clamp(item.x,0,900),y=item.y==null?190:clamp(item.y,0,440),ww=item.w==null?190:clamp(item.w,24,960-x),hh=item.h==null?150:clamp(item.h,24,540-y);
+   var file='image'+(types.length+imgs.length+1)+'.'+decoded.ext,rid='rId'+(im+2),x=item.x==null?700:clamp(item.x,0,900),y=item.y==null?190:clamp(item.y,0,440),ww=item.w==null?190:clamp(item.w,24,960-x),hh=item.h==null?150:clamp(item.h,24,540-y);
    imgs.push({file:file,bytes:decoded.bytes,ext:decoded.ext});
    els+=imageXml(id++,'Ảnh minh hoạ '+(im+1),rid,x,y,ww,hh,item.alt||item.name||'Ảnh minh hoạ');
   }

@@ -5287,7 +5287,9 @@ P307d: mọi mẫu web 3D đều có ảnh (5 kiểu trước đây thiếu ản
 ## P308 — Ảnh động (tự tạo clip từ ảnh)
 `canvio-p308-motion-photo.js` (lot308, `CVMotionPhotoP308`) thêm thẻ "Ảnh động" trong thẻ Kho mẫu: chọn 1 trong 6 ảnh hợp chủ đề (`packs/web3d/img`, tải khi bấm mở) hoặc ảnh của bạn, 6 kiểu chuyển động (zoom, lia ngang, chia lát, phủ màu, nhịp thở, trượt dọc), khung 16:9/9:16/1:1, chữ tuỳ chọn, tải clip 6 giây `.webm` quay từ canvas (MediaRecorder). Miễn phí, chạy trên máy. Test: `tests/p308/run-p308-browser.py`.
 
-
-P309: `packs/web3d/img/` chỉ giữ 6 ảnh đẹp nhất (p13, p2, p4, p5, p9, p24), chỉnh màu thống nhất (giảm bão hoà, tương phản nhẹ, highlight ấm, shadow lạnh, làm nét nhẹ). 104 mẫu web 3D được ánh xạ lại ảnh, mỗi trang dùng ảnh khác nhau. Ảnh của bạn vẫn cho kết quả tốt nhất.
-P310: thêm 8 ảnh minh hoạ văn phòng business (o1–o8: phòng họp, bàn làm việc, toà nhà, văn phòng mở, thành phố, lễ tân, báo cáo, họp nhóm) cùng bảng màu ORRA; 104 mẫu web 3D dùng bộ này, bộ ảnh động có 14 ảnh.
-P311: chỉnh lại ảnh o2 (bàn làm việc) và o6 (lễ tân): thêm tấm ốp tường, đèn thả, tranh, thảm; không đổi tên ảnh.
+### Ảnh web 3D và giới hạn (P309–P313)
+- Ảnh trong `packs/web3d/img/`: 8 minh hoạ văn phòng business `o1–o8` (bảng màu ORRA, dùng cho 104 mẫu) và 6 ảnh thật đã chỉnh màu `p2, p4, p5, p9, p13, p24` (chỉ dùng trong Ảnh động, 14 ảnh tổng).
+- `career-ring` và `zoom-dive`: chữ nằm trong khung nền đặc, không đè lên ảnh.
+- Cảnh báo/giới hạn nằm trong nút "?" (bảng `DICT` trong `canvio-p305-help-mode.js`), không ghi lên giao diện. Giới hạn đã biết: Figma/Blender và clip `.webm` chưa kiểm tra trên phần mềm thật; ảnh động là hiệu ứng, không phải video AI.
+- Trang Thư viện mẫu: hai khối phụ "Học phong cách từ link" (`#dna-card`) và "Giới thiệu thư viện mẫu" (`#cv190-template-intro`) được gập trong `<details class="cv308-fold">` (mặc định đóng, không xoá gì). Thêm khối cần gập: sửa mảng `FOLD` trong `canvio-p308-motion-photo.js`.
+- Nút **PowerPoint** trong thẻ Web cuộn 3D (`canvio-p307-web3d-pack.js`, `slidesOf`/`toPptx`): mỗi mục của mẫu thành 1–4 slide (cắt theo 810px), chữ và hình sửa được; dùng `CVNativePptxP249.exportPptx`. Đã sửa lỗi P249 đặt trùng tên ảnh khi một slide có nhiều ảnh (file không mở được trong LibreOffice). Giới hạn: hiệu ứng cuộn 3D không có trong PPT; chưa thử trên PowerPoint thật.
