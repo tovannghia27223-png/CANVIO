@@ -6,6 +6,8 @@
   var HIT = 'button,a[href],[role=button],[role=tab],[role=menuitem],summary,select,input,textarea,label,[data-page],[data-ws],.chip,.tab,.btn';
   var DICT = [
     [/^figma$/i, 'Sao chép bản vẽ SVG của mẫu để dán vào Figma. Lưu ý: chưa kiểm tra trên Figma thật; nếu sao chép bị chặn, file SVG sẽ được tải về. Phông có thể cần cài thêm.'],
+    [/ảnh của tôi/i, 'Chọn tối đa 12 ảnh của bạn; ảnh được cắt khung, chỉnh màu theo ORRA và thay vào mọi ảnh trong mẫu (Xem trước, Tải .html, Figma, Blender, PowerPoint đều dùng ảnh này). Ảnh chỉ xử lý trên máy bạn, không tải lên đâu.'],
+    [/^ảnh gốc$/i, 'Quay lại ảnh minh hoạ có sẵn của mẫu.'],
     [/^powerpoint$/i, 'Tải file .pptx từ mẫu: mỗi mục thành slide, chữ và hình sửa được trong PowerPoint. Lưu ý: chưa kiểm tra trên PowerPoint thật; mục dài được cắt thành tối đa 4 slide, hiệu ứng cuộn 3D không có trong PPT.'],
     [/^blender$/i, 'Tải file .py dựng mẫu 3D trong Blender (Scripting → Run). Lưu ý: chưa kiểm tra trên Blender thật; cần Blender 3.x trở lên. Ảnh được nhúng sẵn, có animation xuất hiện.'],
     [/mở bộ ảnh động|ảnh động/i, 'Tạo clip từ ảnh bằng hiệu ứng zoom, lia, chia lát, đổi màu, thở, bay lên. Lưu ý: đây là hiệu ứng chuyển động, không phải video AI. Clip tải về dạng .webm; chưa kiểm tra trên mọi trình phát.'],
