@@ -156,6 +156,38 @@
       dl('canvio-' + r.id + '-blender.py', w.CVWeb3dP302.blenderPy(pl), 'text/x-python'); say('Đã tải script (' + pl.sections.length + ' mục). Blender: Scripting → Open → Run Script.'); return true;
     }, function () { say('Không đọc được bố cục mẫu này'); return false; });
   }
+  function slidesOf(pl, pal) {
+    var K = 960 / 1440, CH = 810, out = [];
+    pl.sections.forEach(function (s) {
+      var H = Math.max(1, s.doc.h), n = Math.min(Math.ceil(H / CH), 4);
+      for (var c = 0; c < n; c++) {
+        var y0 = c * CH, y1 = y0 + CH, els = [], imgs = [];
+        s.doc.layers.forEach(function (L) {
+          var top = L.y, bot = L.y + L.h; if (bot <= y0 || top >= y1) return;
+          var yy = Math.max(top, y0), hh = Math.min(bot, y1) - yy; if (hh < 2) return;
+          var X = Math.round(L.x * K), Y = Math.round((yy - y0) * K), Wd = Math.round(L.w * K), Ht = Math.round(hh * K);
+          if (L.type === 'text') { if (top < y0 || bot > y1 + 20) return; els.push({ type: 'text', x: X, y: Y, w: Math.max(Wd, 20), h: Math.max(Ht, 14), text: L.text, fontSize: Math.max(8, Math.min(72, Math.round(L.size * K * 0.75 + 1))), color: L.color, bold: L.weight >= 600, align: L.align, fontFamily: L.font === 'orraSerif' ? 'Georgia' : 'Arial' }); }
+          else if (L.type === 'image') { if (L.data) imgs.push({ dataUrl: L.data, x: X, y: Y, w: Math.max(Wd, 24), h: Math.max(Ht, 24) }); }
+          else if (L.opacity >= .5) els.push({ type: L.type, x: X, y: Y, w: Math.max(Wd, 1), h: Math.max(Ht, 1), fill: L.bg });
+        });
+        var bg = (s.row.t && s.row.t.doc && s.row.t.doc.bg) || 'F5F2EC';
+        if (!imgs.length && !els.some(function (e) { return e.type === 'text'; })) continue;
+        els.unshift({ type: 'rect', x: 0, y: 0, w: 960, h: 540, fill: bg });
+        out.push({ title: ' ', background: bg, body: '', elements: els.slice(0, 80), images: imgs.slice(0, 5), notes: s.row.name + (n > 1 ? ' (' + (c + 1) + '/' + n + ')' : '') });
+      }
+    });
+    return out.slice(0, 50);
+  }
+  function toPptx() {
+    var r = cur = pick(); var P = w.CVNativePptxP249; if (!r || !P) return Promise.resolve(false);
+    say('Đang đọc bố cục để xuất PowerPoint…');
+    return plan307(r).then(function (pl) {
+      var sl = slidesOf(pl); return P.exportPptx(sl, { title: r.title, primary: 'C9A46A', secondary: '14110F', fontFamily: 'Arial' }).then(function (res) {
+        var a = d.createElement('a'); a.href = w.URL.createObjectURL(res.blob); a.download = 'canvio-' + r.id + '.pptx'; d.body.appendChild(a); a.click(); a.remove(); w.setTimeout(function () { w.URL.revokeObjectURL(a.href); }, 4000);
+        say('Đã tải PowerPoint (' + sl.length + ' slide, chữ và hình sửa được).'); return true;
+      });
+    }).then(function (x) { return x; }, function () { say('Không xuất được PowerPoint cho mẫu này'); return false; });
+  }
   function openKit() {
     var b = $('open'); b.disabled = true; say('Đang tải danh sách…');
     return getText(BASE + 'index.json').then(function (t) {
@@ -174,15 +206,15 @@
     var st = d.createElement('style'); st.id = 'cv307-css'; st.textContent = CSS; d.head.appendChild(st);
     var c = d.createElement('div'); c.id = 'cv307-card'; c.className = 'cv307';
     c.innerHTML = '<b>Web cuộn 3D · 105 mẫu</b><div class="cv307-bar"><button type="button" class="btn btn-primary sm" id="cv307-open">Mở kho web 3D</button></div>'
-      + '<div id="cv307-ctl" hidden><div class="cv307-bar"><select id="cv307-dsg" class="input" aria-label="Kiểu web"></select><select id="cv307-pal" class="input" aria-label="Bảng màu"></select><button type="button" class="btn btn-primary sm" id="cv307-pv">Xem trước</button><button type="button" class="btn btn-soft sm" id="cv307-dl">Tải .html</button><button type="button" class="btn btn-soft sm" id="cv307-fig">Figma</button><button type="button" class="btn btn-soft sm" id="cv307-bl">Blender</button></div><iframe id="cv307-frame" class="cv307-frame" title="Xem trước web 3D" sandbox="allow-scripts" hidden></iframe></div>'
+      + '<div id="cv307-ctl" hidden><div class="cv307-bar"><select id="cv307-dsg" class="input" aria-label="Kiểu web"></select><select id="cv307-pal" class="input" aria-label="Bảng màu"></select><button type="button" class="btn btn-primary sm" id="cv307-pv">Xem trước</button><button type="button" class="btn btn-soft sm" id="cv307-dl">Tải .html</button><button type="button" class="btn btn-soft sm" id="cv307-fig">Figma</button><button type="button" class="btn btn-soft sm" id="cv307-bl">Blender</button><button type="button" class="btn btn-soft sm" id="cv307-ppt">PowerPoint</button></div><iframe id="cv307-frame" class="cv307-frame" title="Xem trước web 3D" sandbox="allow-scripts" hidden></iframe></div>'
       + '<div id="cv307-st" class="tiny" role="status" aria-live="polite"></div>';
     host.appendChild(c);
     $('open').addEventListener('click', openKit); $('dsg').addEventListener('change', fillPal);
-    $('pv').addEventListener('click', preview); $('dl').addEventListener('click', download); $('fig').addEventListener('click', toFigma); $('bl').addEventListener('click', toBlender);
+    $('pv').addEventListener('click', preview); $('dl').addEventListener('click', download); $('fig').addEventListener('click', toFigma); $('bl').addEventListener('click', toBlender); $('ppt').addEventListener('click', toPptx);
     return true;
   }
   w.CVWeb3dPackP307 = {
-    version: '307.0.0', mount: mount, open: openKit, preview: preview, download: download, standalone: standalone, extract: extract, plan: plan307, figma: toFigma, blender: toBlender, rows: function () { return rows || []; },
+    version: '307.1.0', mount: mount, open: openKit, preview: preview, download: download, standalone: standalone, extract: extract, plan: plan307, figma: toFigma, blender: toBlender, pptx: toPptx, slides: slidesOf, rows: function () { return rows || []; },
     tests: function () {
       var t = []; function ck(n, c) { t.push([n, !!c]); }
       ck('thẻ đã gắn vào Kho mẫu', !!d.getElementById('cv307-card') && d.getElementById('cv301-card').contains(d.getElementById('cv307-card')));
