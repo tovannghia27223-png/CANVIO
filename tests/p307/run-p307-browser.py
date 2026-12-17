@@ -48,6 +48,14 @@ with sync_playwright() as p:
     import zipfile;pp.save_as('/tmp/p307.pptx');z=zipfile.ZipFile('/tmp/p307.pptx');nm=z.namelist()
     sx=''.join(z.read(n).decode('utf8','ignore') for n in nm if n.startswith('ppt/slides/slide') and n.endswith('.xml'))
     ck('PPTX hợp lệ: nhiều slide, có chữ và hình',sum(1 for n in nm if n.startswith('ppt/slides/slide'))>=2 and '<a:t' in sx and z.testzip() is None)
+    import base64
+    mk=lambda col:{'name':'m.jpg','mimeType':'image/jpeg','buffer':base64.b64decode(pg.evaluate("c=>{const k=document.createElement('canvas');k.width=1200;k.height=800;const x=k.getContext('2d');x.fillStyle=c;x.fillRect(0,0,1200,800);return k.toDataURL('image/jpeg').split(',')[1]}",col))}
+    pg.set_input_files('#cv307-mine',[mk('#c85040'),mk('#2850a0')]);pg.wait_for_function("/Đã dùng 2 ảnh/.test(document.getElementById('cv307-st').textContent)",timeout=30000)
+    pg.evaluate("document.getElementById('cv307-pv').click()");pg.wait_for_function("document.getElementById('cv307-frame').srcdoc.length>1000",timeout=30000)
+    sd=pg.evaluate("document.getElementById('cv307-frame').srcdoc")
+    ck('Ảnh của tôi thay vào mẫu (không còn ảnh minh hoạ gốc)','data:image/jpeg' in sd and 'img/o' not in sd and 'img/p' not in sd)
+    pg.evaluate("document.getElementById('cv307-mine-x').click()");pg.wait_for_function("/gốc/.test(document.getElementById('cv307-st').textContent)",timeout=10000)
+    pg.evaluate("document.getElementById('cv307-pv').click()");pg.wait_for_timeout(1500)
     pg.evaluate("document.getElementById('cv307-fig').click()");pg.wait_for_function('/SVG/.test(document.getElementById("cv307-st").textContent)',timeout=30000)
     ck('nút Figma báo đã chép hoặc tải SVG',True)
     api=pg.evaluate("CVWeb3dPackP307.tests()");ck('tự kiểm tra của module',api['passed']==api['total'])
