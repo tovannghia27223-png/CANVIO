@@ -10,7 +10,7 @@
     [/^ảnh gốc$/i, 'Quay lại ảnh minh hoạ có sẵn của mẫu.'],
     [/^powerpoint$/i, 'Tải file .pptx từ mẫu: mỗi mục thành slide, chữ và hình sửa được trong PowerPoint. Lưu ý: chưa kiểm tra trên PowerPoint thật; mục dài được cắt thành tối đa 4 slide, hiệu ứng cuộn 3D không có trong PPT.'],
     [/^blender$/i, 'Tải file .py dựng mẫu 3D trong Blender (Scripting → Run). Lưu ý: chưa kiểm tra trên Blender thật; cần Blender 3.x trở lên. Ảnh được nhúng sẵn, có animation xuất hiện.'],
-    [/mở bộ ảnh động|ảnh động/i, 'Tạo clip từ ảnh bằng hiệu ứng zoom, lia, chia lát, đổi màu, thở, bay lên. Lưu ý: đây là hiệu ứng chuyển động, không phải video AI. Clip tải về dạng .webm; chưa kiểm tra trên mọi trình phát.'],
+    [/mở bộ ảnh động|ảnh động/i, 'Tạo clip từ ảnh bằng hiệu ứng zoom, lia, chia lát, đổi màu, thở, bay lên. Lưu ý: đây là hiệu ứng chuyển động, không phải video AI. Clip tải về .mp4 (hoặc .webm nếu trình duyệt không hỗ trợ), có thể kèm nhạc nền êm tạo sẵn hoặc nhạc của bạn (dùng 6 giây đầu). Chưa kiểm tra trên mọi trình phát.'],
     [/kho web 3d|web 3d/i, 'Mở 105 mẫu website 3D. Lưu ý: ảnh trong mẫu là minh hoạ vector (không phải ảnh thật); thay bằng ảnh của bạn khi dùng thật. Chỉ tải dữ liệu khi bạn bấm mở.'],
     [/tải \.html|tải html/i, 'Tải mẫu thành một file .html độc lập (đã nhúng phông và ảnh) để mở hoặc đưa lên web.'],
     [/xuất/i, 'Xuất thiết kế đang mở ra PNG, PDF, SVG, video hoặc website để tải về và chia sẻ.'],
