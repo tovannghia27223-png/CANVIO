@@ -61,17 +61,33 @@
     return new Promise(function (ok, no) { var im = new w.Image(); im.onload = function () { img = im; ok(im); }; im.onerror = no; im.src = src; });
   }
   function pickPhoto() { return load(BASE + $('ph').value + '.jpg').then(function () { say('Đang phát. Đổi kiểu hoặc ảnh để xem ngay.'); play(); return true; }, function () { say('Không tải được ảnh'); return false; }); }
+  var ac = null, adest = null, aNodes = [], musicBuf = null;
+  function stopAudio() { aNodes.forEach(function (n) { try { n.stop(); } catch (e) {} try { n.disconnect(); } catch (e) {} }); aNodes = []; }
+  function startAudio() {
+    var mode = $('aud').value; if (mode === 'none' || !(w.AudioContext || w.webkitAudioContext)) return null;
+    ac = ac || new (w.AudioContext || w.webkitAudioContext)(); if (ac.resume) ac.resume();
+    adest = ac.createMediaStreamDestination(); var g = ac.createGain(), now = ac.currentTime;
+    g.gain.setValueAtTime(0.0001, now); g.gain.exponentialRampToValueAtTime(0.5, now + 1); g.gain.setValueAtTime(0.5, now + SECS - 1.2); g.gain.exponentialRampToValueAtTime(0.0001, now + SECS);
+    g.connect(adest);
+    if (mode === 'file' && musicBuf) { var s = ac.createBufferSource(); s.buffer = musicBuf; s.connect(g); s.start(now); s.stop(now + SECS); aNodes.push(s); }
+    else { [110, 164.81, 220, 277.18, 329.63].forEach(function (fr, i) { var o = ac.createOscillator(), og = ac.createGain(); o.type = i % 2 ? 'sine' : 'triangle'; o.frequency.value = fr; o.detune.value = (i - 2) * 4; og.gain.value = 0.12 / (1 + i * 0.4); o.connect(og); og.connect(g); o.start(now); o.stop(now + SECS); aNodes.push(o); }); }
+    return adest.stream;
+  }
+  function loadMusic(ev) {
+    var f = ev.target.files && ev.target.files[0]; if (!f) return; var AC = w.AudioContext || w.webkitAudioContext; if (!AC) { say('Trình duyệt chưa hỗ trợ âm thanh'); return; }
+    ac = ac || new AC(); f.arrayBuffer().then(function (ab) { return ac.decodeAudioData(ab); }).then(function (b) { musicBuf = b; $('aud').value = 'file'; say('Đã nạp nhạc của bạn; clip dùng ' + SECS + ' giây đầu.'); }, function () { say('Không đọc được tệp nhạc'); });
+  }
   var chunks = [];
   function download() {
     if (!img || busy || !w.MediaRecorder) { say(w.MediaRecorder ? 'Chưa có ảnh' : 'Trình duyệt này chưa hỗ trợ quay clip'); return Promise.resolve(false); }
-    var type = ['video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm'].filter(function (m) { return w.MediaRecorder.isTypeSupported(m); })[0];
-    var stream = cv.captureStream(FPS); chunks = [];
+    var type = ['video/mp4;codecs=avc1.42E01E,mp4a.40.2', 'video/mp4', 'video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm'].filter(function (m) { return w.MediaRecorder.isTypeSupported(m); })[0];
+    var stream = cv.captureStream(FPS); chunks = []; var as = startAudio(); if (as) as.getAudioTracks().forEach(function (tr) { stream.addTrack(tr); }); var ext = /mp4/.test(type) ? 'mp4' : 'webm';
     rec = new w.MediaRecorder(stream, { mimeType: type, videoBitsPerSecond: 6000000 });
     rec.ondataavailable = function (e) { if (e.data && e.data.size) chunks.push(e.data); };
     rec.onstop = function () {
-      var b = new w.Blob(chunks, { type: 'video/webm' }), a = d.createElement('a');
-      a.href = w.URL.createObjectURL(b); a.download = 'canvio-anh-dong-' + $('fx').value + '.webm'; d.body.appendChild(a); a.click(); a.remove();
-      w.setTimeout(function () { w.URL.revokeObjectURL(a.href); }, 4000); busy = false; $('dl').disabled = false; say('Đã tải clip ' + SECS + ' giây (.webm).'); play();
+      var b = new w.Blob(chunks, { type: 'video/' + ext }), a = d.createElement('a');
+      a.href = w.URL.createObjectURL(b); a.download = 'canvio-anh-dong-' + $('fx').value + '.' + ext; d.body.appendChild(a); a.click(); a.remove();
+      w.setTimeout(function () { w.URL.revokeObjectURL(a.href); }, 4000); stopAudio(); busy = false; $('dl').disabled = false; say('Đã tải clip ' + SECS + ' giây (.' + ext + (as ? ', có nhạc' : '') + ').'); play();
     };
     busy = true; $('dl').disabled = true; say('Đang quay clip ' + SECS + ' giây…'); rec.start(); t0 = 0; w.cancelAnimationFrame(raf); raf = w.requestAnimationFrame(loop);
     return new Promise(function (ok) { var iv = w.setInterval(function () { if (!busy) { w.clearInterval(iv); ok(true); } }, 200); });
@@ -106,12 +122,12 @@
     c.innerHTML = '<b>Ảnh động · tự tạo clip từ ảnh</b><div class="cv308-bar"><button type="button" class="btn btn-primary sm" id="cv308-open">Mở bộ ảnh động</button></div>'
       + '<div id="cv308-ctl" hidden><div class="cv308-bar"><select id="cv308-ph" class="input" aria-label="Ảnh">' + PH.map(function (p) { return '<option value="' + p[0] + '">' + p[1] + '</option>'; }).join('') + '</select>'
       + '<select id="cv308-fx" class="input" aria-label="Kiểu chuyển động">' + FX.map(function (p) { return '<option value="' + p[0] + '">' + p[1] + '</option>'; }).join('') + '</select>'
-      + '<select id="cv308-ratio" class="input" aria-label="Khung hình"><option>16:9</option><option>9:16</option><option>1:1</option></select></div>'
-      + '<div class="cv308-bar"><input id="cv308-txt" class="input" maxlength="40" placeholder="Chữ trên ảnh (tuỳ chọn)" aria-label="Chữ trên ảnh"><label class="btn btn-soft sm" for="cv308-up">Ảnh của tôi</label><input id="cv308-up" type="file" accept="image/*" hidden><button type="button" class="btn btn-primary sm" id="cv308-dl">Tải clip .webm</button></div>'
+      + '<select id="cv308-ratio" class="input" aria-label="Khung hình"><option>16:9</option><option>9:16</option><option>1:1</option></select><select id="cv308-aud" class="input" aria-label="Nhạc nền"><option value="none">Không nhạc</option><option value="pad">Nhạc nền êm (tạo sẵn)</option><option value="file">Nhạc của tôi</option></select><label class="btn btn-soft sm" for="cv308-mus">Nạp nhạc</label><input id="cv308-mus" type="file" accept="audio/*" hidden></div>'
+      + '<div class="cv308-bar"><input id="cv308-txt" class="input" maxlength="40" placeholder="Chữ trên ảnh (tuỳ chọn)" aria-label="Chữ trên ảnh"><label class="btn btn-soft sm" for="cv308-up">Ảnh của tôi</label><input id="cv308-up" type="file" accept="image/*" hidden><button type="button" class="btn btn-primary sm" id="cv308-dl">Tải clip</button></div>'
       + '<canvas id="cv308-cv" class="cv308-cv" width="1280" height="720" role="img" aria-label="Xem trước ảnh động"></canvas></div><div id="cv308-st" class="tiny" role="status" aria-live="polite"></div>';
     host.appendChild(c); cv = $('cv'); ctx = cv.getContext('2d');
     $('open').addEventListener('click', function () { $('ctl').hidden = false; $('open').hidden = true; fit(); pickPhoto(); });
-    $('ph').addEventListener('change', pickPhoto); $('fx').addEventListener('change', function () { if (!busy) play(); });
+    $('ph').addEventListener('change', pickPhoto); $('mus').addEventListener('change', loadMusic); $('fx').addEventListener('change', function () { if (!busy) play(); });
     $('ratio').addEventListener('change', function () { if (!busy) { fit(); play(); } }); $('up').addEventListener('change', upload); $('dl').addEventListener('click', download);
     return true;
   }
