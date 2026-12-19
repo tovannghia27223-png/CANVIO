@@ -5,7 +5,7 @@
   if (w.CVMotionPhotoP308) return;
   var BASE = 'packs/web3d/img/', SECS = 6, FPS = 30;
   var PH = [['o1', 'Phòng họp'], ['o2', 'Bàn làm việc'], ['o3', 'Toà nhà'], ['o4', 'Văn phòng mở'], ['o5', 'Thành phố'], ['o6', 'Lễ tân'], ['o7', 'Báo cáo'], ['o8', 'Họp nhóm'], ['p13', 'Ảnh: văn phòng'], ['p2', 'Bắt tay'], ['p4', 'Quản lý'], ['p5', 'Giám đốc'], ['p9', 'Pha cà phê'], ['p24', 'Chân dung']];
-  var FX = [['zoom', 'Zoom chậm'], ['pan', 'Lia ngang'], ['slice', 'Chia lát mở ra'], ['tint', 'Phủ màu rồi lộ ảnh'], ['breathe', 'Nhịp thở'], ['rise', 'Trượt dọc']];
+  var FX = [['zoom', 'Zoom chậm'], ['pan', 'Lia ngang'], ['slice', 'Chia lát mở ra'], ['tint', 'Phủ màu rồi lộ ảnh'], ['breathe', 'Nhịp thở'], ['rise', 'Trượt dọc'], ['parallax', 'Chiều sâu 2.5D'], ['tilt', 'Nghiêng 3D'], ['reveal', 'Mờ rồi nét'], ['split', 'Tách màu RGB']];
   var SZ = { '16:9': [1280, 720], '9:16': [720, 1280], '1:1': [900, 900] };
   var img = null, raf = 0, t0 = 0, rec = null, busy = false, cv = null, ctx = null;
   function $(id) { return d.getElementById('cv308-' + id); }
@@ -36,6 +36,25 @@
       var edge = W * clamp(p * 1.25 - .05); g.save(); g.beginPath(); g.rect(edge, 0, W - edge, H); g.clip();
       g.globalCompositeOperation = 'multiply'; g.fillStyle = '#6f9a85'; g.fillRect(0, 0, W, H); g.restore();
       g.fillStyle = 'rgba(201,164,106,.9)'; g.fillRect(edge - 2, 0, 3, H);
+    }
+    else if (fx === 'parallax') {
+      var sh = Math.sin((p - .5) * Math.PI) * .9;
+      cover(g, img, W, H, 1.12, -sh * .35, 0);
+      g.save(); var gm = g.createLinearGradient(0, H * .35, 0, H * .62); gm.addColorStop(0, 'rgba(0,0,0,0)'); gm.addColorStop(1, 'rgba(0,0,0,1)');
+      var off = d.createElement('canvas'); off.width = W; off.height = H; var og = off.getContext('2d');
+      cover(og, img, W, H, 1.32, sh * .9, .12); og.globalCompositeOperation = 'destination-in'; og.fillStyle = gm; og.fillRect(0, 0, W, H);
+      g.drawImage(off, 0, 0); g.restore();
+    } else if (fx === 'tilt') {
+      var n2 = 48, st = W / n2, ang = (e - .5) * .5, i2;
+      for (i2 = 0; i2 < n2; i2++) {
+        var u = (i2 + .5) / n2 - .5, sc = 1 + u * Math.sin(ang) * 1.1, hh = H * sc * 1.12;
+        g.save(); g.beginPath(); g.rect(i2 * st, 0, st + 1, H); g.clip(); g.translate(W / 2, H / 2); g.scale(1, sc * 1.12); g.translate(-W / 2, -H / 2); cover(g, img, W, H, 1.05, 0, 0); g.restore();
+      }
+    } else if (fx === 'reveal') {
+      var bl = (1 - e) * 14; g.save(); g.filter = 'blur(' + bl.toFixed(1) + 'px)'; cover(g, img, W, H, 1.08 - .05 * e, 0, 0); g.restore(); g.fillStyle = 'rgba(245,242,236,' + (.35 * (1 - e)).toFixed(3) + ')'; g.fillRect(0, 0, W, H);
+    } else if (fx === 'split') {
+      var dx = (1 - e) * W * .035; cover(g, img, W, H, 1.06, 0, 0);
+      g.save(); g.globalCompositeOperation = 'screen'; g.globalAlpha = .55; g.translate(dx, 0); cover(g, img, W, H, 1.06, 0, 0); g.fillStyle = 'rgba(0,255,255,.35)'; g.globalCompositeOperation = 'multiply'; g.fillRect(-dx, 0, W, H); g.restore();
     }
     /* vignette nhẹ để ảnh nhìn "điện ảnh" */
     var gr = g.createRadialGradient(W / 2, H / 2, Math.min(W, H) * .4, W / 2, H / 2, Math.max(W, H) * .75);
@@ -134,7 +153,7 @@
   w.CVMotionPhotoP308 = {
     version: '308.1.0', mount: mount, download: download, effects: FX.map(function (x) { return x[0]; }), seconds: SECS,
     snapshot: function (fx, p) { var s = d.createElement('canvas'); s.width = 160; s.height = 90; if (!img) return null; frame(s.getContext('2d'), 160, 90, p, fx, ''); return s.getContext('2d').getImageData(0, 0, 160, 90).data; },
-    tests: function () { var t = []; function ck(n, c) { t.push([n, !!c]); } ck('thẻ nằm trong Kho mẫu', !!d.getElementById('cv308-card') && d.getElementById('cv301-card').contains(d.getElementById('cv308-card'))); ck('6 kiểu chuyển động', FX.length === 6); return { passed: t.filter(function (x) { return x[1]; }).length, total: t.length, failed: t.filter(function (x) { return !x[1]; }).map(function (x) { return x[0]; }) }; }
+    tests: function () { var t = []; function ck(n, c) { t.push([n, !!c]); } ck('thẻ nằm trong Kho mẫu', !!d.getElementById('cv308-card') && d.getElementById('cv301-card').contains(d.getElementById('cv308-card'))); ck('10 kiểu chuyển động', FX.length === 10); return { passed: t.filter(function (x) { return x[1]; }).length, total: t.length, failed: t.filter(function (x) { return !x[1]; }).map(function (x) { return x[0]; }) }; }
   };
   function boot() { var n = 0, iv = w.setInterval(function () { if (mount() || ++n > 120) w.clearInterval(iv); }, 500); }
   if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', boot); else boot();
