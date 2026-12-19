@@ -15,15 +15,26 @@
     });
   }
   /* ghép thành một file HTML độc lập: nhúng phông + ảnh cục bộ */
+  var XPAL = { 'suong-mai': ['Sương mai', '#EFF1F5', '#141B26', '#1F3A5F', '#9FB3CC'], 'hong-dat': ['Hồng đất', '#F6EEEA', '#2A1714', '#7A2E2B', '#D1A38C'], 'oliu': ['Ô-liu', '#F2F1E8', '#1B1D12', '#4A5A2A', '#B9B27A'], 'tim-than': ['Tím than', '#F1EEF4', '#1A1424', '#3E2A5E', '#B9A4D6'], 'cam-dat': ['Cam đất', '#F7F0E6', '#231710', '#9A4A1C', '#E0B07A'], 'xam-than': ['Xám than', '#EDEDED', '#111111', '#2B2B2B', '#A8A8A8'], 'xanh-bien': ['Xanh biển', '#EAF2F2', '#0F1E21', '#0F5F66', '#8FC2C4'], 'vang-nen': ['Vàng nến', '#F8F3E1', '#1F1B0E', '#6B5A12', '#D9C36A'] };
+  var xkey = '';
+  function recolor(html) {
+    var X = XPAL[xkey]; if (!X) return html;
+    return html.replace(/:root\{[^}]*\}/, function (root) {
+      var m = {}; ['bg', 'ink', 'acc', 'mid'].forEach(function (k) { var q = root.match(new RegExp('--' + k + ':(#[0-9A-Fa-f]{6})')); m[k] = q && q[1]; });
+      var to = { bg: X[1], ink: X[2], acc: X[3], mid: X[4] };
+      Object.keys(m).forEach(function (k) { if (m[k]) root = root.split(m[k]).join(to[k]); });
+      return root;
+    });
+  }
   function standalone(row) {
-    if (cache[row.id]) return Promise.resolve(cache[row.id]);
+    var ck = row.id + '|' + xkey; if (cache[ck]) return Promise.resolve(cache[ck]);
     return Promise.all([getText(BASE + row.file.replace(/^web3d\//, '')), fonts[fkey] ? Promise.resolve(fonts[fkey]) : getText(BASE + (fkey === 'orra' ? 'orra-fonts.css' : 'fonts/' + fkey + '.css'))]).then(function (a) {
       fonts[fkey] = a[1]; var html = a[0].replace(/<link rel="stylesheet" href="orra-fonts\.css">/, function () { return '<style>' + fonts[fkey] + '</style>'; });
       var imgs = {}; (html.match(/img\/[po]\d+\.jpg/g) || []).forEach(function (m) { imgs[m] = 1; });
       var keys = Object.keys(imgs);
       return Promise.all(keys.map(function (k) { return dataUrl(BASE + k).then(function (u) { return [k, u]; }, function () { return [k, '']; }); })).then(function (pairs) {
         pairs.forEach(function (p, i) { var u = mine.length ? mine[i % mine.length] : p[1]; if (u) html = html.split(p[0]).join(u); });
-        return (cache[row.id] = html);
+        return (cache[ck] = recolor(html));
       });
     });
   }
@@ -212,6 +223,64 @@
       });
     }).then(function (x) { return x; }, function () { say('Không xuất được PowerPoint cho mẫu này'); return false; });
   }
+  function svgImage(pl, k) {
+    var svg = w.CVWeb3dP302.figmaSvg(pl), m = svg.match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/), W = Math.round(+m[1]), H = Math.round(+m[2]);
+    svg = svg.replace('>', '><defs><style>' + (fonts[fkey] || '') + '</style></defs>');
+    return new Promise(function (ok, no) {
+      var im = new w.Image(), u = w.URL.createObjectURL(new w.Blob([svg], { type: 'image/svg+xml;charset=utf-8' }));
+      im.onload = function () { var s = Math.min(k, 16000 / H), c = d.createElement('canvas'); c.width = Math.round(W * s); c.height = Math.round(H * s); var g = c.getContext('2d'); g.fillStyle = '#ffffff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(im, 0, 0, c.width, c.height); w.URL.revokeObjectURL(u); ok(c); };
+      im.onerror = function () { w.URL.revokeObjectURL(u); no(new Error('svg')); }; im.src = u;
+    });
+  }
+  function save(name, blob) { var a = d.createElement('a'); a.href = w.URL.createObjectURL(blob); a.download = name; d.body.appendChild(a); a.click(); a.remove(); w.setTimeout(function () { w.URL.revokeObjectURL(a.href); }, 4000); }
+  function toPng() {
+    var r = cur = pick(); if (!r || !w.CVWeb3dP302) return Promise.resolve(false); say('Đang vẽ ảnh PNG…');
+    return plan307(r).then(function (pl) { return svgImage(pl, .75); }).then(function (c) {
+      return new Promise(function (ok) { c.toBlob(function (b) { save('canvio-' + r.id + '.png', b); say('Đã tải ảnh PNG (' + c.width + '×' + c.height + ').'); ok(true); }, 'image/png'); });
+    }).then(function (x) { return x; }, function () { say('Không xuất được PNG cho mẫu này'); return false; });
+  }
+  function b64(s) { var a = atob(s), u = new Uint8Array(a.length), i; for (i = 0; i < a.length; i++) u[i] = a.charCodeAt(i); return u; }
+  function pdfOf(pages) {
+    var chunks = [], off = 0, xr = [];
+    function put(x) { var u = typeof x === 'string' ? new w.TextEncoder().encode(x) : x; chunks.push(u); off += u.length; }
+    function obj(n, body, stream) { xr[n] = off; put(n + ' 0 obj\n' + body + (stream ? '\nstream\n' : '\nendobj\n')); if (stream) { put(stream); put('\nendstream\nendobj\n'); } }
+    put('%PDF-1.4\n'); var kids = [], n = 3, i;
+    for (i = 0; i < pages.length; i++) {
+      var p = pages[i], pw = Math.round(p.w * .5), ph = Math.round(p.h * .5), pid = n++, cid = n++, iid = n++, cs = 'q ' + pw + ' 0 0 ' + ph + ' 0 0 cm /Im0 Do Q';
+      kids.push(pid + ' 0 R');
+      obj(pid, '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + pw + ' ' + ph + '] /Resources << /XObject << /Im0 ' + iid + ' 0 R >> >> /Contents ' + cid + ' 0 R >>');
+      obj(cid, '<< /Length ' + cs.length + ' >>', cs);
+      obj(iid, '<< /Type /XObject /Subtype /Image /Width ' + p.w + ' /Height ' + p.h + ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + p.jpg.length + ' >>', p.jpg);
+    }
+    obj(1, '<< /Type /Catalog /Pages 2 0 R >>'); obj(2, '<< /Type /Pages /Kids [' + kids.join(' ') + '] /Count ' + kids.length + ' >>');
+    var xo = off, cnt = n, s = 'xref\n0 ' + cnt + '\n0000000000 65535 f \n', j;
+    for (j = 1; j < cnt; j++) s += ('0000000000' + xr[j]).slice(-10) + ' 00000 n \n';
+    put(s + 'trailer\n<< /Size ' + cnt + ' /Root 1 0 R >>\nstartxref\n' + xo + '\n%%EOF');
+    return new w.Blob(chunks, { type: 'application/pdf' });
+  }
+  function toPdf() {
+    var r = cur = pick(); if (!r || !w.CVWeb3dP302) return Promise.resolve(false); say('Đang tạo PDF…');
+    return plan307(r).then(function (pl) { return svgImage(pl, 1); }).then(function (c) {
+      var ph = Math.round(c.width * 1.4142), pages = [], y;
+      for (y = 0; y < c.height && pages.length < 40; y += ph) {
+        var h = Math.min(ph, c.height - y), pc = d.createElement('canvas'); pc.width = c.width; pc.height = h; var g = pc.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, pc.width, h); g.drawImage(c, 0, y, c.width, h, 0, 0, c.width, h);
+        pages.push({ w: pc.width, h: h, jpg: b64(pc.toDataURL('image/jpeg', .88).split(',')[1]) });
+      }
+      save('canvio-' + r.id + '.pdf', pdfOf(pages)); say('Đã tải PDF (' + pages.length + ' trang).'); return true;
+    }).then(function (x) { return x; }, function () { say('Không xuất được PDF cho mẫu này'); return false; });
+  }
+  /* nhớ lựa chọn lần trước (kiểu, bảng màu, phông); ảnh riêng không lưu */
+  var SK = 'cv307-state';
+  function saveState() { try { w.localStorage.setItem(SK, JSON.stringify({ d: $('dsg').value, p: $('pal').value, f: $('fnt').value, x: $('xpal').value })); } catch (e) {} }
+  function loadState() {
+    try {
+      var s = JSON.parse(w.localStorage.getItem(SK) || 'null'); if (!s) return;
+      if (s.d && $('dsg').querySelector('option[value="' + s.d + '"]')) { $('dsg').value = s.d; fillPal(); }
+      if (s.p && $('pal').querySelector('option[value="' + s.p + '"]')) $('pal').value = s.p;
+      if (s.f) { $('fnt').value = s.f; fkey = $('fnt').value || 'orra'; }
+      if (s.x != null) { $('xpal').value = s.x; xkey = $('xpal').value; }
+    } catch (e) {}
+  }
   function openKit() {
     var b = $('open'); b.disabled = true; say('Đang tải danh sách…');
     return getText(BASE + 'index.json').then(function (t) {
@@ -219,7 +288,7 @@
       var seen = {}, ds = [];
       rows.forEach(function (r) { if (!seen[r.design]) { seen[r.design] = 1; ds.push(r); } });
       $('dsg').innerHTML = ds.map(function (r) { return '<option value="' + esc(r.design) + '">' + esc(r.label || r.design) + '</option>'; }).join('');
-      fillPal(); $('ctl').hidden = false; b.hidden = true; say(rows.length + ' mẫu · chọn kiểu và bảng màu rồi bấm Xem trước.');
+      fillPal(); loadState(); $('ctl').hidden = false; b.hidden = true; say(rows.length + ' mẫu · chọn kiểu và bảng màu rồi bấm Xem trước.');
       return true;
     }, function () { b.disabled = false; say('Không tải được danh sách'); return false; });
   }
@@ -230,15 +299,15 @@
     var st = d.createElement('style'); st.id = 'cv307-css'; st.textContent = CSS; d.head.appendChild(st);
     var c = d.createElement('div'); c.id = 'cv307-card'; c.className = 'cv307';
     c.innerHTML = '<b>Web cuộn 3D · 105 mẫu</b><div class="cv307-bar"><button type="button" class="btn btn-primary sm" id="cv307-open">Mở kho web 3D</button></div>'
-      + '<div id="cv307-ctl" hidden><div class="cv307-bar"><select id="cv307-dsg" class="input" aria-label="Kiểu web"></select><select id="cv307-pal" class="input" aria-label="Bảng màu"></select><select id="cv307-fnt" class="input" aria-label="Cặp phông"><option value="orra">Phông ORRA (Crimson + DM Sans)</option><option value="co-dien">Cổ điển (Cardo + Source Sans)</option><option value="hien-dai">Hiện đại (Lora + Montserrat)</option><option value="sach">Biên tập (Bitter + Fira Sans)</option></select><button type="button" class="btn btn-primary sm" id="cv307-pv">Xem trước</button><button type="button" class="btn btn-soft sm" id="cv307-dl">Tải .html</button><button type="button" class="btn btn-soft sm" id="cv307-fig">Figma</button><button type="button" class="btn btn-soft sm" id="cv307-bl">Blender</button><button type="button" class="btn btn-soft sm" id="cv307-ppt">PowerPoint</button><label class="btn btn-soft sm" for="cv307-mine">Ảnh của tôi</label><input type="file" id="cv307-mine" accept="image/*" multiple hidden><button type="button" class="btn btn-soft sm" id="cv307-mine-x">Ảnh gốc</button></div><iframe id="cv307-frame" class="cv307-frame" title="Xem trước web 3D" sandbox="allow-scripts" hidden></iframe></div>'
+      + '<div id="cv307-ctl" hidden><div class="cv307-bar"><select id="cv307-dsg" class="input" aria-label="Kiểu web"></select><select id="cv307-pal" class="input" aria-label="Bảng màu"></select><select id="cv307-xpal" class="input" aria-label="Màu mở rộng"><option value="">Màu theo mẫu</option>' + Object.keys(XPAL).map(function (k) { return '<option value="' + k + '">' + XPAL[k][0] + '</option>'; }).join('') + '</select><select id="cv307-fnt" class="input" aria-label="Cặp phông"><option value="orra">Phông ORRA (Crimson + DM Sans)</option><option value="co-dien">Cổ điển (Cardo + Source Sans)</option><option value="hien-dai">Hiện đại (Lora + Montserrat)</option><option value="sach">Biên tập (Bitter + Fira Sans)</option></select><button type="button" class="btn btn-primary sm" id="cv307-pv">Xem trước</button><button type="button" class="btn btn-soft sm" id="cv307-dl">Tải .html</button><button type="button" class="btn btn-soft sm" id="cv307-fig">Figma</button><button type="button" class="btn btn-soft sm" id="cv307-bl">Blender</button><button type="button" class="btn btn-soft sm" id="cv307-ppt">PowerPoint</button><button type="button" class="btn btn-soft sm" id="cv307-png">PNG</button><button type="button" class="btn btn-soft sm" id="cv307-pdf">PDF</button><label class="btn btn-soft sm" for="cv307-mine">Ảnh của tôi</label><input type="file" id="cv307-mine" accept="image/*" multiple hidden><button type="button" class="btn btn-soft sm" id="cv307-mine-x">Ảnh gốc</button></div><iframe id="cv307-frame" class="cv307-frame" title="Xem trước web 3D" sandbox="allow-scripts" hidden></iframe></div>'
       + '<div id="cv307-st" class="tiny" role="status" aria-live="polite"></div>';
     host.appendChild(c);
     $('open').addEventListener('click', openKit); $('dsg').addEventListener('change', fillPal);
-    $('pv').addEventListener('click', preview); $('dl').addEventListener('click', download); $('fig').addEventListener('click', toFigma); $('bl').addEventListener('click', toBlender); $('ppt').addEventListener('click', toPptx); $('fnt').addEventListener('change', function () { fkey = this.value; cache = {}; say('Đã đổi cặp phông. Bấm Xem trước để thấy.'); }); $('mine').addEventListener('change', function () { setMine(this.files); this.value = ''; }); $('mine-x').addEventListener('click', function () { setMine([]); });
+    $('pv').addEventListener('click', preview); $('dl').addEventListener('click', download); $('fig').addEventListener('click', toFigma); $('bl').addEventListener('click', toBlender); $('ppt').addEventListener('click', toPptx); $('png').addEventListener('click', toPng); $('pdf').addEventListener('click', toPdf); $('xpal').addEventListener('change', function () { xkey = this.value; saveState(); say('Đã đổi màu. Bấm Xem trước để thấy.'); }); ['dsg', 'pal', 'fnt'].forEach(function (k) { $(k).addEventListener('change', saveState); }); $('fnt').addEventListener('change', function () { fkey = this.value; cache = {}; say('Đã đổi cặp phông. Bấm Xem trước để thấy.'); }); $('mine').addEventListener('change', function () { setMine(this.files); this.value = ''; }); $('mine-x').addEventListener('click', function () { setMine([]); });
     return true;
   }
   w.CVWeb3dPackP307 = {
-    version: '307.1.0', mount: mount, open: openKit, preview: preview, download: download, standalone: standalone, extract: extract, plan: plan307, figma: toFigma, blender: toBlender, pptx: toPptx, setMine: setMine, slides: slidesOf, rows: function () { return rows || []; },
+    version: '307.1.0', mount: mount, open: openKit, preview: preview, download: download, standalone: standalone, extract: extract, plan: plan307, figma: toFigma, blender: toBlender, pptx: toPptx, png: toPng, pdf: toPdf, palettes: XPAL, setMine: setMine, slides: slidesOf, rows: function () { return rows || []; },
     tests: function () {
       var t = []; function ck(n, c) { t.push([n, !!c]); }
       ck('thẻ đã gắn vào Kho mẫu', !!d.getElementById('cv307-card') && d.getElementById('cv301-card').contains(d.getElementById('cv307-card')));
