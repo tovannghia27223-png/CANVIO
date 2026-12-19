@@ -1,14 +1,14 @@
 {
   "format": "CANVIO_P143_STYLE_TEMPLATE_LOADER_INVENTORY",
   "version": 1,
-  "generatedAt": "2026-12-19T04:27:44.407Z",
+  "generatedAt": "2026-12-19T05:30:59.782Z",
   "source": "restored canonical index.html after all workflow-managed module integration steps",
   "purpose": "Inventory inline styles, template elements, dynamic resource-loader call sites and lexical global-reference ordering candidates. Global references are not a human-reviewed semantic boot-order or runtime data-flow graph.",
-  "htmlBytes": 7588518,
+  "htmlBytes": 7596099,
   "styles": {
-    "blockCount": 149,
+    "blockCount": 150,
     "inlineStyleAttributeCount": 1838,
-    "totalStyleBytes": 651382,
+    "totalStyleBytes": 653195,
     "blocks": [
       {
         "order": 0,
@@ -5113,8 +5113,8 @@
         "id": null,
         "media": null,
         "type": "text/css",
-        "bytes": 125818,
-        "sha256": "038b3d1a5befbc5da2759658c2a3a58c930d3caf5283386a6f190888ceb02cec",
+        "bytes": 127604,
+        "sha256": "6a72e74ba1c451fafbc9752798c7b91283c98f2bce9a9d514eef42d3b99b961b",
         "selectorCount": 500,
         "selectors": [
           "function load(kind)",
@@ -5618,6 +5618,16 @@
           "' + 'html[data-nav=v16] body.rail .app.app.app",
           "' + 'html[data-nav=v16] body.rail .app>main,html[data-nav=v16] body.rail main.main"
         ]
+      },
+      {
+        "order": 149,
+        "id": null,
+        "media": null,
+        "type": "text/css",
+        "bytes": 27,
+        "sha256": "3328efcdf24936e09e08ffe251b5a7db50a5541aca79e3086fb94791f490bae4",
+        "selectorCount": 0,
+        "selectors": []
       }
     ],
     "inlineAttributes": [
