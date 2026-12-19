@@ -2,11 +2,11 @@
   "format": "CANVIO_DELIVERY_MANIFEST",
   "schemaVersion": 2,
   "candidate": "23.3.112-p239-p248-studio-pro",
-  "generatedAt": "2026-12-19T04:57:34.636Z",
+  "generatedAt": "2026-12-19T06:00:59.180Z",
   "hashAlgorithm": "SHA-256",
-  "indexSha256": "f26308df96b0917f957fd958760bcd85e7e6f48fc16bbe7ed8f50f6e7f51d39b",
-  "indexBytes": 7588518,
-  "fileCount": 3207,
+  "indexSha256": "50f7d73d3f332bc1bc6606b464ce0e7f15a39de00fa0c27865f997df3c6028df",
+  "indexBytes": 7596099,
+  "fileCount": 3223,
   "releaseCertified": false,
   "releaseStatus": "BLOCKED_PENDING_REAL_WORLD_ACCEPTANCE",
   "p70ManualGates": {
@@ -1417,13 +1417,13 @@
     },
     {
       "path": "CANVIO_AI_GUIDE.md",
-      "bytes": 625254,
-      "sha256": "767c2b182489dc45b8d985c9833cbb5f4d25e1ede8dc991621feff544a7ba6a9"
+      "bytes": 626128,
+      "sha256": "51f3f7e8b8ee5466fd19445d8a2313dda1f405f101d1a19560e4a63d487c4f41"
     },
     {
       "path": "CANVIO_ALL_P_COMPLETION_TRACKER.md",
-      "bytes": 77504,
-      "sha256": "aae937911fcfb20b6f004cb2a29ecece2c78554ac1314aed5ac763c71e583739"
+      "bytes": 77832,
+      "sha256": "14e16fa2b413b20eac8b66e2d18700bca1c3ffb7cecafe3f001f6d59b9f2c38a"
     },
     {
       "path": "CANVIO_BASELINE_AUDIT.md",
@@ -1507,8 +1507,8 @@
     },
     {
       "path": "CANVIO_SESSION_SUMMARY_2026-11-21.md",
-      "bytes": 75483,
-      "sha256": "bef789db2bef93bb90fb1aa218609ee1a467cbc9fa64cf3216041f62d4eb9c16"
+      "bytes": 75956,
+      "sha256": "f724c6753e9370d49d5a0ee99ee098167c00f12378c8599f510f042401e5850a"
     },
     {
       "path": "CANVIO_STABLE_COMPLETION_PLAN.md",
@@ -2167,13 +2167,13 @@
     },
     {
       "path": "canvio-p305-help-mode.js",
-      "bytes": 10819,
-      "sha256": "59f334c421f93dc304946eaf9bec749561ebcf4ec044cebadabbe5fcd989ffc2"
+      "bytes": 11500,
+      "sha256": "ab3af3ee53252001102fc1f00af9a7396b2d8946e2a1524deee0c08248773963"
     },
     {
       "path": "canvio-p307-web3d-pack.js",
-      "bytes": 20877,
-      "sha256": "eeb4bbe1b8f698646d9619ca78b64feb51771e0a9ccfc59c464680c6b033acab"
+      "bytes": 27777,
+      "sha256": "aa3fadd1ecfec71a738c6de25c247f0a1ddd5e5718da214036ed83dd4f38a517"
     },
     {
       "path": "canvio-p308-motion-photo.js",
@@ -2242,8 +2242,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 7588518,
-      "sha256": "f26308df96b0917f957fd958760bcd85e7e6f48fc16bbe7ed8f50f6e7f51d39b"
+      "bytes": 7596099,
+      "sha256": "50f7d73d3f332bc1bc6606b464ce0e7f15a39de00fa0c27865f997df3c6028df"
     },
     {
       "path": "p295.css",
@@ -14091,6 +14091,46 @@
       "sha256": "5b649fdcb4fff8b69df4f6a284b0e9b04c13aa2b3b335a916293290760f42040"
     },
     {
+      "path": "packs/web3d/bento-bien-dem.html",
+      "bytes": 5190,
+      "sha256": "3c64aa0313eb232889d15b69c643acb0fe44a059e5846de4dd1084f541c84d2f"
+    },
+    {
+      "path": "packs/web3d/bento-dem-sau.html",
+      "bytes": 5190,
+      "sha256": "a19eefa8f19f1086756b836305d7d312ebf6c8b1477845d6f3ec456646ad1829"
+    },
+    {
+      "path": "packs/web3d/bento-giay-muc.html",
+      "bytes": 5190,
+      "sha256": "26d3c84fdced5b8a57c7511855bceffd747ecdeb3931d0f3799b4ec562de9110"
+    },
+    {
+      "path": "packs/web3d/bento-hon-da.html",
+      "bytes": 5190,
+      "sha256": "bf11964725235595b896bf5a339010d4cc5e932421d6cf20ba9f835c53e16b4a"
+    },
+    {
+      "path": "packs/web3d/bento-ngoc-lam.html",
+      "bytes": 5190,
+      "sha256": "5a44cd33509f3060318134344ba139166ad6d1c13c20b833b8420ccf33caafe8"
+    },
+    {
+      "path": "packs/web3d/bento-rung-thong.html",
+      "bytes": 5190,
+      "sha256": "8c762bdf81944e2ee9550fb6a521b579d6486df0173e1996dd9f16d2287ea02b"
+    },
+    {
+      "path": "packs/web3d/bento-ruou-vang.html",
+      "bytes": 5190,
+      "sha256": "67200eb4fd7b92d605735a8c206e4d9033b05394e0a30cee1d85061bf6ede850"
+    },
+    {
+      "path": "packs/web3d/bento-than-chi.html",
+      "bytes": 5190,
+      "sha256": "52d711285194f8df8bae38ab47971b6e1935edd1cb030c22b09a89781cbb982f"
+    },
+    {
       "path": "packs/web3d/career-ring-dem-sau.html",
       "bytes": 17708,
       "sha256": "cd7d2dfb9efec509618bc5fcccd016d506dca53cd4bff1f638c4b8daa648b10a"
@@ -14347,8 +14387,8 @@
     },
     {
       "path": "packs/web3d/index.json",
-      "bytes": 48885,
-      "sha256": "a780d25324bbb8c561ccbb70984a775b18c6bec1bc7562795d718f2fa38f8656"
+      "bytes": 55997,
+      "sha256": "8a808bc11f5b49b8ae246148031760701f92d7d204ad0aa21df8c1af84d20d37"
     },
     {
       "path": "packs/web3d/iso-map-bien-dem.html",
@@ -14611,6 +14651,46 @@
       "sha256": "7baa51cbf51b338fd91d607e5b5ad819aa33970cd79848d02b46412b53abe88a"
     },
     {
+      "path": "packs/web3d/timeline-bien-dem.html",
+      "bytes": 4906,
+      "sha256": "f7a6d5a63ef956c33a3ec780f620ffe957fa9f8d65f2c1186913f8db4a68eb6d"
+    },
+    {
+      "path": "packs/web3d/timeline-dem-sau.html",
+      "bytes": 4906,
+      "sha256": "4b688c9d36f83b2ed705b7ce33bdc19ebc143b5edf8e718da1e97e7638c669cd"
+    },
+    {
+      "path": "packs/web3d/timeline-giay-muc.html",
+      "bytes": 4906,
+      "sha256": "f8990c35431d0185f09e4f0439aba5816e9bdcbfe07741b5dea498db03df4c83"
+    },
+    {
+      "path": "packs/web3d/timeline-hon-da.html",
+      "bytes": 4906,
+      "sha256": "42a0b71410376124275a8a9f9bb4c9a76479d633aeaf5f8aa99c75bd8eac01d3"
+    },
+    {
+      "path": "packs/web3d/timeline-ngoc-lam.html",
+      "bytes": 4906,
+      "sha256": "e370b175831b500b555d34f1c577a4f805ab16c9f47d2ab8c68432ed70cda20c"
+    },
+    {
+      "path": "packs/web3d/timeline-rung-thong.html",
+      "bytes": 4906,
+      "sha256": "30b57de0faefa3c3c8cb7638e6b21a065bcf6b48068631a4a397219c042a2f88"
+    },
+    {
+      "path": "packs/web3d/timeline-ruou-vang.html",
+      "bytes": 4906,
+      "sha256": "af00c7cbff8632ac3e414ec6a2d549ef435f81f92490dff2df8ddf4ce8b5e680"
+    },
+    {
+      "path": "packs/web3d/timeline-than-chi.html",
+      "bytes": 4906,
+      "sha256": "11195c9b35cfe224051c1a1c2dfa472ff660edecfb4280651edf07605107540f"
+    },
+    {
       "path": "packs/web3d/timeline-z-bien-dem.html",
       "bytes": 16333,
       "sha256": "01c7b751ebbb976f234759362ffd43b37fcc0cc6f08edf091c3ff1c22c9eef9f"
@@ -14858,7 +14938,7 @@
     {
       "path": "tests/hosted/hosted-runtime-report.json",
       "bytes": 18368,
-      "sha256": "c30e46f49d01545668953bdc3b164100d264ec20ccd0e5684010a76c0a31df4b"
+      "sha256": "a63487202b6a2db0198b2e3258019625b670320ac835699a5d04e2d97c905288"
     },
     {
       "path": "tests/hosted/integrated-source-contracts.cjs",
@@ -15218,7 +15298,7 @@
     {
       "path": "tests/p143/inline-source-inventory.json",
       "bytes": 536876,
-      "sha256": "31c491fe56156f244673df945bfd75862a2272bcf1182745a83daebad2c7c3ef"
+      "sha256": "60f60c891ecb0fdb07fce3b07b80c949a55a250a081db2753067948c6c0a4d0b"
     },
     {
       "path": "tests/p143/js-global-scanner.cjs",
@@ -15242,8 +15322,8 @@
     },
     {
       "path": "tests/p143/style-template-loader-inventory.json",
-      "bytes": 1026449,
-      "sha256": "77ab36807f17fdf74bea6940f3142831ec50a8b031c352d9c9f679df84f166e1"
+      "bytes": 1026718,
+      "sha256": "fff53955c2edbf9405af9052930c9915c5a13ce9805c22249aa0efbf20c9d8f2"
     },
     {
       "path": "tests/p143/verify-style-template-inventory.cjs",
@@ -15867,8 +15947,8 @@
     },
     {
       "path": "tests/p307/run-p307-browser.py",
-      "bytes": 7957,
-      "sha256": "401a746ca950478855fc1c9b05e4b73c14c1a895d807c38d18961495b73320b1"
+      "bytes": 9232,
+      "sha256": "8cf220af14f2211edce21b2cf7ff2b9e09f2bafe17b583c006af4829d0fb3923"
     },
     {
       "path": "tests/p308/run-p308-browser.py",

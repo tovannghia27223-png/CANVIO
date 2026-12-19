@@ -2248,5 +2248,325 @@
    "web",
    "hr"
   ]
+ },
+ {
+  "id": "bento-giay-muc",
+  "title": "Bento 3D · tổng quan · giay muc",
+  "desc": "Bảng tổng quan dạng ô lưới: số liệu, hình ảnh và ghi chú xếp gọn.",
+  "design": "bento",
+  "label": "Bento 3D · tổng quan",
+  "palette": "giay-muc",
+  "colors": [
+   "#F5F2EC",
+   "#14110F",
+   "#1E3B2F",
+   "#C9A46A"
+  ],
+  "file": "web3d/bento-giay-muc.html",
+  "tags": [
+   "bento",
+   "grid",
+   "web"
+  ]
+ },
+ {
+  "id": "bento-bien-dem",
+  "title": "Bento 3D · tổng quan · bien dem",
+  "desc": "Bảng tổng quan dạng ô lưới: số liệu, hình ảnh và ghi chú xếp gọn.",
+  "design": "bento",
+  "label": "Bento 3D · tổng quan",
+  "palette": "bien-dem",
+  "colors": [
+   "#EEF0EE",
+   "#17201E",
+   "#2F5D50",
+   "#A9B8B0"
+  ],
+  "file": "web3d/bento-bien-dem.html",
+  "tags": [
+   "bento",
+   "grid",
+   "web"
+  ]
+ },
+ {
+  "id": "bento-rung-thong",
+  "title": "Bento 3D · tổng quan · rung thong",
+  "desc": "Bảng tổng quan dạng ô lưới: số liệu, hình ảnh và ghi chú xếp gọn.",
+  "design": "bento",
+  "label": "Bento 3D · tổng quan",
+  "palette": "rung-thong",
+  "colors": [
+   "#F1F0E8",
+   "#1A211C",
+   "#1E3B2F",
+   "#B79A62"
+  ],
+  "file": "web3d/bento-rung-thong.html",
+  "tags": [
+   "bento",
+   "grid",
+   "web"
+  ]
+ },
+ {
+  "id": "bento-ruou-vang",
+  "title": "Bento 3D · tổng quan · ruou vang",
+  "desc": "Bảng tổng quan dạng ô lưới: số liệu, hình ảnh và ghi chú xếp gọn.",
+  "design": "bento",
+  "label": "Bento 3D · tổng quan",
+  "palette": "ruou-vang",
+  "colors": [
+   "#F5EEEA",
+   "#2A1517",
+   "#7A2E34",
+   "#C9A46A"
+  ],
+  "file": "web3d/bento-ruou-vang.html",
+  "tags": [
+   "bento",
+   "grid",
+   "web"
+  ]
+ },
+ {
+  "id": "bento-than-chi",
+  "title": "Bento 3D · tổng quan · than chi",
+  "desc": "Bảng tổng quan dạng ô lưới: số liệu, hình ảnh và ghi chú xếp gọn.",
+  "design": "bento",
+  "label": "Bento 3D · tổng quan",
+  "palette": "than-chi",
+  "colors": [
+   "#F4F3F1",
+   "#1B1B1A",
+   "#8A6A3B",
+   "#9C9A94"
+  ],
+  "file": "web3d/bento-than-chi.html",
+  "tags": [
+   "bento",
+   "grid",
+   "web"
+  ]
+ },
+ {
+  "id": "bento-ngoc-lam",
+  "title": "Bento 3D · tổng quan · ngoc lam",
+  "desc": "Bảng tổng quan dạng ô lưới: số liệu, hình ảnh và ghi chú xếp gọn.",
+  "design": "bento",
+  "label": "Bento 3D · tổng quan",
+  "palette": "ngoc-lam",
+  "colors": [
+   "#EFF2EF",
+   "#12261F",
+   "#2E6B5A",
+   "#C2B48F"
+  ],
+  "file": "web3d/bento-ngoc-lam.html",
+  "tags": [
+   "bento",
+   "grid",
+   "web"
+  ]
+ },
+ {
+  "id": "bento-dem-sau",
+  "title": "Bento 3D · tổng quan · dem sau",
+  "desc": "Bảng tổng quan dạng ô lưới: số liệu, hình ảnh và ghi chú xếp gọn.",
+  "design": "bento",
+  "label": "Bento 3D · tổng quan",
+  "palette": "dem-sau",
+  "colors": [
+   "#14110F",
+   "#F5F2EC",
+   "#C9A46A",
+   "#26211C"
+  ],
+  "file": "web3d/bento-dem-sau.html",
+  "tags": [
+   "bento",
+   "grid",
+   "web"
+  ]
+ },
+ {
+  "id": "bento-hon-da",
+  "title": "Bento 3D · tổng quan · hon da",
+  "desc": "Bảng tổng quan dạng ô lưới: số liệu, hình ảnh và ghi chú xếp gọn.",
+  "design": "bento",
+  "label": "Bento 3D · tổng quan",
+  "palette": "hon-da",
+  "colors": [
+   "#1C1916",
+   "#F2EDE4",
+   "#D1B07A",
+   "#2B2621"
+  ],
+  "file": "web3d/bento-hon-da.html",
+  "tags": [
+   "bento",
+   "grid",
+   "web"
+  ]
+ },
+ {
+  "id": "timeline-giay-muc",
+  "title": "Dòng thời gian dọc · giay muc",
+  "desc": "Dòng thời gian dọc kể hành trình, mỗi mốc có ảnh và mô tả, hiện dần khi cuộn.",
+  "design": "timeline",
+  "label": "Dòng thời gian dọc",
+  "palette": "giay-muc",
+  "colors": [
+   "#F5F2EC",
+   "#14110F",
+   "#1E3B2F",
+   "#C9A46A"
+  ],
+  "file": "web3d/timeline-giay-muc.html",
+  "tags": [
+   "timeline",
+   "scroll",
+   "web"
+  ]
+ },
+ {
+  "id": "timeline-bien-dem",
+  "title": "Dòng thời gian dọc · bien dem",
+  "desc": "Dòng thời gian dọc kể hành trình, mỗi mốc có ảnh và mô tả, hiện dần khi cuộn.",
+  "design": "timeline",
+  "label": "Dòng thời gian dọc",
+  "palette": "bien-dem",
+  "colors": [
+   "#EEF0EE",
+   "#17201E",
+   "#2F5D50",
+   "#A9B8B0"
+  ],
+  "file": "web3d/timeline-bien-dem.html",
+  "tags": [
+   "timeline",
+   "scroll",
+   "web"
+  ]
+ },
+ {
+  "id": "timeline-rung-thong",
+  "title": "Dòng thời gian dọc · rung thong",
+  "desc": "Dòng thời gian dọc kể hành trình, mỗi mốc có ảnh và mô tả, hiện dần khi cuộn.",
+  "design": "timeline",
+  "label": "Dòng thời gian dọc",
+  "palette": "rung-thong",
+  "colors": [
+   "#F1F0E8",
+   "#1A211C",
+   "#1E3B2F",
+   "#B79A62"
+  ],
+  "file": "web3d/timeline-rung-thong.html",
+  "tags": [
+   "timeline",
+   "scroll",
+   "web"
+  ]
+ },
+ {
+  "id": "timeline-ruou-vang",
+  "title": "Dòng thời gian dọc · ruou vang",
+  "desc": "Dòng thời gian dọc kể hành trình, mỗi mốc có ảnh và mô tả, hiện dần khi cuộn.",
+  "design": "timeline",
+  "label": "Dòng thời gian dọc",
+  "palette": "ruou-vang",
+  "colors": [
+   "#F5EEEA",
+   "#2A1517",
+   "#7A2E34",
+   "#C9A46A"
+  ],
+  "file": "web3d/timeline-ruou-vang.html",
+  "tags": [
+   "timeline",
+   "scroll",
+   "web"
+  ]
+ },
+ {
+  "id": "timeline-than-chi",
+  "title": "Dòng thời gian dọc · than chi",
+  "desc": "Dòng thời gian dọc kể hành trình, mỗi mốc có ảnh và mô tả, hiện dần khi cuộn.",
+  "design": "timeline",
+  "label": "Dòng thời gian dọc",
+  "palette": "than-chi",
+  "colors": [
+   "#F4F3F1",
+   "#1B1B1A",
+   "#8A6A3B",
+   "#9C9A94"
+  ],
+  "file": "web3d/timeline-than-chi.html",
+  "tags": [
+   "timeline",
+   "scroll",
+   "web"
+  ]
+ },
+ {
+  "id": "timeline-ngoc-lam",
+  "title": "Dòng thời gian dọc · ngoc lam",
+  "desc": "Dòng thời gian dọc kể hành trình, mỗi mốc có ảnh và mô tả, hiện dần khi cuộn.",
+  "design": "timeline",
+  "label": "Dòng thời gian dọc",
+  "palette": "ngoc-lam",
+  "colors": [
+   "#EFF2EF",
+   "#12261F",
+   "#2E6B5A",
+   "#C2B48F"
+  ],
+  "file": "web3d/timeline-ngoc-lam.html",
+  "tags": [
+   "timeline",
+   "scroll",
+   "web"
+  ]
+ },
+ {
+  "id": "timeline-dem-sau",
+  "title": "Dòng thời gian dọc · dem sau",
+  "desc": "Dòng thời gian dọc kể hành trình, mỗi mốc có ảnh và mô tả, hiện dần khi cuộn.",
+  "design": "timeline",
+  "label": "Dòng thời gian dọc",
+  "palette": "dem-sau",
+  "colors": [
+   "#14110F",
+   "#F5F2EC",
+   "#C9A46A",
+   "#26211C"
+  ],
+  "file": "web3d/timeline-dem-sau.html",
+  "tags": [
+   "timeline",
+   "scroll",
+   "web"
+  ]
+ },
+ {
+  "id": "timeline-hon-da",
+  "title": "Dòng thời gian dọc · hon da",
+  "desc": "Dòng thời gian dọc kể hành trình, mỗi mốc có ảnh và mô tả, hiện dần khi cuộn.",
+  "design": "timeline",
+  "label": "Dòng thời gian dọc",
+  "palette": "hon-da",
+  "colors": [
+   "#1C1916",
+   "#F2EDE4",
+   "#D1B07A",
+   "#2B2621"
+  ],
+  "file": "web3d/timeline-hon-da.html",
+  "tags": [
+   "timeline",
+   "scroll",
+   "web"
+  ]
  }
 ]

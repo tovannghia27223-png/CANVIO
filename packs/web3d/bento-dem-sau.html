@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bento 3D · tổng quan — CANVIO</title>
+<meta name="description" content="Bảng tổng quan dạng ô lưới: số liệu, hình ảnh và ghi chú xếp gọn.">
+<link rel="stylesheet" href="orra-fonts.css">
+<style>:root{--bg:#14110F;--ink:#F5F2EC;--acc:#C9A46A;--mid:#26211C;--mid-soft:color-mix(in srgb,#26211C 34%,transparent);--line:color-mix(in srgb,#F5F2EC 14%,transparent);--card:rgba(255,255,255,.62)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:'DM Sans',-apple-system,'Segoe UI',system-ui,sans-serif;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}a{color:inherit;text-decoration:none}
+.wrap{width:min(1200px,92vw);margin:0 auto}
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 80%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+header .bar{display:flex;justify-content:space-between;align-items:center;height:64px}
+.brand{font-weight:700;letter-spacing:.16em;font-size:.72rem;text-transform:uppercase}
+nav{display:flex;gap:26px;font-size:.8rem;opacity:.7}
+.eyebrow{font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;display:flex;align-items:center;gap:12px;opacity:.75}
+.eyebrow:after{content:"";height:1px;width:56px;background:var(--ink);opacity:.4}
+h1,h2,h3{font-family:'Crimson Text',Georgia,serif;font-weight:400;line-height:1.08;letter-spacing:-.01em}
+h1{font-size:clamp(2.6rem,6vw,5rem)}h2{font-size:clamp(2rem,4vw,3.2rem)}h3{font-size:1.5rem}
+p{opacity:.78;max-width:56ch}
+.btn{display:inline-block;padding:14px 26px;background:var(--acc);color:#fff;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase}
+section{padding:clamp(64px,9vw,120px) 0}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s,transform .8s}.rv.on{opacity:1;transform:none}
+.hero{padding-top:clamp(56px,8vw,110px)}.hero .wrap{display:grid;gap:28px;grid-template-columns:1.1fr .9fr;align-items:end}.hero p{margin:20px 0 28px}
+.bento{display:grid;gap:16px;grid-template-columns:repeat(4,1fr);grid-auto-rows:190px}
+.cell{border:1px solid var(--line);background:var(--card);padding:26px;border-radius:6px;overflow:hidden;position:relative;display:flex;flex-direction:column;justify-content:flex-end}
+.cell.img{padding:0}.cell.img img{width:100%;height:100%;object-fit:cover}
+.cell .n{font-family:'Crimson Text',Georgia,serif;font-size:3.4rem;line-height:1}.cell small{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;opacity:.65}
+.w2{grid-column:span 2}.h2{grid-row:span 2}.dark{background:var(--acc);color:#fff;border-color:transparent}.gold{background:var(--mid)}
+.cell p{font-size:.92rem;margin-top:8px}
+footer{border-top:1px solid var(--line);padding:36px 0;font-size:.8rem;opacity:.7}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.bento{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar"><span class="brand">BENTO</span><nav><a href="#a">Giới thiệu</a><a href="#b">Tổng quan</a><a href="#c">Liên hệ</a></nav></div></header>
+<section class="hero" id="a"><div class="wrap"><div class="rv"><div class="eyebrow">BENTO · 2026</div><h1>Mọi con số, một khung nhìn</h1><p>Bảng tổng quan dạng ô lưới: số liệu, hình ảnh và ghi chú xếp gọn, dễ quét mắt trong vài giây.</p><a class="btn" href="#b">Xem tổng quan</a></div><div class="rv"><img src="img/o8.jpg" alt="Không gian làm việc" style="border-radius:6px;aspect-ratio:4/3;object-fit:cover"></div></div></section>
+<section id="b"><div class="wrap"><div class="eyebrow rv" style="margin-bottom:28px">TỔNG QUAN</div><div class="bento">
+<div class="cell w2 h2 img rv"><img src="img/o1.jpg" alt="Phòng họp"></div>
+<div class="cell dark rv"><div class="n">98%</div><small>Hài lòng</small></div>
+<div class="cell rv"><div class="n">24</div><small>Dự án đang chạy</small></div>
+<div class="cell w2 rv"><h3>Quy trình rõ ràng</h3><p>Từ yêu cầu đến bàn giao, mỗi bước có người phụ trách và mốc thời gian.</p></div>
+<div class="cell gold rv"><div class="n">3x</div><small>Nhanh hơn</small></div>
+<div class="cell w2 img rv"><img src="img/o2.jpg" alt="Văn phòng"></div>
+<div class="cell rv"><div class="n">12</div><small>Thành viên</small></div>
+<div class="cell dark rv"><h3>Mở rộng</h3><p>Sẵn sàng cho quy mô lớn hơn.</p></div>
+</div></div></section>
+<section id="c"><div class="wrap rv"><div class="eyebrow">LIÊN HỆ</div><h2 style="margin:16px 0 20px">Bắt đầu một cuộc trò chuyện</h2><p>Gửi yêu cầu của bạn, chúng tôi phản hồi trong 24 giờ làm việc.</p></div></section>
+<footer><div class="wrap">© 2026 CANVIO · Thiết kế theo phong cách ORRA</div></footer>
+<script>var o=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting)x.target.classList.add('on')})},{threshold:.15});document.querySelectorAll('.rv').forEach(function(n){o.observe(n)});</script>
+</body>
+</html>
