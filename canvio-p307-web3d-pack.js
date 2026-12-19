@@ -71,11 +71,31 @@
     $('pal').innerHTML = ps.map(function (p) { return '<option value="' + p + '">' + esc(PALN[p] || p) + '</option>'; }).join('');
     if (ps.indexOf(keep) >= 0) $('pal').value = keep;
   }
+  var DEV = { pc: ['100%', 420], tab: ['820px', 560], mb: ['390px', 640] };
+  function setDev() {
+    var f = $('frame'), v = DEV[$('dev').value] || DEV.pc;
+    f.style.width = v[0]; f.style.maxWidth = '100%'; f.style.height = v[1] + 'px'; f.style.display = 'block'; f.style.marginLeft = 'auto'; f.style.marginRight = 'auto';
+  }
+  function pickRand(a) { return a[Math.floor(Math.random() * a.length)]; }
+  function randomize() {
+    var ds = Array.prototype.map.call($('dsg').options, function (o) { return o.value; }); $('dsg').value = pickRand(ds); fillPal();
+    $('pal').value = pickRand(Array.prototype.map.call($('pal').options, function (o) { return o.value; }));
+    var fs = Array.prototype.map.call($('fnt').options, function (o) { return o.value; }); $('fnt').value = pickRand(fs); fkey = $('fnt').value; cache = {};
+    var xs = Array.prototype.map.call($('xpal').options, function (o) { return o.value; }); xkey = Math.random() < .5 ? '' : pickRand(xs); $('xpal').value = xkey;
+    saveState(); return preview();
+  }
+  function openTab() {
+    var r = cur = pick(); if (!r) return Promise.resolve(false);
+    return standalone(r).then(function (html) {
+      var a = d.createElement('a'); a.href = w.URL.createObjectURL(new w.Blob([html], { type: 'text/html' })); a.target = '_blank'; a.rel = 'noopener'; d.body.appendChild(a); a.click(); a.remove();
+      w.setTimeout(function () { w.URL.revokeObjectURL(a.href); }, 60000); say('Đã mở mẫu ở tab mới.'); return true;
+    }, function () { say('Không mở được mẫu'); return false; });
+  }
   function preview() {
     var r = cur = pick(); if (!r) return Promise.resolve(false);
     say('Đang dựng bản xem trước…');
     return standalone(r).then(function (html) {
-      var f = $('frame'); f.hidden = false; f.srcdoc = html; say(r.title + ' — cuộn trong khung để xem hiệu ứng.'); return true;
+      var f = $('frame'); f.hidden = false; setDev(); f.srcdoc = html; say(r.title + ' — cuộn trong khung để xem hiệu ứng.'); return true;
     }, function () { say('Không tải được mẫu, kiểm tra kết nối rồi thử lại'); return false; });
   }
   function download() {
@@ -299,15 +319,15 @@
     var st = d.createElement('style'); st.id = 'cv307-css'; st.textContent = CSS; d.head.appendChild(st);
     var c = d.createElement('div'); c.id = 'cv307-card'; c.className = 'cv307';
     c.innerHTML = '<b>Web cuộn 3D · 121 mẫu</b><div class="cv307-bar"><button type="button" class="btn btn-primary sm" id="cv307-open">Mở kho web 3D</button></div>'
-      + '<div id="cv307-ctl" hidden><div class="cv307-bar"><select id="cv307-dsg" class="input" aria-label="Kiểu web"></select><select id="cv307-pal" class="input" aria-label="Bảng màu"></select><select id="cv307-xpal" class="input" aria-label="Màu mở rộng"><option value="">Màu theo mẫu</option>' + Object.keys(XPAL).map(function (k) { return '<option value="' + k + '">' + XPAL[k][0] + '</option>'; }).join('') + '</select><select id="cv307-fnt" class="input" aria-label="Cặp phông"><option value="orra">Phông ORRA (Crimson + DM Sans)</option><option value="co-dien">Cổ điển (Cardo + Source Sans)</option><option value="hien-dai">Hiện đại (Lora + Montserrat)</option><option value="sach">Biên tập (Bitter + Fira Sans)</option></select><button type="button" class="btn btn-primary sm" id="cv307-pv">Xem trước</button><button type="button" class="btn btn-soft sm" id="cv307-dl">Tải .html</button><button type="button" class="btn btn-soft sm" id="cv307-fig">Figma</button><button type="button" class="btn btn-soft sm" id="cv307-bl">Blender</button><button type="button" class="btn btn-soft sm" id="cv307-ppt">PowerPoint</button><button type="button" class="btn btn-soft sm" id="cv307-png">PNG</button><button type="button" class="btn btn-soft sm" id="cv307-pdf">PDF</button><label class="btn btn-soft sm" for="cv307-mine">Ảnh của tôi</label><input type="file" id="cv307-mine" accept="image/*" multiple hidden><button type="button" class="btn btn-soft sm" id="cv307-mine-x">Ảnh gốc</button></div><iframe id="cv307-frame" class="cv307-frame" title="Xem trước web 3D" sandbox="allow-scripts" hidden></iframe></div>'
+      + '<div id="cv307-ctl" hidden><div class="cv307-bar"><select id="cv307-dsg" class="input" aria-label="Kiểu web"></select><select id="cv307-pal" class="input" aria-label="Bảng màu"></select><select id="cv307-xpal" class="input" aria-label="Màu mở rộng"><option value="">Màu theo mẫu</option>' + Object.keys(XPAL).map(function (k) { return '<option value="' + k + '">' + XPAL[k][0] + '</option>'; }).join('') + '</select><select id="cv307-fnt" class="input" aria-label="Cặp phông"><option value="orra">Phông ORRA (Crimson + DM Sans)</option><option value="co-dien">Cổ điển (Cardo + Source Sans)</option><option value="hien-dai">Hiện đại (Lora + Montserrat)</option><option value="sach">Biên tập (Bitter + Fira Sans)</option></select></div><div class="cv307-bar"><button type="button" class="btn btn-primary sm" id="cv307-pv">Xem trước</button><button type="button" class="btn btn-soft sm" id="cv307-rnd">Ngẫu nhiên</button><button type="button" class="btn btn-soft sm" id="cv307-tab">Tab mới</button><select id="cv307-dev" class="input" aria-label="Thiết bị xem trước"><option value="pc">Máy tính</option><option value="tab">Máy tính bảng</option><option value="mb">Điện thoại</option></select><label class="btn btn-soft sm" for="cv307-mine">Ảnh của tôi</label><input type="file" id="cv307-mine" accept="image/*" multiple hidden><button type="button" class="btn btn-soft sm" id="cv307-mine-x">Ảnh gốc</button></div><div class="cv307-bar"><button type="button" class="btn btn-soft sm" id="cv307-dl">Tải .html</button><button type="button" class="btn btn-soft sm" id="cv307-ppt">PowerPoint</button><button type="button" class="btn btn-soft sm" id="cv307-png">PNG</button><button type="button" class="btn btn-soft sm" id="cv307-pdf">PDF</button><button type="button" class="btn btn-soft sm" id="cv307-fig">Figma</button><button type="button" class="btn btn-soft sm" id="cv307-bl">Blender</button></div><iframe id="cv307-frame" class="cv307-frame" title="Xem trước web 3D" sandbox="allow-scripts" hidden></iframe></div>'
       + '<div id="cv307-st" class="tiny" role="status" aria-live="polite"></div>';
     host.appendChild(c);
     $('open').addEventListener('click', openKit); $('dsg').addEventListener('change', fillPal);
-    $('pv').addEventListener('click', preview); $('dl').addEventListener('click', download); $('fig').addEventListener('click', toFigma); $('bl').addEventListener('click', toBlender); $('ppt').addEventListener('click', toPptx); $('png').addEventListener('click', toPng); $('pdf').addEventListener('click', toPdf); $('xpal').addEventListener('change', function () { xkey = this.value; saveState(); say('Đã đổi màu. Bấm Xem trước để thấy.'); }); ['dsg', 'pal', 'fnt'].forEach(function (k) { $(k).addEventListener('change', saveState); }); $('fnt').addEventListener('change', function () { fkey = this.value; cache = {}; say('Đã đổi cặp phông. Bấm Xem trước để thấy.'); }); $('mine').addEventListener('change', function () { setMine(this.files); this.value = ''; }); $('mine-x').addEventListener('click', function () { setMine([]); });
+    $('pv').addEventListener('click', preview); $('dl').addEventListener('click', download); $('fig').addEventListener('click', toFigma); $('bl').addEventListener('click', toBlender); $('ppt').addEventListener('click', toPptx); $('rnd').addEventListener('click', randomize); $('tab').addEventListener('click', openTab); $('dev').addEventListener('change', setDev); $('png').addEventListener('click', toPng); $('pdf').addEventListener('click', toPdf); $('xpal').addEventListener('change', function () { xkey = this.value; saveState(); say('Đã đổi màu. Bấm Xem trước để thấy.'); }); ['dsg', 'pal', 'fnt'].forEach(function (k) { $(k).addEventListener('change', saveState); }); $('fnt').addEventListener('change', function () { fkey = this.value; cache = {}; say('Đã đổi cặp phông. Bấm Xem trước để thấy.'); }); $('mine').addEventListener('change', function () { setMine(this.files); this.value = ''; }); $('mine-x').addEventListener('click', function () { setMine([]); });
     return true;
   }
   w.CVWeb3dPackP307 = {
-    version: '307.1.0', mount: mount, open: openKit, preview: preview, download: download, standalone: standalone, extract: extract, plan: plan307, figma: toFigma, blender: toBlender, pptx: toPptx, png: toPng, pdf: toPdf, palettes: XPAL, setMine: setMine, slides: slidesOf, rows: function () { return rows || []; },
+    version: '307.1.0', mount: mount, open: openKit, preview: preview, download: download, standalone: standalone, extract: extract, plan: plan307, figma: toFigma, blender: toBlender, pptx: toPptx, random: randomize, setDev: setDev, png: toPng, pdf: toPdf, palettes: XPAL, setMine: setMine, slides: slidesOf, rows: function () { return rows || []; },
     tests: function () {
       var t = []; function ck(n, c) { t.push([n, !!c]); }
       ck('thẻ đã gắn vào Kho mẫu', !!d.getElementById('cv307-card') && d.getElementById('cv301-card').contains(d.getElementById('cv307-card')));
