@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "description": "P143 phase-1 source registry for 112 standalone feature modules integrated into canonical inline script lots. The canonical inventory covers all script tags; this parity map covers paired standalone files explicitly listed here, not a claim that the whole index is modularized.",
+  "description": "P143 phase-1 source registry for 113 standalone feature modules integrated into canonical inline script lots. The canonical inventory covers all script tags; this parity map covers paired standalone files explicitly listed here, not a claim that the whole index is modularized.",
   "modules": [
     {
       "source": "canvio-p125-scrollframes.js",
@@ -449,7 +449,11 @@
     {
       "source": "canvio-p308-motion-photo.js",
       "scriptId": "canvio-lot308"
+    },
+    {
+      "source": "canvio-p320-quick-tools.js",
+      "scriptId": "canvio-lot320"
     }
   ],
-  "totalModules": 112
+  "totalModules": 113
 }
