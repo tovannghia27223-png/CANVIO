@@ -5303,3 +5303,4 @@ P307d: mọi mẫu web 3D đều có ảnh (5 kiểu trước đây thiếu ản
 
 ### P320 Tiện ích nhanh
 `canvio-p320-quick-tools.js` (lot320, `CVQuickToolsP320`): thẻ gập "Tiện ích nhanh" trong Kho mẫu (`#cv301-card`): lấy màu từ màn hình (EyeDropper, Chrome/Edge), trích bảng màu 6 màu từ ảnh, đổi cỡ/định dạng/nén ảnh (WebP/JPG/PNG), đếm từ và thời gian đọc. Không gọi mạng, không tải gì trước khi người dùng thao tác. Test `tests/p320/run-p320-browser.py` (7 kiểm tra). Thêm tiện ích mới: thêm một khối `<h4>` trong `mount()` và giữ thẻ gập, không thêm thẻ mới.
+- P320 (v320.1): thẻ Tiện ích nhanh chia thành 9 mục gập con (`sub()`): lấy màu, trích màu từ ảnh, phối màu hài hoà, kiểm tra tương phản (WCAG), đổi cỡ/nén ảnh, đếm chữ, biến đổi chữ (bỏ dấu, slug), văn bản mẫu tiếng Việt. Dùng class `cv320-note` cho dòng kết quả, không dùng `.tiny` vì P304 ẩn các dòng `.tiny` dài vào nút "?".
