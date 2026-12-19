@@ -1,14 +1,14 @@
 {
   "format": "CANVIO_P143_STYLE_TEMPLATE_LOADER_INVENTORY",
   "version": 1,
-  "generatedAt": "2026-12-19T13:35:16.077Z",
+  "generatedAt": "2026-12-19T14:52:48.338Z",
   "source": "restored canonical index.html after all workflow-managed module integration steps",
   "purpose": "Inventory inline styles, template elements, dynamic resource-loader call sites and lexical global-reference ordering candidates. Global references are not a human-reviewed semantic boot-order or runtime data-flow graph.",
-  "htmlBytes": 7609113,
+  "htmlBytes": 7617913,
   "styles": {
     "blockCount": 150,
-    "inlineStyleAttributeCount": 1839,
-    "totalStyleBytes": 654138,
+    "inlineStyleAttributeCount": 1840,
+    "totalStyleBytes": 654536,
     "blocks": [
       {
         "order": 0,
@@ -5113,8 +5113,8 @@
         "id": null,
         "media": null,
         "type": "text/css",
-        "bytes": 128527,
-        "sha256": "12ccbe927a3733e2841f9e49ec0547c89746928baed52f42e6700fdd06393dfc",
+        "bytes": 128905,
+        "sha256": "eb7d7ef01d8666ec6cf83678534102ac982def679f45f936bb9fba34f01bc974",
         "selectorCount": 500,
         "selectors": [
           "function load(kind)",
@@ -16661,6 +16661,12 @@
       },
       {
         "order": 1838,
+        "element": "button",
+        "bytes": 20,
+        "sha256": "83b31d2e713645284ddf3ae0fbb9bdc1b8c42e10e4d7195585a9494df797a042"
+      },
+      {
+        "order": 1839,
         "element": "button",
         "bytes": 20,
         "sha256": "83b31d2e713645284ddf3ae0fbb9bdc1b8c42e10e4d7195585a9494df797a042"

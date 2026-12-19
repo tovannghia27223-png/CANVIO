@@ -14,6 +14,7 @@
     [/^tab mới$/i, 'Mở mẫu đầy đủ ở tab mới của trình duyệt để xem toàn màn hình. Nếu trình duyệt chặn cửa sổ mới, hãy cho phép hoặc dùng Tải .html.'],
     [/máy tính|thiết bị xem trước/i, 'Xem trước theo kích thước máy tính, máy tính bảng (820) hoặc điện thoại (390) để kiểm tra bố cục.'],
     [/^chọn màu$/i, 'Lấy màu bất kỳ trên màn hình rồi chép mã HEX. Cần Chrome hoặc Edge; trình duyệt khác chưa hỗ trợ.'],
+    [/phối màu hài hoà|kiểm tra tương phản|biến đổi chữ|văn bản mẫu/i, 'Công cụ nhỏ chạy ngay trên máy: phối màu (bổ sung, liền kề, tam giác), kiểm tra tương phản chữ và nền (chuẩn AA/AAA), đổi chữ (HOA, thường, bỏ dấu, slug) và tạo văn bản mẫu tiếng Việt. Bấm ô màu hoặc nút để chép.'],
     [/chọn ảnh và tải/i, 'Đổi định dạng (WebP, JPG, PNG), thu nhỏ chiều rộng và nén ảnh ngay trên máy; ảnh không tải lên đâu. PNG giữ nguyên chất lượng nên có thể nặng hơn.'],
     [/ảnh của tôi/i, 'Chọn tối đa 12 ảnh của bạn; ảnh được cắt khung, chỉnh màu theo ORRA và thay vào mọi ảnh trong mẫu (Xem trước, Tải .html, Figma, Blender, PowerPoint đều dùng ảnh này). Ảnh chỉ xử lý trên máy bạn, không tải lên đâu.'],
     [/^ảnh gốc$/i, 'Quay lại ảnh minh hoạ có sẵn của mẫu.'],
