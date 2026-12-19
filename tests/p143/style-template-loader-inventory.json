@@ -1,14 +1,14 @@
 {
   "format": "CANVIO_P143_STYLE_TEMPLATE_LOADER_INVENTORY",
   "version": 1,
-  "generatedAt": "2026-12-18T16:55:10.131Z",
+  "generatedAt": "2026-12-19T03:56:41.118Z",
   "source": "restored canonical index.html after all workflow-managed module integration steps",
   "purpose": "Inventory inline styles, template elements, dynamic resource-loader call sites and lexical global-reference ordering candidates. Global references are not a human-reviewed semantic boot-order or runtime data-flow graph.",
-  "htmlBytes": 7585882,
+  "htmlBytes": 7586712,
   "styles": {
     "blockCount": 149,
     "inlineStyleAttributeCount": 1838,
-    "totalStyleBytes": 650958,
+    "totalStyleBytes": 651307,
     "blocks": [
       {
         "order": 0,
@@ -5113,8 +5113,8 @@
         "id": null,
         "media": null,
         "type": "text/css",
-        "bytes": 125394,
-        "sha256": "25346db8cf522e1cbc258fc8cd7602f2402198398dc5615940ea70e53c55ab96",
+        "bytes": 125743,
+        "sha256": "7efe9c37c93a82ff59e4bb217f5d9ea93e97457f7b3f6f2f203da7028747c034",
         "selectorCount": 500,
         "selectors": [
           "function load(kind)",
@@ -17461,14 +17461,14 @@
         "kind": "dynamic-fetch",
         "scriptOrder": 251,
         "scriptId": "canvio-lot307",
-        "offset": 829,
+        "offset": 844,
         "excerpt": "$('st'); if (e) e.textContent = t; } function getText(u) { return w.fetch(u).then(function (r) { if (!r.ok) throw new Error(u + ' ' + r.status); return r.text(); }); } function dataUrl(u) { return w.fet"
       },
       {
         "kind": "dynamic-fetch",
         "scriptOrder": 251,
         "scriptId": "canvio-lot307",
-        "offset": 966,
+        "offset": 981,
         "excerpt": ".status); return r.text(); }); } function dataUrl(u) { return w.fetch(u).then(function (r) { if (!r.ok) throw new Error(u); return r.blob(); }).then(function (b) { return new Promise(function (ok, n"
       }
     ]

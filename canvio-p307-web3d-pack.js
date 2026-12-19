@@ -3,7 +3,7 @@
 (function (w, d) {
   'use strict';
   if (w.CVWeb3dPackP307) return;
-  var BASE = 'packs/web3d/', rows = null, fonts = '', cache = {}, cur = null;
+  var BASE = 'packs/web3d/', rows = null, fonts = {}, cache = {}, cur = null, fkey = 'orra';
   var PALN = { 'giay-muc': 'Giấy', 'bien-dem': 'Biển', 'rung-thong': 'Rừng thông', 'ruou-vang': 'Rượu vang', 'than-chi': 'Than chì', 'ngoc-lam': 'Ngọc lam', 'dem-sau': 'Đêm sâu', 'hon-da': 'Hòn đá' };
   function $(id) { return d.getElementById('cv307-' + id); }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -17,8 +17,8 @@
   /* ghép thành một file HTML độc lập: nhúng phông + ảnh cục bộ */
   function standalone(row) {
     if (cache[row.id]) return Promise.resolve(cache[row.id]);
-    return Promise.all([getText(BASE + row.file.replace(/^web3d\//, '')), fonts ? Promise.resolve(fonts) : getText(BASE + 'orra-fonts.css')]).then(function (a) {
-      fonts = a[1]; var html = a[0].replace(/<link rel="stylesheet" href="orra-fonts\.css">/, function () { return '<style>' + fonts + '</style>'; });
+    return Promise.all([getText(BASE + row.file.replace(/^web3d\//, '')), fonts[fkey] ? Promise.resolve(fonts[fkey]) : getText(BASE + (fkey === 'orra' ? 'orra-fonts.css' : 'fonts/' + fkey + '.css'))]).then(function (a) {
+      fonts[fkey] = a[1]; var html = a[0].replace(/<link rel="stylesheet" href="orra-fonts\.css">/, function () { return '<style>' + fonts[fkey] + '</style>'; });
       var imgs = {}; (html.match(/img\/[po]\d+\.jpg/g) || []).forEach(function (m) { imgs[m] = 1; });
       var keys = Object.keys(imgs);
       return Promise.all(keys.map(function (k) { return dataUrl(BASE + k).then(function (u) { return [k, u]; }, function () { return [k, '']; }); })).then(function (pairs) {
@@ -230,11 +230,11 @@
     var st = d.createElement('style'); st.id = 'cv307-css'; st.textContent = CSS; d.head.appendChild(st);
     var c = d.createElement('div'); c.id = 'cv307-card'; c.className = 'cv307';
     c.innerHTML = '<b>Web cuộn 3D · 105 mẫu</b><div class="cv307-bar"><button type="button" class="btn btn-primary sm" id="cv307-open">Mở kho web 3D</button></div>'
-      + '<div id="cv307-ctl" hidden><div class="cv307-bar"><select id="cv307-dsg" class="input" aria-label="Kiểu web"></select><select id="cv307-pal" class="input" aria-label="Bảng màu"></select><button type="button" class="btn btn-primary sm" id="cv307-pv">Xem trước</button><button type="button" class="btn btn-soft sm" id="cv307-dl">Tải .html</button><button type="button" class="btn btn-soft sm" id="cv307-fig">Figma</button><button type="button" class="btn btn-soft sm" id="cv307-bl">Blender</button><button type="button" class="btn btn-soft sm" id="cv307-ppt">PowerPoint</button><label class="btn btn-soft sm" for="cv307-mine">Ảnh của tôi</label><input type="file" id="cv307-mine" accept="image/*" multiple hidden><button type="button" class="btn btn-soft sm" id="cv307-mine-x">Ảnh gốc</button></div><iframe id="cv307-frame" class="cv307-frame" title="Xem trước web 3D" sandbox="allow-scripts" hidden></iframe></div>'
+      + '<div id="cv307-ctl" hidden><div class="cv307-bar"><select id="cv307-dsg" class="input" aria-label="Kiểu web"></select><select id="cv307-pal" class="input" aria-label="Bảng màu"></select><select id="cv307-fnt" class="input" aria-label="Cặp phông"><option value="orra">Phông ORRA (Crimson + DM Sans)</option><option value="co-dien">Cổ điển (Cardo + Source Sans)</option><option value="hien-dai">Hiện đại (Lora + Montserrat)</option><option value="sach">Biên tập (Bitter + Fira Sans)</option></select><button type="button" class="btn btn-primary sm" id="cv307-pv">Xem trước</button><button type="button" class="btn btn-soft sm" id="cv307-dl">Tải .html</button><button type="button" class="btn btn-soft sm" id="cv307-fig">Figma</button><button type="button" class="btn btn-soft sm" id="cv307-bl">Blender</button><button type="button" class="btn btn-soft sm" id="cv307-ppt">PowerPoint</button><label class="btn btn-soft sm" for="cv307-mine">Ảnh của tôi</label><input type="file" id="cv307-mine" accept="image/*" multiple hidden><button type="button" class="btn btn-soft sm" id="cv307-mine-x">Ảnh gốc</button></div><iframe id="cv307-frame" class="cv307-frame" title="Xem trước web 3D" sandbox="allow-scripts" hidden></iframe></div>'
       + '<div id="cv307-st" class="tiny" role="status" aria-live="polite"></div>';
     host.appendChild(c);
     $('open').addEventListener('click', openKit); $('dsg').addEventListener('change', fillPal);
-    $('pv').addEventListener('click', preview); $('dl').addEventListener('click', download); $('fig').addEventListener('click', toFigma); $('bl').addEventListener('click', toBlender); $('ppt').addEventListener('click', toPptx); $('mine').addEventListener('change', function () { setMine(this.files); this.value = ''; }); $('mine-x').addEventListener('click', function () { setMine([]); });
+    $('pv').addEventListener('click', preview); $('dl').addEventListener('click', download); $('fig').addEventListener('click', toFigma); $('bl').addEventListener('click', toBlender); $('ppt').addEventListener('click', toPptx); $('fnt').addEventListener('change', function () { fkey = this.value; cache = {}; say('Đã đổi cặp phông. Bấm Xem trước để thấy.'); }); $('mine').addEventListener('change', function () { setMine(this.files); this.value = ''; }); $('mine-x').addEventListener('click', function () { setMine([]); });
     return true;
   }
   w.CVWeb3dPackP307 = {
