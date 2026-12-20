@@ -5310,3 +5310,6 @@ P307d: mọi mẫu web 3D đều có ảnh (5 kiểu trước đây thiếu ản
 
 ### P323 Luyện phỏng vấn và đếm ngược
 `canvio-p323-interview-prep.js` (lot323, `CVInterviewP323`): thẻ gập trong Kho mẫu: bộ câu hỏi phỏng vấn theo vị trí (chung, nhân sự, kế toán, kinh doanh, marketing, IT) × loại (hành vi, tình huống, chuyên môn), chép hoặc tải .txt, kèm gợi ý STAR; đếm ngược ngày tới hạn (lưu `localStorage` khóa `cv323-cd`). Không gọi mạng. Test `tests/p323/run-p323-browser.py`. Thêm vị trí: thêm khóa vào `BANK` và `<option>` trong `mount()`.
+
+### P324 Dọn chữ và việc trước phỏng vấn
+`canvio-p324-text-cleaner.js` (lot324, `CVTextCleanP324`): thẻ gập trong Kho mẫu: dọn khoảng trắng và dấu câu, viết hoa đầu câu hoặc từng từ (`clean`, `titleCase`); danh sách 10 việc trước phỏng vấn, nhớ trong `localStorage` khóa `cv324-check`. Không gọi mạng. Test `tests/p324/run-p324-browser.py`.
