@@ -1,0 +1,27 @@
+import threading,http.server,socketserver,functools,shutil
+from playwright.sync_api import sync_playwright
+ROOT=__file__.rsplit('/tests/',1)[0]
+class Q(http.server.SimpleHTTPRequestHandler):
+    def log_message(self,*a):pass
+h=socketserver.ThreadingTCPServer(('127.0.0.1',0),functools.partial(Q,directory=ROOT));threading.Thread(target=h.serve_forever,daemon=True).start()
+res=[]
+def ck(n,c):res.append((n,bool(c)));print(('PASS ' if c else 'FAIL ')+n)
+with sync_playwright() as p:
+    b=p.chromium.launch(executable_path=shutil.which('google-chrome') or shutil.which('chromium'),headless=True,args=['--no-sandbox','--disable-gpu'])
+    pg=b.new_page(viewport={'width':1360,'height':860},accept_downloads=True);errs=[];reqs=[];pg.on('pageerror',lambda e:errs.append(str(e)));pg.on('request',lambda r:reqs.append(r.url))
+    pg.route('**/*',lambda r:r.continue_() if r.request.url.startswith(('http://127.0.0.1','data:','about:','blob:')) else r.abort())
+    pg.goto('http://127.0.0.1:%d/index.html'%h.server_address[1],wait_until='commit')
+    pg.wait_for_function('!!(window.CV&&window.CVInterviewP323&&document.getElementById("cv323-card"))',timeout=150000);pg.wait_for_timeout(500)
+    ck('tự kiểm tra của module',pg.evaluate("CVInterviewP323.tests().every(x=>x[1])"))
+    ck('thẻ gập sẵn',pg.evaluate("!document.getElementById('cv323-card').open"))
+    pg.evaluate("document.getElementById('cv323-card').open=true;document.getElementById('cv323-role').value='hr';document.getElementById('cv323-n').value='5';document.getElementById('cv323-go').click()")
+    ck('tạo 5 câu hỏi',pg.evaluate("document.querySelectorAll('#cv323-out .cv323-q').length")==5)
+    with pg.expect_download(timeout=15000) as dl: pg.evaluate("document.getElementById('cv323-dl').click()")
+    ck('tải .txt',dl.value.suggested_filename.endswith('.txt'))
+    pg.evaluate("document.getElementById('cv323-date').value='2099-01-01';document.getElementById('cv323-cd').click()")
+    ck('đếm ngược hiện số ngày',pg.evaluate("/còn \\d+ ngày/.test(document.getElementById('cv323-cdo').textContent)"))
+    ck('chưa gọi mạng ngoài',not any(u.startswith('http') and '127.0.0.1' not in u for u in reqs))
+    ck('không có lỗi script',not errs)
+    print('P323 Chromium assertions: %d/%d'%(sum(1 for _,c in res if c),len(res)))
+    b.close()
+raise SystemExit(0 if all(c for _,c in res) else 1)

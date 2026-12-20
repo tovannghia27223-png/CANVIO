@@ -5307,3 +5307,6 @@ P307d: mọi mẫu web 3D đều có ảnh (5 kiểu trước đây thiếu ản
 
 ### P322 Thư và email xin việc
 `canvio-p322-job-letters.js` (lot322, `CVJobLettersP322`): thẻ gập "Thư và email xin việc" trong Kho mẫu: 4 loại (thư xin việc, email gửi hồ sơ, cảm ơn sau phỏng vấn, từ chối offer) × 3 giọng (trang trọng, thân thiện, ngắn gọn). Soạn từ mẫu bằng tiếng Việt trên máy, không gọi mạng; chép hoặc tải .txt. Test `tests/p322/run-p322-browser.py`. Thêm loại thư: thêm nhánh trong `build()` và `<option>` trong `mount()`.
+
+### P323 Luyện phỏng vấn và đếm ngược
+`canvio-p323-interview-prep.js` (lot323, `CVInterviewP323`): thẻ gập trong Kho mẫu: bộ câu hỏi phỏng vấn theo vị trí (chung, nhân sự, kế toán, kinh doanh, marketing, IT) × loại (hành vi, tình huống, chuyên môn), chép hoặc tải .txt, kèm gợi ý STAR; đếm ngược ngày tới hạn (lưu `localStorage` khóa `cv323-cd`). Không gọi mạng. Test `tests/p323/run-p323-browser.py`. Thêm vị trí: thêm khóa vào `BANK` và `<option>` trong `mount()`.
