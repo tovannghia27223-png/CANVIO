@@ -5,6 +5,7 @@
   if (!w || !d || w.CVHelpModeP305) return;
   var HIT = 'button,a[href],[role=button],[role=tab],[role=menuitem],summary,select,input,textarea,label,[data-page],[data-ws],.chip,.tab,.btn';
   var DICT = [
+    [/dọn chữ|viết hoa từng từ|chép kết quả|làm lại danh sách/i, 'Dọn chữ tiếng Việt: bỏ khoảng trắng thừa, sửa khoảng cách dấu câu, viết hoa đầu câu; hoặc viết hoa từng từ (hợp với tên riêng). Lưu ý: chữ trong ô sẽ bị thay bằng bản đã dọn, nên chép bản gốc trước nếu cần; danh sách việc trước phỏng vấn chỉ lưu trên trình duyệt này.'],
     [/tạo bộ câu hỏi|chép danh sách|đếm ngược|luyện phỏng vấn/i, 'Tạo bộ câu hỏi phỏng vấn theo vị trí và loại câu, kèm gợi ý trả lời theo cách STAR; đếm ngược số ngày tới hạn nộp hồ sơ. Lưu ý: câu hỏi là bộ mẫu chung, hãy luyện thêm theo mô tả công việc thật; mốc đếm ngược chỉ lưu trên trình duyệt này.'],
     [/soạn thư|chép nội dung|thư và email xin việc/i, 'Soạn thư xin việc, email gửi hồ sơ, thư cảm ơn hoặc thư từ chối offer từ mẫu có sẵn, ngay trên máy. Lưu ý: đây là bản nháp theo mẫu, hãy đọc lại và sửa cho đúng giọng và thông tin của bạn trước khi gửi.'],
     [/^figma$/i, 'Sao chép bản vẽ SVG của mẫu để dán vào Figma. Lưu ý: chưa kiểm tra trên Figma thật; nếu sao chép bị chặn, file SVG sẽ được tải về. Phông có thể cần cài thêm.'],
