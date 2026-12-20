@@ -5313,3 +5313,6 @@ P307d: mọi mẫu web 3D đều có ảnh (5 kiểu trước đây thiếu ản
 
 ### P324 Dọn chữ và việc trước phỏng vấn
 `canvio-p324-text-cleaner.js` (lot324, `CVTextCleanP324`): thẻ gập trong Kho mẫu: dọn khoảng trắng và dấu câu, viết hoa đầu câu hoặc từng từ (`clean`, `titleCase`); danh sách 10 việc trước phỏng vấn, nhớ trong `localStorage` khóa `cv324-check`. Không gọi mạng. Test `tests/p324/run-p324-browser.py`.
+
+### P325 Số tiền bằng chữ và tính ngày
+`canvio-p325-money-date.js` (lot325, `CVMoneyDateP325`): thẻ gập trong Kho mẫu: đọc số tiền thành chữ tiếng Việt (`words`, tới dưới 1.000 nghìn tỷ; mươi/mốt/lăm/tư/lẻ đúng quy tắc), khoảng cách giữa hai ngày, cộng ngày hoặc tháng (`diff`, `add`, `addMonths`, cuối tháng được kẹp). Không trừ ngày lễ. Không gọi mạng. Test `tests/p325/run-p325-browser.py`.
