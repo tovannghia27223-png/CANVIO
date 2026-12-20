@@ -5,6 +5,7 @@
   if (!w || !d || w.CVHelpModeP305) return;
   var HIT = 'button,a[href],[role=button],[role=tab],[role=menuitem],summary,select,input,textarea,label,[data-page],[data-ws],.chip,.tab,.btn';
   var DICT = [
+    [/soạn thư|chép nội dung|thư và email xin việc/i, 'Soạn thư xin việc, email gửi hồ sơ, thư cảm ơn hoặc thư từ chối offer từ mẫu có sẵn, ngay trên máy. Lưu ý: đây là bản nháp theo mẫu, hãy đọc lại và sửa cho đúng giọng và thông tin của bạn trước khi gửi.'],
     [/^figma$/i, 'Sao chép bản vẽ SVG của mẫu để dán vào Figma. Lưu ý: chưa kiểm tra trên Figma thật; nếu sao chép bị chặn, file SVG sẽ được tải về. Phông có thể cần cài thêm.'],
     [/cặp phông|phông orra/i, 'Đổi cặp phông của mẫu (4 cặp có sẵn, đủ tiếng Việt, nhúng sẵn trong file). Áp dụng cho Xem trước, Tải .html và PowerPoint dùng Georgia/Arial thay thế; Figma và Blender giữ phông ORRA.'],
     [/^png$/i, 'Tải ảnh PNG dài của cả mẫu (vẽ lại từ bố cục, nhúng phông và ảnh). Lưu ý: là bản xấp xỉ bố cục, không có hiệu ứng cuộn 3D.'],
