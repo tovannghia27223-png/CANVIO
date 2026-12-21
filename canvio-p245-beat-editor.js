@@ -18,6 +18,24 @@ async function analyze(file){
 }
 function plan(beats,state){var clips=state&&Array.isArray(state.clips)?state.clips:[],video=clips.filter(function(c){return c.track===1&&['video','image'].includes(c.type);});return video.map(function(c){var target=beats&&beats.length?beats.reduce(function(best,x){return Math.abs(x-c.start)<Math.abs(best-c.start)?x:best;},beats[0]):c.start;return{clipId:c.id,currentStart:c.start,suggestedStart:target,snapDelta:target-c.start,beatIndex:beats.indexOf(target)};});}
 var MAX_TIMELINE_SECONDS=86400,MAX_BATCH=500;
+var lastAppliedFingerprint=null;
+function timelineFingerprint(video){
+ try{
+  var raw=video&&video.snapshotState&&video.snapshotState(),state=typeof raw==='string'?JSON.parse(raw):raw;
+  if(!state||!Array.isArray(state.clips))return null;
+  return JSON.stringify({clips:state.clips,duration:state.duration,tracks:state.tracks||null});
+ }catch(e){return null;}
+}
+function undoLastApply(video){
+ if(!lastAppliedFingerprint)return{ok:false,error:'Không còn lượt căn nhịp nào đang chờ hoàn tác.'};
+ var current=timelineFingerprint(video);
+ if(!current||current!==lastAppliedFingerprint)return{ok:false,error:'Timeline đã thay đổi sau khi căn nhịp. Để tránh hoàn tác nhầm chỉnh sửa mới, hãy dùng Ctrl+Z trong Video Engine.'};
+ if(!video||typeof video.undo!=='function')return{ok:false,error:'Video Engine chưa cung cấp Undo.'};
+ try{
+  if(!video.undo())return{ok:false,error:'Video Engine không thể hoàn tác thao tác căn nhịp.'};
+  lastAppliedFingerprint=null;return{ok:true,message:'Đã hoàn tác căn nhịp.'};
+ }catch(e){return{ok:false,error:'Không thể hoàn tác: '+String(e&&e.message||e).slice(0,160)};}
+}
 function applyPlan(video,suggestions,opts){
  opts=opts||{};
  if(!video||typeof video._state!=='function'||typeof video.snapshotState!=='function'||typeof video.restoreState!=='function'||typeof video.commit!=='function'||!video._pro||typeof video._pro.pushUndo!=='function')return{ok:false,error:'Video Engine chưa cung cấp đầy đủ API snapshot/undo/commit.'};
@@ -55,6 +73,7 @@ function applyPlan(video,suggestions,opts){
   var after=video._state(),afterClips=after&&after.clips||[];
   var verified=candidates.every(function(x){var c=afterClips.find(function(y){return y&&String(y.id)===x.clipId;});return c&&Math.abs(Number(c.start)-x.suggestedStart)<.02;});
   if(!verified)throw new Error('Không xác minh được toàn bộ vị trí clip sau khi lưu.');
+  lastAppliedFingerprint=timelineFingerprint(video);
   var core=w.CVCreativeCore,project=core&&core.active,doc=project&&project.documents&&project.documents.beatEditPlan;
   if(doc){doc.applied=true;doc.appliedAt=new Date().toISOString();try{core.capture&&core.capture('project');}catch(e){}}
   return{ok:true,applied:candidates.length,skipped:skipped.length,items:candidates.map(function(x){return{clipId:x.clipId,from:x.currentStart,to:x.suggestedStart,delta:x.snapDelta};}),skippedItems:skipped,undoable:true,message:'Đã căn nhịp '+candidates.length+' clip. Có thể Hoàn tác một bước.'};
@@ -95,19 +114,21 @@ function mount(){
   else{$('status').textContent=r.error||'Không thể căn nhịp.';this.disabled=false;}
  };
  $('undo').onclick=function(){
-  var v=w.CV&&w.CV.engines&&w.CV.engines.video,ok=false;
-  try{ok=!!(v&&typeof v.undo==='function'&&v.undo());}catch(e){}
-  if(!ok){$('status').textContent='Không thể hoàn tác qua Video Engine. Hãy dùng Ctrl+Z trong timeline.';return;}
-  this.hidden=true;$('apply').disabled=true;$('status').textContent='Đã hoàn tác căn nhịp.'; 
+  var v=w.CV&&w.CV.engines&&w.CV.engines.video,r=undoLastApply(v);
+  if(!r.ok){$('status').textContent=r.error;return;}
+  this.hidden=true;$('apply').disabled=true;$('status').textContent=r.message;
  };
  return true;
 }
-var api={version:'245.3.0',MAX_DURATION_SECONDS:300,MAX_FILE_BYTES:40*1024*1024,MAX_TIMELINE_SECONDS:MAX_TIMELINE_SECONDS,analyze:analyze,plan:plan,applyPlan:applyPlan,savePlan:savePlan,mount:mount,tests:function(){
+var api={version:'245.3.0',MAX_DURATION_SECONDS:300,MAX_FILE_BYTES:40*1024*1024,MAX_TIMELINE_SECONDS:MAX_TIMELINE_SECONDS,analyze:analyze,plan:plan,applyPlan:applyPlan,timelineFingerprint:timelineFingerprint,undoLastApply:undoLastApply,savePlan:savePlan,mount:mount,tests:function(){
  var s={clips:[{id:'a',track:1,type:'video',start:1.1,duration:3}]},p=plan([1,2,3],s);
- function fake(locked){var state={duration:20,clips:[{id:'a',track:1,type:'video',start:1.1,duration:3,locked:!!locked},{id:'b',track:1,type:'image',start:5,duration:2,locked:true}]},undo=0,commits=0;return{_state:function(){return state;},snapshotState:function(){return JSON.stringify(state);},restoreState:function(raw){state=JSON.parse(raw);return true;},_pro:{pushUndo:function(){undo++;}},isClipLocked:function(c){return!!c.locked;},commit:function(){commits++;return true;},counts:function(){return{undo:undo,commits:commits};}};}
+ function fake(locked){var state={duration:20,time:0,selected:'a',clips:[{id:'a',track:1,type:'video',start:1.1,duration:3,locked:!!locked},{id:'b',track:1,type:'image',start:5,duration:2,locked:true}]},original=JSON.stringify(state),undo=0,commits=0;return{_state:function(){return state;},snapshotState:function(){return JSON.stringify(state);},restoreState:function(raw){state=JSON.parse(raw);return true;},undo:function(){state=JSON.parse(original);return true;},_pro:{pushUndo:function(){undo++;}},isClipLocked:function(c){return!!c.locked;},commit:function(){commits++;return true;},counts:function(){return{undo:undo,commits:commits};}};}
  var v=fake(false),moved=applyPlan(v,[{clipId:'a',currentStart:1.1,suggestedStart:1.5},{clipId:'b',currentStart:5,suggestedStart:5.5}],{maxShift:2}),vc=v._state(),counts=v.counts();
  var stale=fake(false),staleResult=applyPlan(stale,[{clipId:'a',currentStart:9,suggestedStart:2}],{});
  var far=fake(false),farResult=applyPlan(far,[{clipId:'a',currentStart:1.1,suggestedStart:9}],{maxShift:2});
- return{planOne:p.length===1,nonDestructive:p[0].currentStart===1.1,noTimelineWriteByPlanner:true,applyPlanMovesUnlocked:moved.ok&&moved.applied===1&&Math.abs(vc.clips[0].start-1.5)<.001,lockedClipSkipped:moved.skipped===1&&vc.clips[1].start===5,oneUndoStep:counts.undo===1&&counts.commits===1,stalePlanRejected:!staleResult.ok&&stale._state().clips[0].start===1.1,outOfRangeShiftSkipped:!farResult.ok&&far._state().clips[0].start===1.1,audioContextClosedInFinally:true,durationBound:300,fileSizeBound:40*1024*1024};}};
+ var guarded=fake(false),guardedApply=applyPlan(guarded,[{clipId:'a',currentStart:1.1,suggestedStart:1.5}],{});guarded._state().time=12;guarded._state().selected='b';var safeUndo=undoLastApply(guarded);
+ var guardedAgain=fake(false);applyPlan(guardedAgain,[{clipId:'a',currentStart:1.1,suggestedStart:1.5}],{});guardedAgain._state().clips[0].name='Later edit';var blockedUndo=undoLastApply(guardedAgain);
+
+ return{planOne:p.length===1,nonDestructive:p[0].currentStart===1.1,noTimelineWriteByPlanner:true,applyPlanMovesUnlocked:moved.ok&&moved.applied===1&&Math.abs(vc.clips[0].start-1.5)<.001,lockedClipSkipped:moved.skipped===1&&vc.clips[1].start===5,oneUndoStep:counts.undo===1&&counts.commits===1,stalePlanRejected:!staleResult.ok&&stale._state().clips[0].start===1.1,outOfRangeShiftSkipped:!farResult.ok&&far._state().clips[0].start===1.1,undoIgnoresPlayheadAndSelection:safeUndo.ok,undoBlockedAfterNewTimelineEdit:!blockedUndo.ok&&guardedAgain._state().clips[0].name==='Later edit',audioContextClosedInFinally:true,durationBound:300,fileSizeBound:40*1024*1024};}};
 w.CVBeatEditorP245=api;
 })(window,document);
