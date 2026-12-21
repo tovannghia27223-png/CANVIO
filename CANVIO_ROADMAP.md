@@ -2067,3 +2067,10 @@ Còn dở (P240–P248 đã có trên `main` nhưng phần lớn mới một ph�
 - Candidate regression tests cover migration, new session persistence and cleanup. Real Supabase/RLS, browser reload, expiry/revocation, physical-device and recovery tests remain required before full acceptance.
 
 - P131 v131.5.0 also redacts opaque JSON `access_token`/`refresh_token` fields in diagnostic/export text; regression tests verify both values are removed without exposing token contents.
+
+## P245.3 — Beat Sync có bước áp dụng an toàn (2026-12-21 · candidate)
+- Mở rộng đúng owner `CVBeatEditorP245`: phân tích âm thanh local, đặt độ lệch nhạc theo giây, xem trước vị trí từng clip rồi mới bấm **Áp dụng căn nhịp**.
+- `applyPlan(video, suggestions, {maxShift})` dùng snapshot/restore, `_pro.pushUndo()` và `commit()` của Video Engine hiện tại; chỉ cập nhật clip hình/ảnh track 1 không khóa, kiểm tra preview không bị stale, bỏ qua clip khóa/clip đã gần nhịp và giới hạn dịch chuyển mặc định 2 giây/clip (tối đa cấu hình 5 giây). Một lần áp dụng tạo một bước Undo.
+- Không thêm timeline, project store, media store, API hoặc network request; audio vẫn xử lý tại trình duyệt. P245.3 là tự động hóa căn vị trí clip, không phải beat-grid/music transcription chuyên nghiệp.
+- Node contract và Chromium assertions mới kiểm tra apply/skip/one-undo/stale-plan. Bản 245.3.1 khóa an toàn nút Undo chuyên dụng: chỉ hoàn tác nếu fingerprint của clips/duration/tracks vẫn trùng trạng thái ngay sau căn nhịp; thay đổi mới thì từ chối Undo chuyên dụng để tránh hoàn tác nhầm.
+- **Candidate — chờ exact-head hosted CI, P143 parity, kiểm thử timeline dự án thật và nghe/soát nhịp trên nhạc thật.**

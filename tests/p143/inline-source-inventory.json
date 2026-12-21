@@ -1,10 +1,10 @@
 {
   "format": "CANVIO_P143_INLINE_SOURCE_INVENTORY",
   "version": 1,
-  "generatedAt": "2026-12-21T13:57:20.048Z",
+  "generatedAt": "2026-12-21T15:58:53.059Z",
   "source": "restored canonical index.html after hosted workflow integration steps",
   "purpose": "Complete script-tag inventory in browser execution order; known global reference detection is heuristic, not a semantic dependency DAG.",
-  "htmlBytes": 7662315,
+  "htmlBytes": 7672041,
   "scriptTagCount": 259,
   "inlineScriptCount": 259,
   "externalScriptCount": 0,
@@ -19506,25 +19506,15 @@
       "async": false,
       "defer": false,
       "noModule": false,
-      "bytes": 4598,
-      "sha256": "6be1817bd419e3b2a7c09225c760bdf6060d51a163ac6cd160ae7e7ea33d6f74",
+      "bytes": 14324,
+      "sha256": "25ace7727392ca2eb4f2570adf104b70be744f71411330f75167f2d21a56605e",
       "exportedGlobals": [],
       "globalDeclarations": [],
       "globalPropertyReads": [],
-      "knownGlobalReads": [
-        "CV"
-      ],
+      "knownGlobalReads": [],
       "globalReferenceEvidence": {
         "propertyReads": [],
-        "knownReads": [
-          {
-            "name": "CV",
-            "count": 3,
-            "lines": [
-              23
-            ]
-          }
-        ],
+        "knownReads": [],
         "writes": [],
         "scannerLimitations": [
           "Template literal bodies and interpolation expressions are skipped as one lexical region.",
