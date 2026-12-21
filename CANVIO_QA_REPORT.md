@@ -1163,3 +1163,9 @@ Chạy CI thật trên GitHub cho PR #107; thử trên Chrome thật, bàn phím
 - Not yet accepted: exact-head CI, generated index parity after canonical sync, hosted browser reload/expiry tests, real Supabase RLS verification and user-device backup/recovery review. Do not call this Stable yet.
 
 - P131 v131.5.0 also redacts opaque JSON `access_token`/`refresh_token` fields in diagnostic/export text; regression tests verify both values are removed without exposing token contents.
+
+### 2026-12-21 — P245.3 Beat Sync apply candidate
+- Added an explicit preview → apply flow to the existing local P245 beat analyzer. The user can set the music timeline offset; the default maximum movement is 2 seconds per clip.
+- Application uses the existing Video Engine snapshot/restore, `_pro.pushUndo()` and `commit()` paths. Locked clips, missing/non-video clips, stale previews, out-of-bound targets and near-aligned clips are skipped; successful application is grouped into one Undo step.
+- Expanded `tests/p239/run-p239-248-tests.cjs` and `tests/p239/run-p239-248-browser.py` to cover apply, locked-clip skip, one undo checkpoint and stale-preview rejection.
+- **Status: candidate only.** Do not mark merged or accepted until exact-head hosted Node/Chromium, P143 source parity, canonical index sync and real project/music review complete.
