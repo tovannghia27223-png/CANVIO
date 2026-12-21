@@ -71,3 +71,5 @@
 | P284/P285 | P284: 40 palettes, P261 apply/save, Asset Hub mobile navigation; P285.1: five scroll effects, existing Website Engine save, CSS export; P285.2: shared Asset Library GLB, 10 MiB cap, local Three.js runtime, reduced-motion fallback | Focused Node assertions; hosted Chromium exact-main run; Safari/Firefox/physical mobile/real GLB/live publish still required. |
 
 P284/P285
+
+| P245.3 Beat Sync Apply | Preview + offset; one-click apply to unlocked track-1 video/image clips; stale-plan guard; max-shift bound; canonical Video Engine snapshot/Undo/commit | Exact-head CI/P143 and real music/project listening review pending; onset detector remains approximate. |
