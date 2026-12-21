@@ -54,7 +54,7 @@ with sync_playwright() as p:
     pg.evaluate("document.getElementById('cv307-pv').click()");pg.wait_for_function("document.getElementById('cv307-frame').srcdoc.length>1000",timeout=30000)
     sd=pg.evaluate("document.getElementById('cv307-frame').srcdoc")
     ck('Ảnh của tôi thay vào mẫu (không còn ảnh minh hoạ gốc)','data:image/jpeg' in sd and 'img/o' not in sd and 'img/p' not in sd)
-    pg.evaluate("document.getElementById('cv307-mine-x').click()");pg.wait_for_function("/gốc/.test(document.getElementById('cv307-st').textContent)",timeout=45000)
+    pg.evaluate("window.__st=[];new MutationObserver(()=>window.__st.push(document.getElementById('cv307-st').textContent)).observe(document.getElementById('cv307-st'),{childList:true,characterData:true,subtree:true});document.getElementById('cv307-mine-x').click()");pg.wait_for_function("window.__st.some(t=>/gốc/.test(t))",timeout=45000)
     pg.evaluate("document.getElementById('cv307-pv').click()");pg.wait_for_timeout(1500)
     pg.evaluate("const s=document.getElementById('cv307-fnt');s.value='hien-dai';s.dispatchEvent(new Event('change'))")
     pg.evaluate("document.getElementById('cv307-pv').click()");pg.wait_for_function("document.getElementById('cv307-frame').srcdoc.indexOf('Lora + Montserrat')>0",timeout=30000)
