@@ -1,14 +1,14 @@
 {
   "format": "CANVIO_P143_STYLE_TEMPLATE_LOADER_INVENTORY",
   "version": 1,
-  "generatedAt": "2026-12-20T13:38:28.555Z",
+  "generatedAt": "2026-12-21T13:57:20.291Z",
   "source": "restored canonical index.html after all workflow-managed module integration steps",
   "purpose": "Inventory inline styles, template elements, dynamic resource-loader call sites and lexical global-reference ordering candidates. Global references are not a human-reviewed semantic boot-order or runtime data-flow graph.",
-  "htmlBytes": 7655774,
+  "htmlBytes": 7662315,
   "styles": {
     "blockCount": 150,
     "inlineStyleAttributeCount": 1840,
-    "totalStyleBytes": 656155,
+    "totalStyleBytes": 656476,
     "blocks": [
       {
         "order": 0,
@@ -5113,8 +5113,8 @@
         "id": null,
         "media": null,
         "type": "text/css",
-        "bytes": 130524,
-        "sha256": "a0c5a726dbe79f4e239047bf6637bef9a1661202782b8284598e5253469f3809",
+        "bytes": 130845,
+        "sha256": "5752a7851951e1cd9814fe6a80c3ddcf2e8a34eeb6b8892180c48855c9202c06",
         "selectorCount": 500,
         "selectors": [
           "function load(kind)",
