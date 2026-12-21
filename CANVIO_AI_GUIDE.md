@@ -5319,3 +5319,6 @@ P307d: mọi mẫu web 3D đều có ảnh (5 kiểu trước đây thiếu ản
 
 ### P326 Ghi chú nhanh
 `canvio-p326-quick-notes.js` (lot326, `CVQuickNotesP326`): thẻ gập "Ghi chú nhanh" trong Kho mẫu: thêm, ghim, xoá, tìm kiếm, tải .txt. Lưu trong `localStorage` khóa `cv326-notes` (chỉ trên trình duyệt này). Không gọi mạng. Test `tests/p326/run-p326-browser.py`.
+
+### P245.3 — Beat Sync apply candidate (2026-12-21)
+`canvio-p245-beat-editor.js` remains the sole `CVBeatEditorP245` owner. Version 245.3 adds `applyPlan(video, suggestions, opts)` with snapshot/restore, one `_pro.pushUndo()` checkpoint and canonical `video.commit()`; it does not add or replace a timeline/project/media store. The UI previews positions and music offset before applying. Locked/stale/invalid/large-shift suggestions are skipped. Exact-head hosted acceptance is pending.
