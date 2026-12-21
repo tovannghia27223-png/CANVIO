@@ -1167,5 +1167,5 @@ Chạy CI thật trên GitHub cho PR #107; thử trên Chrome thật, bàn phím
 ### 2026-12-21 — P245.3 Beat Sync apply candidate
 - Added an explicit preview → apply flow to the existing local P245 beat analyzer. The user can set the music timeline offset; the default maximum movement is 2 seconds per clip.
 - Application uses the existing Video Engine snapshot/restore, `_pro.pushUndo()` and `commit()` paths. Locked clips, missing/non-video clips, stale previews, out-of-bound targets and near-aligned clips are skipped; successful application is grouped into one Undo step.
-- Expanded `tests/p239/run-p239-248-tests.cjs` and `tests/p239/run-p239-248-browser.py` to cover apply, locked-clip skip, one undo checkpoint and stale-preview rejection.
+- Expanded `tests/p239/run-p239-248-tests.cjs` and `tests/p239/run-p239-248-browser.py` to cover apply, locked-clip skip, one undo checkpoint, stale-preview rejection and dedicated Undo fingerprint guard (playhead/selection changes are ignored; later clip edits block the dedicated Undo button).
 - **Status: candidate only.** Do not mark merged or accepted until exact-head hosted Node/Chromium, P143 source parity, canonical index sync and real project/music review complete.
