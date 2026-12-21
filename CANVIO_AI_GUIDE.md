@@ -5316,3 +5316,6 @@ P307d: mọi mẫu web 3D đều có ảnh (5 kiểu trước đây thiếu ản
 
 ### P325 Số tiền bằng chữ và tính ngày
 `canvio-p325-money-date.js` (lot325, `CVMoneyDateP325`): thẻ gập trong Kho mẫu: đọc số tiền thành chữ tiếng Việt (`words`, tới dưới 1.000 nghìn tỷ; mươi/mốt/lăm/tư/lẻ đúng quy tắc), khoảng cách giữa hai ngày, cộng ngày hoặc tháng (`diff`, `add`, `addMonths`, cuối tháng được kẹp). Không trừ ngày lễ. Không gọi mạng. Test `tests/p325/run-p325-browser.py`.
+
+### P326 Ghi chú nhanh
+`canvio-p326-quick-notes.js` (lot326, `CVQuickNotesP326`): thẻ gập "Ghi chú nhanh" trong Kho mẫu: thêm, ghim, xoá, tìm kiếm, tải .txt. Lưu trong `localStorage` khóa `cv326-notes` (chỉ trên trình duyệt này). Không gọi mạng. Test `tests/p326/run-p326-browser.py`.
