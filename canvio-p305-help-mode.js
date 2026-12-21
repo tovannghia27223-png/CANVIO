@@ -5,6 +5,7 @@
   if (!w || !d || w.CVHelpModeP305) return;
   var HIT = 'button,a[href],[role=button],[role=tab],[role=menuitem],summary,select,input,textarea,label,[data-page],[data-ws],.chip,.tab,.btn';
   var DICT = [
+    [/lưu ghi chú|^ghim$|bỏ ghim|ghi chú nhanh/i, 'Lưu ghi chú nhanh, ghim lên đầu, tìm kiếm và tải .txt. Lưu ý: ghi chú chỉ nằm trên trình duyệt này; xoá dữ liệu trình duyệt hoặc đổi máy là mất, nên tải .txt để sao lưu và đừng ghi mật khẩu hay số thẻ.'],
     [/đọc thành chữ|tính ngày|^chép$|số tiền bằng chữ/i, 'Đọc số tiền thành chữ tiếng Việt (dùng trong hợp đồng, offer) và tính khoảng cách giữa hai ngày, cộng ngày hoặc tháng (ví dụ hết thử việc). Lưu ý: chỉ dùng để tham khảo, hãy đối chiếu lại với văn bản chính thức; ngày tính theo lịch dương, không trừ ngày nghỉ lễ.'],
     [/dọn chữ|viết hoa từng từ|chép kết quả|làm lại danh sách/i, 'Dọn chữ tiếng Việt: bỏ khoảng trắng thừa, sửa khoảng cách dấu câu, viết hoa đầu câu; hoặc viết hoa từng từ (hợp với tên riêng). Lưu ý: chữ trong ô sẽ bị thay bằng bản đã dọn, nên chép bản gốc trước nếu cần; danh sách việc trước phỏng vấn chỉ lưu trên trình duyệt này.'],
     [/tạo bộ câu hỏi|chép danh sách|đếm ngược|luyện phỏng vấn/i, 'Tạo bộ câu hỏi phỏng vấn theo vị trí và loại câu, kèm gợi ý trả lời theo cách STAR; đếm ngược số ngày tới hạn nộp hồ sơ. Lưu ý: câu hỏi là bộ mẫu chung, hãy luyện thêm theo mô tả công việc thật; mốc đếm ngược chỉ lưu trên trình duyệt này.'],
