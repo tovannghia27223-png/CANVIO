@@ -636,4 +636,4 @@ P284/P285 mainline integration
 
 | P285.2 | Shared Asset Library GLB → Website Motion component; scroll-scrubbed Three.js r187 camera and first GLB animation clip; export module runtime and 10 MiB embedded-GLB bound | Candidate pending exact-head CI; exported page requires local assets/three/; real production GLB/Safari/Firefox/device GPU review manual. |
 
-| P245.3 | Candidate trên `feat/p2453-one-click-beat-sync`: preview nhịp + offset, áp dụng vị trí clip vào Video Engine, bỏ qua track/clip khóa và stale plan, một bước Undo | Node contract + Chromium assertions bổ sung; exact-head hosted CI/P143 và nhạc/timeline thật còn chờ. |
+| P245.3 | Candidate trên `feat/p2453-one-click-beat-sync`: preview nhịp + offset, áp dụng vị trí clip vào Video Engine, bỏ qua track/clip khóa và stale plan, một bước Undo | Node contract + Chromium assertions: apply/skip/one-undo/stale-plan; dedicated Undo fingerprint guard refuses to undo after a later clip edit. Exact-head hosted CI/P143 and real music/timeline remain pending. |
