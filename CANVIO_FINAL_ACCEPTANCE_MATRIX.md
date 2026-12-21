@@ -72,4 +72,4 @@
 
 P284/P285
 
-| P245.3 Beat Sync Apply | Preview + offset; one-click apply to unlocked track-1 video/image clips; stale-plan guard; max-shift bound; canonical Video Engine snapshot/Undo/commit | Exact-head CI/P143 and real music/project listening review pending; onset detector remains approximate. |
+| P245.3 Beat Sync Apply | Preview + offset; one-click apply to unlocked track-1 video/image clips; stale-plan guard; max-shift bound; canonical Video Engine snapshot/Undo/commit | Exact-head CI/P143 and real music/project listening review pending; guarded Undo refuses to revert unrelated later edits; onset detector remains approximate. |
