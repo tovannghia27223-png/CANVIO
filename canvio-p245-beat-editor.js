@@ -120,7 +120,7 @@ function mount(){
  };
  return true;
 }
-var api={version:'245.3.0',MAX_DURATION_SECONDS:300,MAX_FILE_BYTES:40*1024*1024,MAX_TIMELINE_SECONDS:MAX_TIMELINE_SECONDS,analyze:analyze,plan:plan,applyPlan:applyPlan,timelineFingerprint:timelineFingerprint,undoLastApply:undoLastApply,savePlan:savePlan,mount:mount,tests:function(){
+var api={version:'245.3.1',MAX_DURATION_SECONDS:300,MAX_FILE_BYTES:40*1024*1024,MAX_TIMELINE_SECONDS:MAX_TIMELINE_SECONDS,analyze:analyze,plan:plan,applyPlan:applyPlan,timelineFingerprint:timelineFingerprint,undoLastApply:undoLastApply,savePlan:savePlan,mount:mount,tests:function(){
  var s={clips:[{id:'a',track:1,type:'video',start:1.1,duration:3}]},p=plan([1,2,3],s);
  function fake(locked){var state={duration:20,time:0,selected:'a',clips:[{id:'a',track:1,type:'video',start:1.1,duration:3,locked:!!locked},{id:'b',track:1,type:'image',start:5,duration:2,locked:true}]},original=JSON.stringify(state),undo=0,commits=0;return{_state:function(){return state;},snapshotState:function(){return JSON.stringify(state);},restoreState:function(raw){state=JSON.parse(raw);return true;},undo:function(){state=JSON.parse(original);return true;},_pro:{pushUndo:function(){undo++;}},isClipLocked:function(c){return!!c.locked;},commit:function(){commits++;return true;},counts:function(){return{undo:undo,commits:commits};}};}
  var v=fake(false),moved=applyPlan(v,[{clipId:'a',currentStart:1.1,suggestedStart:1.5},{clipId:'b',currentStart:5,suggestedStart:5.5}],{maxShift:2}),vc=v._state(),counts=v.counts();
