@@ -751,3 +751,9 @@ Nối tiếp P231–P236 (editor vừa khít màn hình). Người dùng muốn 
 - Verify exact-head Node + Chromium + P143 workflow. Inspect output HTML and ensure the local assets/three/ folder is included in any website deployment package.
 - Test at least one textured GLB and one animated GLB with Draco/Meshopt/KTX2 on real Chromium; confirm camera and first animation clip scrub smoothly, and cleanup occurs when leaving the page.
 - Test Safari/Firefox, Android/iOS physical devices, GPU performance and reduced-motion. Do not claim one-file/offline export until runtime packaging is implemented and verified.
+
+## Automation-first continuation after P245.3
+- Prefer end-to-end recipes that compose existing owners (P165, P237, P238, P239–P248, P252–P255, P264 and current editors) instead of creating duplicate workflow, project, asset or timeline stores.
+- Next high-value automation candidates: (1) campaign brief → editable brand-consistent assets → multi-format export → video storyboard/voice; (2) HR CSV → validated onboarding deck + personalized welcome WebM + evidence ZIP; (3) video source → local transcript/AutoCut → beat-aligned clips → captions/voice → export preset.
+- Add approval checkpoints before external publish, provider calls, sharing HR data, destructive edits or expensive local-model work. Make safe local actions automatic, but retain preview/Undo and per-step failure recovery.
+- Do not claim background schedules/cloud automation in the static client. Any timed/background runner requires an explicit backend, auth, consent, secret-handling and operational contract.
